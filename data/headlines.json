@@ -1,116 +1,6 @@
 {
- "asof": "2026-11-28T06:00:00-08:00",
+ "asof": "2026-11-29T04:45:00-08:00",
  "items": [
-  {
-   "h": "Washington will build the AI-piloted X-BAT fighter jet",
-   "sum": "GeekWire lays out full specs for the autonomous jet headed for production in the state.",
-   "outlet": "GeekWire",
-   "url": "https://milled.com/geekwire/geekwires-most-read-stories-of-the-week-cmF2Q21ZFsqqn79i",
-   "town": "Seattle area",
-   "date": "2026-11-21",
-   "rank": 1
-  },
-  {
-   "h": "Temporal tops the GeekWire 200",
-   "sum": "Software that keeps AI agents running reliably is now the top private startup in the Northwest.",
-   "outlet": "GeekWire",
-   "url": "https://milled.com/geekwire/geekwires-most-read-stories-of-the-week-cmF2Q21ZFsqqn79i",
-   "town": "Seattle",
-   "date": "2026-11-21",
-   "rank": 2
-  },
-  {
-   "h": "KEXP Yule Benefit: Kamasi Washington with Bartees Strange",
-   "sum": "The station's winter benefit hits The Showbox on Thursday, Dec. 3 at 7 p.m.",
-   "outlet": "KEXP",
-   "url": "https://www.kexp.org/events/kexp-events",
-   "town": "Downtown",
-   "date": "2026-11-21",
-   "rank": 3
-  },
-  {
-   "h": "Kamasi Washington Headlines the KEXP Yule Benefit",
-   "sum": "Thursday, Dec. 3 at 7 p.m. at The Showbox, 1426 1st Ave, Downtown, with Bartees Strange.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=kamasi-washington-kexp-yule-showbox-dec-3",
-   "story": "kamasi-washington-kexp-yule-showbox-dec-3",
-   "town": "Seattle",
-   "date": "2026-11-21",
-   "rank": 3
-  },
-  {
-   "h": "Whitechapel, The Acacia Strain and Chelsea Grin Hit SoDo",
-   "sum": "Saturday, Dec. 5 at Showbox SoDo, 1700 1st Ave S, SoDo.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=whitechapel-acacia-strain-showbox-sodo-dec-5",
-   "story": "whitechapel-acacia-strain-showbox-sodo-dec-5",
-   "town": "Seattle",
-   "date": "2026-11-21",
-   "rank": 3
-  },
-  {
-   "h": "Saosin and Silent Planet stack Showbox SoDo Tuesday",
-   "sum": "Saosin, Save Us, Silent Planet and Like Moths to Flames share the bill on Nov. 24.",
-   "outlet": "Songkick",
-   "url": "https://songkick.com/metro-areas/2846-us-seattle/november-2026",
-   "town": "SoDo",
-   "date": "2026-11-21",
-   "rank": 6
-  },
-  {
-   "h": "The Amity Affliction hits SoDo the night after Thanksgiving",
-   "sum": "blessthefall and Orthodox open at Showbox SoDo on Friday, Nov. 27.",
-   "outlet": "Songkick",
-   "url": "https://songkick.com/metro-areas/2846-us-seattle/november-2026",
-   "town": "SoDo",
-   "date": "2026-11-21",
-   "rank": 7
-  },
-  {
-   "h": "Emma Ruth Rundle plays Neumos",
-   "sum": "The doom-folk songwriter comes to Capitol Hill with Cinder Well on Tuesday, Nov. 24.",
-   "outlet": "Songkick",
-   "url": "https://songkick.com/metro-areas/2846-us-seattle/november-2026",
-   "town": "Capitol Hill",
-   "date": "2026-11-21",
-   "rank": 8
-  },
-  {
-   "h": "Senses Fail and Initiate at the Neptune",
-   "sum": "Post-hardcore in the U District on Tuesday, Nov. 24.",
-   "outlet": "Songkick",
-   "url": "https://songkick.com/metro-areas/2846-us-seattle/november-2026",
-   "town": "University District",
-   "date": "2026-11-21",
-   "rank": 9
-  },
-  {
-   "h": "Insomnium and Amorphis bring Finnish metal to the Showbox",
-   "sum": "Two Finnish heavyweights at Showbox at the Market on Wednesday, Dec. 2.",
-   "outlet": "Songkick",
-   "url": "https://songkick.com/metro-areas/2846-us-seattle/december-2026",
-   "town": "Downtown",
-   "date": "2026-11-21",
-   "rank": 11
-  },
-  {
-   "h": "Steve Lacy fills WAMU Theater Nov. 28",
-   "sum": "Same night TVBOO takes Showbox SoDo and Valentino Khan plays The Showbox.",
-   "outlet": "Seattle Refined",
-   "url": "https://komonews.com/seattle-refined/seattle-concerts-november-2026-teddy-swims-katseye-ms-lauren-hill-garth-brooks-trans-siberian-orchestra-bryson-tiller-sienna-spiro-smashing-pumpkins-fall-live-music-washington-tacoma",
-   "town": "SoDo",
-   "date": "2026-11-21",
-   "rank": 12
-  },
-  {
-   "h": "Ayron Jones plays the Tractor the day after Christmas",
-   "sum": "Seattle guitar hero in a Ballard room on Saturday, Dec. 26.",
-   "outlet": "Songkick",
-   "url": "https://songkick.com/metro-areas/2846-us-seattle/november-2026",
-   "town": "Ballard",
-   "date": "2026-11-21",
-   "rank": 13
-  },
   {
    "h": "Cliff Booth Is Back, and He Only Plays in IMAX for Two Weeks",
    "sum": "David Fincher directs Brad Pitt in a Quentin Tarantino script that picks up eight years after Once Upon a Time in Hollywood, opening in IMAX Wednesday.",
@@ -180,6 +70,33 @@
    "town": "National",
    "date": "2026-11-28",
    "rank": 3
+  },
+  {
+   "h": "Amazon Is Reportedly Paying $7.5B for Decart's AI Chip Software",
+   "sum": "The reported deal would also bring Decart's founders on board at Amazon.",
+   "outlet": "GeekWire",
+   "url": "https://www.geekwire.com/2026/amazon-is-buying-decarts-ai-chip-software-for-a-reported-7-5b-and-bringing-its-founders-aboard/",
+   "town": "Seattle",
+   "date": "2026-11-23",
+   "rank": 2
+  },
+  {
+   "h": "Companies Want AI-Ready Workers. Are the Workers Ready to Change?",
+   "sum": "GeekWire asks whether employees are willing to adapt as much as employers say they need.",
+   "outlet": "GeekWire",
+   "url": "https://www.geekwire.com/2026/companies-want-ai-ready-workers-are-they-willing-to-adapt-too/",
+   "town": "Seattle",
+   "date": "2026-11-27",
+   "rank": 4
+  },
+  {
+   "h": "Blade Runner 2099 Is a Warning. Is It a Realistic One?",
+   "sum": "GeekWire checks the film's AI nightmares against where the technology actually stands.",
+   "outlet": "GeekWire",
+   "url": "https://www.geekwire.com/2026/get-a-reality-check-on-blade-runner-2099-and-other-ai-nightmares/",
+   "town": "Seattle",
+   "date": "2026-11-27",
+   "rank": 5
   }
  ]
 }
