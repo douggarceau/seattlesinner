@@ -188,6 +188,35 @@ def sitemap(L):
     write_if_changed('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 
 
+def feed(L):
+    S = listed(L)[:50]
+    e = lambda v: html.escape(str(v or ''), quote=False)
+    rfc = lambda d: format_datetime(datetime(int(d[:4]), int(d[5:7]), int(d[8:10]), 12, tzinfo=timezone.utc))
+    items = [f'<item><title>{e(x["title"])}</title><link>{SITE}/s/{e(x["slug"])}/</link><guid isPermaLink="true">{SITE}/s/{e(x["slug"])}/</guid><pubDate>{rfc(x["date"])}</pubDate><description>{e(x.get("dek"))}</description></item>' for x in S]
+    built = f'<lastBuildDate>{rfc(S[0]["date"])}</lastBuildDate>' if S else ''
+    write_if_changed('feed.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{e(NAME)}</title><link>{SITE}/</link><description>{e(NAME)}: latest stories</description><language>en-us</language>{built}<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n' + '\n'.join(items) + '\n</channel></rss>\n')
+
+
+def news_sitemap(L):
+    """Google News sitemap: stories from the last two days, newest first."""
+    from datetime import date, timedelta
+    cut = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
+    S = [x for x in listed(L) if x['date'] >= cut]
+    e = lambda v: html.escape(str(v or ''), quote=False)
+    rows = [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><news:news><news:publication><news:name>{e(NAME)}</news:name><news:language>en</news:language></news:publication><news:publication_date>{x["date"]}</news:publication_date><news:title>{e(x["title"])}</news:title></news:news></url>' for x in S]
+    write_if_changed('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + '\n'.join(rows) + ('\n' if rows else '') + '</urlset>\n')
+
+
+def news_sitemap(L):
+    """Google News sitemap: stories from the last two days, newest first."""
+    from datetime import date, timedelta
+    cut = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
+    S = [x for x in listed(L) if x['date'] >= cut]
+    e = lambda v: html.escape(str(v or ''), quote=False)
+    rows = [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><news:news><news:publication><news:name>{e(NAME)}</news:name><news:language>en</news:language></news:publication><news:publication_date>{x["date"]}</news:publication_date><news:title>{e(x["title"])}</news:title></news:news></url>' for x in S]
+    write_if_changed('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + '\n'.join(rows) + ('\n' if rows else '') + '</urlset>\n')
+
+
 def page(x, img):
     e = lambda v: html.escape(v or '', quote=True)
     url = f'{SITE}/s/{x["slug"]}/'
@@ -243,6 +272,8 @@ def main():
         if f.endswith('.jpg') and f not in keep_i and f.rsplit('-', 1)[0] in keep_s:
             os.remove(os.path.join(ROOT, 'img', 'share', f))
     sitemap(L)
+    feed(L)
+    news_sitemap(L)
     print(f'{len(L)} stories')
 
 

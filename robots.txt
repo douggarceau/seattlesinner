@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://theguitardougreport.com/sitemap.xml
+Sitemap: https://theguitardougreport.com/news-sitemap.xml

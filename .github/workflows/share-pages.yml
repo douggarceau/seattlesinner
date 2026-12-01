@@ -22,7 +22,7 @@ jobs:
       - run: python3 tools/share_pages.py
       - name: Commit if anything changed
         run: |
-          git add -A s img/share sitemap.xml index.html data
+          git add -A s img/share sitemap.xml news-sitemap.xml feed.xml index.html data
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git -c user.name="The Guitar Doug Report" -c user.email="actions@users.noreply.github.com" commit -m "Update story share pages"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
