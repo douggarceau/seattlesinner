@@ -1,36 +1,6 @@
 {
- "asof": "2026-11-30T04:45:00-08:00",
+ "asof": "2026-12-01T04:50:00-08:00",
  "events": [
-  {
-   "date": "2026-11-30",
-   "time": "8:00 PM",
-   "artists": "Night Lovell",
-   "venue": "Showbox SoDo",
-   "hood": "SoDo",
-   "genre": "hip-hop",
-   "price": "from $84",
-   "ages": "",
-   "url": "https://songkick.com/concerts/43439594-night-lovell-at-showbox-sodo",
-   "src": "Songkick",
-   "hours": "",
-   "address": "",
-   "blurb": ""
-  },
-  {
-   "date": "2026-11-30",
-   "time": "8:00 PM",
-   "artists": "The Kareem Kandi World Orchestra",
-   "venue": "Zig Zag Cafe",
-   "hood": "Pike Place",
-   "genre": "jazz",
-   "price": "",
-   "ages": "",
-   "url": "https://www.bandsintown.com/e/109047014-the-kareem-kandi-world-orchestra-at-zig-zag-cafe",
-   "src": "Bandsintown",
-   "hours": "",
-   "address": "",
-   "blurb": ""
-  },
   {
    "date": "2026-12-01",
    "time": "",
@@ -779,6 +749,36 @@
    "src": "Songkick",
    "hours": "",
    "address": "5433 Ballard Ave NW",
+   "blurb": ""
+  },
+  {
+   "date": "2026-12-18",
+   "time": "6:30 PM",
+   "artists": "Rain City Doom Fest, night 1: King Woman, Earthless, Hell, Moon Destroys, Nott, Death Parade, Wizzerd, Mount Saturn",
+   "venue": "El Corazón",
+   "hood": "Eastlake",
+   "genre": "metal",
+   "price": "",
+   "ages": "",
+   "url": "https://app.opendate.io/e/rain-city-doom-fest-2026-december-18-2026-709054",
+   "src": "OpenDate",
+   "hours": "Doors 6:00 PM",
+   "address": "109 Eastlake Ave E",
+   "blurb": ""
+  },
+  {
+   "date": "2026-12-19",
+   "time": "6:00 PM",
+   "artists": "Rain City Doom Fest, night 2: YOB, Christian Mistress, Early Moods, Witch Ripper, Sorcia, Heiress, Sun Crow, Vacancy Floor, Bathypelagic, Tigers on Opium",
+   "venue": "El Corazón",
+   "hood": "Eastlake",
+   "genre": "metal",
+   "price": "",
+   "ages": "",
+   "url": "https://app.opendate.io/e/rain-city-doom-fest-2026-december-18-2026-709054",
+   "src": "OpenDate",
+   "hours": "Doors 5:30 PM",
+   "address": "109 Eastlake Ave E",
    "blurb": ""
   },
   {

@@ -1,5 +1,5 @@
 {
- "asof": "2026-11-29T04:45:00-08:00",
+ "asof": "2026-12-01T04:50:00-08:00",
  "items": [
   {
    "h": "Gemini 4 Neon Undercuts Its Big Brother as AI Models Start Looping",
@@ -62,15 +62,6 @@
    "rank": 3
   },
   {
-   "h": "Amazon Is Reportedly Paying $7.5B for Decart's AI Chip Software",
-   "sum": "The reported deal would also bring Decart's founders on board at Amazon.",
-   "outlet": "GeekWire",
-   "url": "https://www.geekwire.com/2026/amazon-is-buying-decarts-ai-chip-software-for-a-reported-7-5b-and-bringing-its-founders-aboard/",
-   "town": "Seattle",
-   "date": "2026-11-23",
-   "rank": 2
-  },
-  {
    "h": "Companies Want AI-Ready Workers. Are the Workers Ready to Change?",
    "sum": "GeekWire asks whether employees are willing to adapt as much as employers say they need.",
    "outlet": "GeekWire",
@@ -117,6 +108,15 @@
    "town": "National",
    "date": "2026-11-30",
    "rank": 3
+  },
+  {
+   "h": "Rain City Doom Fest Brings Two Nights of Sludge to El Corazón",
+   "sum": "KISW's Metal Shop festival runs Dec. 18 and 19 with King Woman, Earthless, YOB and more.",
+   "outlet": "KISW",
+   "url": "https://app.opendate.io/e/rain-city-doom-fest-2026-december-18-2026-709054",
+   "town": "Eastlake",
+   "date": "2026-12-01",
+   "rank": 20
   }
  ]
 }
