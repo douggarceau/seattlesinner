@@ -8,6 +8,8 @@ For every story in index.html this writes:
 Run from the repo root. Safe to run repeatedly; only changed stories are rewritten.
 """
 import hashlib, html, json, os, re, shutil, sys
+from email.utils import format_datetime
+from datetime import datetime, timezone
 from PIL import Image, ImageDraw, ImageFont
 
 SITE = 'https://theguitardougreport.com'
@@ -18,13 +20,51 @@ LABEL = {'crime': 'Crime Watch', 'streets': 'Seattle News', 'politics': 'City Ha
          'cover': 'Seattle Stories', 'sports': 'Sports', 'stage': 'On Stage', 'business': 'Business',
          'news': 'Seattle News', 'transit': 'Getting Around'}
 NAVY, GOLD, CREAM = (10, 26, 51), (232, 184, 24), (248, 244, 234)
+NAME = 'The Guitar Doug Report'
+MASTHEAD = os.path.join(ROOT, 'img', 'masthead.png')
 
 
 def stories():
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     i = s.index('const STORIES=') + len('const STORIES=')
     arr, _ = json.JSONDecoder().raw_decode(s[i:])
+    ap = os.path.join(ROOT, 'data', 'archive.json')
+    if os.path.exists(ap):  # archived stories keep their pages and stay in the sitemap
+        try:
+            arc = json.load(open(ap, encoding='utf-8'))
+        except Exception:
+            arc = []
+        have = {x.get('slug') for x in arr if isinstance(x, dict)}
+        for x in arc if isinstance(arc, list) else []:
+            if isinstance(x, dict) and x.get('slug') not in have and not retired(x.get('slug')):
+                arr.append(x); have.add(x.get('slug'))
     return [x for x in arr if x.get('slug') and x.get('title') and re.fullmatch(r'[a-z0-9-]+', x['slug'])]
+
+
+def retired(slug):
+    """An archived story whose page was taken down on purpose (noindex) stays down."""
+    p = os.path.join(ROOT, 's', str(slug), 'index.html')
+    try:
+        return os.path.exists(p) and 'noindex' in open(p, encoding='utf-8').read()
+    except Exception:
+        return False
+
+
+def seo_title(x):
+    """Search title: the story's seo_title, or its headline when it has none."""
+    return str(x.get('seo_title') or x['title']).strip()
+
+
+def seo_desc(x):
+    """Search description: the story's seo_desc, or its summary when it has none."""
+    return str(x.get('seo_desc') or x.get('dek') or NAME).strip()
+
+
+def seo_keywords(x):
+    k = x.get('keywords') or []
+    if isinstance(k, str):
+        k = k.split(',')
+    return ', '.join(dict.fromkeys(str(w).strip() for w in k if str(w).strip()))
 
 
 def font(names, size):
@@ -83,17 +123,84 @@ def card(x, out):
     im.save(out, quality=88, optimize=True)
 
 
+def article_data(x, img):
+    """schema.org NewsArticle block so search engines can read the story."""
+    d = {'@context': 'https://schema.org', '@type': 'NewsArticle',
+         'headline': (x['title'] or '')[:110],
+         'description': seo_desc(x),
+         'image': [f'{SITE}/{img}'],
+         'mainEntityOfPage': f'{SITE}/s/{x["slug"]}/',
+         'author': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'},
+         'publisher': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/',
+                       'logo': {'@type': 'ImageObject', 'url': SITE + '/' + os.path.relpath(MASTHEAD, ROOT).replace(os.sep, '/')}}}
+    if seo_keywords(x):
+        d['keywords'] = seo_keywords(x)
+    if x.get('date'):
+        d['datePublished'] = d['dateModified'] = x['date']
+    return json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
+
+
+def article_html(x):
+    """The story's own text, readable without scripts."""
+    e = lambda v: html.escape(str(v or ''), quote=True)
+    out = [f'<h1>{e(x["title"])}</h1>']
+    if x.get('dek'):
+        out.append(f'<p><em>{e(x["dek"])}</em></p>')
+    for p in x.get('body') or []:
+        if not isinstance(p, str) or not p.strip():
+            continue
+        if p.startswith('#T '):  # listings table
+            try:
+                t = json.loads(p[3:])
+            except Exception:
+                continue
+            cap = f'<caption>{e(t.get("title"))}</caption>' if t.get('title') else ''
+            head = ''.join(f'<th>{e(c)}</th>' for c in t.get('head') or [])
+            rows = ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in row) + '</tr>' for row in t.get('rows') or [] if isinstance(row, list))
+            out.append(f'<table>{cap}<tr>{head}</tr>{rows}</table>')
+            continue
+        out.append(f'<h2>{e(p[3:])}</h2>' if p.startswith('## ') else f'<p>{e(p)}</p>')
+    links = [f'<li><a href="{e(s.get("url"))}">{e(s.get("outlet") or s.get("title") or s.get("url"))}</a></li>'
+             for s in (x.get('sources') or []) if isinstance(s, dict) and str(s.get('url') or '').startswith('http')]
+    if links:
+        out.append('<h2>Sources</h2><ul>' + ''.join(links) + '</ul>')
+    return ''.join(out)
+
+
+def listed(L):
+    """Stories for the sitemap and feed: never crime, newest first."""
+    keep = [x for x in L if x.get('topic') != 'crime' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(x.get('date') or ''))]
+    return sorted(keep, key=lambda x: x['date'], reverse=True)
+
+
+def write_if_changed(name, text):
+    p = os.path.join(ROOT, name)
+    if not os.path.exists(p) or open(p, encoding='utf-8').read() != text:
+        open(p, 'w', encoding='utf-8').write(text)
+
+
+def sitemap(L):
+    S = listed(L)
+    e = lambda v: html.escape(str(v), quote=False)
+    top = S[0]['date'] if S else '2026-01-01'
+    rows = [f'<url><loc>{SITE}/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>']
+    rows += [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><lastmod>{x["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' for x in S]
+    write_if_changed('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
+
+
 def page(x, img):
     e = lambda v: html.escape(v or '', quote=True)
     url = f'{SITE}/s/{x["slug"]}/'
     dest = f'/?story={x["slug"]}'
-    desc = x.get('dek') or 'The Guitar Doug Report'
+    desc = seo_desc(x)
+    kw = seo_keywords(x)
+    kwtag = f'<meta name="keywords" content="{e(kw)}">\n' if kw else ''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(x["title"])} | The Guitar Doug Report</title>
+<title>{e(seo_title(x))} | The Guitar Doug Report</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+{kwtag}<link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Guitar Doug Report">
 <meta property="og:title" content="{e(x["title"])}">
@@ -110,9 +217,10 @@ def page(x, img):
 <meta name="twitter:title" content="{e(x["title"])}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{SITE}/{img}">
+<script type="application/ld+json">{article_data(x, img)}</script>
 <script>location.replace({json.dumps(dest)})</script>
 <style>body{{margin:0;background:#0a1a33;color:#f8f4ea;font:18px/1.5 Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}}a{{color:#e8b818}}</style>
-</head><body><p><a href="{dest}">{e(x["title"])}</a><br>The Guitar Doug Report</p></body></html>
+</head><body><main style="max-width:680px;padding:24px">{article_html(x)}<p><a href="{dest}">Read on The Guitar Doug Report</a></p></main></body></html>
 '''
 
 
@@ -134,6 +242,7 @@ def main():
     for f in os.listdir(os.path.join(ROOT, 'img', 'share')):
         if f.endswith('.jpg') and f not in keep_i and f.rsplit('-', 1)[0] in keep_s:
             os.remove(os.path.join(ROOT, 'img', 'share', f))
+    sitemap(L)
     print(f'{len(L)} stories')
 
 
