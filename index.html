@@ -4,11 +4,15 @@
    daily update adds (tech, movies, non-music headlines, non-music calendar items) is left off the page. */
 (()=>{const TECH=/\b(AI|A\.I\.|artificial intelligence|tech|robot\w*|startup|satellite\w*|crypto|bitcoin|chip\w*|Neuralink|SpaceX|Grok|OpenAI|Anthropic|Nvidia|Microsoft|Amazon|Google|Meta|Apple|software|data cent\w+)\b/i,
 TECHSRC=/geekwire|techcrunch|verge|engadget|wired|ars technica|cnbc|bloomberg|business journal|benzinga|zdnet|venturebeat/i,
-MUS=/^(live|rock|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|rap|punk|experimental|world|goth|country|soul|funk|blues|dj|club|clubs|house|techno|hardcore|emo|americana|bluegrass|reggae|ska)$/i,
-OK=s=>s&&s.topic==='music'&&!/^tech-/.test(s.slug||'');window.MUSIC_ONLY={OK,TECH,TECHSRC,MUS};
+MUS=/^(live|rock|indie|jazz|pop|folk|r&b|latin|metal|hip-hop|rap|punk|experimental|world|goth|country|soul|funk|blues|hardcore|emo|americana|bluegrass|reggae|ska|rockabilly|psychobilly|garage|grunge|stoner|doom)$/i,
+/* Owner, Dec 2, 2026: no DJ music and no electronic dance music on the Seattle site. */
+EDM=/\b(DJs?|EDM|electronic dance|dance music|techno|trance|dubstep|drum (?:and|&|n) bass|house music|Emo Nite|Sorry For Party Rocking|Insomniac|Bassnectar|Nghtmre|Slander|Sippy|Tape B|Will Sparks|Gabss|Flamingosis|BOLO THE DJ|White Rabbit Group)\b/i,
+EDMSRC=/dance ?music ?nw|dancemusicnw|edm\.com|dancing astronaut|your ?edm|run the trap|ra\.co|resident advisor|19hz/i,
+EDMGEN=/^(electronic|edm|dj|club|clubs|house|techno|trance|dubstep|dance|drum and bass|bass)$/i,
+OK=s=>s&&s.topic==='music'&&!/^tech-/.test(s.slug||'')&&!EDM.test((s.title||'')+' '+(s.dek||'')+' '+(s.slug||''))&&!(s.sources||[]).some(x=>EDMSRC.test((x.outlet||'')+' '+(x.url||'')));window.MUSIC_ONLY={OK,TECH,TECHSRC,MUS,EDM,EDMSRC,EDMGEN};
 const keep=()=>{try{return new Set((window.STORIES||[]).filter(OK).map(s=>s.slug))}catch(_){return new Set()}};
-const hl=d=>{if(!d||!Array.isArray(d.items))return d;const k=keep();d.items=d.items.filter(x=>{const st=x.story||((String(x.url||'').match(/[?&]story=([a-z0-9-]+)/)||[])[1]);if(st)return k.has(st);return !TECHSRC.test(x.outlet||'')&&!TECH.test((x.h||'')+' '+(x.sum||''))});return d};
-const cal=d=>{if(!d||!Array.isArray(d.events))return d;d.events=d.events.filter(e=>MUS.test(String(e.genre||'').trim()));return d};
+const hl=d=>{if(!d||!Array.isArray(d.items))return d;const k=keep();d.items=d.items.filter(x=>{const st=x.story||((String(x.url||'').match(/[?&]story=([a-z0-9-]+)/)||[])[1]);if(st)return k.has(st);return !TECHSRC.test(x.outlet||'')&&!EDMSRC.test((x.outlet||'')+' '+(x.url||''))&&!TECH.test((x.h||'')+' '+(x.sum||''))&&!EDM.test((x.h||'')+' '+(x.sum||''))});return d};
+const cal=d=>{if(!d||!Array.isArray(d.events))return d;d.events=d.events.filter(e=>{const g=String(e.genre||'').trim();return MUS.test(g)&&!EDMGEN.test(g)&&!EDM.test((e.artists||'')+' '+(e.blurb||''))&&!EDMSRC.test((e.src||'')+' '+(e.url||''))});return d};
 const f0=window.fetch.bind(window);window.fetch=function(u,o){const url=String(u&&u.url||u||'');const w=/data\/headlines\.json/.test(url)?hl:/data\/cal\.json/.test(url)?cal:null;const p=f0(u,o);if(!w)return p;
 return p.then(r=>{if(!r.ok)return r;return r.clone().json().then(d=>new Response(JSON.stringify(w(d)),{status:200,headers:{'Content-Type':'application/json'}})).catch(()=>r)})};
 const hide=()=>document.querySelectorAll('#nav .nb27,#nav button,#nav a').forEach(b=>{if(b.textContent.trim()==='Tech')b.style.setProperty('display','none','important')});
