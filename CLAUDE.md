@@ -4,7 +4,7 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 
 ## What the site covers
 - Seattle club and music venue news only: concerts, club shows, tours with a Seattle date.
-- Music is rock and roll, punk and rockabilly first (garage, psychobilly, post-punk, metal and hard rock fit too).
+- Music is rock and roll, punk and rockabilly first (garage, psychobilly, post-punk, metal and hard rock fit too). Burlesque shows are covered too.
 - No DJ music and no electronic dance music: no DJ nights, EDM, raves, house or techno shows, in stories, headlines or the calendar. Do not use Dance Music NW or other EDM outlets as sources.
 - No tech, business, politics or sports stories. A filter at the top of index.html (script id "musicOnly") hides tech, DJ and EDM content even if it gets into the data files. Never remove or weaken that script.
 
@@ -34,7 +34,7 @@ Radio:
 - KISW 99.9. Its "Loud and Local Band of the Week" posts at audacy.com/kisw are a local-band source.
 
 Rules for every source:
-- Use only rock, punk and rockabilly shows. Skip DJ and EDM nights at any venue.
+- Use only rock, punk, rockabilly and burlesque shows. Skip DJ and EDM nights at any venue.
 - Confirm a venue is open and the show is on the venue's own calendar (or Bandsintown, Songkick or JamBase) before writing about it.
 - Add a new source to this list only when the owner names it.
 
@@ -43,6 +43,27 @@ Rules for every source:
 - Pull these featured stories mostly from upcoming Friday and Saturday night shows and holiday shows. Keep that subtle: weeknight shows still get covered and listed, and nothing is labeled a weekend pick.
 - The story is about the band: who they are, their sound, their records. It is not a venue story. Never put the venue's name in the headline, never brand it as a venue feature, and mention the venue only once, in the plain show listing (date, time, place, ages, price if listed).
 - Facts come from the venue listing and the band's own pages (Bandcamp, official site). Never invent members, records, quotes or history. If a fact can't be found, leave it out.
+
+## This Weekend (section near the top of the page)
+- Shows the coming Friday and Saturday: up to three venues each night, picked from Club News Sources in priority order, with who's playing. It fills itself from data/cal.json every week, so keep those venues' Friday and Saturday rock, punk and burlesque shows in the calendar, verified on the venue's own calendar.
+- Under each headliner, a short note lives in data/weekend.json (one entry per date and venue): what the band is, what kind of music, and real news from the band's or label's own posts, press releases, PR and interviews. Quote only words actually found, and link the source. If nothing newsworthy turns up, write no note rather than filler.
+- Label it only "This Weekend". Never call anything a pick or a recommendation.
+
+## Band links (owner's standing rule, Dec 2, 2026)
+- Any band with a confirmed official website gets its name linked to that site, in every story and in This Weekend. Put the links in the story's "links" field ({"Band Name": "https://..."}); the page links the first mention. Only the band's own site (a band's own Bandcamp if it has nothing else); never a fan site, ticket seller or Wikipedia. No site found, no link.
+- Keep each band's and venue's public social feeds (Instagram, Facebook, X, Bandcamp, official site) in the Club News Sources list as you find them.
+
+## Photos (owner's standing rule, Dec 2, 2026)
+- Every band, and every burlesque performer, gets a picture when a legal one exists. Find the coolest one.
+- Legal means only: press or EPK photos a band, label, publicist, producer or venue put out for media use, or Creative Commons or public-domain images (Wikimedia Commons is good) used under their license with attribution.
+- Always credit the photographer by name, plus the license where there is one. No photographer name, or a license that doesn't allow it: skip the photo. Never AI images.
+- Story field: "photo": {"src": "img/bands/<file>" or https URL, "alt", "credit", "license", "license_url", "page"}. Save copies under img/bands/ when the license allows.
+
+## Burlesque (owner's standing rule, Dec 2, 2026)
+- Seattle burlesque is part of the beat: listings in the calendar (genre "burlesque") and stories (topic "burlesque").
+- Same treatment as the rock shows: the featured performer by stage name, the venue, the date, doors and showtime, price and ages if listed, official sites linked.
+- Run the show's own promo photo from the venue's, producer's or performer's official page or press kit, credited to the photographer by name. No credit found: no photo.
+- Real performers and real shows only. No drag shows and nothing billed as LGBT, queer or Pride (site rule). Creem and Rolling Stone voice.
 
 ## Voice (owner's standing rule, Dec 2, 2026)
 - Write like a rock music journalist, never a stuffy one. Every story, headline and dek is modeled on 1970s Creem magazine and Rolling Stone: opinionated, funny, loud, first-hand, a fan who knows the records.

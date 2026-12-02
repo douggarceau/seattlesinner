@@ -4,12 +4,12 @@
    daily update adds (tech, movies, non-music headlines, non-music calendar items) is left off the page. */
 (()=>{const TECH=/\b(AI|A\.I\.|artificial intelligence|tech|robot\w*|startup|satellite\w*|crypto|bitcoin|chip\w*|Neuralink|SpaceX|Grok|OpenAI|Anthropic|Nvidia|Microsoft|Amazon|Google|Meta|Apple|software|data cent\w+)\b/i,
 TECHSRC=/geekwire|techcrunch|verge|engadget|wired|ars technica|cnbc|bloomberg|business journal|benzinga|zdnet|venturebeat/i,
-MUS=/^(live|rock|indie|jazz|pop|folk|r&b|latin|metal|hip-hop|rap|punk|experimental|world|goth|country|soul|funk|blues|hardcore|emo|americana|bluegrass|reggae|ska|rockabilly|psychobilly|garage|grunge|stoner|doom)$/i,
+MUS=/^(live|rock|indie|jazz|pop|folk|r&b|latin|metal|hip-hop|rap|punk|experimental|world|goth|country|soul|funk|blues|hardcore|emo|americana|bluegrass|reggae|ska|rockabilly|psychobilly|garage|grunge|stoner|doom|burlesque|cabaret)$/i,
 /* Owner, Dec 2, 2026: no DJ music and no electronic dance music on the Seattle site. */
 EDM=/\b(DJs?|EDM|electronic dance|dance music|techno|trance|dubstep|drum (?:and|&|n) bass|house music|Emo Nite|Sorry For Party Rocking|Insomniac|Bassnectar|Nghtmre|Slander|Sippy|Tape B|Will Sparks|Gabss|Flamingosis|BOLO THE DJ|White Rabbit Group)\b/i,
 EDMSRC=/dance ?music ?nw|dancemusicnw|edm\.com|dancing astronaut|your ?edm|run the trap|ra\.co|resident advisor|19hz/i,
 EDMGEN=/^(electronic|edm|dj|club|clubs|house|techno|trance|dubstep|dance|drum and bass|bass)$/i,
-OK=s=>s&&s.topic==='music'&&!/^tech-/.test(s.slug||'')&&!EDM.test((s.title||'')+' '+(s.dek||'')+' '+(s.slug||''))&&!(s.sources||[]).some(x=>EDMSRC.test((x.outlet||'')+' '+(x.url||'')));window.MUSIC_ONLY={OK,TECH,TECHSRC,MUS,EDM,EDMSRC,EDMGEN};
+OK=s=>s&&(s.topic==='music'||s.topic==='burlesque')&&!/^tech-/.test(s.slug||'')&&!EDM.test((s.title||'')+' '+(s.dek||'')+' '+(s.slug||''))&&!(s.sources||[]).some(x=>EDMSRC.test((x.outlet||'')+' '+(x.url||'')));window.MUSIC_ONLY={OK,TECH,TECHSRC,MUS,EDM,EDMSRC,EDMGEN};
 const keep=()=>{try{return new Set((window.STORIES||[]).filter(OK).map(s=>s.slug))}catch(_){return new Set()}};
 const hl=d=>{if(!d||!Array.isArray(d.items))return d;const k=keep();d.items=d.items.filter(x=>{const st=x.story||((String(x.url||'').match(/[?&]story=([a-z0-9-]+)/)||[])[1]);if(st)return k.has(st);return !TECHSRC.test(x.outlet||'')&&!EDMSRC.test((x.outlet||'')+' '+(x.url||''))&&!TECH.test((x.h||'')+' '+(x.sum||''))&&!EDM.test((x.h||'')+' '+(x.sum||''))});return d};
 const cal=d=>{if(!d||!Array.isArray(d.events))return d;d.events=d.events.filter(e=>{const g=String(e.genre||'').trim();return MUS.test(g)&&!EDMGEN.test(g)&&!EDM.test((e.artists||'')+' '+(e.blurb||''))&&!EDMSRC.test((e.src||'')+' '+(e.url||''))});return d};
@@ -1356,6 +1356,44 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <button class="nb" data-go="privacy" hidden style="display:none">Privacy, Editorial Standards &amp; Contact Us</button>
     <button class="nb" data-go="inbox" id="inboxBtn" hidden>Inbox <span class="n" id="inboxN">0</span></button>
   </nav>
+  <section id="thisWknd" aria-label="This Weekend" hidden>
+  <style id="thisWkndCss">
+  .sph{margin:14px 0 18px}.sph img{display:block;width:100%;max-height:520px;object-fit:cover;border:1px solid rgba(255,255,255,.12)}.sph figcaption{margin-top:5px;font:400 11px/1.4 var(--lb,system-ui,sans-serif);color:rgba(255,255,255,.6)}.sph figcaption a{color:#F26F21}
+  #thisWknd .twk-ph{float:left;width:74px;height:74px;object-fit:cover;margin:4px 10px 4px 0;border:1px solid rgba(255,255,255,.15)}#thisWknd li{overflow:hidden}#thisWknd .twk-pc{display:block;clear:both;font:400 10px/1.3 var(--lb,system-ui,sans-serif);color:rgba(255,255,255,.5)}
+  #thisWknd{margin:10px 0 14px;padding:10px 14px 8px;border-top:2px solid #F26F21;border-bottom:1px solid rgba(255,255,255,.14);font:400 14px/1.35 var(--lb,system-ui,sans-serif);color:#fff}
+  #thisWknd>h2{margin:0 0 6px;font:700 13px/1.2 var(--lb,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#F26F21}
+  #thisWknd .twk-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px}
+  #thisWknd h3{margin:4px 0 2px;font:700 12px/1.2 var(--lb,system-ui,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+  #thisWknd ul{list-style:none;margin:0 0 4px;padding:0}
+  #thisWknd li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  #thisWknd li:last-child{border-bottom:0}
+  #thisWknd a{color:#fff;text-decoration:none}
+  #thisWknd a:hover{text-decoration:underline}
+  #thisWknd .twk-b a{color:#fff;border-bottom:1px solid #F26F21}
+  #thisWknd .twk-v{color:#F26F21;font-weight:700}
+  #thisWknd .twk-t{color:rgba(255,255,255,.6);font-size:12px;margin-left:6px}
+  #thisWknd .twk-b{display:block}
+  #thisWknd .twk-n{margin:3px 0 2px;font:400 14px/1.45 var(--tx,Georgia,serif);color:rgba(255,255,255,.86)}
+  #thisWknd .twk-s{font:400 11px/1.3 var(--lb,system-ui,sans-serif);color:rgba(255,255,255,.55)}
+  #thisWknd .twk-s a{color:#F26F21}
+  </style>
+  <h2>This Weekend</h2><div class="twk-cols" id="thisWkndCols"></div>
+  </section>
+  <script id="thisWkndJs">/* This Weekend: three venues each for the coming Friday and Saturday, chosen from the Club News Sources list (see CLAUDE.md) in priority order, from data/cal.json. Updates itself every week. */
+  (()=>{const V=[[/slim'?s last chance/i,"Slim's Last Chance"],[/el coraz[oó]n/i,"El Corazón"],[/funhouse/i,"The Funhouse"],[/sunset tavern/i,"Sunset Tavern"],[/tractor tavern/i,"Tractor Tavern"],[/central saloon/i,"Central Saloon"],[/black lodge/i,"Black Lodge"],[/clock-?out/i,"Clock-Out Lounge"],[/substation/i,"Substation"],[/skylark/i,"Skylark Cafe"],[/high dive/i,"High Dive"],[/lucky dime/i,"Lucky Dime"],[/bad bar/i,"Bad Bar"],[/captain black/i,"Captain Blacks"],[/crocodile/i,"The Crocodile"],[/vera project/i,"The Vera Project"]];
+  const G=/^(live|rock|punk|metal|hardcore|garage|rockabilly|psychobilly|grunge|stoner|doom|goth|emo|indie|burlesque|cabaret)$/i;
+  const rank=e=>{for(let i=0;i<V.length;i++)if(V[i][0].test(e.venue||''))return i;return -1};
+  const tz='America/Los_Angeles',iso=d=>d.toLocaleDateString('en-CA',{timeZone:tz});
+  const now=new Date(),dow=new Date(iso(now)+'T12:00:00').getDay();
+  const add=n=>{const x=new Date(iso(now)+'T12:00:00');x.setDate(x.getDate()+n);return x};
+  const fri=add(dow===6?-1:dow===0?5:5-dow),sat=add(dow===6?0:dow===0?6:6-dow);
+  const days=(dow===6?[sat]:[fri,sat]).map(x=>({d:x.toLocaleDateString('en-CA'),lab:x.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}));
+  const M=window.MUSIC_ONLY||{},esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const q='?'+Math.floor(Date.now()/6e5);Promise.all([fetch('data/cal.json'+q,{cache:'no-cache'}).then(r=>r.ok?r.json():null),fetch('data/weekend.json'+q,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,w])=>{if(!j)return;const W={};((w&&w.notes)||[]).forEach(x=>{if(x&&x.date&&x.venue)W[x.date+'|'+x.venue.toLowerCase()]=x});const ev=(j.events||[]).filter(e=>G.test(String(e.genre||'').trim())&&rank(e)>=0&&!(M.EDM&&M.EDM.test((e.artists||'')+' '+(e.blurb||'')))&&!(M.EDMSRC&&M.EDMSRC.test((e.src||'')+' '+(e.url||''))));
+  let html='',n=0;days.forEach(D=>{const seen=new Set(),rows=ev.filter(e=>e.date===D.d).sort((a,b)=>rank(a)-rank(b)).filter(e=>{const k=V[rank(e)][1];if(seen.has(k))return false;seen.add(k);return true}).slice(0,3);if(!rows.length)return;n+=rows.length;
+  html+='<div><h3>'+esc(D.lab)+'</h3><ul>'+rows.map(e=>{const u=/^https:\/\//.test(e.url||'')?e.url:'';const N=W[e.date+'|'+V[rank(e)][1].toLowerCase()];const vt='<span class="twk-v">'+esc(V[rank(e)][1])+'</span>'+(e.time?'<span class="twk-t">'+esc(e.time)+'</span>':'');const bl=esc(e.artists);const inner=(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+vt+'</a>':vt)+'<span class="twk-b">'+(N&&N.links&&typeof bandLinks==='function'?bandLinks(bl,N,new Set()):bl)+'</span>';const ph=N&&N.photo&&N.photo.credit&&/^(img\/[\w\/.-]+|https:\/\/[^\s"'<>]+)$/.test(N.photo.src||'')?'<img class="twk-ph" src="'+esc(N.photo.src)+'" alt="'+esc(N.photo.alt||'')+'" loading="lazy">':'';const note=N&&N.blurb?ph+'<p class="twk-n">'+esc(N.blurb)+((N.sources||[]).length?' <span class="twk-s">'+N.sources.filter(x=>/^https:\/\//.test(x.url||'')).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.outlet)+'</a>').join(' · ')+'</span>':'')+'</p>'+(ph?'<span class="twk-pc">Photo: '+esc(N.photo.credit)+(N.photo.license?' · '+esc(N.photo.license):'')+'</span>':''):'';return '<li>'+inner+note+'</li>'}).join('')+'</ul></div>'});
+  if(!n)return;document.getElementById('thisWkndCols').innerHTML=html;document.getElementById('thisWknd').hidden=false}).catch(()=>{})})();
+  </script>
   <div id="jtSea" aria-label="Tides and Puget Sound forecast">
  <div class="tw-head"><a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9447130" target="_blank" rel="noopener"><b>Tides</b><span id="twNow">Loading…</span></a><span class="tw-sun" id="twSun"></span></div>
  <div class="tw-chart" id="twChart"><svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="twFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E9196" stop-opacity=".55"/><stop offset="1" stop-color="#23262B" stop-opacity=".05"/></linearGradient><linearGradient id="twLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDE1E6"/><stop offset=".5" stop-color="#DDE1E6"/><stop offset="1" stop-color="#DDE1E6"/></linearGradient></defs><g id="twNight"></g><path id="twArea" fill="url(#twFill)"/><path id="twPath" fill="none" stroke="url(#twLine)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><line id="twNowL" y1="0" y2="120" stroke="#DDE1E6" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg><div class="tw-lbls" id="twLbls"></div><i class="tw-dot" id="twDot"></i></div>
@@ -1492,7 +1530,7 @@ const TECH=/*TECH_START*/{"asof": "Monday, Oct 19, 2026", "bell": {"day": "Monda
 const BARS=/*WIRE_START*/[]/*WIRE_END*/;
 __mfirst(BARS);
 
-const TOPIC={crime:['#C1121F','Crime'],cover:['#DDE1E6','Cover Story'],people:['#DDE1E6','People'],food:['#DDE1E6','Italian Food'],seafood:['#C1121F','Seafood'],music:['#C1121F','Music'],nightlife:['#DDE1E6','Nightlife'],politics:['#C1121F','City hall'],national:['#C1121F','National'],surveillance:['#C1121F','Surveillance'],tech:['#DDE1E6','Tech'],housing:['#DDE1E6','Rent & Real Estate'],weird:['#DDE1E6','Weird Seattle'],culture:['#DDE1E6','Culture'],transit:['#DDE1E6','Transit'],streets:['#C1121F','The Streets'],ink:['#DDE1E6','Ink & Steel'],screen:['#DDE1E6','The Screen'],sports:['#8E9196','Sports'],stage:['#DDE1E6','On Stage'],business:['#DDE1E6','Business'],news:['#DDE1E6','Seattle News']};
+const TOPIC={crime:['#C1121F','Crime'],cover:['#DDE1E6','Cover Story'],people:['#DDE1E6','People'],food:['#DDE1E6','Italian Food'],seafood:['#C1121F','Seafood'],music:['#C1121F','Music'],burlesque:['#C1121F','Burlesque'],nightlife:['#DDE1E6','Nightlife'],politics:['#C1121F','City hall'],national:['#C1121F','National'],surveillance:['#C1121F','Surveillance'],tech:['#DDE1E6','Tech'],housing:['#DDE1E6','Rent & Real Estate'],weird:['#DDE1E6','Weird Seattle'],culture:['#DDE1E6','Culture'],transit:['#DDE1E6','Transit'],streets:['#C1121F','The Streets'],ink:['#DDE1E6','Ink & Steel'],screen:['#DDE1E6','The Screen'],sports:['#8E9196','Sports'],stage:['#DDE1E6','On Stage'],business:['#DDE1E6','Business'],news:['#DDE1E6','Seattle News']};
 const GENRE={'sports':'#8E9196','live':'#DDE1E6','hip-hop':'#DDE1E6','r&b':'#C1121F','jazz':'#C1121F','electronic':'#C1121F','latin':'#C1121F','country':'#C1121F','folk':'#8E9196','metal':'#8E9196','punk':'#C1121F','indie':'#DDE1E6','rock':'#DDE1E6','experimental':'#DDE1E6','world':'#8E9196','pop':'#DDE1E6','classical':'#DDE1E6','goth':'#8E9196','arts':'#DDE1E6','theater':'#DDE1E6','family':'#8E9196','community':'#DDE1E6','civic':'#C1121F','worship':'#AEB6C1','support':'#8E9196','other':'#8E9196'};
 const BK={news:['#C1121F','Hard news'],opening:['#DDE1E6','Now open'],closing:['#C1121F','Last call'],club:['#C1121F','Club & DJ'],policy:['#DDE1E6','City hall'],trend:['#DDE1E6','Trend'],award:['#DDE1E6','Best of'],safety:['#C1121F','Safety'],music:['#DDE1E6','Local music'],scene:['#DDE1E6','Alt scene'],other:['#8E9196','Wire']};
 /* content filter: no gay/LGBTQ news or drag shows (mirrors src/no_gay_drag.py) */
@@ -1868,16 +1906,16 @@ fetch('data/crime.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>
 function vReader(slug){
   const s=STORIES.find(x=>x.slug===slug); if(!s) return vFront();
   const LOCK=false&&!!(PAY_LINK&&typeof FEATURES!=='undefined'&&FEATURES.has(s.slug)&&!window.SS_MEMBER);
-  let B=s.body;if(LOCK){let n=0;B=[];for(const p of s.body){if(p.startsWith('#T ')||p.startsWith('= '))continue;B.push(p);if(!/^(## |> )/.test(p)&&++n>=3&&!/:\s*$/.test(p))break}}
+  const LS=new Set();let B=s.body;if(LOCK){let n=0;B=[];for(const p of s.body){if(p.startsWith('#T ')||p.startsWith('= '))continue;B.push(p);if(!/^(## |> )/.test(p)&&++n>=3&&!/:\s*$/.test(p))break}}
   return `<article class="reader styled${s.emma?' emma':''}${s.theme?' th-'+s.theme:''}" style="${sty(s.slug)}">
     <button class="back" data-go="${STATE.prev||'front'}">← Back</button>
     ${s.special?'<span class="spr-tag" style="display:inline-block;width:max-content;justify-self:start;margin-bottom:10px">SPECIAL REPORT</span>':''}<span class="kick" style="--tc:${tc(s.topic)}"><span class="dot"></span>${esc(tl(s.topic))}<time>${longDay(s.date)}</time></span>
-    <h1>${esc(s.title)}</h1><p class="dek">${esc(s.dek)}</p>
+    <h1>${esc(s.title)}</h1><p class="dek">${esc(s.dek)}</p>${photoFig(s.photo)}
     <div class="byl"><span>By <b>The Guitar Doug Report</b></span><span>${s.minutes} min read</span></div>
     <div class="xrow">${xBtn(s)}<a class="xbtn shfb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(storyLink(s))}" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a><a class="xbtn shcp" href="${storyLink(s)}" data-copy="${storyLink(s)}" aria-label="Copy link to this story">Copy link</a><a class="xbtn shsh" href="${storyLink(s)}" data-shst="${s.slug}" aria-label="Share this story">Share</a></div>
     ${s.audio?`<div class="aud"><span class="aud-l">🎧 ${esc(s.audio.label||'Listen')}${s.audio.len?' · '+esc(s.audio.len):''}</span><audio controls preload="none" src="${esc(s.audio.src)}"></audio></div>`:''}
     ${s.trailer?`<figure class="trl">${s.trailer.src?`<video controls playsinline preload="none" poster="${esc(s.trailer.poster||'')}"><source src="${esc(s.trailer.src)}" type="video/mp4"></video>`:`<button type="button" class="trl-p" data-yt="${esc(s.trailer.yt)}" aria-label="Play the ${esc(s.trailer.label||'trailer')}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.trailer.yt)}/hqdefault.jpg)"><span class="trl-b">▶</span></button>`}<figcaption>${esc(s.trailer.label||'Trailer')} · ${esc(s.trailer.credit||'')}</figcaption></figure>`:''}
-    <div class="body">${B.map(p=>p.startsWith('> ')?`<blockquote>${esc(p.slice(2))}</blockquote>`:p.startsWith('#T ')?(()=>{const t=JSON.parse(p.slice(3));return `<figure class="stbl">${t.title?`<figcaption>${esc(t.title)}</figcaption>`:''}<div class="stbl-s"><table><thead><tr>${t.head.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr${/total/i.test(r[0])?' class="tot"':''}>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note?`<p class="stbl-n">${esc(t.note)}</p>`:''}</figure>`})():p.startsWith('## ')?`<h3>${esc(p.slice(3))}</h3>`:p.startsWith('= ')?(()=>{const [l,v,c]=p.slice(2).split(' | ');return `<div class="lg${c?' '+c:''}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`})():`<p>${esc(p)}</p>`).join('')}</div>
+    <div class="body">${B.map(p=>p.startsWith('> ')?`<blockquote>${esc(p.slice(2))}</blockquote>`:p.startsWith('#T ')?(()=>{const t=JSON.parse(p.slice(3));return `<figure class="stbl">${t.title?`<figcaption>${esc(t.title)}</figcaption>`:''}<div class="stbl-s"><table><thead><tr>${t.head.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr${/total/i.test(r[0])?' class="tot"':''}>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note?`<p class="stbl-n">${esc(t.note)}</p>`:''}</figure>`})():p.startsWith('## ')?`<h3>${esc(p.slice(3))}</h3>`:p.startsWith('= ')?(()=>{const [l,v,c]=p.slice(2).split(' | ');return `<div class="lg${c?' '+c:''}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`})():`<p>${bandLinks(esc(p),s,LS)}</p>`).join('')}</div>
     ${LOCK?memberBox():''}
     <p class="shplug">Enjoying The Guitar Doug Report? Share it with a neighbor on Facebook, Instagram or by text. That's how Seattle finds us. <a href="${storyLink(s)}" data-shst="${s.slug}">Share this story &rarr;</a></p>
     <div class="srcs"><b>Reported from</b>${s.sources.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.outlet)} · ${esc(x.title)}${x.date?' · '+esc(x.date):''}</a>`).join('')}</div>
@@ -1887,6 +1925,10 @@ function vReader(slug){
     <button class="back" data-go="${STATE.prev||'front'}">← Back</button>
   </article>`;
 }
+/* owner rule, Dec 2: band photos only from press/EPK photos released for media use or Creative Commons / public domain, always with the photographer credited. photo: {src, alt, credit, license, license_url, page} */
+function photoFig(P){if(!P||!P.credit||!/^(img\/[\w\/.-]+|https:\/\/[^\s"'<>]+)$/.test(P.src||''))return '';const lic=P.license?(/^https:\/\//.test(P.license_url||'')?' · <a href="'+esc(P.license_url)+'" target="_blank" rel="noopener">'+esc(P.license)+'</a>':' · '+esc(P.license)):'';const pg=/^https:\/\//.test(P.page||'')?' · <a href="'+esc(P.page)+'" target="_blank" rel="noopener">source</a>':'';return '<figure class="sph"><img src="'+esc(P.src)+'" alt="'+esc(P.alt||'')+'" loading="lazy"><figcaption>Photo: '+esc(P.credit)+lic+pg+'</figcaption></figure>'}
+/* owner rule, Dec 2: a band with a confirmed official website gets its name linked to that site, first mention in each story. Story field: links {"Band Name":"https://..."} */
+function bandLinks(h,s,seen){const L=(s&&s.links)||{};const ks=Object.keys(L).sort((a,b)=>b.length-a.length);for(const k of ks){if(seen.has(k))continue;const u=String(L[k]||'');if(!/^https:\/\/[^\s"'<>]+$/.test(u))continue;const ek=esc(k);let done=false;h=h.split(/(<[^>]*>)/).map((t,i,arr)=>{if(done||t.startsWith('<'))return t;const open=arr.slice(0,i).filter(x=>/^<a\b/.test(x)).length>arr.slice(0,i).filter(x=>/^<\/a>/.test(x)).length;if(open)return t;const j=t.indexOf(ek);if(j<0)return t;done=true;return t.slice(0,j)+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+ek+'</a>'+t.slice(j+ek.length)}).join('');if(done)seen.add(k)}return h}
 function vCal(){
   const gs=[...new Set(up.map(e=>e.genre))].sort((a,b)=>up.filter(e=>e.genre===b).length-up.filter(e=>e.genre===a).length);
   let L=up.filter(e=>(window.T27F?T27F(e):true)&&(STATE.genre==='all'||e.genre===STATE.genre));

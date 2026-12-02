@@ -305,16 +305,16 @@
    "venue": "Central Saloon",
    "hood": "Pioneer Square",
    "ages": "21+",
-   "url": "https://centralsaloon.com/music-events/",
+   "url": "https://centralsaloon.com/events/23rd-annual-aspj/",
    "src": "Central Saloon",
    "hours": "",
    "address": "207 1st Ave S",
-   "price": "",
+   "price": "$25",
    "date": "2026-12-04",
-   "time": "7:00 PM",
+   "time": "8:00 PM",
    "artists": "23rd Annual ASPJ, Night 1",
-   "genre": "live",
-   "blurb": ""
+   "genre": "rock",
+   "blurb": "Holiday rock and roll benefit with 150-plus Seattle musicians. Doors 7 PM, tickets at the door."
   },
   {
    "date": "2026-12-04",
@@ -410,7 +410,7 @@
    "venue": "Central Saloon",
    "hood": "Pioneer Square",
    "ages": "21+",
-   "url": "https://centralsaloon.com/music-events/",
+   "url": "https://centralsaloon.com/events/23rd-annual-aspj-2/",
    "src": "Central Saloon",
    "hours": "",
    "address": "207 1st Ave S",
@@ -418,8 +418,8 @@
    "date": "2026-12-05",
    "time": "",
    "artists": "23rd Annual ASPJ, Night 2",
-   "genre": "live",
-   "blurb": ""
+   "genre": "rock",
+   "blurb": "Night 2 of the holiday rock and roll benefit."
   },
   {
    "date": "2026-12-05",
@@ -450,6 +450,21 @@
    "hours": "Doors 7:00 PM",
    "address": "109 Eastlake Ave E",
    "blurb": "Mammoth NW presents."
+  },
+  {
+   "date": "2026-12-05",
+   "time": "8:00 PM",
+   "artists": "Crowmotion, Plenty of Doubt, Pirate Radio",
+   "venue": "Slim's Last Chance",
+   "hood": "Georgetown",
+   "genre": "rock",
+   "price": "",
+   "ages": "21+",
+   "url": "https://www.slimslastchance.com/shows",
+   "src": "Slim's Last Chance",
+   "hours": "",
+   "address": "5606 1st Ave S",
+   "blurb": "Bandmixers night: The Black Crowes' Shake Your Money Maker played start to finish, a No Doubt tribute and punk-style covers. Doors 7 PM."
   },
   {
    "date": "2026-12-05",
