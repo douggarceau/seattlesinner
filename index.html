@@ -1381,7 +1381,7 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
   </section>
   <script id="thisWkndJs">/* This Weekend: three venues each for the coming Friday and Saturday, chosen from the Club News Sources list (see CLAUDE.md) in priority order, from data/cal.json. Updates itself every week. */
   (()=>{const V=[[/slim'?s last chance/i,"Slim's Last Chance"],[/el coraz[oó]n/i,"El Corazón"],[/funhouse/i,"The Funhouse"],[/sunset tavern/i,"Sunset Tavern"],[/tractor tavern/i,"Tractor Tavern"],[/central saloon/i,"Central Saloon"],[/black lodge/i,"Black Lodge"],[/clock-?out/i,"Clock-Out Lounge"],[/substation/i,"Substation"],[/skylark/i,"Skylark Cafe"],[/high dive/i,"High Dive"],[/lucky dime/i,"Lucky Dime"],[/bad bar/i,"Bad Bar"],[/captain black/i,"Captain Blacks"],[/crocodile/i,"The Crocodile"],[/vera project/i,"The Vera Project"]];
-  const G=/^(live|rock|punk|metal|hardcore|garage|rockabilly|psychobilly|grunge|stoner|doom|goth|emo|indie|burlesque|cabaret)$/i;
+  const G=/^(live|rock|punk|metal|hardcore|garage|rockabilly|psychobilly|grunge|stoner|doom|goth|emo|burlesque|cabaret)$/i;
   const rank=e=>{for(let i=0;i<V.length;i++)if(V[i][0].test(e.venue||''))return i;return -1};
   const tz='America/Los_Angeles',iso=d=>d.toLocaleDateString('en-CA',{timeZone:tz});
   const now=new Date(),dow=new Date(iso(now)+'T12:00:00').getDay();
