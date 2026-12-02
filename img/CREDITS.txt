@@ -1,0 +1,3 @@
+img/skull.svg: "Dread skull" icon by Lorc, from game-icons.net (https://game-icons.net/),
+licensed under Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Recolored white. Also used in img/masthead.png.
