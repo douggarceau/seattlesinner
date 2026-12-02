@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- Death's head: skull and crossbones, drawn for the Seattle masthead. White with orange outline. -->
+<g fill="#fff" stroke="#F26F21" stroke-width="5" stroke-linejoin="round">
+  <!-- crossbones -->
+  <g transform="rotate(35 100 120)">
+    <rect x="14" y="112" width="172" height="16" rx="8"/>
+    <circle cx="16" cy="110" r="11"/><circle cx="16" cy="130" r="11"/>
+    <circle cx="184" cy="110" r="11"/><circle cx="184" cy="130" r="11"/>
+  </g>
+  <g transform="rotate(-35 100 120)">
+    <rect x="14" y="112" width="172" height="16" rx="8"/>
+    <circle cx="16" cy="110" r="11"/><circle cx="16" cy="130" r="11"/>
+    <circle cx="184" cy="110" r="11"/><circle cx="184" cy="130" r="11"/>
+  </g>
+  <!-- skull -->
+  <path d="M100 18c-38 0-62 26-62 60 0 20 9 34 20 42v20c0 6 5 10 11 10h62c6 0 11-4 11-10v-20c11-8 20-22 20-42 0-34-24-60-62-60z"/>
+</g>
+<g fill="#000">
+  <path d="M60 82c0-11 9-17 20-17 9 0 15 6 15 15 0 12-10 22-22 22-8 0-13-8-13-20z"/>
+  <path d="M140 82c0-11-9-17-20-17-9 0-15 6-15 15 0 12 10 22 22 22 8 0 13-8 13-20z"/>
+  <path d="M100 104l-9 18h18z"/>
+  <rect x="72" y="132" width="7" height="16" rx="2"/><rect x="85" y="132" width="7" height="16" rx="2"/>
+  <rect x="98" y="132" width="7" height="16" rx="2"/><rect x="111" y="132" width="7" height="16" rx="2"/>
+  <rect x="124" y="132" width="7" height="16" rx="2"/>
+</g>
+</svg>
