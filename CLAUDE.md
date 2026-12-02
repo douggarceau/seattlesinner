@@ -34,8 +34,18 @@ More venues with rock and punk shows (listings and stories when the priority ven
 Radio:
 - KISW 99.9. Its "Loud and Local Band of the Week" posts at audacy.com/kisw are a local-band source. Instagram instagram.com/999kisw, Facebook facebook.com/KISWROCK, X x.com/999KISW.
 
-South Sound and North Sound (venues being verified; add each one only once it is confirmed open and booking rock, punk, rockabilly or metal):
-- Everett: Lucky Dime (1618 Hewitt Ave, https://luckydimewa.com).
+South Sound and North Sound (owner's request, Dec 2, 2026). Add a venue only once it's confirmed open and booking rock, punk, rockabilly or metal now.
+Tacoma (verified Dec 2, 2026):
+- Real Art Tacoma (5412 South Tacoma Way), all-ages nonprofit: punk, hardcore, metal, rock. https://www.realarttacoma.com/calendar
+- The Valley (1206 Puyallup Ave): punk, garage, heavy, rockabilly. http://www.thevalleytacoma.com/new-events-1 Contact info@thevalleytacoma.com.
+- Airport Tavern Music Hall (5406 South Tacoma Way): rock, punk, metal and psychobilly among other genres; skip its DJ and tribute nights. https://airporttavern.com/calendar/ Co-owner and promoter Dan Rankin (whatnow.com, 2023; recheck).
+- Partly verified, check each show: Jazzbones (2803 6th Ave, https://jazzbones.com/, mostly tributes and mixed genres); Spanish Ballroom at McMenamins Elks Temple (565 Broadway; Mudhoney Apr 11, 2027 per Songkick).
+Olympia (partly verified; confirm each show on the venue's own page):
+- Cryptatropa, McCoy's Tavern. Leads still to check: Le Voyeur, Ilk Lodge, Wild Child, Decay.
+Everett (not yet verified as booking now):
+- Lucky Dime (1618 Hewitt Ave, https://luckydimewa.com), Tony V's Garage, Apollo Exos, Black Lab Gallery.
+
+Small rooms still to confirm (open and booking original rock, punk or rockabilly now) before they join the list: Blue Moon Tavern (U District), Jules Maes Saloon, Darrell's Tavern (Shoreline), Tim's Tavern (White Center), Belltown Yacht Club, Barboza, The Here-After, Hidden Hall, T.R.U.E. at Slice of Life Pizzeria, Wild Child. The Kraken Bar is closed: leave it out.
 
 Burlesque venues and producers (no drag or LGBT-billed shows):
 - The Triple Door (216 Union St). https://thetripledoor.net/mainstage-calendar Land of the Sweets, Verlaine and McCann's burlesque Nutcracker, runs in December.
