@@ -45,7 +45,7 @@ Olympia (partly verified; confirm each show on the venue's own page):
 Everett (not yet verified as booking now):
 - Lucky Dime (1618 Hewitt Ave, https://luckydimewa.com), Tony V's Garage, Apollo Exos, Black Lab Gallery.
 
-Small rooms still to confirm (open and booking original rock, punk or rockabilly now) before they join the list: Blue Moon Tavern (U District), Jules Maes Saloon, Darrell's Tavern (Shoreline), Tim's Tavern (White Center), Belltown Yacht Club, Barboza, The Here-After, Hidden Hall, T.R.U.E. at Slice of Life Pizzeria, Wild Child. The Kraken Bar is closed: leave it out.
+Small rooms still to confirm (open and booking original rock, punk or rockabilly now) before they join the list: Blue Moon Tavern (U District), Jules Maes Saloon, Darrell's Tavern (Shoreline), Tim's Tavern (White Center), Belltown Yacht Club, Barboza, The Here-After, Hidden Hall, T.R.U.E. at Slice of Life Pizzeria, Wild Child, The Rendezvous and JewelBox, Conor Byrne Pub, Nectar Lounge. The Kraken Bar is closed: leave it out.
 
 Burlesque venues and producers (no drag or LGBT-billed shows):
 - The Triple Door (216 Union St). https://thetripledoor.net/mainstage-calendar Land of the Sweets, Verlaine and McCann's burlesque Nutcracker, runs in December.
