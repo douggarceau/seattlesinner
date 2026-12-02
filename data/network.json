@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-02",
- "note": "Core coverage network: Seattle-area bands at the level of 38 Coffin, the heavy rock circle and Tony Reed's circle, built from shared bills. Priority in listings and stories. Add a band only when a verified bill shows it playing with a network band.",
+ "note": "Core coverage network: Seattle-area bands at the level of 38 Coffin, the heavy rock circle and Tony Reed's circle, built from shared bills. Priority in listings and stories. Add a band only when a verified bill shows it playing with a network band. Survey bands added Dec 2, 2026 from data/venue_survey.json.",
  "bands": [
   {
    "name": "38 Coffin",
@@ -169,6 +169,186 @@
    "genre": "Heavy rock",
    "url": "https://ancientwarlocks.bandcamp.com/",
    "priority": true
+  },
+  {
+   "name": "The Scoffs",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "7 shows in 6 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 1,
+   "survey_count": 7
+  },
+  {
+   "name": "Black Ends",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "7 shows in 5 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 2,
+   "survey_count": 7
+  },
+  {
+   "name": "Mister Blank",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "7 shows in 5 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 3,
+   "survey_count": 7
+  },
+  {
+   "name": "Sunbather Die",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "7 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 4,
+   "survey_count": 7
+  },
+  {
+   "name": "Living with a Bear",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 6 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 5,
+   "survey_count": 6
+  },
+  {
+   "name": "Zailee Haze",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 6 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 6,
+   "survey_count": 6
+  },
+  {
+   "name": "Star Matriarch",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 7,
+   "survey_count": 6
+  },
+  {
+   "name": "The Beautiful Freaks",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 8,
+   "survey_count": 6
+  },
+  {
+   "name": "The Dining Dead",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 9,
+   "survey_count": 6
+  },
+  {
+   "name": "Zookraught",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 10,
+   "survey_count": 6
+  },
+  {
+   "name": "The Georgetown Orbits",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 3 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 11,
+   "survey_count": 6
+  },
+  {
+   "name": "Where's Beth",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 3 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 12,
+   "survey_count": 6
+  },
+  {
+   "name": "Storm Boy",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "6 shows in 2 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 13,
+   "survey_count": 6
+  },
+  {
+   "name": "GRRRizzly",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "5 shows in 5 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 14,
+   "survey_count": 5
+  },
+  {
+   "name": "Henry Mansfield",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "5 shows in 5 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 15,
+   "survey_count": 5
+  },
+  {
+   "name": "Licorice Chamber",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "5 shows in 5 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 16,
+   "survey_count": 5
+  },
+  {
+   "name": "Carson Daniel",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "5 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 17,
+   "survey_count": 5
+  },
+  {
+   "name": "Dead Bars",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "5 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 18,
+   "survey_count": 5
+  },
+  {
+   "name": "Glass Cannons",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "5 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 19,
+   "survey_count": 5
+  },
+  {
+   "name": "Royal Blunder",
+   "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
+   "genre": "5 shows in 4 rooms",
+   "url": "",
+   "priority": true,
+   "survey_rank": 20,
+   "survey_count": 5
   }
  ]
 }

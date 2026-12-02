@@ -1,0 +1,1788 @@
+{
+"asof": "2026-12-02",
+"method": "Shows Dec 2025 to booked 2027 dates at the site's listed rooms (Songkick gigographies and venue calendars). One appearance per act per date per venue. DJ nights, karaoke, tribute and cover acts, drag and Pride bills left out. Ties broken by number of different rooms played.",
+"venues": {
+"Sunset Tavern": 199,
+"Barboza": 193,
+"Nectar Lounge": 166,
+"Tractor Tavern": 137,
+"El Corazón": 119,
+"Chop Suey": 97,
+"Belltown Yacht Club": 89,
+"Hidden Hall": 60,
+"Skylark Cafe": 58,
+"Central Saloon": 58,
+"Black Lodge": 56,
+"Airport Tavern": 51,
+"Clock-Out Lounge": 44,
+"The Valley": 42,
+"Wild Child": 37,
+"Add-a-Ball": 36,
+"Real Art Tacoma": 36,
+"The Crocodile": 34,
+"Slim's Last Chance": 20,
+"Tim's Tavern": 20,
+"Lucky Dime": 19,
+"The Funhouse": 15,
+"Darrell's Tavern": 14,
+"Blue Moon Tavern": 12
+},
+"shows": 1612,
+"left_out": {
+"Pressha": "billed as a DJ/producer",
+"Clinton Fearon": "reggae, off the rock beat"
+},
+"acts": [
+{
+"name": "The Scoffs",
+"count": 7,
+"rooms": 6,
+"venues": {
+"Real Art Tacoma": 2,
+"El Corazón": 1,
+"Slim's Last Chance": 1,
+"Tim's Tavern": 1,
+"The Valley": 1,
+"Wild Child": 1
+},
+"rank": 1
+},
+{
+"name": "Black Ends",
+"count": 7,
+"rooms": 5,
+"venues": {
+"Sunset Tavern": 2,
+"Chop Suey": 2,
+"Tractor Tavern": 1,
+"Add-a-Ball": 1,
+"Belltown Yacht Club": 1
+},
+"rank": 2
+},
+{
+"name": "Mister Blank",
+"count": 7,
+"rooms": 5,
+"venues": {
+"Slim's Last Chance": 2,
+"Wild Child": 2,
+"El Corazón": 1,
+"Nectar Lounge": 1,
+"Tim's Tavern": 1
+},
+"rank": 3
+},
+{
+"name": "Sunbather Die",
+"count": 7,
+"rooms": 4,
+"venues": {
+"Chop Suey": 4,
+"Central Saloon": 1,
+"Tractor Tavern": 1,
+"Blue Moon Tavern": 1
+},
+"rank": 4
+},
+{
+"name": "Living with a Bear",
+"count": 6,
+"rooms": 6,
+"venues": {
+"Skylark Cafe": 1,
+"Sunset Tavern": 1,
+"Central Saloon": 1,
+"Tim's Tavern": 1,
+"Belltown Yacht Club": 1,
+"Lucky Dime": 1
+},
+"rank": 5
+},
+{
+"name": "Zailee Haze",
+"count": 6,
+"rooms": 6,
+"venues": {
+"Blue Moon Tavern": 1,
+"Real Art Tacoma": 1,
+"Add-a-Ball": 1,
+"Belltown Yacht Club": 1,
+"Chop Suey": 1,
+"Nectar Lounge": 1
+},
+"rank": 6
+},
+{
+"name": "Star Matriarch",
+"count": 6,
+"rooms": 4,
+"venues": {
+"Real Art Tacoma": 3,
+"Slim's Last Chance": 1,
+"Wild Child": 1,
+"Tim's Tavern": 1
+},
+"rank": 7
+},
+{
+"name": "The Beautiful Freaks",
+"count": 6,
+"rooms": 4,
+"venues": {
+"Real Art Tacoma": 2,
+"Chop Suey": 2,
+"Belltown Yacht Club": 1,
+"Add-a-Ball": 1
+},
+"rank": 8
+},
+{
+"name": "The Dining Dead",
+"count": 6,
+"rooms": 4,
+"venues": {
+"Add-a-Ball": 2,
+"Barboza": 2,
+"Sunset Tavern": 1,
+"Hidden Hall": 1
+},
+"rank": 9
+},
+{
+"name": "Zookraught",
+"count": 6,
+"rooms": 4,
+"venues": {
+"Sunset Tavern": 3,
+"El Corazón": 1,
+"Belltown Yacht Club": 1,
+"Add-a-Ball": 1
+},
+"rank": 10
+},
+{
+"name": "The Georgetown Orbits",
+"count": 6,
+"rooms": 3,
+"venues": {
+"Nectar Lounge": 3,
+"Tim's Tavern": 2,
+"Skylark Cafe": 1
+},
+"rank": 11
+},
+{
+"name": "Where's Beth",
+"count": 6,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 2,
+"Tractor Tavern": 2,
+"Add-a-Ball": 2
+},
+"rank": 12
+},
+{
+"name": "Storm Boy",
+"count": 6,
+"rooms": 2,
+"venues": {
+"Wild Child": 4,
+"Real Art Tacoma": 2
+},
+"rank": 13
+},
+{
+"name": "GRRRizzly",
+"count": 5,
+"rooms": 5,
+"venues": {
+"Central Saloon": 1,
+"Chop Suey": 1,
+"Real Art Tacoma": 1,
+"Wild Child": 1,
+"Lucky Dime": 1
+},
+"rank": 14
+},
+{
+"name": "Henry Mansfield",
+"count": 5,
+"rooms": 5,
+"venues": {
+"Skylark Cafe": 1,
+"Sunset Tavern": 1,
+"Tractor Tavern": 1,
+"Chop Suey": 1,
+"Hidden Hall": 1
+},
+"rank": 15
+},
+{
+"name": "Licorice Chamber",
+"count": 5,
+"rooms": 5,
+"venues": {
+"Central Saloon": 1,
+"Tim's Tavern": 1,
+"Belltown Yacht Club": 1,
+"Real Art Tacoma": 1,
+"The Valley": 1
+},
+"rank": 16
+},
+{
+"name": "Carson Daniel",
+"count": 5,
+"rooms": 4,
+"venues": {
+"Add-a-Ball": 2,
+"Blue Moon Tavern": 1,
+"Real Art Tacoma": 1,
+"Belltown Yacht Club": 1
+},
+"rank": 17
+},
+{
+"name": "Dead Bars",
+"count": 5,
+"rooms": 4,
+"venues": {
+"Belltown Yacht Club": 2,
+"Sunset Tavern": 1,
+"Central Saloon": 1,
+"Chop Suey": 1
+},
+"rank": 18
+},
+{
+"name": "Glass Cannons",
+"count": 5,
+"rooms": 4,
+"venues": {
+"Chop Suey": 2,
+"Add-a-Ball": 1,
+"Blue Moon Tavern": 1,
+"Belltown Yacht Club": 1
+},
+"rank": 19
+},
+{
+"name": "Royal Blunder",
+"count": 5,
+"rooms": 4,
+"venues": {
+"Tim's Tavern": 2,
+"Skylark Cafe": 1,
+"Slim's Last Chance": 1,
+"Blue Moon Tavern": 1
+},
+"rank": 20
+},
+{
+"name": "TV Star",
+"count": 5,
+"rooms": 4,
+"venues": {
+"Sunset Tavern": 2,
+"Black Lodge": 1,
+"Central Saloon": 1,
+"Real Art Tacoma": 1
+},
+"rank": null
+},
+{
+"name": "Sorcia",
+"count": 5,
+"rooms": 3,
+"venues": {
+"El Corazón": 2,
+"Belltown Yacht Club": 2,
+"Darrell's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "The Rat Utopia Experiment",
+"count": 5,
+"rooms": 3,
+"venues": {
+"Real Art Tacoma": 3,
+"Black Lodge": 1,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Waves Crashing",
+"count": 5,
+"rooms": 3,
+"venues": {
+"Wild Child": 3,
+"Central Saloon": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Serafima & the Shakedowns",
+"count": 5,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 3,
+"Clock-Out Lounge": 2
+},
+"rank": null
+},
+{
+"name": "Beatrix Sky",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Central Saloon": 1,
+"Add-a-Ball": 1,
+"Barboza": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Boydream",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Skylark Cafe": 1,
+"The Funhouse": 1,
+"Chop Suey": 1,
+"Barboza": 1
+},
+"rank": null
+},
+{
+"name": "Dragontail Peak",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Central Saloon": 1,
+"Sunset Tavern": 1,
+"Slim's Last Chance": 1,
+"Blue Moon Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Jupe Jupe",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Central Saloon": 1,
+"Add-a-Ball": 1,
+"Darrell's Tavern": 1,
+"Lucky Dime": 1
+},
+"rank": null
+},
+{
+"name": "Kuwaisiana",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Sunset Tavern": 1,
+"Belltown Yacht Club": 1,
+"Tim's Tavern": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "Land Of Wolves",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Central Saloon": 1,
+"Belltown Yacht Club": 1,
+"The Valley": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "Mountain Holler",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Central Saloon": 1,
+"Belltown Yacht Club": 1,
+"Barboza": 1,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Mutual Shock",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Sunset Tavern": 1,
+"Central Saloon": 1,
+"Belltown Yacht Club": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "Nil Desperandum",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Sunset Tavern": 1,
+"Central Saloon": 1,
+"The Funhouse": 1,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Robert Leslie",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Sunset Tavern": 1,
+"Tractor Tavern": 1,
+"Chop Suey": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Trash Panda Go Kart",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Tractor Tavern": 1,
+"Slim's Last Chance": 1,
+"Belltown Yacht Club": 1,
+"Darrell's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "waltzerr",
+"count": 4,
+"rooms": 4,
+"venues": {
+"Central Saloon": 1,
+"Sunset Tavern": 1,
+"Tim's Tavern": 1,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Bonney Rubble",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Tractor Tavern": 2,
+"Black Lodge": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Fan Club",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Wild Child": 2,
+"Belltown Yacht Club": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "Ghost Fetish",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Hidden Hall": 2,
+"Clock-Out Lounge": 1,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Hot Hail",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Real Art Tacoma": 2,
+"Central Saloon": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Joint Souls",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Chop Suey": 2,
+"Barboza": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Midpak",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Hidden Hall": 2,
+"Sunset Tavern": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "No Edits",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Chop Suey": 2,
+"Sunset Tavern": 1,
+"Skylark Cafe": 1
+},
+"rank": null
+},
+{
+"name": "Radio Weekend",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Darrell's Tavern": 2,
+"El Corazón": 1,
+"Tim's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Semisoft",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 2,
+"Clock-Out Lounge": 1,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Shame Banger",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Belltown Yacht Club": 2,
+"Real Art Tacoma": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "Simple Minded Symphony",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Nectar Lounge": 2,
+"Slim's Last Chance": 1,
+"Tim's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "The Hugs",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Central Saloon": 2,
+"Sunset Tavern": 1,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "The Lichen Hearts",
+"count": 4,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 2,
+"Slim's Last Chance": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "Ding Mao",
+"count": 4,
+"rooms": 2,
+"venues": {
+"Central Saloon": 2,
+"Wild Child": 2
+},
+"rank": null
+},
+{
+"name": "Downsize",
+"count": 4,
+"rooms": 2,
+"venues": {
+"Wild Child": 2,
+"Real Art Tacoma": 2
+},
+"rank": null
+},
+{
+"name": "Skerik",
+"count": 4,
+"rooms": 2,
+"venues": {
+"Nectar Lounge": 2,
+"Hidden Hall": 2
+},
+"rank": null
+},
+{
+"name": "The Dusty 45s",
+"count": 4,
+"rooms": 2,
+"venues": {
+"Tim's Tavern": 3,
+"Slim's Last Chance": 1
+},
+"rank": null
+},
+{
+"name": "Trash Sound Conglomerate",
+"count": 4,
+"rooms": 2,
+"venues": {
+"Belltown Yacht Club": 3,
+"Slim's Last Chance": 1
+},
+"rank": null
+},
+{
+"name": "Absenter",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Chop Suey": 1,
+"Darrell's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Acapulco Lips",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Chop Suey": 1,
+"Add-a-Ball": 1,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Alex Vile",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Belltown Yacht Club": 1,
+"Wild Child": 1,
+"Airport Tavern": 1
+},
+"rank": null
+},
+{
+"name": "All Friends Here",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Skylark Cafe": 1,
+"Sunset Tavern": 1,
+"Real Art Tacoma": 1
+},
+"rank": null
+},
+{
+"name": "Anthers",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Sunset Tavern": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Blast Cells",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Tractor Tavern": 1,
+"Real Art Tacoma": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "Chico Detour",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Clock-Out Lounge": 1,
+"Belltown Yacht Club": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "Cytrus",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Nectar Lounge": 1,
+"Hidden Hall": 1,
+"Airport Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Dead Energy",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Add-a-Ball": 1,
+"Belltown Yacht Club": 1,
+"Lucky Dime": 1
+},
+"rank": null
+},
+{
+"name": "Divorce (UK)",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Tractor Tavern": 1,
+"Clock-Out Lounge": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "Filth Is Eternal",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Clock-Out Lounge": 1,
+"El Corazón": 1
+},
+"rank": null
+},
+{
+"name": "Filthy Traitors",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Add-a-Ball": 1,
+"Darrell's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Forest Ray",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Tractor Tavern": 1,
+"Slim's Last Chance": 1
+},
+"rank": null
+},
+{
+"name": "Fruit Juice",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Skylark Cafe": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Girl Parallel",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Belltown Yacht Club": 1,
+"Hidden Hall": 1,
+"Barboza": 1
+},
+"rank": null
+},
+{
+"name": "Give Me The Money",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Belltown Yacht Club": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "GLITT",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Tim's Tavern": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Goodbye Viking",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Central Saloon": 1,
+"Darrell's Tavern": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Guest Directors",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Central Saloon": 1,
+"Sunset Tavern": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "Haystack Slim & The Broken Arrow",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Tractor Tavern": 1,
+"The Valley": 1,
+"Darrell's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Heavy Bloom",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Add-a-Ball": 1,
+"Chop Suey": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "High Priors",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Skylark Cafe": 1,
+"Clock-Out Lounge": 1,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Hot Step-Mom",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Airport Tavern": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "I-90 Fiasco",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Tractor Tavern": 1,
+"Belltown Yacht Club": 1,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "King Sheim",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Barboza": 1,
+"Chop Suey": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "LANDROID",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Add-a-Ball": 1,
+"Belltown Yacht Club": 1,
+"Lucky Dime": 1
+},
+"rank": null
+},
+{
+"name": "Life Rips",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Slim's Last Chance": 1,
+"The Valley": 1,
+"Airport Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Low Hums",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Chop Suey": 1,
+"Belltown Yacht Club": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Manisha",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Tractor Tavern": 1,
+"Chop Suey": 1,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Marble",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Wild Child": 1,
+"Tim's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Miscomings",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Clock-Out Lounge": 1,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "Nathan Nzanga",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Central Saloon": 1,
+"Nectar Lounge": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "New Age Healers",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Chop Suey": 1,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Orchard Ladder",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Chop Suey": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "Pine Box",
+"count": 3,
+"rooms": 3,
+"venues": {
+"El Corazón": 1,
+"Real Art Tacoma": 1,
+"Lucky Dime": 1
+},
+"rank": null
+},
+{
+"name": "Prim",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Chop Suey": 1,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Russian Blue",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Tractor Tavern": 1,
+"Airport Tavern": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Salt Horse",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Skylark Cafe": 1,
+"Darrell's Tavern": 1,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Skates",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Central Saloon": 1,
+"Sunset Tavern": 1,
+"Tim's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Skating Polly",
+"count": 3,
+"rooms": 3,
+"venues": {
+"El Corazón": 1,
+"Central Saloon": 1,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Small Yards",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Skylark Cafe": 1,
+"Belltown Yacht Club": 1,
+"Lucky Dime": 1
+},
+"rank": null
+},
+{
+"name": "Sour Widows",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Tractor Tavern": 1,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Spyglass",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Belltown Yacht Club": 1,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Student Nurse",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Central Saloon": 1,
+"Slim's Last Chance": 1,
+"Tim's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "The Black Velvet Band",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Sunset Tavern": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "The Maya Experience",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Black Lodge": 1,
+"Barboza": 1,
+"Add-a-Ball": 1
+},
+"rank": null
+},
+{
+"name": "The Requisite",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Belltown Yacht Club": 1,
+"Chop Suey": 1,
+"Real Art Tacoma": 1
+},
+"rank": null
+},
+{
+"name": "The Reverend Horton Heat",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Slim's Last Chance": 1,
+"El Corazón": 1,
+"Airport Tavern": 1
+},
+"rank": null
+},
+{
+"name": "The Royal Firecrackers",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Chop Suey": 1,
+"Barboza": 1
+},
+"rank": null
+},
+{
+"name": "Tinsley",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Belltown Yacht Club": 1,
+"Add-a-Ball": 1,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Tiny Monsters",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Sunset Tavern": 1,
+"Belltown Yacht Club": 1,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Understater",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Tim's Tavern": 1,
+"Belltown Yacht Club": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "Vanilla Abstract",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Skylark Cafe": 1,
+"Tractor Tavern": 1,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Will Rainier & The Pines",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Central Saloon": 1,
+"Skylark Cafe": 1,
+"Tim's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Will Roesner",
+"count": 3,
+"rooms": 3,
+"venues": {
+"Blue Moon Tavern": 1,
+"Add-a-Ball": 1,
+"Chop Suey": 1
+},
+"rank": null
+},
+{
+"name": "44Go",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Central Saloon": 2,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "A Strange Bird",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Slim's Last Chance": 1
+},
+"rank": null
+},
+{
+"name": "Bathypelagic",
+"count": 3,
+"rooms": 2,
+"venues": {
+"El Corazón": 2,
+"Belltown Yacht Club": 1
+},
+"rank": null
+},
+{
+"name": "BATTERSEA",
+"count": 3,
+"rooms": 2,
+"venues": {
+"The Valley": 2,
+"Central Saloon": 1
+},
+"rank": null
+},
+{
+"name": "Braly Sangster",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Tim's Tavern": 1
+},
+"rank": null
+},
+{
+"name": "cherry pick",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Black Lodge": 2,
+"Central Saloon": 1
+},
+"rank": null
+},
+{
+"name": "Daughters of Venus",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Chop Suey": 2,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Dead Spells",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Belltown Yacht Club": 2,
+"Tractor Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Dearheart",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Chop Suey": 2,
+"Black Lodge": 1
+},
+"rank": null
+},
+{
+"name": "Drew Martin",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Dub Lounge International",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Nectar Lounge": 2,
+"Airport Tavern": 1
+},
+"rank": null
+},
+{
+"name": "EEP",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Belltown Yacht Club": 2,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Eldridge Gravy & The Court Supreme",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Nectar Lounge": 2,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Fine",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Clock-Out Lounge": 2,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Flesh Produce",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Black Lodge": 2,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Heels to the Hardwood",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Hidden Hall": 1
+},
+"rank": null
+},
+{
+"name": "Heiress",
+"count": 3,
+"rooms": 2,
+"venues": {
+"El Corazón": 2,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Hillside '77",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Belltown Yacht Club": 2,
+"Central Saloon": 1
+},
+"rank": null
+},
+{
+"name": "Honeyed",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Real Art Tacoma": 2,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Liam St. John",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Airport Tavern": 2,
+"Tractor Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Linda From Work",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Nectar Lounge": 2,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Lindstrom & The Limit",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Nectar Lounge": 1
+},
+"rank": null
+},
+{
+"name": "Lobo Lara",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Nectar Lounge": 2,
+"Tractor Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Modern Daze",
+"count": 3,
+"rooms": 2,
+"venues": {
+"The Valley": 2,
+"Central Saloon": 1
+},
+"rank": null
+},
+{
+"name": "Nat Meek",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Tractor Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Peyote Ugly",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Real Art Tacoma": 1
+},
+"rank": null
+},
+{
+"name": "Queen Mother",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Nectar Lounge": 2,
+"The Crocodile": 1
+},
+"rank": null
+},
+{
+"name": "Replicas",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Real Art Tacoma": 2,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Rose City Band",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Clock-Out Lounge": 2,
+"Central Saloon": 1
+},
+"rank": null
+},
+{
+"name": "Sabrina Saed",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Tractor Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Sam Weber",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Tractor Tavern": 2,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Seola Station",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Sunset Tavern": 2,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Snailbones",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Add-a-Ball": 2,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Straight To Video",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Slim's Last Chance": 2,
+"Lucky Dime": 1
+},
+"rank": null
+},
+{
+"name": "Summercoat",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Chop Suey": 2,
+"The Valley": 1
+},
+"rank": null
+},
+{
+"name": "Veradas",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Chop Suey": 2,
+"Real Art Tacoma": 1
+},
+"rank": null
+},
+{
+"name": "Witch Ripper",
+"count": 3,
+"rooms": 2,
+"venues": {
+"El Corazón": 2,
+"Sunset Tavern": 1
+},
+"rank": null
+},
+{
+"name": "Yes Ma'am",
+"count": 3,
+"rooms": 2,
+"venues": {
+"Airport Tavern": 2,
+"Wild Child": 1
+},
+"rank": null
+},
+{
+"name": "Yotes",
+"count": 3,
+"rooms": 2,
+"venues": {
+"The Valley": 2,
+"The Funhouse": 1
+},
+"rank": null
+},
+{
+"name": "8-Bit Brass Band",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Nectar Lounge": 3
+},
+"rank": null
+},
+{
+"name": "Andy Coe Band",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Nectar Lounge": 3
+},
+"rank": null
+},
+{
+"name": "Bosque",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Chop Suey": 3
+},
+"rank": null
+},
+{
+"name": "Chaotic Noise Marching Corps",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Nectar Lounge": 3
+},
+"rank": null
+},
+{
+"name": "Emily Nenni",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Tractor Tavern": 3
+},
+"rank": null
+},
+{
+"name": "Gifted Youngstaz",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Nectar Lounge": 3
+},
+"rank": null
+},
+{
+"name": "Jesse Roper",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Sunset Tavern": 3
+},
+"rank": null
+},
+{
+"name": "Mujo Three",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Lucky Dime": 3
+},
+"rank": null
+},
+{
+"name": "Paul Cauthen",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Sunset Tavern": 3
+},
+"rank": null
+},
+{
+"name": "Rob Noble",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Nectar Lounge": 3
+},
+"rank": null
+},
+{
+"name": "Stay Grounded",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Airport Tavern": 3
+},
+"rank": null
+},
+{
+"name": "Yonder Mountain String Band",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Nectar Lounge": 3
+},
+"rank": null
+},
+{
+"name": "Your Jack",
+"count": 3,
+"rooms": 1,
+"venues": {
+"Sunset Tavern": 3
+},
+"rank": null
+}
+]
+}
