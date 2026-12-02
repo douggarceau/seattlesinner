@@ -2,5 +2,3 @@ img/skull.svg: "Dread skull" icon by Lorc, from game-icons.net (https://game-ico
 licensed under Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
 Recolored white. Also used in img/masthead.png.
 
-img/deathshead.svg: death's head skull drawn for this site (Dec 2, 2026).
-fonts/ep-russo.woff: Russo One by Jovanny Lemonad, SIL Open Font License (fonts/OFL-russo.txt).
