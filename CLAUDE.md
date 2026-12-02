@@ -5,6 +5,7 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 ## What the site covers
 - Seattle club and music venue news only: concerts, club shows, tours with a Seattle date.
 - Music is rock and roll, punk and rockabilly first (garage, psychobilly, post-punk, metal and hard rock fit too). Burlesque shows are covered too.
+- Venue news and venue-owner news are a permanent story beat (see "Venue and owner news" below), for the Seattle venues and the South Sound and North Sound clubs in Club News Sources.
 - No DJ music and no electronic dance music: no DJ nights, EDM, raves, house or techno shows, in stories, headlines or the calendar. Do not use Dance Music NW or other EDM outlets as sources.
 - No tech, business, politics or sports stories. A filter at the top of index.html (script id "musicOnly") hides tech, DJ and EDM content even if it gets into the data files. Never remove or weaken that script.
 
@@ -39,6 +40,7 @@ Rules for every source:
 - Add a new source to this list only when the owner names it.
 
 ## One band story a day
+(This section is about band stories. Venue and owner stories follow their own section below, where the owner and venue names go in the headline.)
 - Once a day, write one story about one band playing a priority venue in the Club News Sources list, Slim's first.
 - Pull these featured stories mostly from upcoming Friday and Saturday night shows and holiday shows. Keep that subtle: weeknight shows still get covered and listed, and nothing is labeled a weekend pick.
 - The story is about the band: who they are, their sound, their records. It is not a venue story. Never put the venue's name in the headline, never brand it as a venue feature, and mention the venue only once, in the plain show listing (date, time, place, ages, price if listed).
@@ -70,7 +72,25 @@ Rules for every source:
 - Throw in some cursing and slang here and there so it reads like a real person wrote it. A few per story, where they land naturally; never slurs and never aimed at a group of people.
 - Readers are late teens through their 40s. Plain English, short punchy sentences. Facts still come only from the sources; the attitude is in how you say it, never in made-up details.
 
+## Venue and owner news (permanent beat, owner's standing rule, Dec 2, 2026)
+- Find out who owns each venue in Club News Sources, from a public source, and keep the owners list (see "Venue owners and bookers") current. Verify every name and spelling from a public source before using it.
+- When an owner says something public and newsworthy (in the venue's own posts or site, an interview, a press item), write a two-paragraph story in the house voice and publish it. Use only their real public words, quoted exactly, with the source linked. Skip anything that isn't news.
+- Headline rule: every venue or owner story puts the club owner's name and the venue's name in the headline.
+- Photos of owners: only an official photo the owner or venue released publicly (or a press photo, or Creative Commons), with the photographer credited by name. No credit, no photo. Same rules as "Photos".
+- Story ideas for this beat, all from public records and verified facts only:
+  1. Liquor licenses: new applications, approvals, transfers and suspensions, from the Washington State Liquor and Cannabis Board's public notices and licensee lookup (lcb.wa.gov).
+  2. Ownership: club sales, new owners, closings and reopenings.
+  3. Building permits: remodels, new stages, expansions (Seattle SDCI and the Tacoma, Olympia and Everett permit records).
+  4. City trouble: noise complaints, code violations, health inspections (King, Pierce, Thurston and Snohomish county inspection records). A complaint is a complaint: never write it up as a violation unless the record says so.
+  5. Property: sales or rezoning of buildings that house clubs (county parcel and sales records, rezone notices).
+  6. Milestones: anniversaries, new bookers, all-ages policy changes.
+- Each item needs its public record or press link in sources, with the record number where there is one. Two paragraphs, Creem and Rolling Stone voice, no guessing at motives or wrongdoing.
+
+## Daily scene news sweep (owner's standing rule, Dec 2, 2026)
+- Every day, before writing, scour the Seattle papers and music outlets in the "Scene news outlets" list, the venues' own official sites and pages, and the public records listed above, for publicly available news about scene people, places and things: band news, venue openings, closings and changes, owners, bookers and notable scene figures.
+- Facts only. Rock, punk, rockabilly, metal and burlesque only. Turn anything newsworthy into a story under the rules here; write nothing when nothing is news.
+
 ## Hard rules
-- No exclamation marks. Never the word "free" (write "no charge"). Never the word "Sinner". No owner name or personal info.
+- No exclamation marks. Never the word "free" (write "no charge"). Never the word "Sinner". Never the site owner's name or personal info. (Venue owners and bookers named in public sources are part of the beat.)
 - Nothing LGBT-related, no sports, no injured or dead animals, no AI art, no fiction.
 - Every headline links to the outlet that reported it.
