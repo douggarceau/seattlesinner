@@ -24,7 +24,7 @@ More venues with rock and punk shows (listings and stories when the priority ven
 7. Clock-Out Lounge. Neighborhood: Beacon Hill. https://clockoutlounge.com Instagram instagram.com/clockoutlounge, Facebook facebook.com/ClockOutLounge, X twitter.com/ClockOutLounge.
 8. Substation. Neighborhood: Ballard. https://substationseattle.com Mostly EDM and electronic now (Dec 2026): use only its rock and punk nights.
 9. Skylark Cafe and Club. Neighborhood: West Seattle. https://skylarkcafe.com Instagram instagram.com/skylarkcafe, Facebook facebook.com/skylarkwestseattle, X twitter.com/skylarkcafe.
-10. High Dive (Fremont): closed. Its site now redirects to Hidden Hall (hiddenhall.com), where its shows moved in April 2025. Hidden Hall is not on this list unless the owner adds it.
+10. High Dive (Fremont): closed. Its site now redirects to Hidden Hall (hiddenhall.com), where its shows moved in April 2025. Hidden Hall is under "Small rooms by neighborhood" (Fremont).
 11. Lucky Dime. https://luckydimewa.com This one is in Everett (1618 Hewitt Ave); see North Sound.
 12. Bad Bar. Neighborhood: Queen Anne (819 5th Ave N). https://goodtimesbadbar.com Instagram instagram.com/goodtimesbadbar. Open status not confirmed for 2026: check before listing.
 13. Captain Blacks. Neighborhood: Capitol Hill (129 Belmont Ave E). https://captainblacks.com Instagram instagram.com/captainblacks206. No live bands found as of Dec 2026 (karaoke and DJs): check before listing.
@@ -45,7 +45,17 @@ Olympia (partly verified; confirm each show on the venue's own page):
 Everett (not yet verified as booking now):
 - Lucky Dime (1618 Hewitt Ave, https://luckydimewa.com), Tony V's Garage, Apollo Exos, Black Lab Gallery.
 
-Small rooms still to confirm (open and booking original rock, punk or rockabilly now) before they join the list: Blue Moon Tavern (U District), Jules Maes Saloon, Darrell's Tavern (Shoreline), Tim's Tavern (White Center), Belltown Yacht Club, Barboza, The Here-After, Hidden Hall, T.R.U.E. at Slice of Life Pizzeria, Wild Child, The Rendezvous and JewelBox, Conor Byrne Pub, Nectar Lounge. The Kraken Bar is closed: leave it out.
+Small rooms by neighborhood (checked Dec 2, 2026; recheck each show before listing):
+- U District: Blue Moon Tavern (712 NE 45th St). https://www.thebluemoonseattle.com/ Bands Thu to Sat; other nights are karaoke, a tribute band, DJs and open mic, so skip those.
+- Fremont: Add-a-Ball (315 N 36th St), indoor band shows in winter too (Songkick). Nectar Lounge (412 N 36th St), mid-size; founder Jed Smithson, GM Ken Stubblefield, talent buyers Mario Abata and Andy Palmer (KNKX, Apr 2025). Hidden Hall (400 N 35th St), same team, mostly jazz, funk and dance nights: use only its rock bills.
+- Capitol Hill: Barboza (925 E Pike St), basement room, indie-leaning. Chop Suey (1325 E Madison St), mid-size.
+- Belltown: Belltown Yacht Club (2320 1st Ave), punk and garage bills through 2026.
+- Georgetown: Slim's Last Chance (priority venue 1).
+- Queen Anne: no small room booking rock or punk found yet.
+- Unconfirmed, check before listing: Jules Maes Saloon (Georgetown, 5919 Airport Way S; says shows every weekend), Tim's Tavern (White Center, 9655 16th Ave SW, Mason Reed), Darrell's Tavern (Shoreline; last band bill found June 2026), Comet Tavern (Capitol Hill), Baba Yaga (Pioneer Square, 124 S Washington St).
+- Not booking rock bands now: Jupiter Bar (karaoke, DJs), The Rendezvous and JewelBox (theater, burlesque), Conor Byrne Pub (honky-tonk and folk), Bad Bar (noise and DJs), Southgate Roller Rink, Vermillion, Screwdriver Bar, Lo-Fi.
+- Closed: The Here-After, The Kraken Bar, High Dive. Leave them out.
+- Not venues: T.R.U.E. is a band (The Rat Utopia Experiment). Slice of Life Pizzeria is in Tacoma and Wild Child is in Olympia (Wild Child books original bands: see Olympia).
 
 Burlesque venues and producers (no drag or LGBT-billed shows):
 - The Triple Door (216 Union St). https://thetripledoor.net/mainstage-calendar Land of the Sweets, Verlaine and McCann's burlesque Nutcracker, runs in December.
@@ -157,6 +167,13 @@ Bookers (talent buyers):
 - Name real people: club owners, bookers, band members and everyone involved, from public sources only. Name the venue and say where it is (neighborhood or town, street address).
 - Write it as a plug: the story should make the people and the venue in it look good enough that they want to repost it. Facts only, quotes only as found.
 - Every story page carries a small share row under the story: Share on X, Share on Facebook (plain facebook.com/sharer link), Copy link and Repost (the phone's own share sheet). It lives in the story template in index.html (the "xrow" lines in vReader). Never remove it, never add tracking scripts or SDKs to it, and keep it small and in the existing style, never in the masthead.
+
+## Bartenders and staff (owner's standing rule, Dec 2, 2026)
+- Staff news at the venues is part of the beat: a new bartender, a favorite employee leaving, staff added, a new booker. Only what the venue or the person said publicly (the venue's posts, site or a press piece), with real names, the venue and where it is. Write it as a plug. Nothing private, nothing about why someone left unless they said it publicly.
+
+## Band network (owner's standing rule, Dec 2, 2026)
+- The core coverage is local Seattle bands at the level of 38 Coffin (surf-garage punk, fronted by Lauren Goffin) and Space Cretins, plus the bands they share bills with at Seattle bars, and those bands' bill-mates. Local Seattle-area bands only.
+- The network list lives in data/network.json. Put these bands first in listings and stories, and add a band when a verified bill shows it playing with a network band.
 
 ## Current news only (owner's standing rule, Dec 2, 2026)
 - Nothing from the past. No history pieces, no club or band anniversaries, no "legendary band returns" angles, no look-backs, and no music-history sources.
