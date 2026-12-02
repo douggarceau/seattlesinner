@@ -37,6 +37,26 @@ Radio:
 South Sound and North Sound (venues being verified; add each one only once it is confirmed open and booking rock, punk, rockabilly or metal):
 - Everett: Lucky Dime (1618 Hewitt Ave, https://luckydimewa.com).
 
+Burlesque venues and producers (no drag or LGBT-billed shows):
+- The Triple Door (216 Union St). https://thetripledoor.net/mainstage-calendar Land of the Sweets, Verlaine and McCann's burlesque Nutcracker, runs in December.
+- Can Can Culinary Cabaret (95 Pine St, Pike Place Market). https://www.cancanseattle.com Instagram instagram.com/cancanseattle, Facebook facebook.com/cancanseattle. Showtimes often aren't posted: list only when they are.
+- Verlaine and McCann (producers). https://www.landofthesweets.com Instagram instagram.com/verlainemccann, Facebook facebook.com/VerlaineMcCann.
+- PNW Burlesque Festival (producer, Tacoma and Olympia shows). https://pnwburlesquefestival.com Instagram instagram.com/pnwburlesquefestival, Facebook facebook.com/pnwburlesquefestival.
+- Performers' own sites: INGA https://www.whoisinga.com, Lily Verlaine https://lilyverlaine.com, Sailor St. Claire https://www.sailorstclaire.com.
+
+Scene news outlets (the daily sweep reads these):
+- The Stranger music: https://www.thestranger.com/music and its Noise Complaint sessions: https://www.thestranger.com/noise-complaint/
+- Seattle Times music: https://www.seattletimes.com/entertainment/music/
+- KEXP news: https://www.kexp.org/news/
+- Seattle Met arts and culture: https://www.seattlemet.com/arts-and-culture
+- Capitol Hill Seattle Blog: https://www.capitolhillseattle.com/
+- Post Alley: https://www.postalley.org/
+- South Seattle Emerald arts and culture (Beacon Hill, Clock-Out Lounge): https://southseattleemerald.org/arts-culture
+- Westside Seattle (Skylark, West Seattle): https://www.westsideseattle.com/
+- West Seattle Blog businesses: https://westseattleblog.com/category/ws-businesses/
+- White Center Blog (Slim's and Tim's Tavern operators): https://whitecenterblog.com/ and White Center Now music: https://whitecenternow.com/categories/music/
+- Venue sites and pages in this list, and KISW.
+
 Bands' own pages and feeds: keep each band's official site in the story or This Weekend "links" field; social feeds come from the pages that list them (Bandcamp, the venue's show page, the label).
 
 Rules for every source:
@@ -76,6 +96,30 @@ Rules for every source:
 - Write like a rock music journalist, never a stuffy one. Every story, headline and dek is modeled on 1970s Creem magazine and Rolling Stone: opinionated, funny, loud, first-hand, a fan who knows the records.
 - Throw in some cursing and slang here and there so it reads like a real person wrote it. A few per story, where they land naturally; never slurs and never aimed at a group of people.
 - Readers are late teens through their 40s. Plain English, short punchy sentences. Facts still come only from the sources; the attitude is in how you say it, never in made-up details.
+
+## Venue owners and bookers
+The database of who runs and books the Club News Sources venues. Names only from public sources; recheck before a story, since owners and bookers change. Booking contacts are the ones the venues publish themselves.
+
+Owners:
+- Slim's Last Chance: owners Celeste and Michael Lucas. Since Feb 16, 2026, Mason Reed's Together In Music (the team behind Tim's Tavern in White Center) runs it day to day. (White Center Blog and Westside Seattle, Feb 1, 2026; sources differ on whether it was a sale.)
+- El Corazón and The Funhouse: owner Dana Sims (KOMO and The Stranger; the venue's booking page lists him under booking).
+- Central Saloon: Guy Curtis has run it since 1990; he and Eric Manegold bought the building in 2022 (HistoryLink).
+- Clock-Out Lounge: co-owners Jodi Ecklund and Denise Burnside (South Seattle Emerald, 2018; recheck).
+- Black Lodge: run by The Vera Project.
+- Skylark Cafe: owner Matt Larson (Westside Seattle, 2024; recheck, the club was raising money to move because of light rail).
+- The Crocodile: changed owners June 8, 2026 (KOMO, the Crocodile's own post); general manager Shaina Foley.
+- Sunset Tavern, Tractor Tavern, Substation: no current owner confirmed yet.
+
+Bookers (talent buyers):
+1. Dana Sims, El Corazón and The Funhouse (owner and talent buyer). Venue booking: booking@elcorazonseattle.com (email only), per https://www.elcorazonseattle.com/booking-specs
+2. Kevin (last name not published), El Corazón, listed under Booking on the same page.
+3. Jeff Rogness, Tractor Tavern, talent buyer since 2019 (Seattle Refined, Feb 2024). Venue booking: booking (at) tractortavern.com, per the venue's "What We Book" page.
+4. Adam Prairie, Sunset Tavern (named for the venue in The Stranger's talent-buyers piece, Nov 2022). Venue booking: the form at sunsettavern.com/booking/ or booking@sunsettavern.com.
+5. Jodi Ecklund, Clock-Out Lounge (The Stranger, Nov 2022; former Chop Suey talent buyer).
+6. Hunter Motto, The Crocodile (talent buyer per The Stranger 2012 and 2022; unconfirmed since the June 2026 ownership change).
+7. Ella Hicks, The Vera Project, Booking Fellow (Vera's staff page). Venue booking: booking@theveraproject.org; local shows go through veracity@theveraproject.org.
+8. Mackenzie Mercer, Skylark Cafe (West Seattle Blog, 2013; very likely out of date).
+- No named booker yet: Central Saloon (booking@centralsaloon.com or its contact form, per its FAQ), Slim's Last Chance, Black Lodge (use Vera's booking email), Lucky Dime, Bad Bar, Captain Blacks.
 
 ## Venue and owner news (permanent beat, owner's standing rule, Dec 2, 2026)
 - Find out who owns each venue in Club News Sources, from a public source, and keep the owners list (see "Venue owners and bookers") current. Verify every name and spelling from a public source before using it.
