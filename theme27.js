@@ -257,7 +257,7 @@ function rails(){let P=pool2();if(!P.length)return;
   a.innerHTML='<span class="t27ev"><span class="w">'+H(when)+'</span><span class="t">'+H(e.bigText)+'</span><span class="f"><span class="v">'+H([e.name,ev.hood].filter(Boolean).join(' · '))+'</span><span class="g">'+'Event details →'+'</span></span></span>'})}
 
 let updT=null;function upd(){const t=document.querySelector('.clsbar.top');if(!t||t.querySelector('.upd27'))return;const s=document.createElement('span');s.className='upd27';t.insertBefore(s,t.querySelector('.rec'));
- const show=d=>{if(!d)return;const x=new Date(d);if(isNaN(x))return;s.textContent='Updated '+x.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ})};
+ const show=d=>{if(!d)return;d=String(d);const dOnly=/^\d{4}-\d{2}-\d{2}$/.test(d);const x=new Date(dOnly?d+'T12:00:00':d);if(isNaN(x))return;s.textContent='Updated '+x.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:TZ})+(dOnly||!/[zZ]|[+-]\d{2}:?\d{2}$/.test(d)?'':', '+x.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ}))};
  const tryF=(fs)=>{if(!fs.length)return;fetch(fs[0]+'?'+Date.now(),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.asof)show(d.asof);else tryF(fs.slice(1))}).catch(()=>tryF(fs.slice(1)))};tryF(['data/headlines.json','data/cal.json','data/beyond.json'])}
 const HBG=['bg42-wireframe-terrain','bg44-particle-field','bg46-lidar-scan','bg50-orbit-lines','bg41-data-mesh','bg45-glass-panels'];
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
