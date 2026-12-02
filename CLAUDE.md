@@ -145,6 +145,11 @@ Bookers (talent buyers):
   4. City trouble: noise complaints, code violations, health inspections (King, Pierce, Thurston and Snohomish county inspection records). A complaint is a complaint: never write it up as a violation unless the record says so.
   5. Property: sales or rezoning of buildings that house clubs (county parcel and sales records, rezone notices).
   6. Changes now: new bookers, all-ages policy changes.
+- Records that work for daily checks:
+  - Seattle SDCI permits (open data): https://data.seattle.gov/resource/76t5-zqzr.json?originaladdress1=<street address> or ?permitnum=<number>
+  - Seattle SDCI complaints (open data): https://data.seattle.gov/resource/ez4a-iug7.json?originaladdress1=<street address>
+  - Liquor and Cannabis Board local-authority notices (new and changed licenses): https://data.wa.gov/api/v3/views/vgcw-qfjm/export.csv?accessType=DOWNLOAD (shows only the latest day, so check it every day)
+- Don't run allegations or legal matters about owners (lawsuits, charges, disputes) unless the site owner asks for that story.
 - Each item needs its public record or press link in sources, with the record number where there is one. Two paragraphs, Creem and Rolling Stone voice, no guessing at motives or wrongdoing.
 
 ## Every story (owner's standing rule, Dec 2, 2026)
