@@ -83,8 +83,12 @@ Rules for every source:
   3. Building permits: remodels, new stages, expansions (Seattle SDCI and the Tacoma, Olympia and Everett permit records).
   4. City trouble: noise complaints, code violations, health inspections (King, Pierce, Thurston and Snohomish county inspection records). A complaint is a complaint: never write it up as a violation unless the record says so.
   5. Property: sales or rezoning of buildings that house clubs (county parcel and sales records, rezone notices).
-  6. Milestones: anniversaries, new bookers, all-ages policy changes.
+  6. Changes now: new bookers, all-ages policy changes.
 - Each item needs its public record or press link in sources, with the record number where there is one. Two paragraphs, Creem and Rolling Stone voice, no guessing at motives or wrongdoing.
+
+## Current news only (owner's standing rule, Dec 2, 2026)
+- Nothing from the past. No history pieces, no club or band anniversaries, no "legendary band returns" angles, no look-backs, and no music-history sources.
+- Write about what is happening now and coming up. A band or venue counts only if it is operating now.
 
 ## Daily scene news sweep (owner's standing rule, Dec 2, 2026)
 - Every day, before writing, scour the Seattle papers and music outlets in the "Scene news outlets" list, the venues' own official sites and pages, and the public records listed above, for publicly available news about scene people, places and things: band news, venue openings, closings and changes, owners, bookers and notable scene figures.
