@@ -57,6 +57,16 @@ Small rooms by neighborhood (checked Dec 2, 2026; recheck each show before listi
 - Closed: The Here-After, The Kraken Bar, High Dive. Leave them out.
 - Not venues: T.R.U.E. is a band (The Rat Utopia Experiment). Slice of Life Pizzeria is in Tacoma and Wild Child is in Olympia (Wild Child books original bands: see Olympia).
 
+Cool dive bars (owner's request, Dec 2, 2026): dives with food and a party crowd, sources for owner, staff and venue stories, not band listings (none of them book bands now). Checked Dec 2, 2026; confirm open before writing.
+- Lower Queen Anne: Mecca Cafe (526 Queen Anne Ave N), open 6am to 2am. https://mecca-cafe.com Part of Hold Fast Hospitality; manager Michele Young, kitchen head Jorge Sosa (venue site). Owner named only in 2019 coverage: recheck before naming.
+- Capitol Hill: Linda's Tavern (707 E Pine St), open. https://lindastavern.com Co-owner Linda Derschang; managing partners Mike Leifur and Jonah Bergman (Capitol Hill Seattle Blog, Feb 2025).
+- Central District: Twilight Exit (2514 E Cherry St), probably open. Owner name found only in 2019 coverage: recheck.
+- Upper Queen Anne: Targy's Tavern (600 W Crockett St), probably open. Owners Joel and Margo Stedman (Queen Anne Historical Society).
+- Greenwood: Baranof (8549 Greenwood Ave N), likely open; karaoke nights.
+- Fremont: Pacific Inn Pub (3501 Stone Way N), likely open (fish and chips, late-night menu).
+- Unconfirmed, check before using: The Tin Hat (Ballard, 512 NW 65th St), 9lb Hammer (Georgetown, 6009 Airport Way S), Old 5th Avenue Tavern (Maple Leaf, 8507 5th Ave NE), Star Brass Works Lounge (Georgetown, 5813 Airport Way S), Hattie's Hat (Ballard, more diner than dive).
+- Left out: Hillside Bar (Capitol Hill), listed in a gay-bar guide.
+
 Burlesque venues and producers (no drag or LGBT-billed shows):
 - The Triple Door (216 Union St). https://thetripledoor.net/mainstage-calendar Land of the Sweets, Verlaine and McCann's burlesque Nutcracker, runs in December.
 - Can Can Culinary Cabaret (95 Pine St, Pike Place Market). https://www.cancanseattle.com Instagram instagram.com/cancanseattle, Facebook facebook.com/cancanseattle. Showtimes often aren't posted: list only when they are.
