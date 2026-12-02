@@ -147,6 +147,12 @@ Bookers (talent buyers):
   6. Changes now: new bookers, all-ages policy changes.
 - Each item needs its public record or press link in sources, with the record number where there is one. Two paragraphs, Creem and Rolling Stone voice, no guessing at motives or wrongdoing.
 
+## Every story (owner's standing rule, Dec 2, 2026)
+- Interesting, never trivial. If it wouldn't make someone in the scene stop scrolling, don't run it.
+- Name real people: club owners, bookers, band members and everyone involved, from public sources only. Name the venue and say where it is (neighborhood or town, street address).
+- Write it as a plug: the story should make the people and the venue in it look good enough that they want to repost it. Facts only, quotes only as found.
+- Every story page carries a small share row under the story: Share on X, Share on Facebook (plain facebook.com/sharer link), Copy link and Repost (the phone's own share sheet). It lives in the story template in index.html (the "xrow" lines in vReader). Never remove it, never add tracking scripts or SDKs to it, and keep it small and in the existing style, never in the masthead.
+
 ## Current news only (owner's standing rule, Dec 2, 2026)
 - Nothing from the past. No history pieces, no club or band anniversaries, no "legendary band returns" angles, no look-backs, and no music-history sources.
 - Write about what is happening now and coming up. A band or venue counts only if it is operating now.
