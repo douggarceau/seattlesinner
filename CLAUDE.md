@@ -13,26 +13,31 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 The list of sources for Seattle club news, rock and punk stories and listings. Check them in this order.
 
 Priority venues (featured band stories come from these first):
-1. Slim's Last Chance (Georgetown, 5606 1st Ave S). Calendar: https://www.slimslastchance.com/shows (loads by script; read it in a browser, or check JamBase, Bandsintown, Songkick).
-2. El Corazón and The Funhouse (109 Eastlake Ave E). https://www.elcorazonseattle.com/
-3. Sunset Tavern (Ballard). https://www.sunsettavern.com/
-4. Tractor Tavern (Ballard). https://tractortavern.com/calendar/
-5. Central Saloon (Pioneer Square, 207 1st Ave S). https://centralsaloon.com/music-events/
+1. Slim's Last Chance (Georgetown, 5606 1st Ave S). Calendar: https://www.slimslastchance.com/shows (loads by script; read it in a browser, or check do206, JamBase, Bandsintown, Songkick). Instagram instagram.com/slcsaloon, Facebook facebook.com/slimslastchance.
+2. El Corazón and The Funhouse (109 Eastlake Ave E). https://www.elcorazonseattle.com/ El Corazón: instagram.com/elcorazonseattle, facebook.com/ElCoSeattle, x.com/ElCorazonSEA. The Funhouse: instagram.com/funhouseseattle, facebook.com/thefunhouseseattle, x.com/FunhouseSeattle.
+3. Sunset Tavern (Ballard). https://www.sunsettavern.com/ Instagram instagram.com/thesunsettavern.
+4. Tractor Tavern (Ballard). https://tractortavern.com/calendar/ Instagram instagram.com/tractortavern, Facebook facebook.com/TractorTavernBallard.
+5. Central Saloon (Pioneer Square, 207 1st Ave S). https://centralsaloon.com/music-events/ Instagram instagram.com/centralsaloon, Facebook facebook.com/thecentralsaloon.
 
 More venues with rock and punk shows (listings and stories when the priority venues have nothing new):
-6. Black Lodge
-7. Clock-Out Lounge
-8. Substation
-9. Skylark Cafe
-10. High Dive
-11. Lucky Dime
-12. Bad Bar
-13. Captain Blacks
-14. The Crocodile
-15. The Vera Project
+6. Black Lodge (run by The Vera Project, behind Nellis Records). Page: theveraproject.org/blacklodge (stale); use Vera's socials and showlists.
+7. Clock-Out Lounge. https://clockoutlounge.com Instagram instagram.com/clockoutlounge, Facebook facebook.com/ClockOutLounge, X twitter.com/ClockOutLounge.
+8. Substation. https://substationseattle.com Mostly EDM and electronic now (Dec 2026): use only its rock and punk nights.
+9. Skylark Cafe and Club (West Seattle). https://skylarkcafe.com Instagram instagram.com/skylarkcafe, Facebook facebook.com/skylarkwestseattle, X twitter.com/skylarkcafe.
+10. High Dive: closed. Its site now redirects to Hidden Hall (hiddenhall.com), where its shows moved in April 2025. Hidden Hall is not on this list unless the owner adds it.
+11. Lucky Dime. https://luckydimewa.com This one is in Everett (1618 Hewitt Ave); see North Sound.
+12. Bad Bar (Queen Anne, 819 5th Ave N). https://goodtimesbadbar.com Instagram instagram.com/goodtimesbadbar. Open status not confirmed for 2026: check before listing.
+13. Captain Blacks (129 Belmont Ave E). https://captainblacks.com Instagram instagram.com/captainblacks206. No live bands found as of Dec 2026 (karaoke and DJs): check before listing.
+14. The Crocodile. https://thecrocodile.com Instagram instagram.com/thecrocodileseattle, Facebook facebook.com/thecrocodilesea, X twitter.com/thecrocodile.
+15. The Vera Project (all ages). https://theveraproject.org Instagram instagram.com/veraproject, Facebook facebook.com/theveraproject.
 
 Radio:
-- KISW 99.9. Its "Loud and Local Band of the Week" posts at audacy.com/kisw are a local-band source.
+- KISW 99.9. Its "Loud and Local Band of the Week" posts at audacy.com/kisw are a local-band source. Instagram instagram.com/999kisw, Facebook facebook.com/KISWROCK, X x.com/999KISW.
+
+South Sound and North Sound (venues being verified; add each one only once it is confirmed open and booking rock, punk, rockabilly or metal):
+- Everett: Lucky Dime (1618 Hewitt Ave, https://luckydimewa.com).
+
+Bands' own pages and feeds: keep each band's official site in the story or This Weekend "links" field; social feeds come from the pages that list them (Bandcamp, the venue's show page, the label).
 
 Rules for every source:
 - Use only rock, punk, rockabilly and burlesque shows. Skip DJ and EDM nights at any venue.

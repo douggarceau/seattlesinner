@@ -51,6 +51,62 @@
     "Guilt Trip": "https://www.guilttripmhc.com",
     "Mauled": "https://mauleddc.com"
    }
+  },
+  {
+   "date": "2026-12-04",
+   "venue": "Slim's Last Chance",
+   "blurb": "The Heels are a Seattle punk band with the guitars cranked and the eyeliner on: Paula Spas and Shelly White on guitars and vocals, Mikhel Boldyn on bass, Dylan Purchase on drums. Their own pitch: \"sincere and sassy verses that meet up with cheerleader choruses in a haze of smoke, glitter sweat, and no-nonsense rock.\" Seattle goth and dark-wave crew Hex City, fresh off their new single \"Delivered,\" and Donner Party of One open.",
+   "sources": [
+    {
+     "outlet": "The Heels on Bandcamp",
+     "url": "https://the-heels.bandcamp.com/"
+    },
+    {
+     "outlet": "Hex City on Bandcamp",
+     "url": "https://hexcity.bandcamp.com/album/delivered"
+    },
+    {
+     "outlet": "do206",
+     "url": "https://do206.com/venues/slims-last-chance-saloon"
+    }
+   ],
+   "links": {
+    "The Heels": "https://the-heels.bandcamp.com/",
+    "Hex City": "https://hexcity.bandcamp.com/",
+    "Donner Party of One": "https://donnerpartyofone.bandcamp.com/"
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "venue": "Central Saloon",
+   "blurb": "The ASPJ holiday rock and roll benefit is back: more than 150 Seattle musicians over two nights, with all the money going to Northwest Harvest and PAWS, per the Central. Friday's lineup sheet runs 40 songs deep, from Alice in Chains' \"Down in a Hole\" and Soundgarden's \"Birth Ritual\" to Rush's \"Tom Sawyer\" and Accept's \"Balls to the Wall.\" Twenty-five bucks, door only, 21 and over, no guest list.",
+   "sources": [
+    {
+     "outlet": "Central Saloon",
+     "url": "https://centralsaloon.com/events/23rd-annual-aspj/"
+    },
+    {
+     "outlet": "ASPJ",
+     "url": "https://allstarpj.com/lineup"
+    }
+   ],
+   "links": {}
+  },
+  {
+   "date": "2026-12-05",
+   "venue": "Central Saloon",
+   "blurb": "Night two of the ASPJ benefit gets nastier: Black Flag's \"I Don't Care,\" The Damned's \"Neat Neat Neat,\" Social Distortion, Jawbreaker, Mad Season's \"River of Deceit\" and a Hatebreed into \"Break Stuff\" pileup, 39 songs in all. Every dollar goes to Northwest Harvest and PAWS. Twenty-five bucks at the door, 21 and over.",
+   "sources": [
+    {
+     "outlet": "Central Saloon",
+     "url": "https://centralsaloon.com/events/23rd-annual-aspj-2/"
+    },
+    {
+     "outlet": "ASPJ",
+     "url": "https://allstarpj.com/lineup"
+    }
+   ],
+   "links": {}
   }
  ]
 }
