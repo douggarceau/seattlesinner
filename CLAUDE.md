@@ -13,23 +13,23 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 The list of sources for Seattle club news, rock and punk stories and listings. Check them in this order.
 
 Priority venues (featured band stories come from these first):
-1. Slim's Last Chance (Georgetown, 5606 1st Ave S). Calendar: https://www.slimslastchance.com/shows (loads by script; read it in a browser, or check do206, JamBase, Bandsintown, Songkick). Instagram instagram.com/slcsaloon, Facebook facebook.com/slimslastchance.
-2. El Corazón and The Funhouse (109 Eastlake Ave E). https://www.elcorazonseattle.com/ El Corazón: instagram.com/elcorazonseattle, facebook.com/ElCoSeattle, x.com/ElCorazonSEA. The Funhouse: instagram.com/funhouseseattle, facebook.com/thefunhouseseattle, x.com/FunhouseSeattle.
-3. Sunset Tavern (Ballard). https://www.sunsettavern.com/ Instagram instagram.com/thesunsettavern.
-4. Tractor Tavern (Ballard). https://tractortavern.com/calendar/ Instagram instagram.com/tractortavern, Facebook facebook.com/TractorTavernBallard.
-5. Central Saloon (Pioneer Square, 207 1st Ave S). https://centralsaloon.com/music-events/ Instagram instagram.com/centralsaloon, Facebook facebook.com/thecentralsaloon.
+1. Slim's Last Chance. Neighborhood: Georgetown (5606 1st Ave S). Calendar: https://www.slimslastchance.com/shows (loads by script; read it in a browser, or check do206, JamBase, Bandsintown, Songkick). Instagram instagram.com/slcsaloon, Facebook facebook.com/slimslastchance.
+2. El Corazón and The Funhouse. Neighborhood: Eastlake, by South Lake Union (109 Eastlake Ave E). https://www.elcorazonseattle.com/ El Corazón: instagram.com/elcorazonseattle, facebook.com/ElCoSeattle, x.com/ElCorazonSEA. The Funhouse: instagram.com/funhouseseattle, facebook.com/thefunhouseseattle, x.com/FunhouseSeattle.
+3. Sunset Tavern. Neighborhood: Ballard. https://www.sunsettavern.com/ Instagram instagram.com/thesunsettavern.
+4. Tractor Tavern. Neighborhood: Ballard. https://tractortavern.com/calendar/ Instagram instagram.com/tractortavern, Facebook facebook.com/TractorTavernBallard.
+5. Central Saloon. Neighborhood: Pioneer Square (207 1st Ave S). https://centralsaloon.com/music-events/ Instagram instagram.com/centralsaloon, Facebook facebook.com/thecentralsaloon.
 
 More venues with rock and punk shows (listings and stories when the priority venues have nothing new):
-6. Black Lodge (run by The Vera Project, behind Nellis Records). Page: theveraproject.org/blacklodge (stale); use Vera's socials and showlists.
-7. Clock-Out Lounge. https://clockoutlounge.com Instagram instagram.com/clockoutlounge, Facebook facebook.com/ClockOutLounge, X twitter.com/ClockOutLounge.
-8. Substation. https://substationseattle.com Mostly EDM and electronic now (Dec 2026): use only its rock and punk nights.
-9. Skylark Cafe and Club (West Seattle). https://skylarkcafe.com Instagram instagram.com/skylarkcafe, Facebook facebook.com/skylarkwestseattle, X twitter.com/skylarkcafe.
-10. High Dive: closed. Its site now redirects to Hidden Hall (hiddenhall.com), where its shows moved in April 2025. Hidden Hall is not on this list unless the owner adds it.
+6. Black Lodge. Neighborhood: Sodo (run by The Vera Project, behind Nellis Records). Page: theveraproject.org/blacklodge (stale); use Vera's socials and showlists.
+7. Clock-Out Lounge. Neighborhood: Beacon Hill. https://clockoutlounge.com Instagram instagram.com/clockoutlounge, Facebook facebook.com/ClockOutLounge, X twitter.com/ClockOutLounge.
+8. Substation. Neighborhood: Ballard. https://substationseattle.com Mostly EDM and electronic now (Dec 2026): use only its rock and punk nights.
+9. Skylark Cafe and Club. Neighborhood: West Seattle. https://skylarkcafe.com Instagram instagram.com/skylarkcafe, Facebook facebook.com/skylarkwestseattle, X twitter.com/skylarkcafe.
+10. High Dive (Fremont): closed. Its site now redirects to Hidden Hall (hiddenhall.com), where its shows moved in April 2025. Hidden Hall is not on this list unless the owner adds it.
 11. Lucky Dime. https://luckydimewa.com This one is in Everett (1618 Hewitt Ave); see North Sound.
-12. Bad Bar (Queen Anne, 819 5th Ave N). https://goodtimesbadbar.com Instagram instagram.com/goodtimesbadbar. Open status not confirmed for 2026: check before listing.
-13. Captain Blacks (129 Belmont Ave E). https://captainblacks.com Instagram instagram.com/captainblacks206. No live bands found as of Dec 2026 (karaoke and DJs): check before listing.
-14. The Crocodile. https://thecrocodile.com Instagram instagram.com/thecrocodileseattle, Facebook facebook.com/thecrocodilesea, X twitter.com/thecrocodile.
-15. The Vera Project (all ages). https://theveraproject.org Instagram instagram.com/veraproject, Facebook facebook.com/theveraproject.
+12. Bad Bar. Neighborhood: Queen Anne (819 5th Ave N). https://goodtimesbadbar.com Instagram instagram.com/goodtimesbadbar. Open status not confirmed for 2026: check before listing.
+13. Captain Blacks. Neighborhood: Capitol Hill (129 Belmont Ave E). https://captainblacks.com Instagram instagram.com/captainblacks206. No live bands found as of Dec 2026 (karaoke and DJs): check before listing.
+14. The Crocodile. Neighborhood: Belltown. https://thecrocodile.com Instagram instagram.com/thecrocodileseattle, Facebook facebook.com/thecrocodilesea, X twitter.com/thecrocodile.
+15. The Vera Project. Neighborhood: Lower Queen Anne, Seattle Center (all ages). https://theveraproject.org Instagram instagram.com/veraproject, Facebook facebook.com/theveraproject.
 
 Radio:
 - KISW 99.9. Its "Loud and Local Band of the Week" posts at audacy.com/kisw are a local-band source. Instagram instagram.com/999kisw, Facebook facebook.com/KISWROCK, X x.com/999KISW.
@@ -68,6 +68,8 @@ Scene news outlets (the daily sweep reads these):
 - Venue sites and pages in this list, and KISW.
 
 Bands' own pages and feeds: keep each band's official site in the story or This Weekend "links" field; social feeds come from the pages that list them (Bandcamp, the venue's show page, the label).
+
+Every venue in this list carries a Neighborhood (Seattle) or a town. New rooms get filed under one when they're added. Neighborhoods covered: Ballard, Fremont, Capitol Hill, Queen Anne, Belltown, Sodo and Georgetown first, then the rest of the city.
 
 Rules for every source:
 - Use only rock, punk, rockabilly and burlesque shows. Skip DJ and EDM nights at any venue.
