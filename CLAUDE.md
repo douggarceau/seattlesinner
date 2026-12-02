@@ -183,7 +183,7 @@ Bookers (talent buyers):
 
 ## Band network (owner's standing rule, Dec 2, 2026)
 - The core coverage is local Seattle bands at the level of 38 Coffin (surf-garage punk, fronted by Lauren Goffin) and Space Cretins, plus the bands they share bills with at Seattle bars, and those bands' bill-mates. Local Seattle-area bands only.
-- The network list lives in data/network.json. Put these bands first in listings and stories, and add a band when a verified bill shows it playing with a network band.
+- The network list lives in data/network.json (name, circle, genre, official link, priority). The calendar and Music pages show it as a small collapsed "Seattle band network" list and put network bands' shows first on each day. Put these bands first in stories too, and add a band when a verified bill shows it playing with a network band. Official links only; no photo without a credited, legal source.
 
 ## Current news only (owner's standing rule, Dec 2, 2026)
 - Nothing from the past. No history pieces, no club or band anniversaries, no "legendary band returns" angles, no look-backs, and no music-history sources.

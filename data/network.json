@@ -1,0 +1,174 @@
+{
+ "asof": "2026-12-02",
+ "note": "Core coverage network: Seattle-area bands at the level of 38 Coffin, the heavy rock circle and Tony Reed's circle, built from shared bills. Priority in listings and stories. Add a band only when a verified bill shows it playing with a network band.",
+ "bands": [
+  {
+   "name": "38 Coffin",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Surf-garage punk, fronted by Lauren Goffin",
+   "url": "https://38coffin.bandcamp.com/",
+   "priority": true
+  },
+  {
+   "name": "Clean Lines",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "70s-style rock and roll and power pop",
+   "url": "https://www.facebook.com/CleanLinesBand/",
+   "priority": true
+  },
+  {
+   "name": "The Briefs",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Punk",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "The Desolate Coast",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Surf",
+   "url": "https://thedesolatecoast.bandcamp.com",
+   "priority": true
+  },
+  {
+   "name": "Hillside '77",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Rock",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "Small Yards",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Rock",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "The Heels",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Punk",
+   "url": "https://the-heels.bandcamp.com/",
+   "priority": true
+  },
+  {
+   "name": "The Delstroyers",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Instrumental horror surf",
+   "url": "https://thedelstroyers.bandcamp.com",
+   "priority": true
+  },
+  {
+   "name": "The Sinister Six",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Hard garage rock",
+   "url": "https://thesinistersix.bandcamp.com",
+   "priority": true
+  },
+  {
+   "name": "Thee Deception",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Punk",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "Zeke",
+   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "genre": "Punk",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "Sun Crow",
+   "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
+   "genre": "Heavy rock, doom and stoner",
+   "url": "https://suncrow.bandcamp.com/",
+   "priority": true
+  },
+  {
+   "name": "Sorcia",
+   "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
+   "genre": "Stoner sludge",
+   "url": "https://sorcia.bandcamp.com/",
+   "priority": true
+  },
+  {
+   "name": "Mother Root",
+   "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
+   "genre": "Heavy fuzz duo",
+   "url": "https://www.instagram.com/mother_root/",
+   "priority": true
+  },
+  {
+   "name": "Bathypelagic",
+   "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
+   "genre": "Heavy duo",
+   "url": "https://bathypelagic.bandcamp.com/",
+   "priority": true
+  },
+  {
+   "name": "Serial Hawk",
+   "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
+   "genre": "Sludge and doom",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "Into the Storm",
+   "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
+   "genre": "Sludge and doom",
+   "url": "https://www.facebook.com/rideintothestorm",
+   "priority": true
+  },
+  {
+   "name": "Heldscalla",
+   "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
+   "genre": "Heavy",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "Mos Generator",
+   "circle": "Tony Reed and Mos Generator's circle",
+   "genre": "Heavy rock, Port Orchard (Tony Reed)",
+   "url": "https://mosgenerator.bandcamp.com",
+   "priority": true
+  },
+  {
+   "name": "Big Scenic Nowhere",
+   "circle": "Tony Reed and Mos Generator's circle",
+   "genre": "Desert rock, Tony Reed on bass and vocals",
+   "url": "",
+   "priority": true
+  },
+  {
+   "name": "Helms Alee",
+   "circle": "Tony Reed and Mos Generator's circle",
+   "genre": "Heavy sludge and riffs",
+   "url": "http://helmsalee.net",
+   "priority": true
+  },
+  {
+   "name": "Chrome Lakes",
+   "circle": "Tony Reed and Mos Generator's circle",
+   "genre": "Grunge with garage and punk",
+   "url": "https://chromelakes.bandcamp.com",
+   "priority": true
+  },
+  {
+   "name": "Witch Ripper",
+   "circle": "Tony Reed and Mos Generator's circle",
+   "genre": "Heavy prog",
+   "url": "https://witchripper.bandcamp.com",
+   "priority": true
+  },
+  {
+   "name": "Ancient Warlocks",
+   "circle": "Tony Reed and Mos Generator's circle",
+   "genre": "Heavy rock",
+   "url": "https://ancientwarlocks.bandcamp.com/",
+   "priority": true
+  }
+ ]
+}

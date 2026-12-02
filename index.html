@@ -196,7 +196,8 @@ html body #view .scbtn{font:800 12px/1 var(--lb)!important;letter-spacing:.12em!
 html body #view .dayh,html body #view .ch2 b,html body #view .dayh *{font:800 13px/1.2 var(--lb)!important;letter-spacing:.14em!important;text-transform:uppercase!important}
 html body #view .vb i{font:800 10px/1.2 var(--lb)!important;letter-spacing:.1em!important}
 </style>
-<style id="riHide">#nav [data-go="bars"],#nav [data-go="scene"],#nav [data-go="venues"],#nav [data-go="bands"],#nav [data-go="tech"]{display:none!important}#view .ticker{display:none!important}.lsrow .lspot.ri-cut{display:none!important}</style><style id="pvrule">.pv{display:none!important}html.stats .pv{display:block!important}</style><script>try{const q=location.search;if(/[?&]nostats\b/.test(q))localStorage.removeItem("pvstats");else if(/[?&]stats\b/.test(q))localStorage.setItem("pvstats","1");if(localStorage.getItem("pvstats")==="1")document.documentElement.classList.add("stats")}catch(_){}</script><style>html body .sh i.calb{font-style:normal!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font:400 13px/1.45 Georgia,serif!important;text-transform:none!important;letter-spacing:normal!important;color:#DDE1E6!important}</style>
+<style id="riHide">#nav [data-go="bars"],#nav [data-go="scene"],#nav [data-go="venues"],#nav [data-go="bands"],#nav [data-go="tech"]{display:none!important}#view .ticker{display:none!important}.lsrow .lspot.ri-cut{display:none!important}</style><style id="netbCss">#view .netb>summary{cursor:pointer;list-style:none}#view .netb>summary::-webkit-details-marker{display:none}#view .netb>summary::after{content:'+';margin-left:8px}#view .netb[open]>summary::after{content:'\2212'}#view .netl{padding:4px 14px 12px}#view .netr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font:400 14px/1.35 var(--read)}#view .netr a{color:inherit;text-decoration:underline;text-underline-offset:3px}#view .netr span{color:#B8BCC2}#view .netr .netn{color:#F26F21}</style>
+<style id="pvrule">.pv{display:none!important}html.stats .pv{display:block!important}</style><script>try{const q=location.search;if(/[?&]nostats\b/.test(q))localStorage.removeItem("pvstats");else if(/[?&]stats\b/.test(q))localStorage.setItem("pvstats","1");if(localStorage.getItem("pvstats")==="1")document.documentElement.classList.add("stats")}catch(_){}</script><style>html body .sh i.calb{font-style:normal!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font:400 13px/1.45 Georgia,serif!important;text-transform:none!important;letter-spacing:normal!important;color:#DDE1E6!important}</style>
 <style id="adBoxes">
 .lspot.t-ad{border-top:3px solid var(--k)!important;background:radial-gradient(120% 80% at 0 0,color-mix(in srgb,var(--k) 34%,transparent) 0,transparent 60%),linear-gradient(180deg,#0D0D0F 0,#0D0D0F 100%)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 30%,transparent)}
 .lspot.t-ad .ls-tag{color:var(--k)!important}
@@ -1934,6 +1935,7 @@ function vCal(){
   let L=up.filter(e=>(window.T27F?T27F(e):true)&&(STATE.genre==='all'||e.genre===STATE.genre));
   const q=STATE.cq.toLowerCase(); if(q) L=L.filter(e=>(e.artists+' '+e.venue+' '+(e.hood||'')).toLowerCase().includes(q));
   if(STATE.hood!=='all') L=L.filter(e=>e.hood===STATE.hood);
+  if(NETB.length){const nr=e=>netHit(e)?0:1;L=L.map((e,i)=>[e,i]).sort((a,b)=>a[0].date===b[0].date?(nr(a[0])-nr(b[0])||a[1]-b[1]):a[1]-b[1]).map(x=>x[0])}
   const hoods=[...new Set(up.map(e=>e.hood).filter(Boolean))].sort();
   let html='',day='';
   for(const e of L){ if(e.date!==day){if(day)html+='</div>';day=e.date;html+=`<div class="dayh">${longDay(e.date)} · ${L.filter(x=>x.date===day).length} listings</div><div class="cald">`;} html+=showRow(e); } if(day)html+='</div>';
@@ -1942,8 +1944,16 @@ function vCal(){
   <div class="pads">${['all',...gs].map(g=>`<button class="pad${STATE.genre===g?' on':''}" data-genre="${g}" style="--gc:${g==='all'?'#DDE1E6':GENRE[g]||'#8E9196'}"><span>${g==='all'?'All':esc(g)}</span><small>${(n=>n+' '+(g==='all'?'listings':g==='worship'?(n===1?'service':'services'):g==='support'?(n===1?'meeting':'meetings'):['live','rock','jazz','classical','theater'].includes(g)?(n===1?'show':'shows'):(n===1?'event':'events')))(g==='all'?up.length:up.filter(e=>e.genre===g).length)}</small></button>`).join('')}</div>
   <div class="ctrl"><div class="fld"><label for="cq">Search the calendar</label><input type="search" id="cq" value="${esc(STATE.cq)}" placeholder="Event, church or place…" autocomplete="off"></div>
     <div class="fld"><label for="hood">Neighborhood</label><select id="hood"><option value="all">Everywhere</option>${hoods.map(h=>`<option${STATE.hood===h?' selected':''}>${esc(h)}</option>`).join('')}</select></div></div>
+  ${netBox()}
   <section class="box" style="--c:#C1121F"><div class="bh"><b>${L.length} ${L.length===1?'listing':'listings'}</b><span>sorted by date</span></div><div class="rows">${html||'<div class="empty">Nothing matches. Clear the search or pick another genre.</div>'}</div></section>`;
 }
+let NETB=[];
+const netRe=n=>new RegExp('(^|[^a-z0-9])'+n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9])');
+function netHit(e){const a=String(e.artists||'').toLowerCase();return NETB.some(b=>b.re.test(a))}
+function netBox(){if(!NETB.length)return '';const cs=[...new Set(NETB.map(b=>b.circle))];
+  const next=b=>up.find(e=>b.re.test(String(e.artists||'').toLowerCase()));
+  return `<details class="box netb" style="--c:#C1121F"><summary class="bh"><b>Seattle band network</b><span>${NETB.length} bands · shows listed first</span></summary><div class="netl">${cs.map(c=>`<div class="dayh">${esc(c)}</div>${NETB.filter(b=>b.circle===c).map(b=>{const n=next(b);return `<div class="netr">${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener"><b>${esc(b.name)}</b></a>`:`<b>${esc(b.name)}</b>`}<span>${esc(b.genre||'')}</span>${n?`<span class="netn">Next: ${esc(shortDay(n.date))} · ${esc(n.venue||'')}</span>`:''}</div>`}).join('')}`).join('')}</div></details>`}
+fetch('data/network.json?'+Math.floor(Date.now()/6e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.bands))return;NETB=j.bands.filter(b=>b&&b.name).map(b=>Object.assign({},b,{re:netRe(b.name)}));try{if(STATE.view==='cal')render()}catch(_){}}).catch(()=>{});
 function vScene(){
   const ks=[...new Set(upScene.map(e=>e.kind))];
   const L=upScene.filter(e=>STATE.kind==='all'||e.kind===STATE.kind);
