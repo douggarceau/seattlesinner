@@ -1186,7 +1186,7 @@
    "a": "4323 Fremont Ave N, Fremont",
    "p": "206-268-0702",
    "e": "",
-   "w": "http://www.daybreakrecordstore.com/",
+   "w": "https://www.daybreakrecordstore.com/",
    "wl": "Website",
    "b": "Independent Fremont-area record shop with an excellent shopper rating.",
    "nt": [],
@@ -1414,7 +1414,7 @@
    "a": "3506 Fremont Ave N, Fremont",
    "p": "206-632-5483",
    "e": "",
-   "w": "http://www.jivetimerecords.com/",
+   "w": "https://www.jivetimerecords.com/",
    "wl": "Website",
    "b": "Independent vinyl shop on Fremont Avenue with a devoted following.",
    "nt": [],
@@ -1623,7 +1623,7 @@
    "a": "8 W Roy St, Queen Anne",
    "p": "206-281-5275",
    "e": "",
-   "w": "http://royalrecordshop.com/",
+   "w": "https://royalrecordshop.com/",
    "wl": "Website",
    "b": "Independent Queen Anne record shop with a near-perfect shopper rating.",
    "nt": [],
@@ -1718,7 +1718,7 @@
    "a": "2930 1st Ave S, SoDo",
    "p": "206-283-3472",
    "e": "",
-   "w": "http://www.silverplatters.com/",
+   "w": "https://www.silverplatters.com/",
    "wl": "Website",
    "b": "Independent shop with new and used music in SoDo. Highly rated by shoppers.",
    "nt": [],
@@ -1756,7 +1756,7 @@
    "a": "2209 NW Market St, Ballard",
    "p": "206-297-2666",
    "e": "",
-   "w": "http://www.sonicboomrecords.com/",
+   "w": "https://www.sonicboomrecords.com/",
    "wl": "Website",
    "b": "Ballard record store beloved by local collectors. Independent and well reviewed.",
    "nt": [],
@@ -7841,7 +7841,7 @@
    "a": "Greenwood",
    "p": "",
    "e": "",
-   "w": "http://www.nelsmotel.com/",
+   "w": "https://www.nelsmotel.com/",
    "wl": "Website",
    "b": "Writing, tracking and mixing space with a control room, vocal booth and synth room, in the same Greenwood building as Avast.",
    "nt": [],
@@ -7852,7 +7852,7 @@
     ],
     [
      "Nels Motel (official site)",
-     "http://www.nelsmotel.com/"
+     "https://www.nelsmotel.com/"
     ]
    ],
    "cl": false,
@@ -7883,14 +7883,14 @@
    "a": "301 NE 191st St, Shoreline",
    "p": "",
    "e": "",
-   "w": "http://www.mirrorsound.com/",
+   "w": "https://www.mirrorsound.com/",
    "wl": "Website",
    "b": "Recording, mixing and mastering studio since 1997, with voiceover work and recording courses.",
    "nt": [],
    "s": [
     [
      "Mirror Sound (official site)",
-     "http://www.mirrorsound.com/"
+     "https://www.mirrorsound.com/"
     ]
    ],
    "cl": false,
@@ -9035,14 +9035,14 @@
    "a": "Seattle (lodge at Crystal Mountain)",
    "p": "",
    "e": "",
-   "w": "http://www.skibacs.org",
+   "w": "https://www.skibacs.org",
    "wl": "Website",
    "b": "Boeing-affiliated club for current, former and retired employees and families, with lessons, trips and a lodge at Crystal Mountain.",
    "nt": [],
    "s": [
     [
      "SKIBACS (official site, 2026)",
-     "http://www.skibacs.org/"
+     "https://www.skibacs.org/"
     ]
    ],
    "cl": false,
@@ -9367,7 +9367,7 @@
    "a": "1501 Pike Pl, Level 3 DownUnder, Seattle, WA 98101",
    "p": "(206) 623-5064",
    "e": "",
-   "w": "http://orangedracula.com",
+   "w": "https://orangedracula.com",
    "wl": "Website",
    "b": "Gothic-themed Pike Place Market shop selling horror and pop-culture items and punk and goth goods, with a vintage photo booth.",
    "nt": [],
