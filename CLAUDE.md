@@ -172,6 +172,12 @@ Bookers (talent buyers):
 - Don't run allegations or legal matters about owners (lawsuits, charges, disputes) unless the site owner asks for that story.
 - Each item needs its public record or press link in sources, with the record number where there is one. Two paragraphs, Creem and Rolling Stone voice, no guessing at motives or wrongdoing.
 
+## Big room, small room, dive bar (owner's standing rule, Dec 3, 2026)
+- Coverage leans too hard on Central Saloon and El Corazon. For every story about a big venue (Central Saloon, El Corazon, The Showbox, Showbox SoDo, Neumos, The Crocodile and rooms that size), run two companions the same day: one about a smaller venue (Slim's Last Chance, Sunset Tavern, The Funhouse, Clock-Out Lounge, Skylark, Black Lodge and rooms that size from the Club News Sources list) and a third about a local dive bar from the "Cool dive bars" list.
+- All three must be real, verified, operating Seattle places with a current hook: a show, an event, a menu or staff change, news from the last few weeks. Confirm on the place's own site or a named outlet. No hook, no story; never pad.
+- Write all three like a cool rock journalist for Rolling Stone: specific, opinionated, a little profane, no filler, nothing that reads like AI (no "nestled", "vibrant", "whether you're", "hidden gem", "something for everyone", no summing-up last line).
+- The other rules still hold: band stories keep the venue out of the headline; venue and dive stories name the owner and venue in the headline when a public source names the owner.
+
 ## Every story (owner's standing rule, Dec 2, 2026)
 - Interesting, never trivial. If it wouldn't make someone in the scene stop scrolling, don't run it.
 - Name real people: club owners, bookers, band members and everyone involved, from public sources only. Name the venue and say where it is (neighborhood or town, street address).
