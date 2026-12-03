@@ -176,6 +176,7 @@ Bookers (talent buyers):
 - Coverage leans too hard on Central Saloon and El Corazon. For every story about a big venue (Central Saloon, El Corazon, The Showbox, Showbox SoDo, Neumos, The Crocodile and rooms that size), run two companions the same day: one about a smaller venue (Slim's Last Chance, Sunset Tavern, The Funhouse, Clock-Out Lounge, Skylark, Black Lodge and rooms that size from the Club News Sources list) and a third about a local dive bar from the "Cool dive bars" list.
 - All three must be real, verified, operating Seattle places with a current hook: a show, an event, a menu or staff change, news from the last few weeks. Confirm on the place's own site or a named outlet. No hook, no story; never pad.
 - Write all three like a cool rock journalist for Rolling Stone: specific, opinionated, a little profane, no filler, nothing that reads like AI (no "nestled", "vibrant", "whether you're", "hidden gem", "something for everyone", no summing-up last line).
+- Give all three "topic": "music" (or "burlesque"): the site drops every other topic, so a dive-bar story filed as "nightlife" never shows.
 - The other rules still hold: band stories keep the venue out of the headline; venue and dive stories name the owner and venue in the headline when a public source names the owner.
 
 ## Every story (owner's standing rule, Dec 2, 2026)
