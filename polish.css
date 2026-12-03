@@ -1,7 +1,7 @@
 /* Lighting pass: page titles lit like signs, top story as a lit stage, warmer cards. Loaded last. */
 
 /* Page titles: gold neon sign with a slow sheen (crime watch keeps its own #E8000B) */
-html body h2.room:not(.cwh){background:linear-gradient(100deg,#F2F1EC 0%,#DDE1E6 22%,#F2F1EC 32%,#DDE1E6 48%,#DDE1E6 62%,#DDE1E6 80%,#F2F1EC 100%) 0 0/220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 1px #DDE1E6) drop-shadow(0 0 14px #DDE1E666) drop-shadow(0 2px 0 #1A1B1F)!important;animation:plSheen 9s linear infinite!important;border-bottom:0!important;padding-bottom:12px!important;position:relative}
+html body h2.room:not(.cwh){background:linear-gradient(100deg,#FFFFFF 0%,#DDE1E6 22%,#FFFFFF 32%,#DDE1E6 48%,#DDE1E6 62%,#DDE1E6 80%,#FFFFFF 100%) 0 0/220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 1px #DDE1E6) drop-shadow(0 0 14px #DDE1E666) drop-shadow(0 2px 0 #1A1B1F)!important;animation:plSheen 9s linear infinite!important;border-bottom:0!important;padding-bottom:12px!important;position:relative}
 html body h2.room:not(.cwh)::after{content:"";position:absolute;left:0;bottom:0;width:min(420px,70%);height:3px;border-radius:3px;background:linear-gradient(90deg,#DDE1E6,#DDE1E6 60%,transparent);box-shadow:0 0 12px #DDE1E6,0 0 2px #DDE1E6}
 @keyframes plSheen{to{background-position:-220% 0}}
 
@@ -41,7 +41,7 @@ html body .vgrid .vcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px 
 html body .vgrid .vcard h4{color:#fff!important;text-shadow:0 0 14px #DDE1E633}
 
 /* Reading page: gilded drop cap and subheads */
-html body .reader .body>p:first-child::first-letter{background:linear-gradient(180deg,#F2F1EC,#DDE1E6 60%,#DDE1E6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px #DDE1E655)}
+html body .reader .body>p:first-child::first-letter{background:linear-gradient(180deg,#FFFFFF,#DDE1E6 60%,#DDE1E6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px #DDE1E655)}
 html body .reader .body h3{color:#FFFFFF!important;text-shadow:0 0 12px #DDE1E633}
 html body .reader .body a{color:#FFFFFF;text-decoration-color:#DDE1E666;text-underline-offset:3px}
 html body .reader h1{text-shadow:0 0 30px #FFFFFF14}
