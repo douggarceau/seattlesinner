@@ -1,12 +1,12 @@
 /* Lighting pass: page titles lit like signs, top story as a lit stage, warmer cards. Loaded last. */
 
-/* Page titles: gold neon sign with a slow sheen (crime watch keeps its own #C1121F) */
+/* Page titles: gold neon sign with a slow sheen (crime watch keeps its own #E8000B) */
 html body h2.room:not(.cwh){background:linear-gradient(100deg,#F2F1EC 0%,#DDE1E6 22%,#F2F1EC 32%,#DDE1E6 48%,#DDE1E6 62%,#DDE1E6 80%,#F2F1EC 100%) 0 0/220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 1px #DDE1E6) drop-shadow(0 0 14px #DDE1E666) drop-shadow(0 2px 0 #1A1B1F)!important;animation:plSheen 9s linear infinite!important;border-bottom:0!important;padding-bottom:12px!important;position:relative}
 html body h2.room:not(.cwh)::after{content:"";position:absolute;left:0;bottom:0;width:min(420px,70%);height:3px;border-radius:3px;background:linear-gradient(90deg,#DDE1E6,#DDE1E6 60%,transparent);box-shadow:0 0 12px #DDE1E6,0 0 2px #DDE1E6}
 @keyframes plSheen{to{background-position:-220% 0}}
 
 /* Top story box: a lit stage instead of a flat slab */
-html body .cvbrk:not([class*="th-"]){background:radial-gradient(75% 55% at 50% -8%,#DDE1E666 0,transparent 62%),radial-gradient(120% 80% at 50% 120%,#C1121F55 0,transparent 60%),repeating-linear-gradient(90deg,#1A1B1F 0 9px,#1A1B1F 9px 14px,#1A1B1F 14px 21px)!important;border:1px solid #DDE1E655!important;box-shadow:inset 0 0 0 1px #0D0D0F80,inset 0 0 60px #0D0D0FAA,0 0 30px #C1121F33,0 14px 34px #0D0D0FCC!important;position:relative;overflow:hidden}
+html body .cvbrk:not([class*="th-"]){background:radial-gradient(75% 55% at 50% -8%,#DDE1E666 0,transparent 62%),radial-gradient(120% 80% at 50% 120%,#E8000B55 0,transparent 60%),repeating-linear-gradient(90deg,#1A1B1F 0 9px,#1A1B1F 9px 14px,#1A1B1F 14px 21px)!important;border:1px solid #DDE1E655!important;box-shadow:inset 0 0 0 1px #0D0D0F80,inset 0 0 60px #0D0D0FAA,0 0 30px #E8000B33,0 14px 34px #0D0D0FCC!important;position:relative;overflow:hidden}
 html body .cvbrk:not([class*="th-"])::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#F2F1EC1A 45%,#F2F1EC38 50%,#F2F1EC1A 55%,transparent 70%) 0 0/250% 100% no-repeat;animation:plSweep 7s ease-in-out infinite;pointer-events:none}
 @keyframes plSweep{0%,50%{background-position:120% 0}100%{background-position:-60% 0}}
 html body .cvbrk:not([class*="th-"]) .spr-tag{background:linear-gradient(180deg,#DDE1E6,#DDE1E6)!important;color:#1A1B1F!important;border:0!important;box-shadow:0 0 16px #DDE1E688,0 1px 0 #1A1B1F!important}
@@ -127,7 +127,7 @@ html body #coverSlot .cvr .cvbrk{position:relative!important;overflow:hidden!imp
 #nav>#nbSis{order:9!important}#nav>#nbSub{order:10!important}#nav>#nbSearch{order:20!important}.subbox.sbpop{display:grid!important;position:fixed;z-index:9999;top:110px;right:16px;width:min(92vw,360px);margin:0}
 #view a.sh .dt{position:relative;overflow:visible!important}.tflag{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:1px 6px;border-radius:3px;background:#DDE1E6;color:#0D0D0F!important;font:800 9px/1.3 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 8px #DDE1E6,0 0 16px #DDE1E699;animation:tfg 2s ease-in-out infinite}@keyframes tfg{50%{box-shadow:0 0 12px #DDE1E6,0 0 26px #DDE1E6CC}}
 
-#nav .elnb{color:#fff!important;background:#C1121F!important;border-color:#C1121F!important;animation:elBlink 1.4s ease-in-out infinite}@keyframes elBlink{0%,100%{background:#C1121F;box-shadow:0 0 10px #C1121F}50%{background:#1A1B1F;box-shadow:none}}@media(prefers-reduced-motion:reduce){#nav .elnb{animation:none}}#nav>.elnb{order:-6!important}
+#nav .elnb{color:#fff!important;background:#E8000B!important;border-color:#E8000B!important;animation:elBlink 1.4s ease-in-out infinite}@keyframes elBlink{0%,100%{background:#E8000B;box-shadow:0 0 10px #E8000B}50%{background:#1A1B1F;box-shadow:none}}@media(prefers-reduced-motion:reduce){#nav .elnb{animation:none}}#nav>.elnb{order:-6!important}
 
 #nav [data-go="crime"]{display:none!important}
 
