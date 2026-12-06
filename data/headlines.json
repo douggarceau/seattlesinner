@@ -1,6 +1,56 @@
 {
- "asof": "2026-12-06T09:00:00-08:00",
+ "asof": "2026-12-06T04:30:00-08:00",
  "items": [
+  {
+   "h": "Born of Osiris and Miss May I Bring the Breakdowns to Belltown",
+   "sum": "Wednesday, Dec. 9, 7 p.m., The Crocodile, Belltown, with Convictions and Downswing.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=born-of-osiris-miss-may-i-crocodile-2026-12-09",
+   "story": "born-of-osiris-miss-may-i-crocodile-2026-12-09",
+   "town": "Belltown",
+   "date": "2026-12-06",
+   "rank": 6
+  },
+  {
+   "h": "Spike Slawson Brings the Gimme Gimmes Punk Cover Circus Downtown",
+   "sum": "Thursday, Dec. 10, 8 p.m., The Showbox, downtown, with The Riverboat Gamblers and Fan Club.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=spike-and-the-gimme-gimmes-showbox-2026-12-10",
+   "story": "spike-and-the-gimme-gimmes-showbox-2026-12-10",
+   "town": "Downtown",
+   "date": "2026-12-06",
+   "rank": 5
+  },
+  {
+   "h": "JD McPherson Brings His Rock and Roll Christmas Show to Ballard",
+   "sum": "Wednesday, Dec. 16, 8 p.m., Tractor Tavern, Ballard, with Melissa Carper.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=jd-mcpherson-socks-christmas-tour-2026-12-16",
+   "story": "jd-mcpherson-socks-christmas-tour-2026-12-16",
+   "town": "Ballard",
+   "date": "2026-12-06",
+   "rank": 4
+  },
+  {
+   "h": "Save Ferris and The Georgetown Orbits Turn Fremont Into a Ska Pit",
+   "sum": "Saturday, Dec. 12, doors 8 p.m., show 8:30, Nectar Lounge, Fremont. 21+.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=save-ferris-georgetown-orbits-skalidays-2026-12-12",
+   "story": "save-ferris-georgetown-orbits-skalidays-2026-12-12",
+   "town": "Fremont",
+   "date": "2026-12-06",
+   "rank": 3
+  },
+  {
+   "h": "YOB Bring the Heaviest Saturday Night of the Year to Eastlake",
+   "sum": "Saturday, Dec. 19, doors 5:30 p.m., music at 6, Rain City Doom Fest Night 2 at El Corazón and The Funhouse, Eastlake. 21+.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=yob-rain-city-doom-fest-2026-12-19",
+   "story": "yob-rain-city-doom-fest-2026-12-19",
+   "town": "Eastlake",
+   "date": "2026-12-06",
+   "rank": 2
+  },
   {
    "h": "Mecca Cafe Puts a Toy Bin Next to the Booze Through Dec. 20",
    "sum": "The Lower Queen Anne dive takes new, unwrapped gifts for kids through Sunday, Dec. 20. Open 6 AM to 2 AM daily.",
