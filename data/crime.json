@@ -1,6 +1,26 @@
 {
- "asof": "2026-12-01T04:50:00-08:00",
+ "asof": "2026-12-06T06:20:20-08:00",
  "items": [
+  {
+   "kind": "crash",
+   "headline": "Jackknifed semi closes southbound I-5 express lanes near Mercer Street for nearly 10 hours; driver cited",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-12-03",
+   "url": "https://mynorthwest.com/chokepoints/mercer-street-i-5-closed/4307620",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "crash",
+   "headline": "Semi crash blocks southbound I-5 express lanes near Mercer Street during Thursday commute",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-12-03",
+   "url": "https://www.fox13seattle.com/news/seattle-traffic-i5-semi-crash",
+   "outlet": "FOX 13 Seattle"
+  },
   {
    "kind": "other",
    "headline": "Seattle I-5 express lanes reopen after emergency repairs",
