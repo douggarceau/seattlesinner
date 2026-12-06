@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-06T09:00:00-08:00",
+ "asof": "2026-12-06T04:52:37-08:00",
  "events": [
   {
    "date": "2026-12-07",
@@ -29,6 +29,21 @@
    "src": "JamBase",
    "hours": "",
    "address": "",
+   "blurb": ""
+  },
+  {
+   "date": "2026-12-08",
+   "time": "",
+   "artists": "The Bobby Lees",
+   "venue": "Tractor Tavern",
+   "hood": "Ballard",
+   "genre": "rock",
+   "price": "",
+   "ages": "",
+   "url": "https://www.songkick.com/concerts/43212317-bobby-lees-at-tractor-tavern",
+   "src": "Songkick",
+   "hours": "Doors 8:00 PM",
+   "address": "5213 Ballard Ave NW",
    "blurb": ""
   },
   {
