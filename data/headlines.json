@@ -1,6 +1,36 @@
 {
- "asof": "2026-12-06T04:52:37-08:00",
+ "asof": "2026-12-07T04:52:32-08:00",
  "items": [
+  {
+   "h": "Pedro the Lion Bring David Bazan's Quiet Rock Back to Seattle",
+   "sum": "Saturday, Dec. 12, doors 7 p.m., Neumos, 925 East Pike Street, Capitol Hill, with St. Yuma. 21 and over.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=pedro-the-lion-neumos-2026-12-12",
+   "story": "pedro-the-lion-neumos-2026-12-12",
+   "town": "Capitol Hill",
+   "date": "2026-12-07",
+   "rank": 3
+  },
+  {
+   "h": "Suicide Silence Bring the Reminders of Hell Tour to Seattle",
+   "sum": "Tuesday, Dec. 8, 7:30 p.m., The Showbox, SoDo, with Emmure, AngelMaker and Synestia. All ages to enter, 21 and over to drink.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=suicide-silence-showbox-2026-12-08",
+   "story": "suicide-silence-showbox-2026-12-08",
+   "town": "SoDo",
+   "date": "2026-12-07",
+   "rank": 4
+  },
+  {
+   "h": "Ruby Haunt Bring Their Dream-Pop Haze to Seattle on Dec. 12",
+   "sum": "Saturday, Dec. 12, doors 6 p.m., Barboza, 925 East Pike Street, Capitol Hill. Show time and age limit not printed.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=ruby-haunt-barboza-2026-12-12",
+   "story": "ruby-haunt-barboza-2026-12-12",
+   "town": "Capitol Hill",
+   "date": "2026-12-07",
+   "rank": 5
+  },
   {
    "h": "The Bobby Lees Bring Their Garage Grit to Ballard",
    "sum": "Tuesday, Dec. 8, doors 8 p.m., Tractor Tavern.",
@@ -91,15 +121,6 @@
    "rank": 2
   },
   {
-   "h": "Trivium and In Flames Take Over the Paramount Dec. 9",
-   "sum": "Trivium's Crown In The Grave World Tour lands at the Paramount Theatre on Wednesday, Dec 9 with In Flames, Orbit Culture, Frozen Soul and Fit For An Autopsy; doors 5:30 PM, show 6:35 PM, all ages, general admission floor.",
-   "outlet": "Seattle Theatre Group",
-   "url": "https://www.stgpresents.org/events/trivium-crown-in-the-grave-world-tour/",
-   "town": "Downtown",
-   "date": "",
-   "rank": 3
-  },
-  {
    "h": "Suicide Silence Play On After Chris Garza Quits Mid-Tour",
    "sum": "Co-founding guitarist Chris Garza left Suicide Silence after the Nov 27 Pittsburgh show, but the band says its Reminders of Hell tour with Emmure, AngelMaker and Synestia continues, which includes The Showbox on Tuesday, Dec 8 (doors 6:30 PM, show 7:30 PM, all ages).",
    "outlet": "Blabbermouth",
@@ -107,42 +128,6 @@
    "town": "Downtown",
    "date": "2026-11-29",
    "rank": 4
-  },
-  {
-   "h": "Whitechapel's 20th Anniversary Tour Hits Showbox SoDo Saturday",
-   "sum": "Whitechapel celebrate 20 years at Showbox SoDo on Saturday, Dec 5 with The Acacia Strain, Chelsea Grin and Netherwalker; doors 6:00 PM, show 7:00 PM, all ages.",
-   "outlet": "Showbox Presents",
-   "url": "https://www.showboxpresents.com/events/detail/1479294",
-   "town": "SoDo",
-   "date": "",
-   "rank": 5
-  },
-  {
-   "h": "Born of Osiris and Miss May I Double Up at The Crocodile",
-   "sum": "Born of Osiris and Miss May I co-headline The Crocodile on Wednesday, Dec 9 with Convictions and Downswing; doors 6:00 PM, show 7:00 PM, tickets $51.58.",
-   "outlet": "The Crocodile",
-   "url": "https://calendar.thecrocodile.com/shows/born-of-osiris-miss-may-i-09-dec",
-   "town": "Belltown",
-   "date": "",
-   "rank": 6
-  },
-  {
-   "h": "Rain City Doom Fest Takes Over El Corazón and the Funhouse Dec. 18 and 19",
-   "sum": "KISW's Metal Shop presents two nights of doom at El Corazon and the Funhouse with King Woman, Earthless and Hell on Friday and YOB, Christian Mistress, Early Moods and Seattle's Witch Ripper, Sorcia and Heiress on Saturday; 21 and over.",
-   "outlet": "El Corazon",
-   "url": "https://www.elcorazonseattle.com/shows/rain-city-doom-fest-2026-18-dec",
-   "town": "Eastlake",
-   "date": "",
-   "rank": 7
-  },
-  {
-   "h": "Ignite, Year of the Cobra and Filth Is Eternal Hit El Corazón Dec. 13",
-   "sum": "Southern California hardcore veterans Ignite play El Corazon on Sunday, Dec 13 with Seattle's Year of the Cobra and Filth Is Eternal; all ages, show 8:00 PM.",
-   "outlet": "El Corazon",
-   "url": "https://www.elcorazonseattle.com/shows/ignite-w-year-of-the-cobra-13-dec",
-   "town": "Eastlake",
-   "date": "",
-   "rank": 8
   },
   {
    "h": "Homme, McKagan and Dulli Lead a Mark Lanegan Tribute at the Paramount",
