@@ -122,12 +122,12 @@ Rules for every source:
 - Seattle burlesque is part of the beat: listings in the calendar (genre "burlesque") and stories (topic "burlesque").
 - Same treatment as the rock shows: the featured performer by stage name, the venue, the date, doors and showtime, price and ages if listed, official sites linked.
 - Run the show's own promo photo from the venue's, producer's or performer's official page or press kit, credited to the photographer by name. No credit found: no photo.
-- Real performers and real shows only. No drag shows and nothing billed as LGBT, queer or Pride (site rule). Creem and Rolling Stone voice.
+- Real performers and real shows only. No drag shows and nothing billed as LGBT, queer or Pride (site rule). Professional voice (see Voice).
 
-## Voice (owner's standing rule, Dec 2, 2026)
-- Write like a rock music journalist, never a stuffy one. Every story, headline and dek is modeled on 1970s Creem magazine and Rolling Stone: opinionated, funny, loud, first-hand, a fan who knows the records.
-- Throw in some cursing and slang here and there so it reads like a real person wrote it. A few per story, where they land naturally; never slurs and never aimed at a group of people.
-- Readers are late teens through their 40s. Plain English, short punchy sentences. Facts still come only from the sources; the attitude is in how you say it, never in made-up details.
+## Voice (owner's standing rule, Dec 8, 2026; replaces the Dec 2 voice rule)
+- Professional news writing, like a Rolling Stone reporter or Bob Woodward: clear, factual, specific and confident, with real knowledge of the music.
+- No slang, no teenage language, no cursing, no cute lines, no jokes or puns, no hype words. Never create slogans or taglines.
+- Facts come only from the sources; never invent details.
 
 ## Venue owners and bookers
 The database of who runs and books the Club News Sources venues. Names only from public sources; recheck before a story, since owners and bookers change. Booking contacts are the ones the venues publish themselves.
@@ -170,12 +170,12 @@ Bookers (talent buyers):
   - Seattle SDCI complaints (open data): https://data.seattle.gov/resource/ez4a-iug7.json?originaladdress1=<street address>
   - Liquor and Cannabis Board local-authority notices (new and changed licenses): https://data.wa.gov/api/v3/views/vgcw-qfjm/export.csv?accessType=DOWNLOAD (shows only the latest day, so check it every day)
 - Don't run allegations or legal matters about owners (lawsuits, charges, disputes) unless the site owner asks for that story.
-- Each item needs its public record or press link in sources, with the record number where there is one. Two paragraphs, Creem and Rolling Stone voice, no guessing at motives or wrongdoing.
+- Each item needs its public record or press link in sources, with the record number where there is one. Two paragraphs, professional voice, no guessing at motives or wrongdoing.
 
 ## Big room, small room, dive bar (owner's standing rule, Dec 3, 2026)
 - Coverage leans too hard on Central Saloon and El Corazon. For every story about a big venue (Central Saloon, El Corazon, The Showbox, Showbox SoDo, Neumos, The Crocodile and rooms that size), run two companions the same day: one about a smaller venue (Slim's Last Chance, Sunset Tavern, The Funhouse, Clock-Out Lounge, Skylark, Black Lodge and rooms that size from the Club News Sources list) and a third about a local dive bar from the "Cool dive bars" list.
 - All three must be real, verified, operating Seattle places with a current hook: a show, an event, a menu or staff change, news from the last few weeks. Confirm on the place's own site or a named outlet. No hook, no story; never pad.
-- Write all three like a cool rock journalist for Rolling Stone: specific, opinionated, a little profane, no filler, nothing that reads like AI (no "nestled", "vibrant", "whether you're", "hidden gem", "something for everyone", no summing-up last line).
+- Write all three in the professional voice (see Voice): specific, factual, no filler, nothing that reads like AI (no "nestled", "vibrant", "whether you're", "hidden gem", "something for everyone", no summing-up last line).
 - Give all three "topic": "music" (or "burlesque"): the site drops every other topic, so a dive-bar story filed as "nightlife" never shows.
 - The other rules still hold: band stories keep the venue out of the headline; venue and dive stories name the owner and venue in the headline when a public source names the owner.
 
