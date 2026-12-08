@@ -710,3 +710,8 @@
 /* Side rail event cards: plain white text, no color coding */
 :root:not(#c0):not(#c1):not(#c2):not(#c3):not(#c4):not(#c5):not(#c6):not(#c7):not(#c8):not(#c9):not(#c10):not(#c11):not(#c12):not(#c13):not(#c14):not(#c15) #rails27 .t27ev .w,:root:not(#c0):not(#c1):not(#c2):not(#c3):not(#c4):not(#c5):not(#c6):not(#c7):not(#c8):not(#c9):not(#c10):not(#c11):not(#c12):not(#c13):not(#c14):not(#c15) #rails27 .t27ev .w *{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;border-left-color:#FFFFFF!important}
 #thisWknd .twk-v{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
+
+/* Home and DougGarceau.com links in the top strip */
+.clsbar.top .nav27x{display:inline-flex;gap:8px;margin-right:16px;pointer-events:auto!important;position:relative;z-index:6;flex:none}
+.clsbar.top .nav27x .nx{pointer-events:auto!important;display:inline-block;padding:3px 10px;border:1px solid rgba(243,233,210,.75);border-radius:999px;color:#F3E9D2!important;font:700 11px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;background:rgba(10,20,40,.6)}
+.clsbar.top .nav27x .nx:hover{background:#F3E9D2;color:#0a1428!important}

@@ -94,34 +94,62 @@ def wrap(d, text, f, width):
     return lines
 
 
+_BG = None
+def _bg():
+    """Navy radial background, same as the site's page background."""
+    global _BG
+    if _BG is None:
+        W, H = 1200, 630
+        _BG = Image.new('RGB', (W, H)); px = _BG.load()
+        for yy in range(H):
+            for xx in range(W):
+                dx = (xx - W / 2) / (W * 1.2); dy = yy / (H * 0.6)
+                t = min(1.0, (dx * dx + dy * dy) ** 0.5 / 0.55)
+                px[xx, yy] = (int(18 - 8 * t), int(48 - 28 * t), int(92 - 52 * t))
+    return _BG
+
+
 def card(x, out):
+    """Share picture: the site's own masthead, navy background and Playfair headline. No labels, no slogans."""
     W, H = 1200, 630
-    im = Image.new('RGB', (W, H), NAVY)
+    im = _bg().copy()
+    mh = Image.open(os.path.join(ROOT, 'img', 'mast-2027.png')).convert('RGB')
+    mw = 640; mh = mh.resize((mw, int(mh.height * mw / mh.width)), Image.LANCZOS)
+    im.paste(mh, ((W - mw) // 2, 34))
     d = ImageDraw.Draw(im)
-    mh = Image.open(os.path.join(ROOT, 'img', 'masthead.png')).convert('RGBA')
-    mw = 520; mh = mh.resize((mw, int(mh.height * mw / mh.width)), Image.LANCZOS)
-    im.paste(mh, ((W - mw) // 2, 34), mh)
-    top = 34 + mh.height + 26
-    lab = font(['LibreFranklin-Bold.ttf', 'DejaVuSans-Bold.ttf'], 26)
-    t = LABEL.get(x.get('topic'), 'Seattle Stories').upper()
-    tw = d.textlength(t, font=lab)
-    d.text(((W - tw) / 2, top), t, font=lab, fill=GOLD)
-    top += 50
-    # headline: biggest size that fits in 4 lines
-    for size in range(76, 34, -2):
-        f = font(['PlayfairDisplay-Bold.ttf', 'DejaVuSerif-Bold.ttf'], size)
+    top = 34 + mh.height + 36
+    pf = os.path.join(ROOT, 'tools', 'fonts', 'PlayfairDisplay[wght].ttf')
+    for size in range(76, 32, -2):
+        f = ImageFont.truetype(pf, size)
+        try: f.set_variation_by_axes([700])
+        except Exception: pass
         lines = wrap(d, x['title'], f, W - 140)
-        lh = int(size * 1.14)
-        if len(lines) <= 4 and top + lh * len(lines) <= H - 60:
+        lh = int(size * 1.16)
+        if len(lines) <= 3 and top + lh * len(lines) <= H - 44:
             break
-    y = top + (H - 60 - top - lh * len(lines)) // 2
+    y = top + (H - 44 - top - lh * len(lines)) // 2
     for ln in lines:
         lw = d.textlength(ln, font=f)
-        d.text(((W - lw) / 2, y), ln, font=f, fill=CREAM)
+        d.text(((W - lw) / 2, y), ln, font=f, fill=(255, 255, 255))
         y += lh
-    d.rectangle((0, H - 12, W, H), fill=GOLD)
+    d.rectangle((0, H - 8, W, H), fill=(232, 0, 11))
     im.save(out, quality=88, optimize=True)
 
+
+def home_card(out, domain):
+    W, H = 1200, 630
+    im = _bg().copy()
+    mh = Image.open(os.path.join(ROOT, 'img', 'mast-2027.png')).convert('RGB')
+    mw = 1000; mh = mh.resize((mw, int(mh.height * mw / mh.width)), Image.LANCZOS)
+    im.paste(mh, ((W - mw) // 2, 110))
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(os.path.join(ROOT, 'tools', 'fonts', 'LibreFranklin[wght].ttf'), 30)
+    try: f.set_variation_by_axes([700])
+    except Exception: pass
+    t = domain.upper(); tw = d.textlength(t, font=f)
+    d.text(((W - tw) / 2, 110 + mh.height + 48), t, font=f, fill=(243, 233, 210))
+    d.rectangle((0, H - 8, W, H), fill=(232, 0, 11))
+    im.save(out, quality=88, optimize=True)
 
 def article_data(x, img):
     """schema.org NewsArticle block so search engines can read the story."""
@@ -258,7 +286,7 @@ def main():
     os.makedirs(os.path.join(ROOT, 'img', 'share'), exist_ok=True)
     keep_s, keep_i = set(), set()
     for x in L:
-        h = hashlib.sha1((x['title'] + '|' + str(x.get('topic')) + '|v1').encode()).hexdigest()[:8]
+        h = hashlib.sha1((x['title'] + '|' + str(x.get('topic')) + '|v3').encode()).hexdigest()[:8]
         img = f'img/share/{x["slug"]}-{h}.jpg'
         keep_i.add(os.path.basename(img)); keep_s.add(x['slug'])
         if not os.path.exists(os.path.join(ROOT, img)):

@@ -291,3 +291,10 @@ addEventListener('popstate',()=>{const was=inRead,s=lastRead;if(!was||!s)return;
 /* Business Directory: a small link in the top strip that opens the directory */
 (()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent='Business Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
+
+
+/* Home and DougGarceau.com links at the top of every page (owner's rule; Seattle gets Home only) */
+(()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
+const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
+let h='<a class="nx" href="'+home+'">← Home</a>';if(!sea)h+='<a class="nx" href="https://douggarceau.com/">DougGarceau.com</a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
+new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
