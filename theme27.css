@@ -702,3 +702,11 @@
 @keyframes donglow{0%,90%,100%{filter:none;box-shadow:none}94%{filter:brightness(1.35);box-shadow:0 0 14px 4px rgba(255,80,80,.75),0 0 30px 10px rgba(255,80,80,.35)}}
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6) #nav a.nb27.don27{animation:donglow 20s ease-in-out infinite!important}
 @media (prefers-reduced-motion:reduce){:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6) #nav a.nb27.don27{animation:none!important}}
+
+/* Matched to New York City Scream (Dec 7, 2026) */
+/* Masthead name in cream (Dec 7, 2026) */
+:root[data-t27]:not(#c0):not(#c1):not(#c2):not(#c3):not(#c4):not(#c5):not(#c6):not(#c7):not(#c8):not(#c9):not(#c10):not(#c11):not(#c12):not(#c13):not(#c14):not(#c15) .wm27 .n,:root[data-t27]:not(#c0):not(#c1):not(#c2):not(#c3):not(#c4):not(#c5):not(#c6):not(#c7):not(#c8):not(#c9):not(#c10):not(#c11):not(#c12):not(#c13):not(#c14):not(#c15) .wm27 .n b{background:none!important;color:#F3E9D2!important;-webkit-text-fill-color:#F3E9D2!important}
+
+/* Side rail event cards: plain white text, no color coding */
+:root:not(#c0):not(#c1):not(#c2):not(#c3):not(#c4):not(#c5):not(#c6):not(#c7):not(#c8):not(#c9):not(#c10):not(#c11):not(#c12):not(#c13):not(#c14):not(#c15) #rails27 .t27ev .w,:root:not(#c0):not(#c1):not(#c2):not(#c3):not(#c4):not(#c5):not(#c6):not(#c7):not(#c8):not(#c9):not(#c10):not(#c11):not(#c12):not(#c13):not(#c14):not(#c15) #rails27 .t27ev .w *{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;border-left-color:#FFFFFF!important}
+#thisWknd .twk-v{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
