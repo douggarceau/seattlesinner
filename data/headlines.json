@@ -240,6 +240,26 @@
    "town": "Seattle",
    "date": "2026-12-07",
    "rank": 3
+  },
+  {
+   "h": "Google says Gemini 4 Neon passed 100 trillion tokens in two weeks",
+   "sum": "Sundar Pichai reports record Gemini usage as Google's mid-priced model gains developers and reaches Search.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=tech-google-gemini-4-neon-100-trillion-tokens-2026-12-08",
+   "story": "tech-google-gemini-4-neon-100-trillion-tokens-2026-12-08",
+   "town": "National",
+   "date": "2026-12-08",
+   "rank": 3
+  },
+  {
+   "h": "Samuel L. Jackson's Frisco King premieres December 18 on Paramount+",
+   "sum": "Taylor Sheridan's Tulsa King spinoff follows a gangster who sets up shop in suburban Texas.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=nat-frisco-king-samuel-l-jackson-paramount-dec-18-2026-12-08",
+   "story": "nat-frisco-king-samuel-l-jackson-paramount-dec-18-2026-12-08",
+   "town": "National",
+   "date": "2026-12-08",
+   "rank": 3
   }
  ]
 }
