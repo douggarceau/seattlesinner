@@ -434,7 +434,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=963"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=964"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2778,6 +2778,23 @@ function bar(host){unbar();const d=document.createElement('span');d.className='f
 function unbar(){document.querySelectorAll('.frzBar').forEach(x=>x.remove())}
 })();</script>
 <style id="privacyCss">.pvl{margin:10px 0 2px;font:400 12px/1.4 var(--mono,monospace);letter-spacing:.04em;color:#8E9196}.pvl a{color:#FFFFFF;text-decoration:underline;text-underline-offset:2px}.pvl a:hover{color:#FFFFFF}.pvp p,.pvp li{margin:0}.pvp ul{margin:0;padding-left:20px;display:grid;gap:6px}</style>
+<style id="cwMatch">/* Crime Watch in the site's colors: navy boxes, cream and white type, red accents */
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .intro{background:linear-gradient(#13294A,#0F1F36)!important;border:1px solid rgba(255,255,255,.16)!important;border-left:4px solid #E8000B!important;border-radius:10px!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .intro b,:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .intro b *:not(.live){color:#F2E8D3!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .jtemg{background:linear-gradient(#13294A,#0F1F36)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:10px!important;color:#fff!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .crtag{color:#fff!important;-webkit-text-fill-color:#fff!important;background:#E8000B!important;border-color:#E8000B!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .crrow{border-color:rgba(255,255,255,.12)!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .scu{filter:none!important;background:linear-gradient(#173159,#11233F)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;--k:#E8000B!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .scu .lcd{background:#0B1830!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.12)!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .scu .lcd small{color:#F2E8D3!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .scu .scbtn{background:#E8000B!important;color:#fff!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .scu .scfine{color:#B8C2D3!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body .crw .lbl b{color:#F2E8D3!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop{background:linear-gradient(#13294A,#0F1F36)!important;border:1px solid rgba(255,255,255,.16)!important;border-top:3px solid #E8000B!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop .ct-i,:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop p{border-color:rgba(255,255,255,.12)!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop .ct-t{background:#E8000B!important;color:#fff!important;border-color:#E8000B!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop .ct-b small{color:#B8C2D3!important}
+</style>
 <script id="privacyPage">
 function vPrivacy(){
   const B=(t,sub)=>`<a class="nb" href="#" data-pv="${esc(sub)}" style="display:inline-block">${t} →</a>`;
