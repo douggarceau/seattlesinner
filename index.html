@@ -1401,18 +1401,18 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
   (function(){
     var box=document.getElementById('crimeTop'), list=document.getElementById('crimeTopList');
     if(!box||!list) return;
-    var ORDER=['homicide','shooting','stabbing','police','drugs','homeless','robbery','assault','fight','missing','motorcycle','crash','arson','fire','kidnap','burglary','theft','arrest','courts','other'];
-    var LABEL={homicide:'Murder',shooting:'Shooting',stabbing:'Stabbing',police:'Police',drugs:'Drugs',homeless:'Encampment',robbery:'Robbery',assault:'Assault',fight:'Brawl',missing:'Missing',motorcycle:'Wreck',crash:'Wreck',arson:'Arson',fire:'Fire',kidnap:'Kidnapping',burglary:'Burglary',theft:'Theft',arrest:'Arrest',courts:'Courts',other:'Crime'};
+    var ORDER=['homicide','shooting','stabbing','police','drugs','homeless','robbery','assault','fight','vandalism','missing','motorcycle','crash','arson','fire','kidnap','burglary','theft','arrest','courts','other'];
+    var LABEL={homicide:'Murder',shooting:'Shooting',stabbing:'Stabbing',police:'Police',drugs:'Drugs',homeless:'Encampment',robbery:'Robbery',assault:'Assault',fight:'Brawl',vandalism:'Vandalism',missing:'Missing',motorcycle:'Wreck',crash:'Wreck',arson:'Arson',fire:'Fire',kidnap:'Kidnapping',burglary:'Burglary',theft:'Theft',arrest:'Arrest',courts:'Courts',other:'Crime'};
     function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
     function day(d){var t=Date.parse(d+'T12:00:00');return isNaN(t)?'':new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
     fetch('data/crime.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
       if(!d||!d.items) return;
-      var now=Date.now(), ok=d.items.filter(function(x){var t=Date.parse(x.date);return x.headline&&x.url&&(isNaN(t)||now-t<120*864e5)});
-      var HARD=/kill|dead|dies|death|fatal|murder|homicide|shot|shoot|stabb|excessive force|fentanyl|meth|cocaine|gun|barricad|missing|assault|brawl|fight|robb|rape|kidnap/i;
+      var now=Date.now(), ok=d.items.filter(function(x){var t=Date.parse(x.date);return x.headline&&x.url&&!/\b(reopen\w*|unveil\w*|no threat|repairs?)\b/i.test(x.headline)&&(isNaN(t)||now-t<120*864e5)});
+      var HARD=/kill|dead|dies|death|fatal|murder|homicide|shot|shoot|stabb|excessive force|fentanyl|meth|cocaine|gun|barricad|missing|assault|brawl|fight|smash|break-in|vandal|robb|rape|kidnap/i;
       ok.sort(function(a,b){var h=(HARD.test(b.headline)?1:0)-(HARD.test(a.headline)?1:0);return h||(b.date||'').localeCompare(a.date||'')});
       var pick=[], used={};
-      ORDER.forEach(function(k){ if(pick.length>=6) return; var x=ok.find(function(y){return y.kind===k}); if(x){pick.push(x);used[x.url]=1} });
-      ok.forEach(function(x){ if(pick.length<6&&!used[x.url]){pick.push(x);used[x.url]=1} });
+      ORDER.forEach(function(k){ if(pick.length>=12) return; var x=ok.find(function(y){return y.kind===k}); if(x){pick.push(x);used[x.url]=1} });
+      ok.forEach(function(x){ if(pick.length<12&&!used[x.url]){pick.push(x);used[x.url]=1} });
       pick.sort(function(a,b){return ORDER.indexOf(a.kind)-ORDER.indexOf(b.kind)});
       if(!pick.length) return;
       list.innerHTML=pick.map(function(x){

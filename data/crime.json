@@ -2,6 +2,16 @@
  "asof": "2026-12-09T06:20:15-08:00",
  "items": [
   {
+   "kind": "vandalism",
+   "headline": "Smashed glass again: Mioposto restaurants hit by their eighth break-in this year",
+   "blurb": "Another overnight burglary; nine City Council members now want $1 million more for storefront repairs.",
+   "hood": "West Seattle",
+   "spd": [],
+   "date": "2026-11-18",
+   "url": "https://www.westsideseattle.com/robinson-papers/2026/11/18/seattle-council-eyes-1-million-boost-storefront-repairs-mio-posto-break",
+   "outlet": "Westside Seattle"
+  },
+  {
    "kind": "homicide",
    "headline": "Woman shot dead in Highway 509 drive-by; troopers hunt a purple Dodge Challenger",
    "blurb": "Three women in their 20s hit when shots tore into their car south of the First Avenue South bridge before 4 a.m. One died. No arrest yet.",
@@ -82,16 +92,6 @@
    "date": "2026-12-03",
    "url": "https://mynorthwest.com/chokepoints/mercer-street-i-5-closed/4307620",
    "outlet": "MyNorthwest"
-  },
-  {
-   "kind": "crash",
-   "headline": "Semi crash blocks southbound I-5 express lanes near Mercer Street during Thursday commute",
-   "blurb": "",
-   "hood": "Seattle",
-   "spd": [],
-   "date": "2026-12-03",
-   "url": "https://www.fox13seattle.com/news/seattle-traffic-i5-semi-crash",
-   "outlet": "FOX 13 Seattle"
   },
   {
    "kind": "other",
