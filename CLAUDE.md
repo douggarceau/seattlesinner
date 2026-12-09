@@ -15,7 +15,7 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 - Tone (owner, Dec 9, 2026): dark and dangerous. This is Seattle after dark; pick the most alarming real items and lead with them.
 - Headlines are hard-hitting and plain: lead with the worst fact (killed, shot, kilos of fentanyl, $30 million claim), short words, no filler. They must still be accurate to the source: attribute allegations ("family says", "claim alleges"), never call anyone guilty before a conviction, never name a suspect the outlet did not name, and never mock or blame homeless people as a group (report the incident, not the people). Every item links to the outlet that reported it.
 
-## Flip boxes: independent media (owner's standing rule, Dec 9, 2026)
+## Flip boxes: independent media (TURNED OFF by the owner, Dec 9, 2026: he doesn't like them; keep the altMedia script disabled unless he asks again)
 - The side boxes flip at random to show independent media, left, right and music mixed in no set order, then flip back (script id "altMedia" in index.html). This is the one exception to "no politics": it is a link-out, not a story.
 - Each card shows only the type (Independent media or Music), the name, the show title, and buttons to the person's own current video or audio broadcasts: YouTube, Rumble, X (its media tab), Twitch, Kick or live radio. Video first. Each card has a big Watch button (white outline, site colors, no red) for the show itself; it stays flipped while the mouse is on it. Official channels only, verified before adding. No descriptions, no opinion, nothing negative about anyone, no photos.
 - Featured (owner, Dec 9, 2026): Nick Fuentes, Alex Jones and Clavicular come up every other flip, on the top boxes on screen (FEAT in the script).
