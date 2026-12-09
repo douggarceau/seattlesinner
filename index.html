@@ -9,7 +9,9 @@ MUS=/^(live|rock|indie|jazz|pop|folk|r&b|latin|metal|hip-hop|rap|punk|experiment
 EDM=/\b(DJs?|EDM|electronic dance|dance music|techno|trance|dubstep|drum (?:and|&|n) bass|house music|Emo Nite|Sorry For Party Rocking|Insomniac|Bassnectar|Nghtmre|Slander|Sippy|Tape B|Will Sparks|Gabss|Flamingosis|BOLO THE DJ|White Rabbit Group)\b/i,
 EDMSRC=/dance ?music ?nw|dancemusicnw|edm\.com|dancing astronaut|your ?edm|run the trap|ra\.co|resident advisor|19hz/i,
 EDMGEN=/^(electronic|edm|dj|club|clubs|house|techno|trance|dubstep|dance|drum and bass|bass)$/i,
-OK=s=>s&&(s.topic==='music'||s.topic==='burlesque')&&!/^tech-/.test(s.slug||'')&&!EDM.test((s.title||'')+' '+(s.dek||'')+' '+(s.slug||''))&&!(s.sources||[]).some(x=>EDMSRC.test((x.outlet||'')+' '+(x.url||'')));window.MUSIC_ONLY={OK,TECH,TECHSRC,MUS,EDM,EDMSRC,EDMGEN};
+/* Owner, Dec 9, 2026: the story in the front page's Today's Feature box must open; only the slugs listed here pass. */
+FEAT=['homeless-by-choice'],
+OK=s=>s&&(FEAT.includes(s.slug)||(s.topic==='music'||s.topic==='burlesque')&&!/^tech-/.test(s.slug||'')&&!EDM.test((s.title||'')+' '+(s.dek||'')+' '+(s.slug||''))&&!(s.sources||[]).some(x=>EDMSRC.test((x.outlet||'')+' '+(x.url||''))));window.MUSIC_ONLY={OK,TECH,TECHSRC,MUS,EDM,EDMSRC,EDMGEN};
 const keep=()=>{try{return new Set((window.STORIES||[]).filter(OK).map(s=>s.slug))}catch(_){return new Set()}};
 const hl=d=>{if(!d||!Array.isArray(d.items))return d;const k=keep();d.items=d.items.filter(x=>{const st=x.story||((String(x.url||'').match(/[?&]story=([a-z0-9-]+)/)||[])[1]);if(st)return k.has(st);return !TECHSRC.test(x.outlet||'')&&!EDMSRC.test((x.outlet||'')+' '+(x.url||''))&&!TECH.test((x.h||'')+' '+(x.sum||''))&&!EDM.test((x.h||'')+' '+(x.sum||''))});return d};
 const cal=d=>{if(!d||!Array.isArray(d.events))return d;d.events=d.events.filter(e=>{const g=String(e.genre||'').trim();return MUS.test(g)&&!EDMGEN.test(g)&&!EDM.test((e.artists||'')+' '+(e.blurb||''))&&!EDMSRC.test((e.src||'')+' '+(e.url||''))});return d};
@@ -1387,12 +1389,12 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
   <section id="todayFeature" aria-label="Today's feature">
     <style>
     html:not(.vw-front) #todayFeature{display:none!important}
-    #todayFeature{max-width:743px;margin:6px auto 14px;padding:14px 18px 16px;background:linear-gradient(180deg,#0B0B0E,#050507);border:1px solid #1E1E24;border-top:3px solid #F2E8D3;border-radius:10px}
+    #todayFeature{max-width:743px;margin:6px auto 14px;padding:14px 18px 16px;background:linear-gradient(#13294A,#0F1F36)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
     #todayFeature .tf-h{margin:0 0 8px;font:800 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F2E8D3}
     #todayFeature a{display:block;text-decoration:none;color:#fff}
     #todayFeature strong{display:block;font:700 24px/1.2 "Playfair Display",Georgia,serif;color:#fff}
     #todayFeature a:hover strong{text-decoration:underline}
-    #todayFeature small{display:block;margin-top:6px;font:500 14px/1.4 "Helvetica Neue",Arial,sans-serif;color:#B4B4BC}
+    #todayFeature small{display:block;margin-top:6px;font:500 14px/1.4 "Helvetica Neue",Arial,sans-serif;color:#B8C2D3}
     @media (max-width:600px){#todayFeature{margin:6px 12px 12px}#todayFeature strong{font-size:20px}}
     </style>
     <div class="tf-h">Today's Feature</div>
@@ -2799,6 +2801,10 @@ function unbar(){document.querySelectorAll('.frzBar').forEach(x=>x.remove())}
 :root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop .ct-i,:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop p{border-color:rgba(255,255,255,.12)!important}
 :root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop .ct-t{background:#E8000B!important;color:#fff!important;border-color:#E8000B!important}
 :root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #crimeTop .ct-b small{color:#B8C2D3!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #view article.reader{background:linear-gradient(#13294A,#0F1F36)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #view article.reader :is(.stbl-s,.srcs,.cmts){background:#0F1F36!important;border-color:rgba(255,255,255,.16)!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #view article.reader :is(th,td){background:transparent!important;border-color:rgba(255,255,255,.12)!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #view article.reader :is(.xbtn,button.back,.cmts button){background:#13294A!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
 </style>
 <script id="privacyPage">
 function vPrivacy(){
