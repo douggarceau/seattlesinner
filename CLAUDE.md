@@ -215,6 +215,7 @@ Bookers (talent buyers):
 - Facts only. Rock, punk, rockabilly, metal and burlesque only. Turn anything newsworthy into a story under the rules here; write nothing when nothing is news.
 
 ## Hard rules
+- No red anywhere on the site (owner, Dec 9, 2026, asked many times): no red text, links, buttons, boxes, borders or glows, Crime Watch included. Former red items are white glowing lights on the dark site. Script id "noRedLinks" in index.html is the backstop; never remove it, never add red.
 - No exclamation marks. Never the word "free" (write "no charge"). Never the word "Sinner". Never the site owner's name or personal info. (Venue owners and bookers named in public sources are part of the beat.)
 - Nothing LGBT-related, no sports, no injured or dead animals, no AI art, no fiction.
 - Every headline links to the outlet that reported it.
