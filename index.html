@@ -434,7 +434,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=960"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=961"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1862,7 +1862,7 @@ function brief(b){const k=BK[b.kind]||BK.other;return `<a class="bw" href="${esc
   <span class="kick" style="--tc:${k[0]}"><span class="dot"></span>${k[1]}<time>${shortDay(b.date)}</time></span>
   <b>${esc(b.headline)}</b><span class="bwv">${esc(b.venue)}${b.hood?' · '+esc(b.hood):''}</span><p>${esc(b.blurb)}</p><span class="bws">${esc(b.outlet)} →</span></a>`}
 
-const CRK={homicide:['#E8000B','Homicide'],shooting:['#E8000B','Shooting'],stabbing:['#E8000B','Stabbing'],assault:['#DDE1E6','Assault'],robbery:['#DDE1E6','Robbery'],burglary:['#DDE1E6','Burglary'],theft:['#DDE1E6','Theft'],arrest:['#E8000B','Arrest'],courts:['#DDE1E6','Courts'],police:['#DDE1E6','Police'],crash:['#DDE1E6','Crash'],fire:['#DDE1E6','Fire'],other:['#8E9196','Crime']};
+const CRK={homicide:['#E8000B','Homicide'],shooting:['#E8000B','Shooting'],stabbing:['#E8000B','Stabbing'],assault:['#E8000B','Assault'],robbery:['#E8000B','Robbery'],burglary:['#DDE1E6','Burglary'],theft:['#DDE1E6','Theft'],arrest:['#E8000B','Arrest'],courts:['#DDE1E6','Courts'],police:['#E8000B','Police'],crash:['#DDE1E6','Crash'],fire:['#DDE1E6','Fire'],drugs:['#E8000B','Drugs'],homeless:['#E8000B','Encampment'],fight:['#E8000B','Brawl'],vandalism:['#E8000B','Vandalism'],missing:['#E8000B','Missing'],motorcycle:['#E8000B','Wreck'],arson:['#E8000B','Arson'],kidnap:['#E8000B','Kidnapping'],other:['#8E9196','Crime']};
 const CITYD={"JT":"Seattle","A1": "Downtown / North End / Chinatown", "A7": "East Seattle", "A15": "Charlestown", "B2": "Roxbury", "B3": "Mattapan", "C6": "South Seattle", "C11": "Dorchester", "D4": "South End / Back Bay / Fenway", "D14": "Allston / Brighton", "E5": "West Roxbury / Roslindale", "E13": "Jamaica Plain", "E18": "Hyde Park"};
 const CW={news:[],asof:'',spd:[],fire:[],t:0,seen:new Set(),hood:''};
 const CWH=["JT"];
@@ -3330,10 +3330,15 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <style id="mastLower">/* owner, Nov 16: masthead a tad lower so its top is never cut off under the ticker */html body header.mast{padding-top:22px!important}</style>
 <link rel="stylesheet" href="posters.css?v=4">
 <link rel="stylesheet" href="polish.css?v=4">
-<style id="cwBtn">/* Owner, Dec 9, 2026: Crime Watch is a red button up top */
-html body #nav .nb27.cw27{background:#E8000B!important;color:#fff!important;border:1px solid #FF3B42!important;border-radius:999px!important;padding:9px 18px!important;font-weight:800!important;box-shadow:0 0 14px rgba(232,0,11,.55);text-decoration:none!important}
+<style id="cwRails">/* Crime Watch page: the side boxes are crime boxes */
+:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #rails27.cw27rails .t27ev{background:linear-gradient(180deg,#120507,#060607)!important;border-color:#4A0A0F!important;box-shadow:0 0 14px rgba(232,0,11,.16)}
+:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #rails27.cw27rails .t27ev .w{color:#FF2A33!important}
+:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #rails27.cw27rails .c::before{content:"Seattle crime";color:#FF2A33}
+:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #rails27.cw27rails .t27ev .g{color:#fff!important;text-decoration-color:#E8000B!important}
+</style><style id="cwBtn">/* Owner, Dec 9, 2026: Crime Watch is a red button up top */
+:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .nb27.cw27,:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .nb27.cw27[aria-current]{background:#E8000B!important;color:#fff!important;border:1px solid #FF3B42!important;border-radius:999px!important;padding:9px 18px!important;font-weight:800!important;box-shadow:0 0 14px rgba(232,0,11,.55);text-decoration:none!important}
 html body #nav .nb27.cw27::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#fff;vertical-align:1px;animation:cwPulse 1.2s ease-in-out infinite}
-html body #nav .nb27.cw27[aria-current]{background:#B00008!important}
+:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .nb27.cw27[aria-current]{background:#B00008!important;color:#fff!important}
 html body #nav .nb27.cw27::after{display:none!important}
 @keyframes cwPulse{0%,100%{opacity:1}50%{opacity:.25}}
 </style><style id="seaKeep">html body #nav [data-go="crime"],html body #nav>[data-go="crime"]{display:inline-flex!important}</style>

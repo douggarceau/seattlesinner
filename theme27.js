@@ -229,19 +229,24 @@ function fitRails(){const box=document.getElementById('rails27'),w=document.quer
  const l=box.querySelector('.l'),r=box.querySelector('.r');l.style.width=r.style.width=cw+'px';l.style.left=Math.max(6,gl-cw)+'px';r.style.right=Math.max(6,gr-cw)+'px'}
 addEventListener('resize',()=>{clearTimeout(fitRails.t);fitRails.t=setTimeout(fitRails,120)});
 function rails27(){const w=document.querySelector('.wrap');if(!w)return;let box=document.getElementById('rails27');
- const P=pool2();if(!P.length)return;
+ let CWV0=false;try{CWV0=STATE.view==='crime'}catch(_){}const CWV=CWV0&&Array.isArray(window.CRIMEITEMS)&&window.CRIMEITEMS.length;
+ const P=CWV?window.CRIMEITEMS.filter(x=>x&&x.headline&&x.url&&!/\b(reopen\w*|unveil\w*|no threat|repairs?)\b/i.test(x.headline)):pool2();if(!P.length)return;
  const anchor=document.getElementById('hero27')||document.getElementById('main27')||document.getElementById('view');if(!anchor)return;
  const top=Math.max(0,Math.round(anchor.getBoundingClientRect().top-w.getBoundingClientRect().top));
  /* size from the content column, not the whole page: the rails themselves must not make the page taller */
  const col=document.getElementById('main27')||document.getElementById('view');const H=Math.max(600,Math.round((col?col.getBoundingClientRect().bottom:w.getBoundingClientRect().bottom)-w.getBoundingClientRect().top)-top-40);const per=Math.max(1,Math.floor((H+12)/162));const n=Math.min(P.length,per*2);
- const sig=top+'|'+per+'|'+P.length;if(box&&R27sig===sig){fitRails();return}R27sig=sig;
+ const sig=(CWV?'cw|':'')+top+'|'+per+'|'+P.length;if(box&&R27sig===sig){fitRails();return}R27sig=sig;
  if(!box){box=document.createElement('div');box.id='rails27';box.setAttribute('aria-label','Events');box.innerHTML='<div class="c l"></div><div class="c r"></div>';w.appendChild(box)}
  box.style.top=top+'px';fitRails();
  const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const card=e=>{const ev=e.ev||{};const d=ev.date?new Date(ev.date+'T12:00:00'):null;const when=[d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'',ev.time||e.when||''].filter(Boolean).join(' · ');
   const g='Event details →';
   return '<a class="t27ev" href="'+E(e.href||'#')+'"><span class="w">'+E(when)+'</span><span class="t">'+E(e.bigText)+'</span><span class="f"><span class="v">'+E([e.name,ev.hood].filter(Boolean).join(' · '))+'</span><span class="g">'+g+'</span></span></a>'};
- const L=[],Rr=[];P.slice(0,n).forEach((e,i)=>(i%2?Rr:L).push(card(e)));
+ const CL={homicide:'Murder',shooting:'Shooting',stabbing:'Stabbing',police:'Police',drugs:'Drugs',homeless:'Encampment',robbery:'Robbery',assault:'Assault',fight:'Brawl',vandalism:'Vandalism',missing:'Missing',motorcycle:'Wreck',crash:'Wreck',arson:'Arson',fire:'Fire',kidnap:'Kidnapping',burglary:'Burglary',theft:'Theft',arrest:'Arrest',courts:'Courts'};
+ const ccard=x=>{const d=x.date?new Date(x.date+'T12:00:00'):null;const when=[(CL[x.kind]||'Crime').toUpperCase(),d&&!x.date_approx?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):''].filter(Boolean).join(' · ');
+  return '<a class="t27ev cw27c" href="'+E(x.url)+'" target="_blank" rel="noopener"><span class="w">'+E(when)+'</span><span class="t">'+E(x.headline)+'</span><span class="f"><span class="v">'+E([x.hood,x.outlet].filter(Boolean).join(' · '))+'</span><span class="g">Read it →</span></span></a>'};
+ const L=[],Rr=[];P.slice(0,n).forEach((e,i)=>(i%2?Rr:L).push(CWV?ccard(e):card(e)));
+ box.classList.toggle('cw27rails',!!CWV);const lb=box.getAttribute('aria-label');box.setAttribute('aria-label',CWV?'Crimes':'Events');
  box.querySelector('.l').innerHTML=L.join('');box.querySelector('.r').innerHTML=Rr.join('')}
 function rails(){let P=pool2();if(!P.length)return;
  const H=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
