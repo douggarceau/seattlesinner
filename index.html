@@ -392,6 +392,15 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .lsrow .lspot:not(.t-ad):not(.t-ad
 :root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) body #nav .nb27:hover{background:rgba(255,255,255,.1)!important}
 :root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) body #nav .nb27[aria-current],:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) body #nav .nb27.on,:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) body #nav .nb27.active,:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j) body #nav .nb27.cur{background:rgba(255,255,255,.16)!important;text-decoration:none!important}
 </style>
+<style id="auditFix">/* Dec 9, 2026 layout audit fixes */
+html,body{max-width:100%;overflow-x:clip}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k) body #nav a.nb27.don27{background:#26262C!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid #fff!important;box-shadow:0 0 10px rgba(255,255,255,.35)!important;animation:none!important}
+:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k) body #nav a.nb27.don27:hover,:root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h):not(#_i):not(#_j):not(#_k) body #nav a.nb27.don27:focus-visible{background:#3A3A42!important;outline:2px solid #fff!important;outline-offset:2px}
+#nav{flex-wrap:wrap!important;max-width:100%}
+#nav .nb,#nav .nb27,#nav .lmn27{white-space:normal!important;max-width:100%;text-align:center;overflow-wrap:anywhere}
+@media (max-width:820px){body>header *,#top27 *,.util27,.util27 *{flex-wrap:wrap!important;max-width:100%}}
+html:not(.vw-front) #thisWknd{display:none!important}
+</style>
 </head>
 <body><style id="woCss">/* All-activities box: copied from New York City Scream (polish.css + page styles) */
 /* What's On box at the top of the front page */
@@ -1359,7 +1368,7 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <button class="nb" data-go="scene">Seattle Scene</button>
     <button class="nb" data-go="venues">Seattle Venues</button>
     <button class="nb" data-go="bands">Seattle Bands</button>
-    <a class="nb" href="https://seattlesinner.com/">Local Music Network — Under Construction</a>
+    <a class="nb" href="music-network.html">Local Music Network — Under Construction</a>
     
     
     <button class="nb" id="dirNb" type="button">Directory</button>
@@ -1367,6 +1376,20 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <button class="nb" data-go="inbox" id="inboxBtn" hidden>Inbox <span class="n" id="inboxN">0</span></button>
   </nav>
   <style>html:not(.vw-front) #welcomeAd{display:none!important}</style>
+  <section id="todayFeature" aria-label="Today's feature">
+    <style>
+    html:not(.vw-front) #todayFeature{display:none!important}
+    #todayFeature{max-width:743px;margin:6px auto 14px;padding:14px 18px 16px;background:linear-gradient(#13294A,#0F1F36)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    #todayFeature .tf-h{margin:0 0 8px;font:800 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F2E8D3}
+    #todayFeature a{display:block;text-decoration:none;color:#fff}
+    #todayFeature strong{display:block;font:700 24px/1.2 "Playfair Display",Georgia,serif;color:#fff}
+    #todayFeature a:hover strong{text-decoration:underline}
+    #todayFeature small{display:block;margin-top:6px;font:500 14px/1.4 "Helvetica Neue",Arial,sans-serif;color:#B8C2D3}
+    @media (max-width:600px){#todayFeature{margin:6px 12px 12px}#todayFeature strong{font-size:20px}}
+    </style>
+    <div class="tf-h">Today's Feature</div>
+    <a href="?story=homeless-by-choice"><strong>Homeless by Choice</strong><small>You&#39;re a 23-year-old Seattle resident with no car, no loans and a job you hate. The city will feed you, wash you, insure you and, if you get in, house you for free. We ran the numbers on quitting. Here&#39;s the bill.</small></a>
+  </section>
   <section id="welcomeAd" aria-label="Welcome video" style="display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px auto 22px;padding:0 12px">
     <video id="welcomeVid" src="media/welcome-ad.mp4?v=1" poster="media/welcome-ad.jpg?v=1" playsinline preload="auto" controls width="720" height="720" style="display:block;width:100%;max-width:280px;height:auto;aspect-ratio:1;border-radius:10px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer"></video>
     <p id="welcomeVol" style="margin:0;font:700 15px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:#F2E8D3">Turn up your volume</p>
@@ -1392,20 +1415,7 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     else if(document.documentElement.classList.contains('vw-front')||!/vw-/.test(document.documentElement.className)){ v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet(); }
   })();
   </script>
-  <section id="todayFeature" aria-label="Today's feature">
-    <style>
-    html:not(.vw-front) #todayFeature{display:none!important}
-    #todayFeature{max-width:743px;margin:6px auto 14px;padding:14px 18px 16px;background:linear-gradient(#13294A,#0F1F36)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-    #todayFeature .tf-h{margin:0 0 8px;font:800 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#F2E8D3}
-    #todayFeature a{display:block;text-decoration:none;color:#fff}
-    #todayFeature strong{display:block;font:700 24px/1.2 "Playfair Display",Georgia,serif;color:#fff}
-    #todayFeature a:hover strong{text-decoration:underline}
-    #todayFeature small{display:block;margin-top:6px;font:500 14px/1.4 "Helvetica Neue",Arial,sans-serif;color:#B8C2D3}
-    @media (max-width:600px){#todayFeature{margin:6px 12px 12px}#todayFeature strong{font-size:20px}}
-    </style>
-    <div class="tf-h">Today's Feature</div>
-    <a href="?story=homeless-by-choice"><strong>Homeless by Choice</strong><small>You&#39;re a 23-year-old Seattle resident with no car, no loans and a job you hate. The city will feed you, wash you, insure you and, if you get in, house you for free. We ran the numbers on quitting. Here&#39;s the bill.</small></a>
-  </section>
+  
   <section id="crimeTop" aria-label="Seattle crime headlines" hidden>
     <style>
     html:not(.vw-front) #crimeTop{display:none!important}
@@ -3396,7 +3406,7 @@ html body #nav .nb27.cw27::after{display:none!important}
 </style><style id="seaKeep">html body #nav [data-go="crime"],html body #nav>[data-go="crime"]{display:inline-flex!important}</style>
 <style id="noTides">#jtSea{display:none!important}</style>
 <link rel="stylesheet" href="theme27.css?v=59">
-<script>document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){var c=document.getElementById("t27cloak");c&&c.remove()})})</script><script id="lmnNav">(function(){var t=0,i=setInterval(function(){var n=document.getElementById("nav");if(++t>40){clearInterval(i);return}if(!n||!n.querySelector(".don27"))return;clearInterval(i);if(n.querySelector(".lmn27"))return;var a=document.createElement("a");a.className="nb27 adv27 lmn27";a.href="https://seattlesinner.com/";a.textContent="Local Music Network — Under Construction";a.style.order=59;n.appendChild(a)},250)})();</script>
+<script>document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){var c=document.getElementById("t27cloak");c&&c.remove()})})</script><script id="lmnNav">(function(){var t=0,i=setInterval(function(){var n=document.getElementById("nav");if(++t>40){clearInterval(i);return}if(!n||!n.querySelector(".don27"))return;clearInterval(i);if(n.querySelector(".lmn27"))return;var a=document.createElement("a");a.className="nb27 adv27 lmn27";a.href="music-network.html";a.textContent="Local Music Network — Under Construction";a.style.order=59;n.appendChild(a)},250)})();</script>
 <style id="altMediaCss">
 :root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #rails27 a.t27ev{position:relative!important}
 :root:not(#_a):not(#_b):not(#_c):not(#_d):not(#_e):not(#_f):not(#_g):not(#_h) body #rails27 a.t27ev .amB{position:absolute!important;inset:0!important;z-index:5!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:14px 16px!important;border-radius:inherit!important;background:linear-gradient(#13294A,#0F1F36)!important;border-top:1px solid rgba(255,255,255,.16)!important;color:#fff!important;text-decoration:none!important;cursor:pointer!important}
