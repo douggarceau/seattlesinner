@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-07T04:52:32-08:00",
+ "asof": "2026-12-09T09:00:00-08:00",
  "items": [
   {
    "h": "Pedro the Lion Bring David Bazan's Quiet Rock Back to Seattle",
@@ -10,16 +10,6 @@
    "town": "Capitol Hill",
    "date": "2026-12-07",
    "rank": 3
-  },
-  {
-   "h": "Suicide Silence Bring the Reminders of Hell Tour to Seattle",
-   "sum": "Tuesday, Dec. 8, 7:30 p.m., The Showbox, SoDo, with Emmure, AngelMaker and Synestia. All ages to enter, 21 and over to drink.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=suicide-silence-showbox-2026-12-08",
-   "story": "suicide-silence-showbox-2026-12-08",
-   "town": "SoDo",
-   "date": "2026-12-07",
-   "rank": 4
   },
   {
    "h": "Ruby Haunt Bring Their Dream-Pop Haze to Seattle on Dec. 12",
@@ -75,16 +65,6 @@
    "town": "Eastlake",
    "date": "",
    "rank": 8
-  },
-  {
-   "h": "The Bobby Lees Bring Their Garage Grit to Ballard",
-   "sum": "Tuesday, Dec. 8, doors 8 p.m., Tractor Tavern.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=the-bobby-lees-tractor-tavern-2026-12-08",
-   "story": "the-bobby-lees-tractor-tavern-2026-12-08",
-   "town": "Ballard",
-   "date": "2026-12-06",
-   "rank": 4
   },
   {
    "h": "Swervedriver Bring Their Guitar Racket Back to Neumos",
@@ -155,61 +135,6 @@
    "town": "Lower Queen Anne",
    "date": "2026-12-03",
    "rank": 2
-  },
-  {
-   "h": "Power Trip Bring Nails and 200 Stab Wounds to The Showbox in April",
-   "sum": "Thrash crew Power Trip's 2027 North American headlining run hits The Showbox on April 20, 2027, with Nails, 200 Stab Wounds and Steel Bearing Hand on the Seattle bill; tickets go on sale Friday, Dec 4 at 10 a.m. local time.",
-   "outlet": "Blabbermouth",
-   "url": "https://blabbermouth.net/news/power-trip-announces-march-april-2027-north-american-headlining-tour",
-   "town": "Downtown",
-   "date": "2026-12-01",
-   "rank": 2
-  },
-  {
-   "h": "Suicide Silence Play On After Chris Garza Quits Mid-Tour",
-   "sum": "Co-founding guitarist Chris Garza left Suicide Silence after the Nov 27 Pittsburgh show, but the band says its Reminders of Hell tour with Emmure, AngelMaker and Synestia continues, which includes The Showbox on Tuesday, Dec 8 (doors 6:30 PM, show 7:30 PM, all ages).",
-   "outlet": "Blabbermouth",
-   "url": "https://blabbermouth.net/news/suicide-silence-comments-on-chris-garzas-mid-tour-exit-confirms-reminders-of-hell-dates-will-continue",
-   "town": "Downtown",
-   "date": "2026-11-29",
-   "rank": 4
-  },
-  {
-   "h": "Homme, McKagan and Dulli Lead a Mark Lanegan Tribute at the Paramount",
-   "sum": "Josh Homme, Duff McKagan, Greg Dulli, Dave Gahan, J Mascis, Alison Mosshart and Chelsea Wolfe headline 'Mark Lanegan: A Celebration in Seattle' at the Paramount Theatre on Jan 29, 2027, with Soulsavers as house band and Screaming Trees' Gary Lee Conner sitting in; tickets go on sale Friday, Dec 4 at 10 a.m. PT and the show raises money for Music Support.",
-   "outlet": "SPIN",
-   "url": "https://www.spinmagazine.com/2026/12/mark-lanegan-tribute-concert/",
-   "town": "Downtown",
-   "date": "2026-12-01",
-   "rank": 9
-  },
-  {
-   "h": "President Book the Paramount for Their Biggest North American Run Yet",
-   "sum": "President bring their 2027 North American headlining tour, backing debut album Blood Of Your Empire, to the Paramount Theatre on April 18, 2027 with Holding Absence, sace6 and Ando San; artist presale starts Dec 2 and general on-sale is Friday, Dec 4 at 10 a.m. local.",
-   "outlet": "Blabbermouth",
-   "url": "https://blabbermouth.net/news/president-announces-april-may-2027-north-american-headlining-tour",
-   "town": "Downtown",
-   "date": "2026-12-01",
-   "rank": 10
-  },
-  {
-   "h": "HUM Book Showbox SoDo on Their First Full Tour in 12 Years",
-   "sum": "The Illinois band plays Showbox SoDo on July 13, 2027, with The Life and Times and Spotlights on the West Coast dates.",
-   "outlet": "TicketNews",
-   "url": "https://www.ticketnews.com/2026/11/hum-announces-12-date-u-s-tour-for-2027/",
-   "town": "SoDo",
-   "date": "2026-11-03",
-   "rank": 11
-  },
-  {
-   "h": "Snail Mail Goes Solo: Le Poisson Rouge, The Sinclair, Washington Hall",
-   "sum": "Lindsey Jordan books a 24-date 2027 solo tour, with New York on Feb. 12, Cambridge on Feb. 15 and Seattle on March 19.",
-   "outlet": "TicketNews",
-   "url": "https://www.ticketnews.com/2026/12/snail-mail-2027-solo-tour-dates/",
-   "story": "nat-snail-mail-2027-solo-tour-le-poisson-rouge-sinclair-2026-12-04",
-   "town": "Seattle",
-   "date": "2026-12-04",
-   "rank": 3
   },
   {
    "h": "Atlas gets a job at a chip plant as humanoids go mainstream",
