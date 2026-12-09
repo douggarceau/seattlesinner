@@ -1371,12 +1371,17 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     // Try to start with sound. Most browsers block sound until the visitor taps once, so if that is refused,
     // play without sound and show the button, which (like a tap on the video) restarts it with sound.
     function begin(){ v.loop=false; v.muted=false; v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){}); b.hidden=true; }
-    function quiet(){ v.muted=true; v.loop=true; var q=v.play(); if(q&&q.catch) q.catch(function(){}); b.hidden=false; }
+    function quiet(){ v.muted=true; v.loop=false; var q=v.play(); if(q&&q.catch) q.catch(function(){}); b.hidden=false; }
     b.addEventListener('click',begin);
+    // Plays once, then stops on its cover picture.
+    // Once per visitor: after it has played to the end, this browser never autoplays it again (it stays on its cover picture with a play button).
+    var K='gdrWelcomeSeen', seen=false; try{ seen=localStorage.getItem(K)==='1'; }catch(_){}
+    v.loop=false; v.addEventListener('ended',function(){ try{ localStorage.setItem(K,'1'); }catch(_){} v.load(); b.hidden=true; });
     v.addEventListener('click',function(e){ if(v.muted){ e.preventDefault(); begin(); } });
     // The video belongs to page one only: stop it when the reader moves to another page.
     new MutationObserver(function(){ if(!document.documentElement.classList.contains('vw-front')&&!v.paused) v.pause(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-    if(document.documentElement.classList.contains('vw-front')||!/vw-/.test(document.documentElement.className)){ v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet(); }
+    if(seen){ v.preload='metadata'; }
+    else if(document.documentElement.classList.contains('vw-front')||!/vw-/.test(document.documentElement.className)){ v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet(); }
   })();
   </script>
   <section id="todayFeature" aria-label="Today's feature">
