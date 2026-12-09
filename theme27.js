@@ -18,7 +18,6 @@ const TECHF=s=>/^tech-/.test(s.slug)||/\b(AI|robot|tech)\b/i.test(s.title||'');
 const TABV={Now:'front',News:'stories',Tech:'stories',Music:'cal',Calendar:'cal','Crime Watch':'crime',Explore:'visit'};
 const ITEMS=[
  ['Now',()=>nav('front')],
- ['News',()=>nav('stories')],
  ['Music',()=>nav('cal','music',30)],
  ['Tech',()=>{SF=TECHF;nav('stories')}],
  ['Calendar',()=>nav('cal',null,14)],

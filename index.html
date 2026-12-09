@@ -434,7 +434,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=958"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=959"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1374,6 +1374,53 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     b.addEventListener('click',begin);
     v.addEventListener('click',function(e){ if(v.muted){ e.preventDefault(); begin(); } });
     v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet();
+  })();
+  </script>
+  <section id="crimeTop" aria-label="Seattle crime headlines" hidden>
+    <style>
+    html:not(.vw-front) #crimeTop{display:none!important}
+    html.vw-front #hero27,html.vw-front #coverSlot,html.vw-front #hlBox{display:none!important}
+    #crimeTop{max-width:743px;margin:6px auto 26px;padding:16px 18px 6px;background:radial-gradient(120% 80% at 50% 0,#3A050855,transparent 70%),linear-gradient(180deg,#0B0B0E,#050507);border:1px solid #2A0A0D;border-top:3px solid #E8000B;border-radius:10px;box-shadow:0 0 0 1px #000,0 10px 40px rgba(232,0,11,.18),inset 0 0 60px rgba(0,0,0,.8)}
+    #crimeTop .ct-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}
+    #crimeTop .ct-h b{font:800 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#FF1A22;text-shadow:0 0 12px rgba(255,26,34,.6)}
+    #crimeTop .ct-h a{font:600 12px/1 "Helvetica Neue",Arial,sans-serif;color:#F2E8D3;text-decoration:none}
+    #crimeTop .ct-i{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #24090C;text-decoration:none;color:#fff}
+    #crimeTop .ct-t{flex:none;min-width:84px;text-align:center;margin-top:3px;font:800 10.5px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#B00008;border:1px solid #E8000B;border-radius:3px;padding:5px 8px;box-shadow:0 0 10px rgba(232,0,11,.45)}
+    #crimeTop .ct-b{min-width:0}
+    #crimeTop .ct-b strong{display:block;font:700 19px/1.25 "Playfair Display",Georgia,serif;color:#fff}
+    #crimeTop .ct-i:hover strong{text-decoration:underline;text-decoration-color:#E8000B}
+    #crimeTop .ct-b small{display:block;margin-top:4px;font:500 12.5px/1.3 "Helvetica Neue",Arial,sans-serif;color:#9A9AA2}
+    @media (max-width:600px){#crimeTop{margin:6px 12px 22px}#crimeTop .ct-b strong{font-size:17px}#crimeTop .ct-t{min-width:70px}}
+    </style>
+    <div class="ct-h"><b>Seattle Crime</b><a href="#crime" data-go="crime">Crime Watch &rarr;</a></div>
+    <div id="crimeTopList"></div>
+  </section>
+  <script>
+  /* Page one news, owner's rule (Dec 9, 2026): six crime headlines from data/crime.json, one of each kind first
+     (murder, police, drugs, homeless camps, robbery, missing, wrecks), newest first within a kind. */
+  (function(){
+    var box=document.getElementById('crimeTop'), list=document.getElementById('crimeTopList');
+    if(!box||!list) return;
+    var ORDER=['homicide','shooting','stabbing','police','drugs','homeless','robbery','assault','fight','missing','motorcycle','crash','arson','fire','kidnap','burglary','theft','arrest','courts','other'];
+    var LABEL={homicide:'Murder',shooting:'Shooting',stabbing:'Stabbing',police:'Police',drugs:'Drugs',homeless:'Encampment',robbery:'Robbery',assault:'Assault',fight:'Brawl',missing:'Missing',motorcycle:'Wreck',crash:'Wreck',arson:'Arson',fire:'Fire',kidnap:'Kidnapping',burglary:'Burglary',theft:'Theft',arrest:'Arrest',courts:'Courts',other:'Crime'};
+    function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function day(d){var t=Date.parse(d+'T12:00:00');return isNaN(t)?'':new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+    fetch('data/crime.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d||!d.items) return;
+      var now=Date.now(), ok=d.items.filter(function(x){var t=Date.parse(x.date);return x.headline&&x.url&&(isNaN(t)||now-t<120*864e5)});
+      var HARD=/kill|dead|dies|death|fatal|murder|homicide|shot|shoot|stabb|excessive force|fentanyl|meth|cocaine|gun|barricad|missing|assault|brawl|fight|robb|rape|kidnap/i;
+      ok.sort(function(a,b){var h=(HARD.test(b.headline)?1:0)-(HARD.test(a.headline)?1:0);return h||(b.date||'').localeCompare(a.date||'')});
+      var pick=[], used={};
+      ORDER.forEach(function(k){ if(pick.length>=6) return; var x=ok.find(function(y){return y.kind===k}); if(x){pick.push(x);used[x.url]=1} });
+      ok.forEach(function(x){ if(pick.length<6&&!used[x.url]){pick.push(x);used[x.url]=1} });
+      pick.sort(function(a,b){return ORDER.indexOf(a.kind)-ORDER.indexOf(b.kind)});
+      if(!pick.length) return;
+      list.innerHTML=pick.map(function(x){
+        var meta=[x.hood, x.date_approx?'':day(x.date), x.outlet].filter(Boolean).join(' \u00b7 ');
+        return '<a class="ct-i" href="'+e(x.url)+'" target="_blank" rel="noopener"><span class="ct-t">'+e(LABEL[x.kind]||'Crime')+'</span><span class="ct-b"><strong>'+e(x.headline)+'</strong><small>'+e(meta)+'</small></span></a>';
+      }).join('');
+      box.hidden=false;
+    }).catch(function(){});
   })();
   </script>
   <section id="thisWknd" aria-label="This Weekend" hidden>
