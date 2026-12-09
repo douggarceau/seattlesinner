@@ -1375,7 +1375,7 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <button class="nb" data-go="privacy" hidden style="display:none">Privacy, Editorial Standards &amp; Contact Us</button>
     <button class="nb" data-go="inbox" id="inboxBtn" hidden>Inbox <span class="n" id="inboxN">0</span></button>
   </nav>
-  <style>html:not(.vw-front) #welcomeAd{display:none!important}</style>
+  
   <section id="todayFeature" aria-label="Today's feature">
     <style>
     html:not(.vw-front) #todayFeature{display:none!important}
@@ -1390,32 +1390,6 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <div class="tf-h">Today's Feature</div>
     <a href="?story=homeless-by-choice"><strong>Homeless by Choice</strong><small>You&#39;re a 23-year-old Seattle resident with no car, no loans and a job you hate. The city will feed you, wash you, insure you and, if you get in, house you for free. We ran the numbers on quitting. Here&#39;s the bill.</small></a>
   </section>
-  <section id="welcomeAd" aria-label="Welcome video" style="display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px auto 22px;padding:0 12px">
-    <video id="welcomeVid" src="media/welcome-ad.mp4?v=1" poster="media/welcome-ad.jpg?v=1" playsinline preload="auto" controls width="720" height="720" style="display:block;width:100%;max-width:280px;height:auto;aspect-ratio:1;border-radius:10px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer"></video>
-    <p id="welcomeVol" style="margin:0;font:700 15px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:#F2E8D3">Turn up your volume</p>
-    <button id="welcomeGo" type="button" hidden style="font:700 15px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#26262C;border:0;border-radius:999px;padding:13px 26px;cursor:pointer">Click here to begin</button>
-  </section>
-  <script>
-  (function(){
-    var v=document.getElementById('welcomeVid'), b=document.getElementById('welcomeGo');
-    if(!v||!b) return;
-    // Try to start with sound. Most browsers block sound until the visitor taps once, so if that is refused,
-    // play without sound and show the button, which (like a tap on the video) restarts it with sound.
-    function begin(){ v.loop=false; v.muted=false; v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){}); b.hidden=true; }
-    function quiet(){ v.muted=true; v.loop=false; var q=v.play(); if(q&&q.catch) q.catch(function(){}); b.hidden=false; }
-    b.addEventListener('click',begin);
-    // Plays once, then stops on its cover picture.
-    // Once per visitor: after it has played to the end, this browser never autoplays it again (it stays on its cover picture with a play button).
-    var K='gdrWelcomeSeen', seen=false; try{ seen=localStorage.getItem(K)==='1'; }catch(_){}
-    v.loop=false; v.addEventListener('ended',function(){ try{ localStorage.setItem(K,'1'); }catch(_){} v.load(); b.hidden=true; });
-    v.addEventListener('click',function(e){ if(v.muted){ e.preventDefault(); begin(); } });
-    // The video belongs to page one only: stop it when the reader moves to another page.
-    new MutationObserver(function(){ if(!document.documentElement.classList.contains('vw-front')&&!v.paused) v.pause(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-    if(seen){ v.preload='metadata'; }
-    else if(document.documentElement.classList.contains('vw-front')||!/vw-/.test(document.documentElement.className)){ v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet(); }
-  })();
-  </script>
-  
   <section id="crimeTop" aria-label="Seattle crime headlines" hidden>
     <style>
     html:not(.vw-front) #crimeTop{display:none!important}
