@@ -1359,17 +1359,21 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <button class="nb" data-go="inbox" id="inboxBtn" hidden>Inbox <span class="n" id="inboxN">0</span></button>
   </nav>
   <section id="welcomeAd" aria-label="Welcome video" style="display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px auto 22px;padding:0 12px">
-    <video id="welcomeVid" src="media/welcome-ad.mp4?v=1" poster="media/welcome-ad.jpg?v=1" autoplay muted loop playsinline preload="auto" width="720" height="720" style="display:block;width:100%;max-width:560px;height:auto;aspect-ratio:1;border-radius:10px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer"></video>
-    <button id="welcomeGo" type="button" style="font:700 15px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#E10600;border:0;border-radius:999px;padding:13px 26px;cursor:pointer">Click here to begin</button>
+    <video id="welcomeVid" src="media/welcome-ad.mp4?v=1" poster="media/welcome-ad.jpg?v=1" playsinline preload="auto" controls width="720" height="720" style="display:block;width:100%;max-width:560px;height:auto;aspect-ratio:1;border-radius:10px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer"></video>
+    <p id="welcomeVol" style="margin:0;font:700 15px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:#F2E8D3">Turn up your volume</p>
+    <button id="welcomeGo" type="button" hidden style="font:700 15px/1 inherit;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#E10600;border:0;border-radius:999px;padding:13px 26px;cursor:pointer">Click here to begin</button>
   </section>
   <script>
   (function(){
     var v=document.getElementById('welcomeVid'), b=document.getElementById('welcomeGo');
     if(!v||!b) return;
-    // Browsers only autoplay without sound; the button (or a tap on the video) restarts it with sound.
-    function begin(){ v.loop=false; v.muted=false; v.currentTime=0; v.controls=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); b.hidden=true; }
+    // Try to start with sound. Most browsers block sound until the visitor taps once, so if that is refused,
+    // play without sound and show the button, which (like a tap on the video) restarts it with sound.
+    function begin(){ v.loop=false; v.muted=false; v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){}); b.hidden=true; }
+    function quiet(){ v.muted=true; v.loop=true; var q=v.play(); if(q&&q.catch) q.catch(function(){}); b.hidden=false; }
     b.addEventListener('click',begin);
-    v.addEventListener('click',function(){ if(v.muted) begin(); });
+    v.addEventListener('click',function(e){ if(v.muted){ e.preventDefault(); begin(); } });
+    v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet();
   })();
   </script>
   <section id="thisWknd" aria-label="This Weekend" hidden>
