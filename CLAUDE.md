@@ -21,6 +21,9 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 - Featured (owner, Dec 9, 2026): Nick Fuentes, Alex Jones and Clavicular come up every other flip, on the top boxes on screen (FEAT in the script).
 - Current list: Tucker Carlson, Hasan Piker, Megyn Kelly, The Young Turks, Candace Owens, Ana Kasparian, Tim Pool, The Majority Report, Alex Jones, Secular Talk, Milo Yiannopoulos, Breaking Points, Alexandria Ocasio-Cortez, Ilhan Omar, Zohran Mamdani, Owen Shroyer, Joe Rogan, Shawn Ryan, PBD Podcast, Julian Dorey, Piers Morgan, Dan Bongino, Steven Crowder, Kyle Seraphin, Clavicular (kick.com/clavicular), Nick Fuentes; tech: Dario Amodei, Sam Altman, Elon Musk, Peter Thiel; music: KEXP, KISW, Rick Beato, The Needle Drop.
 
+## Menu tabs (owner, Dec 9, 2026)
+- Every menu tab looks the same: outline pill, white text, no glow, dot or fill (style id "tabsMatch" in index.html); the current page gets a light fill. Side-box flips stay slow: each box shows its event 20 to 40 seconds, then a show about 12 seconds.
+
 ## Club News Sources
 The list of sources for Seattle club news, rock and punk stories and listings. Check them in this order.
 
