@@ -4,7 +4,7 @@ window.WO_OTHER='More Events';window.WO_SKIP=/^(sports|support|worship|drag)$/i;
 (function(){
 const C=window.T27||{};const SEC0=(location.search.match(/[?&]section=(news|tech|music|calendar|explore)/)||[])[1]||'';const STORY0=/[?&]story=/.test(location.search);const R=document.documentElement;
 const CL=!!C.classic;if(CL&&C.pal)Object.entries(C.pal).forEach(([k,v])=>document.documentElement.style.setProperty('--c-'+k,v));/* classic: keep the site's own design; add only the six tabs, the new pages and the behavior fixes */
-R.setAttribute(CL?'data-t27c':'data-t27','');if(C.skin)R.setAttribute('data-skin27',C.skin);if(C.kTop)R.setAttribute('data-ktop27','');if(C.keepArt)R.setAttribute('data-keepart','');R.style.setProperty('--a',C.a||'#FFFFFF');
+R.setAttribute(CL?'data-t27c':'data-t27','');if(C.skin)R.setAttribute('data-skin27',C.skin);if(C.kTop)R.setAttribute('data-ktop27','');if(C.keepArt)R.setAttribute('data-keepart','');R.style.setProperty('--a',C.a||'#E10600');
 const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap';document.head.appendChild(f);
 /* calendar filter hook used by vCal: music only, or the weekend */
 const MUS=/^(live|rock|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|punk|experimental|world|goth|country|music|blues|soul|reggae|funk|classical|clubs)$/i;
@@ -15,36 +15,36 @@ function weekend(){const n=new Date(),td=ymd(n),dow=new Date(td+'T12:00:00').get
  const fri=dow===0?a(-2):dow===6?a(-1):a(5-dow);const sun=dow===0?td:dow===6?a(1):a(7-dow);return [fri<td?td:fri,sun]}
 const TECHF=s=>/^tech-/.test(s.slug)||/\b(AI|robot|tech)\b/i.test(s.title||'');
 /* tabs that share a page type (Music/Calendar, News/Tech) get their own history step, labeled with the tab */
-const TABV={'Home Page':'front',News:'stories',Tech:'stories',Music:'cal',Calendar:'cal','Crime Watch':'crime',Explore:'visit'};
+const TABV={Now:'front',News:'stories',Tech:'stories',Music:'cal',Calendar:'cal',Explore:'visit'};
 const ITEMS=[
- ['Home Page',()=>nav('front')],
+ ['Now',()=>nav('front')],
+ ['News',()=>nav('stories')],
  ['Music',()=>nav('cal','music',30)],
  ['Tech',()=>{SF=TECHF;nav('stories')}],
  ['Calendar',()=>nav('cal',null,14)],
- ['Crime Watch',()=>nav('crime')],
  ['Explore',()=>nav('visit')]];
 function nav(v,mode,days){MODE=mode||null;try{STATE.genre='all';STATE.cq='';if(days)STATE.cdays=days;else STATE.cdays=14}catch(_){}
  try{go(v)}catch(e){const b=document.querySelector('#nav [data-go="'+v+'"]');if(b)b.click()}}
 if(C.items)ITEMS.splice(0,ITEMS.length,...C.items.map(([t,v])=>[t,()=>nav(v)]));
-let cur='Home Page';
+let cur='Now';
 function mark(){const mb=document.querySelector('#nav .more27');if(mb)mb.classList.toggle('on27',/^(Music|Tech|Explore)$/.test(cur));document.querySelectorAll('#nav .nb27').forEach(b=>{if(b.textContent===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const sec=cur==='News'?'news':cur==='Tech'?'tech':cur==='Music'?'music':cur==='Calendar'?'calendar':cur==='Explore'?'explore':'';
- try{if(!/[?&]story=/.test(location.search)&&!(SEC0&&cur==='Home Page'&&!mark.done)){const u=sec?'?section='+sec:location.pathname;if(location.search!==(sec?'?section='+sec:''))history.replaceState(history.state,'',u)}}catch(_){}
- if(cur!=='Home Page')mark.done=1;document.title=(cur&&cur!=='Home Page'?cur+' | ':'')+(C.title||document.title.split(' | ').pop())}
+ try{if(!/[?&]story=/.test(location.search)&&!(SEC0&&cur==='Now'&&!mark.done)){const u=sec?'?section='+sec:location.pathname;if(location.search!==(sec?'?section='+sec:''))history.replaceState(history.state,'',u)}}catch(_){}
+ if(cur!=='Now')mark.done=1;document.title=(cur&&cur!=='Now'?cur+' | ':'')+(C.title||document.title.split(' | ').pop())}
 function build(){const ae=document.activeElement,ss=ae&&ae.selectionStart,se=ae&&ae.selectionEnd;try{build0()}finally{if(ae&&ae!==document.body&&document.contains(ae)&&document.activeElement!==ae){try{ae.focus({preventScroll:true});if(ss!=null)ae.setSelectionRange(ss,se)}catch(_){}}}}
 function build0(){
  const m=document.querySelector('header.mast');
  if(!CL&&m&&!m.querySelector('.wm27')){const w=document.createElement('a');w.className='wm27';w.href='/';w.setAttribute('aria-label',(C.k||'')+' '+(C.n||''));
   w.innerHTML='<span class="k"><i></i>'+(C.k||'')+'</span><span class="n"'+(C.sz?' style="font-size:'+C.sz+'"':'')+'>'+(C.n||'')+'</span><span class="r"></span>';
-  w.onclick=e=>{e.preventDefault();cur='Home Page';mark();nav('front')};(m.querySelector('div')||m).appendChild(w)}
+  w.onclick=e=>{e.preventDefault();cur='Now';mark();nav('front')};(m.querySelector('div')||m).appendChild(w)}
  const n=document.getElementById('nav');
- if(n&&!n.querySelector('.nb27')){ITEMS.forEach(([t,fn],i)=>{const b=document.createElement('button');b.type='button';b.className=CL?'nb27 nb':'nb27';b.textContent=t;b.style.order=i;if(t==='Crime Watch')b.classList.add('cw27');
+ if(n&&!n.querySelector('.nb27')){ITEMS.forEach(([t,fn],i)=>{const b=document.createElement('button');b.type='button';b.className=CL?'nb27 nb':'nb27';b.textContent=t;b.style.order=i;
   b.dataset.k=t.toLowerCase();b.onclick=()=>{let v0='';try{v0=STATE.view}catch(_){}if(t!==cur&&TABV[t]===v0&&history.state&&history.state.ep){try{history.replaceState(Object.assign({},history.state,{t27tab:cur,y:scrollY}),'');history.pushState(Object.assign({},history.state,{t27tab:t,y:0}),'',location.href)}catch(_){}}cur=t;mark();if(t!=='Tech')SF=null;n.classList.remove('open27');fn();if(t==='News'||t==='Tech')setTimeout(()=>{const h=document.querySelector('#news27 h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}},60)};n.appendChild(b)});
   const mb=document.createElement('button');mb.type='button';mb.className=CL?'nb27 more27 nb':'nb27 more27';mb.textContent='More';mb.style.order=50;mb.setAttribute('aria-expanded','false');mb.onclick=()=>{const o=n.classList.toggle('open27');mb.setAttribute('aria-expanded',String(o))};n.appendChild(mb);const dn=document.createElement('a');dn.className='nb27 don27';dn.href='support.html';dn.textContent='Donate';dn.style.order=60;n.appendChild(dn);const av=document.createElement('a');av.className='nb27 adv27';av.href='support.html#advertise';av.textContent='Advertise';av.style.order=61;n.appendChild(av);mark()}
  if(!document.querySelector('.skip27')){const s=document.createElement('a');s.className='skip27';s.href='#main27';s.textContent='Skip to content';document.body.insertBefore(s,document.body.firstChild)}
  const ft=document.querySelector('footer.site-footer');
  if(ft&&!ft.querySelector('.ft27')){const d=document.createElement('div');d.className='ft27';
-  d.innerHTML=(C.foot||[]).map(f=>'<button type="button" '+(f[1][0]==='#'?'data-c="'+f[1].slice(1)+'"':'data-g="'+f[1]+'"')+'>'+f[0]+'</button>').join('')+'<button type="button" data-dir="1">Business Directory</button><button type="button" data-g="advertise">Advertising</button><button type="button" data-g="submit">Submit a Tip</button><button type="button" data-g="privacy">Privacy &amp; Contact</button><span class="cp">© '+new Date().getFullYear()+' Island News Media Productions LLC</span>';
+  d.innerHTML=(C.foot||[]).map(f=>'<button type="button" '+(f[1][0]==='#'?'data-c="'+f[1].slice(1)+'"':'data-g="'+f[1]+'"')+'>'+f[0]+'</button>').join('')+'<button type="button" data-dir="1">Business Directory</button><button type="button" data-g="advertise">Advertising</button><button type="button" data-g="privacy">Privacy &amp; Contact</button><span class="cp">© '+new Date().getFullYear()+' Island News Media Productions LLC</span>';
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.dir){R.classList.toggle('dir27');return}if(b.dataset.c){const x=document.getElementById(b.dataset.c);if(x)x.click();return}cur='';mark();try{go(b.dataset.g)}catch(_){}});ft.insertBefore(d,ft.firstChild)}
  if(CL){ban27();hero();dedupe();cal1();upd();labels();rails27();sec27();const nt=document.getElementById('navToggle');if(nt){nt.style.setProperty('display','none','important');const n2=document.getElementById('nav');if(n2){n2.style.setProperty('display','flex','important');n2.style.setProperty('flex-wrap','wrap','important');n2.removeAttribute('hidden');n2.classList.remove('closed','collapsed')}}return}
  ban27();hero();dedupe();cal1();upd();labels();rails27();dress();fonts();sec27()}
@@ -57,13 +57,13 @@ addEventListener('resize',()=>{clearTimeout(ban27.t);ban27.t=setTimeout(ban27,12
 /* Section accents (opt-in: window.T27.sec = {now,news,music,tech,calendar,explore}). The accent follows the
    page actually shown, so it stays right after Back, Forward and refresh. The masthead keeps the site's own color. */
 addEventListener('popstate',ev=>{const t=ev.state&&ev.state.t27tab;if(!t||t===cur||!TABV[t])return;cur=t;SF=t==='Tech'?TECHF:null;MODE=t==='Music'?'music':null;mark()});
-let lastSec='';R.style.setProperty('--brand',C.a||'#FFFFFF');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
+let lastSec='';R.style.setProperty('--brand',C.a||'#E10600');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
 function sec27(){let v='';try{v=STATE.view}catch(_){return}
- const want=v==='front'?'Home Page':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':v==='crime'?'Crime Watch':null;
+ const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':null;
  if(want&&want!==cur){cur=want;mark()}
  if(v!=='read'&&want){try{const h=history.state;if(h&&h.ep&&h.view===v&&h.t27tab!==cur)history.replaceState(Object.assign({},h,{t27tab:cur}),'')}catch(_){}}
  if(!C.sec)return;const k=v==='read'?lastSec:(want?want.toLowerCase():'');if(v!=='read')lastSec=k;
- if(R.getAttribute('data-sec27')!==k){R.setAttribute('data-sec27',k);const c=(k&&C.sec[k])||C.a||'#FFFFFF';R.style.setProperty('--a',c);
+ if(R.getAttribute('data-sec27')!==k){R.setAttribute('data-sec27',k);const c=(k&&C.sec[k])||C.a||'#E10600';R.style.setProperty('--a',c);
   /* filled buttons: a deeper shade with white text where the site gives one (red, blue, purple, green); otherwise the bright color with dark text */
   R.style.setProperty('--a-fill',(k&&C.secFill&&C.secFill[k])||c);R.style.setProperty('--a-ink',(k&&C.secFill&&C.secFill[k])?'#FFFFFF':(C.secInk||'#0B0D12'))}}
 /* any old serif or display face left over from earlier styling switches to the new faces */
@@ -229,24 +229,19 @@ function fitRails(){const box=document.getElementById('rails27'),w=document.quer
  const l=box.querySelector('.l'),r=box.querySelector('.r');l.style.width=r.style.width=cw+'px';l.style.left=Math.max(6,gl-cw)+'px';r.style.right=Math.max(6,gr-cw)+'px'}
 addEventListener('resize',()=>{clearTimeout(fitRails.t);fitRails.t=setTimeout(fitRails,120)});
 function rails27(){const w=document.querySelector('.wrap');if(!w)return;let box=document.getElementById('rails27');
- let CWV0=false;try{CWV0=STATE.view==='crime'}catch(_){}const CWV=CWV0&&Array.isArray(window.CRIMEITEMS)&&window.CRIMEITEMS.length;
- const P=CWV?window.CRIMEITEMS.filter(x=>x&&x.headline&&x.url&&!/\b(reopen\w*|unveil\w*|no threat|repairs?)\b/i.test(x.headline)):pool2();if(!P.length)return;
+ const P=pool2();if(!P.length)return;
  const anchor=document.getElementById('hero27')||document.getElementById('main27')||document.getElementById('view');if(!anchor)return;
  const top=Math.max(0,Math.round(anchor.getBoundingClientRect().top-w.getBoundingClientRect().top));
  /* size from the content column, not the whole page: the rails themselves must not make the page taller */
  const col=document.getElementById('main27')||document.getElementById('view');const H=Math.max(600,Math.round((col?col.getBoundingClientRect().bottom:w.getBoundingClientRect().bottom)-w.getBoundingClientRect().top)-top-40);const per=Math.max(1,Math.floor((H+12)/162));const n=Math.min(P.length,per*2);
- const sig=(CWV?'cw|':'')+top+'|'+per+'|'+P.length;if(box&&R27sig===sig){fitRails();return}R27sig=sig;
+ const sig=top+'|'+per+'|'+P.length;if(box&&R27sig===sig){fitRails();return}R27sig=sig;
  if(!box){box=document.createElement('div');box.id='rails27';box.setAttribute('aria-label','Events');box.innerHTML='<div class="c l"></div><div class="c r"></div>';w.appendChild(box)}
  box.style.top=top+'px';fitRails();
  const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const card=e=>{const ev=e.ev||{};const d=ev.date?new Date(ev.date+'T12:00:00'):null;const when=[d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'',ev.time||e.when||''].filter(Boolean).join(' · ');
   const g='Event details →';
   return '<a class="t27ev" href="'+E(e.href||'#')+'"><span class="w">'+E(when)+'</span><span class="t">'+E(e.bigText)+'</span><span class="f"><span class="v">'+E([e.name,ev.hood].filter(Boolean).join(' · '))+'</span><span class="g">'+g+'</span></span></a>'};
- const CL={homicide:'Murder',shooting:'Shooting',stabbing:'Stabbing',police:'Police',drugs:'Drugs',homeless:'Encampment',robbery:'Robbery',assault:'Assault',fight:'Brawl',vandalism:'Vandalism',missing:'Missing',motorcycle:'Wreck',crash:'Wreck',arson:'Arson',fire:'Fire',kidnap:'Kidnapping',burglary:'Burglary',theft:'Theft',arrest:'Arrest',courts:'Courts'};
- const ccard=x=>{const d=x.date?new Date(x.date+'T12:00:00'):null;const when=[(CL[x.kind]||'Crime').toUpperCase(),d&&!x.date_approx?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):''].filter(Boolean).join(' · ');
-  return '<a class="t27ev cw27c" href="'+E(x.url)+'" target="_blank" rel="noopener"><span class="w">'+E(when)+'</span><span class="t">'+E(x.headline)+'</span><span class="f"><span class="v">'+E([x.hood,x.outlet].filter(Boolean).join(' · '))+'</span><span class="g">Read it →</span></span></a>'};
- const L=[],Rr=[];P.slice(0,n).forEach((e,i)=>(i%2?Rr:L).push(CWV?ccard(e):card(e)));
- box.classList.toggle('cw27rails',!!CWV);const lb=box.getAttribute('aria-label');box.setAttribute('aria-label',CWV?'Crimes':'Events');
+ const L=[],Rr=[];P.slice(0,n).forEach((e,i)=>(i%2?Rr:L).push(card(e)));
  box.querySelector('.l').innerHTML=L.join('');box.querySelector('.r').innerHTML=Rr.join('')}
 function rails(){let P=pool2();if(!P.length)return;
  const H=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

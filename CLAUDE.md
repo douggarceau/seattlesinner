@@ -9,21 +9,6 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 - No DJ music and no electronic dance music: no DJ nights, EDM, raves, house or techno shows, in stories, headlines or the calendar. Do not use Dance Music NW or other EDM outlets as sources.
 - No tech, business, politics or sports stories. A filter at the top of index.html (script id "musicOnly") hides tech, DJ and EDM content even if it gets into the data files. Never remove or weaken that script.
 
-## Page one is crime headlines plus listings (owner's standing rule, Dec 9, 2026)
-- The front page carries no music news stories. Its only news is the "Seattle Crime" box (section id "crimeTop" in index.html): up to twelve crime headlines drawn from data/crime.json (all current items), one of each kind first. Everything else on the site is listings (This Weekend, the calendar, the event rails). The News tab is gone from the menu; Crime Watch stays.
-- The Crime Watch desk keeps data/crime.json stocked with current Seattle items of these kinds (the "kind" field): homicide, shooting, stabbing, police (brutality, excessive force, misconduct claims), drugs (busts, fentanyl, sentencings), homeless (encampment violence, fires, sweeps), robbery (muggings, armed robberies), assault, fight (bar and street brawls), vandalism (smashed storefronts, break-ins and damage to businesses), missing (missing person reports), motorcycle and crash (wrecks), arson, kidnap. Newest first. Each item: kind, headline, blurb, hood, spd, date, url, outlet.
-- Tone (owner, Dec 9, 2026): dark and dangerous. This is Seattle after dark; pick the most alarming real items and lead with them.
-- Headlines are hard-hitting and plain: lead with the worst fact (killed, shot, kilos of fentanyl, $30 million claim), short words, no filler. They must still be accurate to the source: attribute allegations ("family says", "claim alleges"), never call anyone guilty before a conviction, never name a suspect the outlet did not name, and never mock or blame homeless people as a group (report the incident, not the people). Every item links to the outlet that reported it.
-
-## Flip boxes: independent media (TURNED OFF by the owner, Dec 9, 2026: he doesn't like them; keep the altMedia script disabled unless he asks again)
-- The side boxes flip at random to show independent media, left, right and music mixed in no set order, then flip back (script id "altMedia" in index.html). This is the one exception to "no politics": it is a link-out, not a story.
-- Each card shows only the type (Independent media or Music), the name, the show title, and buttons to the person's own current video or audio broadcasts: YouTube, Rumble, X (its media tab), Twitch, Kick or live radio. Video first. Each card has a big Watch button (white outline, site colors, no red) for the show itself; it stays flipped while the mouse is on it. Official channels only, verified before adding. No descriptions, no opinion, nothing negative about anyone, no photos.
-- Featured (owner, Dec 9, 2026): Nick Fuentes, Alex Jones and Clavicular come up every other flip, on the top boxes on screen (FEAT in the script).
-- Current list: Tucker Carlson, Hasan Piker, Megyn Kelly, The Young Turks, Candace Owens, Ana Kasparian, Tim Pool, The Majority Report, Alex Jones, Secular Talk, Milo Yiannopoulos, Breaking Points, Alexandria Ocasio-Cortez, Ilhan Omar, Zohran Mamdani, Owen Shroyer, Joe Rogan, Shawn Ryan, PBD Podcast, Julian Dorey, Piers Morgan, Dan Bongino, Steven Crowder, Kyle Seraphin, Clavicular (kick.com/clavicular), Nick Fuentes; tech: Dario Amodei, Sam Altman, Elon Musk, Peter Thiel; music: KEXP, KISW, Rick Beato, The Needle Drop.
-
-## Menu tabs (owner, Dec 9, 2026)
-- Every menu tab looks the same: outline pill, white text, no glow, dot or fill (style id "tabsMatch" in index.html); the current page gets a light fill. Side-box flips stay slow: each box shows its event 20 to 40 seconds, then a show about 12 seconds.
-
 ## Club News Sources
 The list of sources for Seattle club news, rock and punk stories and listings. Check them in this order.
 
@@ -218,7 +203,6 @@ Bookers (talent buyers):
 - Facts only. Rock, punk, rockabilly, metal and burlesque only. Turn anything newsworthy into a story under the rules here; write nothing when nothing is news.
 
 ## Hard rules
-- No red anywhere on the site (owner, Dec 9, 2026, asked many times): no red text, links, buttons, boxes, borders or glows, Crime Watch included. Former red items are white glowing lights on the dark site. Script id "noRedLinks" in index.html is the backstop; never remove it, never add red.
 - No exclamation marks. Never the word "free" (write "no charge"). Never the word "Sinner". Never the site owner's name or personal info. (Venue owners and bookers named in public sources are part of the beat.)
 - Nothing LGBT-related, no sports, no injured or dead animals, no AI art, no fiction.
 - Every headline links to the outlet that reported it.
