@@ -3407,5 +3407,17 @@ function flip(){if(busy||document.hidden)return;const cards=[...document.querySe
  const back=()=>{if(c.matches(':hover')){setTimeout(back,1500);return}turn(c,()=>{const s=c.querySelector('.amB');if(s)s.remove()});setTimeout(()=>busy=false,600)};setTimeout(back,8000)}
 addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#rails27 .amB');if(!s)return;e.preventDefault();e.stopImmediatePropagation();const g=e.target.closest('.amG,.amP');window.open((g||s).dataset.u,'_blank','noopener')},true);
 setTimeout(()=>{flip();setInterval(flip,9000)},4000)})();</script>
+<script id="noRedLinks">/* Owner, Dec 9, 2026: no red links anywhere on the site. Red link text turns cream; red link buttons turn dark.
+   The Crime Watch button and the crime-kind tags keep their red (owner's earlier rule). */
+(()=>{const CREAM='#F2E8D3',red=c=>{const m=String(c).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);return m&&(m[4]===undefined||+m[4]>.2)&&+m[1]>140&&+m[2]<90&&+m[3]<90};
+const keep=e=>e.closest('[data-go="crime"].nb,.ct-t,.crtag,#cwBtn,.cwBtn');
+const fix=()=>{document.querySelectorAll('a,a *,button.lnk,.ls-go,.ls-tag,.lspot b').forEach(e=>{if(keep(e))return;const cs=getComputedStyle(e);
+ if(red(cs.color)){e.style.setProperty('color',CREAM,'important');e.style.setProperty('-webkit-text-fill-color',CREAM,'important')}
+ if(red(cs.textDecorationColor))e.style.setProperty('text-decoration-color',CREAM,'important');
+ if(e.tagName==='A'&&red(cs.backgroundColor)){e.style.setProperty('background',' #2A2A30','important');e.style.setProperty('border-color',CREAM,'important');e.style.setProperty('color',CREAM,'important')}
+ if(e.tagName==='A'&&red(cs.borderTopColor))e.style.setProperty('border-color',CREAM,'important')})};
+let t=0;const run=()=>{clearTimeout(t);t=setTimeout(fix,120)};
+document.addEventListener('DOMContentLoaded',()=>{fix();new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-look','data-hl']})});
+document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('a');if(a&&!keep(a))setTimeout(fix,30)},true)})();</script>
 </body>
 </html>
