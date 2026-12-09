@@ -3413,16 +3413,16 @@ let busy=false,f=0;const FEAT=['Nick Fuentes','Alex Jones','Clavicular'];/* owne
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const turn=(el,fn)=>{const a=el.animate([{transform:'perspective(900px) rotateY(0)'},{transform:'perspective(900px) rotateY(90deg)'}],{duration:260,easing:'ease-in'});a.onfinish=()=>{fn();el.animate([{transform:'perspective(900px) rotateY(-90deg)'},{transform:'perspective(900px) rotateY(0)'}],{duration:260,easing:'ease-out'})}};
 const card=m=>{const s=document.createElement('span');s.className='amB';s.dataset.u=m[3][0][1];s.innerHTML='<span class="amK"></span><span class="amN"></span><span class="amP"></span><span class="amL"></span>';s.querySelector('.amK').textContent=m[0];s.querySelector('.amN').textContent=m[1];const P=s.querySelector('.amP');P.dataset.u=m[3][0][1];P.textContent=(/live stream/i.test(m[2])?'▶ Listen live':'▶ Watch '+(m[2]==='Latest broadcast'||m[2]==='Live on Kick'||m[2]==='Latest videos'||m[2]==='Latest interviews'||m[2]==='Latest posts'?m[1]:m[2]));const L=s.querySelector('.amL');m[3].forEach(([t,u])=>{const g=document.createElement('span');g.className='amG';g.dataset.u=u;g.textContent=t+' →';L.appendChild(g)});return s};
-/* Owner, Dec 9, 2026: every side card flips at once, each to a different media personality. */
-function flip(){if(busy||document.hidden)return;const cards=[...document.querySelectorAll('#rails27 a.t27ev')].filter(c=>!c.querySelector('.amB'));if(!cards.length)return;
- const top=cards.slice().sort((x,y)=>x.getBoundingClientRect().top-y.getBoundingClientRect().top);
- const F=M.filter(x=>FEAT.includes(x[1])),R=M.filter(x=>!FEAT.includes(x[1])).sort(()=>Math.random()-.5);
- const pick=[F[f++%Math.max(1,F.length)]].filter(Boolean).concat(R);busy=true;
- top.forEach((c,k)=>{const m=pick[k%pick.length];setTimeout(()=>turn(c,()=>c.appendChild(card(m))),k*70)});
- const back=c=>{if(c.matches(':hover')){setTimeout(()=>back(c),1500);return}turn(c,()=>{const s=c.querySelector('.amB');if(s)s.remove()})};
- setTimeout(()=>{top.forEach((c,k)=>setTimeout(()=>back(c),k*70));setTimeout(()=>busy=false,top.length*70+700)},9000)}
+/* Owner, Dec 9, 2026: every side card flips, each on its own random timer, to a random media personality not already showing. */
+const R=(x,y)=>x+Math.random()*(y-x),showing=new Set();let fi=0;
+const pickOne=()=>{const pool=M.filter(x=>!showing.has(x[1]));if(!pool.length)return M[Math.floor(Math.random()*M.length)];const F=pool.filter(x=>FEAT.includes(x[1]));if(F.length&&Math.random()<.25)return F[fi++%F.length];return pool[Math.floor(Math.random()*pool.length)]};
+const run=c=>{if(!c.isConnected)return;if(document.hidden||c.querySelector('.amB')){setTimeout(()=>run(c),R(1500,3000));return}
+ const m=pickOne();showing.add(m[1]);turn(c,()=>c.appendChild(card(m)));
+ const back=()=>{if(c.matches(':hover')){setTimeout(back,1200);return}turn(c,()=>{const s=c.querySelector('.amB');if(s)s.remove();showing.delete(m[1])});setTimeout(()=>run(c),R(1200,3500))};
+ setTimeout(back,R(4000,7000))};
+const started=new WeakSet();const startAll=()=>document.querySelectorAll('#rails27 a.t27ev').forEach(c=>{if(started.has(c))return;started.add(c);setTimeout(()=>run(c),R(300,2500))});
 addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('#rails27 .amB');if(!s)return;e.preventDefault();e.stopImmediatePropagation();const g=e.target.closest('.amG,.amP');window.open((g||s).dataset.u,'_blank','noopener')},true);
-setTimeout(()=>{flip();setInterval(flip,14000)},4000)})();</script>
+setTimeout(()=>{startAll();setInterval(startAll,3000)},2500)})();</script>
 <script id="noRedLinks">/* Owner, Dec 9, 2026: no red anywhere on the site. Anything red becomes a white glowing light (backstop for colors added later). */
 (()=>{const CREAM='#FFFFFF',GLOW='0 0 6px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.55)',red=c=>{const m=String(c).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);return m&&(m[4]===undefined||+m[4]>.2)&&+m[1]>140&&+m[2]<90&&+m[3]<90};
 const keep=e=>/^(IMG|VIDEO|SVG|CANVAS|IFRAME|SCRIPT|STYLE)$/i.test(e.tagName);
