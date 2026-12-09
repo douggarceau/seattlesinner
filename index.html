@@ -434,7 +434,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=961"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#E8000B", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["Rhode Island Hurricane", "https://rhodeislandhurricane.com/"], ["Jamestown Island News", "https://jamestownislandnews.com/"]], "skin": "nautical", "sec": {"now": "#FF2D2D", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#D41C1C", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=962"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1358,6 +1358,7 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <button class="nb" data-go="privacy" hidden style="display:none">Privacy, Editorial Standards &amp; Contact Us</button>
     <button class="nb" data-go="inbox" id="inboxBtn" hidden>Inbox <span class="n" id="inboxN">0</span></button>
   </nav>
+  <style>html:not(.vw-front) #welcomeAd{display:none!important}</style>
   <section id="welcomeAd" aria-label="Welcome video" style="display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px auto 22px;padding:0 12px">
     <video id="welcomeVid" src="media/welcome-ad.mp4?v=1" poster="media/welcome-ad.jpg?v=1" playsinline preload="auto" controls width="720" height="720" style="display:block;width:100%;max-width:560px;height:auto;aspect-ratio:1;border-radius:10px;background:#000;box-shadow:0 8px 30px rgba(0,0,0,.45);cursor:pointer"></video>
     <p id="welcomeVol" style="margin:0;font:700 15px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:#F2E8D3">Turn up your volume</p>
@@ -1373,7 +1374,9 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     function quiet(){ v.muted=true; v.loop=true; var q=v.play(); if(q&&q.catch) q.catch(function(){}); b.hidden=false; }
     b.addEventListener('click',begin);
     v.addEventListener('click',function(e){ if(v.muted){ e.preventDefault(); begin(); } });
-    v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet();
+    // The video belongs to page one only: stop it when the reader moves to another page.
+    new MutationObserver(function(){ if(!document.documentElement.classList.contains('vw-front')&&!v.paused) v.pause(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    if(document.documentElement.classList.contains('vw-front')||!/vw-/.test(document.documentElement.className)){ v.muted=false; var p=v.play(); if(p&&p.catch) p.catch(quiet); else if(!p) quiet(); }
   })();
   </script>
   <section id="crimeTop" aria-label="Seattle crime headlines" hidden>
