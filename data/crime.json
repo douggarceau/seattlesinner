@@ -1,76 +1,34 @@
 {
- "asof": "2026-12-09T06:20:15-08:00",
+ "asof": "2026-12-10T06:20:36-08:00",
  "items": [
   {
-   "kind": "vandalism",
-   "headline": "Smashed glass again: Mioposto restaurants hit by their eighth break-in this year",
-   "blurb": "Another overnight burglary; nine City Council members now want $1 million more for storefront repairs.",
-   "hood": "West Seattle",
+   "kind": "courts",
+   "headline": "Former King County inmate sentenced for defrauding veterans, more than 60 victims",
+   "blurb": "",
+   "hood": "King County",
    "spd": [],
-   "date": "2026-11-18",
-   "url": "https://www.westsideseattle.com/robinson-papers/2026/11/18/seattle-council-eyes-1-million-boost-storefront-repairs-mio-posto-break",
-   "outlet": "Westside Seattle"
+   "date": "2026-12-09",
+   "url": "https://mynorthwest.com/crime-blotter/king-county-inmate-2/4309686",
+   "outlet": "MyNorthwest"
   },
   {
-   "kind": "homicide",
-   "headline": "Woman shot dead in Highway 509 drive-by; troopers hunt a purple Dodge Challenger",
-   "blurb": "Three women in their 20s hit when shots tore into their car south of the First Avenue South bridge before 4 a.m. One died. No arrest yet.",
-   "hood": "South Seattle",
+   "kind": "theft",
+   "headline": "FBI investigates multi-state e-bike theft ring targeting Washington bike shops",
+   "blurb": "",
+   "hood": "Washington state",
    "spd": [],
-   "date": "2026-12-08",
-   "url": "https://www.fox13seattle.com/news/car-found-sr-509-shooting",
-   "outlet": "FOX 13 Seattle"
-  },
-  {
-   "kind": "drugs",
-   "headline": "Aurora Avenue fentanyl dealer who supplied homeless camps gets 10 years",
-   "blurb": "Police found about 4 kilos of fentanyl powder, a loaded pistol magazine and $8,617 in cash in his car on Aurora Avenue North.",
-   "hood": "Aurora Avenue",
-   "spd": [],
-   "date": "2026-12-08",
-   "url": "https://komonews.com/news/local/man-sentenced-to-10-years-for-dealing-fentanyl-to-aurora-ave-homeless-encampments-fentanyl-meth-gun-crime-investigation-seattle-police",
-   "outlet": "KOMO News"
-  },
-  {
-   "kind": "crash",
-   "headline": "Leschi pileup kills 55-year-old man, two more hurt",
-   "blurb": "Multi-vehicle crash on a Thursday afternoon near the Leschi neighborhood.",
-   "hood": "Leschi",
-   "spd": [],
-   "date": "2026-12-04",
-   "url": "https://mynorthwest.com/crime-blotter/multi-car-crash-in-seattle/4308194",
+   "date": "2026-12-09",
+   "url": "https://mynorthwest.com/crime-blotter/fbi-e-bike-theft-ring/4310051",
    "outlet": "MyNorthwest"
   },
   {
    "kind": "police",
-   "headline": "Family demands $30 million, says Seattle officer shot man in crisis from 35 feet away",
-   "blurb": "The claim over a March 2025 police killing alleges excessive force outside the Southwest Precinct. Prosecutors declined to charge the officer.",
+   "headline": "Seattle police recover more than $22,000 in suspected stolen merchandise from West Seattle home",
+   "blurb": "",
    "hood": "West Seattle",
    "spd": [],
-   "date": "2026-10-01",
-   "date_approx": true,
-   "url": "https://komonews.com/news/local/30-million-dollar-claim-seattle-man-andrew-seay-shot-killed-by-officer-mental-distress-pocketknife-body-camera-deadly-force-less-lethal-weapons-sponge-gun-taser",
-   "outlet": "KOMO News"
-  },
-  {
-   "kind": "homeless",
-   "headline": "Shootings, burned cars, a homicide: city orders Rainier Beach encampment cleared",
-   "blurb": "Emergency orders issued Sept. 29 after a man was shot multiple times at the camp on 42nd Avenue South.",
-   "hood": "Rainier Beach",
-   "spd": [],
-   "date": "2026-09-29",
-   "url": "https://katu.com/news/local/city-shutting-down-south-seattle-encampment-rainier-beach-shooting-violence-property-owners-garbage-cleanup-housing-outreach-emergency-order",
-   "outlet": "KOMO News"
-  },
-  {
-   "kind": "robbery",
-   "headline": "Gun-toting robbery suspect barricades himself in Rainier Avenue apartment",
-   "blurb": "Police tracked him from a reported shoplifting involving a gun; he was also wanted on a felony warrant.",
-   "hood": "Rainier Valley",
-   "spd": [],
-   "date": "2026-11-12",
-   "date_approx": true,
-   "url": "https://mynorthwest.com/crime-blotter/robbery-suspect-arrested/4298438",
+   "date": "2026-12-08",
+   "url": "https://mynorthwest.com/crime-blotter/seattle-stolen-merch/4309546",
    "outlet": "MyNorthwest"
   },
   {
@@ -85,6 +43,16 @@
   },
   {
    "kind": "crash",
+   "headline": "Leschi pileup kills 55-year-old man, two more hurt",
+   "blurb": "",
+   "hood": "Leschi",
+   "spd": [],
+   "date": "2026-12-04",
+   "url": "https://mynorthwest.com/crime-blotter/multi-car-crash-in-seattle/4308194",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "crash",
    "headline": "Jackknifed semi closes southbound I-5 express lanes near Mercer Street for nearly 10 hours; driver cited",
    "blurb": "",
    "hood": "Seattle",
@@ -92,6 +60,16 @@
    "date": "2026-12-03",
    "url": "https://mynorthwest.com/chokepoints/mercer-street-i-5-closed/4307620",
    "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "vandalism",
+   "headline": "Smashed glass again: Mioposto restaurants hit by their eighth break-in this year",
+   "blurb": "",
+   "hood": "West Seattle",
+   "spd": [],
+   "date": "2026-11-18",
+   "url": "https://www.westsideseattle.com/robinson-papers/2026/11/18/seattle-council-eyes-1-million-boost-storefront-repairs-mio-posto-break",
+   "outlet": "Westside Seattle"
   },
   {
    "kind": "other",
@@ -131,6 +109,17 @@
    "spd": [],
    "date": "2026-11-16",
    "url": "https://mynorthwest.com/crime-blotter/ballard-burglary-business/4298223",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "robbery",
+   "headline": "Gun-toting robbery suspect barricades himself in Rainier Avenue apartment",
+   "blurb": "",
+   "hood": "Rainier Valley",
+   "spd": [],
+   "date": "2026-11-12",
+   "date_approx": true,
+   "url": "https://mynorthwest.com/crime-blotter/robbery-suspect-arrested/4298438",
    "outlet": "MyNorthwest"
   }
  ]
