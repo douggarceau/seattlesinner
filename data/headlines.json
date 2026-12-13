@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12T07:45:00-08:00",
+ "asof": "2026-12-13T07:45:00-08:00",
  "items": [
   {
    "h": "Earthless Bring Their Epic Instrumentals to Rain City Doom Fest",
@@ -10,36 +10,6 @@
    "town": "Eastlake",
    "date": "2026-12-11",
    "rank": 3
-  },
-  {
-   "h": "Eyes Set To Kill Re-Record an Early Track Ahead of Friday's Show",
-   "sum": "Friday, Dec. 11, at 7 p.m. at The Funhouse, 109 Eastlake Ave. E., Eastlake; tickets start at $37.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=eyes-set-to-kill-funhouse-2026-12-11",
-   "story": "eyes-set-to-kill-funhouse-2026-12-11",
-   "town": "Eastlake",
-   "date": "2026-12-11",
-   "rank": 3
-  },
-  {
-   "h": "Pedro the Lion Bring David Bazan's Quiet Rock Back to Seattle",
-   "sum": "Saturday, Dec. 12, doors 7 p.m., Neumos, 925 East Pike Street, Capitol Hill, with St. Yuma. 21 and over.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=pedro-the-lion-neumos-2026-12-12",
-   "story": "pedro-the-lion-neumos-2026-12-12",
-   "town": "Capitol Hill",
-   "date": "2026-12-07",
-   "rank": 3
-  },
-  {
-   "h": "Ruby Haunt Bring Their Dream-Pop Haze to Seattle on Dec. 12",
-   "sum": "Saturday, Dec. 12, doors 6 p.m., Barboza, 925 East Pike Street, Capitol Hill. Show time and age limit not printed.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=ruby-haunt-barboza-2026-12-12",
-   "story": "ruby-haunt-barboza-2026-12-12",
-   "town": "Capitol Hill",
-   "date": "2026-12-07",
-   "rank": 5
   },
   {
    "h": "Swervedriver Bring Their Guitar Racket Back to Neumos",
@@ -62,16 +32,6 @@
    "rank": 4
   },
   {
-   "h": "Save Ferris and The Georgetown Orbits Turn Fremont Into a Ska Pit",
-   "sum": "Saturday, Dec. 12, doors 8 p.m., show 8:30, Nectar Lounge, Fremont. 21+.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=save-ferris-georgetown-orbits-skalidays-2026-12-12",
-   "story": "save-ferris-georgetown-orbits-skalidays-2026-12-12",
-   "town": "Fremont",
-   "date": "2026-12-06",
-   "rank": 3
-  },
-  {
    "h": "YOB Bring the Heaviest Saturday Night of the Year to Eastlake",
    "sum": "Saturday, Dec. 19, doors 5:30 p.m., music at 6, Rain City Doom Fest Night 2 at El Corazón and The Funhouse, Eastlake. 21+.",
    "outlet": "The Guitar Doug Report",
@@ -80,36 +40,6 @@
    "town": "Eastlake",
    "date": "2026-12-06",
    "rank": 2
-  },
-  {
-   "h": "Foo Fighters Book Citi Field, Fenway and T-Mobile Park for 2027",
-   "sum": "The Take Cover tour adds 19 North American shows, with Public Enemy in Queens, Cage The Elephant in Boston and Viagra Boys in Seattle.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=nat-foo-fighters-take-cover-2027-citi-fenway-t-mobile-2026-12-07",
-   "story": "nat-foo-fighters-take-cover-2027-citi-fenway-t-mobile-2026-12-07",
-   "town": "Seattle",
-   "date": "2026-12-07",
-   "rank": 3
-  },
-  {
-   "h": "Google says Gemini 4 Neon passed 100 trillion tokens in two weeks",
-   "sum": "Sundar Pichai reports record Gemini usage as Google's mid-priced model gains developers and reaches Search.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=tech-google-gemini-4-neon-100-trillion-tokens-2026-12-08",
-   "story": "tech-google-gemini-4-neon-100-trillion-tokens-2026-12-08",
-   "town": "National",
-   "date": "2026-12-08",
-   "rank": 3
-  },
-  {
-   "h": "Samuel L. Jackson's Frisco King premieres December 18 on Paramount+",
-   "sum": "Taylor Sheridan's Tulsa King spinoff follows a gangster who sets up shop in suburban Texas.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=nat-frisco-king-samuel-l-jackson-paramount-dec-18-2026-12-08",
-   "story": "nat-frisco-king-samuel-l-jackson-paramount-dec-18-2026-12-08",
-   "town": "National",
-   "date": "2026-12-08",
-   "rank": 3
   },
   {
    "h": "Neuralink starts first U.S. pivotal trial of a brain implant",

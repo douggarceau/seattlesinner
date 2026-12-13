@@ -325,5 +325,247 @@
    "license_url": "https://creativecommons.org/licenses/by/3.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Whitechapel_(c)abbilondon.jpg"
   }
+ },
+ {
+  "slug": "eyes-set-to-kill-funhouse-2026-12-11",
+  "topic": "music",
+  "date": "2026-12-11",
+  "until": "2026-12-11",
+  "title": "Eyes Set To Kill Re-Record an Early Track Ahead of Friday's Show",
+  "dek": "Friday, Dec. 11, at 7 p.m. at The Funhouse, 109 Eastlake Ave. E., Eastlake; tickets start at $37.",
+  "body": [
+   "Eyes Set To Kill play The Funhouse at El Corazón on Friday, Dec. 11, at 7 p.m. The room is at 109 Eastlake Ave. E. in Eastlake. The ticket listing names the band as the only act on the bill, says tickets start at $37, and does not state an age limit.",
+   "JamBase, which tags the band as metal and punk, lists this show as the band's next date. The setlist from its Dec. 6 show in Dallas, as JamBase posts it, includes \"Broken Frames\" and \"Darling.\"",
+   "On Dec. 8, a news index for the band on Lambgoat reported that Eyes Set To Kill will release a re-recorded version of \"This Love You Breathe,\" a song from its debut EP. The same index lists an October 2026 item saying the band's self-titled album is back in print for a limited time."
+  ],
+  "sources": [
+   {
+    "outlet": "TickPick",
+    "title": "Eyes Set to Kill tickets, The Funhouse at El Corazon, Dec. 11, 2026",
+    "date": "Dec 11, 2026",
+    "url": "https://www.tickpick.com/buy-eyes-set-to-kill-tickets-el-corazon-12-11-26-7pm/8167651/"
+   },
+   {
+    "outlet": "JamBase",
+    "title": "Eyes Set To Kill band page",
+    "date": "Dec 11, 2026",
+    "url": "https://www.jambase.com/band/eyes-set-to-kill"
+   },
+   {
+    "outlet": "Lambgoat",
+    "title": "Eyes Set To Kill news",
+    "date": "Dec 8, 2026",
+    "url": "https://lambgoat.com/music/Eyes-Set-To-Kill"
+   }
+  ],
+  "minutes": 1
+ },
+ {
+  "slug": "tech-google-gemini-4-neon-100-trillion-tokens-2026-12-08",
+  "topic": "culture",
+  "beat": "The AI race",
+  "date": "2026-12-08",
+  "until": "2026-12-12",
+  "minutes": 4,
+  "title": "Google says Gemini 4 Neon passed 100 trillion tokens in two weeks",
+  "dek": "Sundar Pichai reports record Gemini usage as Google's mid-priced model gains developers and reaches Search.",
+  "body": [
+   "Google says the newest member of its Gemini 4 family is being adopted faster than any model the company has released before. In a short post on X late last week, Alphabet chief executive Sundar Pichai wrote that Gemini 4 Neon had passed 100 trillion cumulative tokens on Google's developer APIs, and that it reached that mark 50 percent faster than earlier Gemini models, according to 9to5Google.",
+   "## What happened",
+   "Pichai's post, reported by 9to5Google on December 4, listed three figures. Neon crossed 100 trillion tokens processed through Google's APIs. Daily active users of Antigravity, Google's AI coding environment, rose more than 60 percent. And subscribers to Google AI Ultra, the company's $100-a-month plan, have more than doubled. Pichai also said usage of the Gemini app has reached all-time highs, though he did not give a user count.",
+   "The business analysis site FourWeekMBA, which tracked the announcement, said Neon reached the 100 trillion mark roughly two weeks after it launched. 9to5Google reported that the model arrived in November, pitched by Google as frontier-level intelligence at efficient costs.",
+   "## How it works in plain English",
+   "A token is a small piece of text, often part of a word, that an AI model reads or writes. Every question a developer's app sends to Neon, and every answer it returns, is counted in tokens. A running total of 100 trillion means businesses and programmers have been routing a very large volume of work through the model in a short time.",
+   "Neon sits in the middle of Google's Gemini 4 lineup, according to FourWeekMBA, which cited Google's own help pages for AI Mode in Search. Gemini 4 Hydrogen is the fast, everyday model available to all AI Mode users. Gemini 4 Carbon is described by Google as its new frontier model in Search, built to reason through the hardest problems. Neon falls between the two in both cost and capability. Neon and Carbon are open in Search to AI Pro and Ultra subscribers 18 and older, and Google says the models may carry daily usage limits.",
+   "## Who is behind it",
+   "Neon comes from Google DeepMind and is sold through Google's developer platform and inside its consumer products. 9to5Google reported separately that Neon is now available in AI Mode in Google Search. Outside Google, the AI search company Perplexity also serves the model. Its chief executive, Aravind Srinivas, wrote on X that Neon had crossed 1.11 trillion cumulative tokens on Perplexity in two weeks, according to FourWeekMBA.",
+   "## The numbers",
+   "Price is a large part of Google's case. FourWeekMBA, citing Google's API pricing page, reported that Neon costs $3 per million input tokens and $15 per million output tokens. Carbon, the top model, costs $4 and $20, which makes Neon about 25 percent cheaper on both counts. The Hans India reported that higher Gemini 4 API rates took effect on December 1, with paid input starting at $4 per million tokens and output at $20.",
+   "9to5Google's Daniel Bader described Neon as relatively affordable, extremely fast and remarkably intelligent. The publication tied the Antigravity growth to a period that followed a widely shared dispute over a banned Google account, after which Google updated the coding tool's terms.",
+   "## What the critics and rivals say",
+   "The figures come from Google and its partners, and they leave questions open. FourWeekMBA noted that Google has not said how much of the 100 trillion tokens came from any single customer, and that a token count measures volume, not the number of people using the model. The 50 percent speed claim compares Neon only with Google's own earlier models, not with competitors. Neither Google nor the reports cited here published head-to-head benchmark results against OpenAI, Anthropic or xAI.",
+   "The rivals are also moving. The Hans India reported that OpenAI plans to retire GPT-5, GPT-5 Mini and earlier versions from its API on December 11, pointing developers to its GPT-6.1 Sol and GPT-6.1 Terra models, and that OpenAI will stop accepting new self-serve fine-tuning jobs on December 15. The same report said there is no confirmed date for the next flagship releases from OpenAI or Anthropic.",
+   "## Why it matters to an ordinary reader",
+   "Most people never call an AI model directly, but they use the apps built on top of one. Developers tend to choose the model that gives acceptable quality at the lowest price, and the tokens they send are a practical measure of which company is winning that choice. A fast-growing middle-tier model means more of the search answers, coding helpers, customer-service chats and writing tools that people use each day may be running on Google's technology.",
+   "Neon's arrival in AI Mode also brings it directly into Google Search, the most widely used gateway to information online. For paying subscribers, the model that answers a complicated search question may now be the same one developers are adopting at scale.",
+   "## What comes next",
+   "FourWeekMBA reported that Google has not announced dates for further Gemini 4 models. The next measures to watch are whether Google publishes independent benchmark results for Neon, whether Ultra subscriber growth holds after the launch period, and how OpenAI's shift of developers to GPT-6.1 changes the competition for API business. For now, Google has made its claim in the plainest terms the industry uses: volume, speed and price."
+  ],
+  "sources": [
+   {
+    "outlet": "9to5Google",
+    "title": "Gemini 4 Neon pushes usage to 'all time highs,' Sundar Pichai says",
+    "date": "2026-12-04",
+    "url": "https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/"
+   },
+   {
+    "outlet": "FourWeekMBA",
+    "title": "What Is Gemini 4 Neon? Google's Middle Model, Explained",
+    "date": "2026-12-05",
+    "url": "https://fourweekmba.com/ai-what-is-gemini-4-neon-googles-middle-model-explained/"
+   },
+   {
+    "outlet": "The Hans India",
+    "title": "Upcoming AI Updates in December 2026: Google, OpenAI and More",
+    "date": "2026-12-01",
+    "url": "https://www.thehansindia.com/tech/upcoming-ai-updates-in-december-2026-google-openai-and-more-1147442"
+   }
+  ]
+ },
+ {
+  "slug": "nat-frisco-king-samuel-l-jackson-paramount-dec-18-2026-12-08",
+  "topic": "culture",
+  "date": "2026-12-08",
+  "until": "2026-12-12",
+  "minutes": 1,
+  "title": "Samuel L. Jackson's Frisco King premieres December 18 on Paramount+",
+  "dek": "Taylor Sheridan's Tulsa King spinoff follows a gangster who sets up shop in suburban Texas.",
+  "body": [
+   "Paramount+ will premiere Frisco King, a new drama starring Samuel L. Jackson, on Friday, December 18, according to TVLine. The series is a spinoff of Tulsa King and is written and executive produced by Taylor Sheridan.",
+   "## The story",
+   "Jackson plays Russell Lee Washington Jr., a gangster who settles in Frisco, Texas, on the advice of Sylvester Stallone's Dwight Manfredi, the lead character of Tulsa King. In the full trailer, released by Paramount+ and reported by TVLine on November 18, Manfredi tells him to look for a place with almost no crime, which leads him to the suburbs.",
+   "The official synopsis, as quoted by TVLine, says Lee finds a hustler's playground beneath the surface of suburban America. He recruits a protégé, a loyal driver and a growing network of partners, and turns small schemes into a larger operation as the stakes rise with each score.",
+   "## The cast",
+   "Stallone appears as Manfredi. TVLine reported that the cast also includes Asa Germann of Gen V as Teddy, a college dropout who becomes Lee's protégé; Kai Caster of Yellowstone as Keith, a hotel valet Lee recruits; Lila Pate of Outer Banks as London, a cheerleader who joins Lee's team; and Savanna Gann of English Teacher as Avery, another cheerleader working for him.",
+   "## Behind the camera",
+   "Sheridan, who created Yellowstone and its related series, leads a large group of executive producers that includes Stallone, Jackson, LaTanya Richardson Jackson, David C. Glasser, Ron Burkle, David Hutkin, Bob Yari, Keith Cox, Christina Alexandra Voros and Michael Friedman. Voros and Friedman each direct four episodes of the first season, according to TVLine. The series is produced by Paramount Television Studios and 101 Studios.",
+   "## How to watch",
+   "Frisco King debuts with two episodes on December 18. New episodes will follow each Friday on Paramount+, TVLine reported. The network has not announced the total number of episodes in the first season."
+  ],
+  "sources": [
+   {
+    "outlet": "TVLine",
+    "title": "Samuel L. Jackson's Frisco King: A Gangster Gains New Ground In Full Trailer",
+    "date": "2026-11-18",
+    "url": "https://www.tvline.com/2320137/frisco-king-season-1-release-date-paramount-plus-samuel-l-jackson"
+   }
+  ]
+ },
+ {
+  "slug": "nat-foo-fighters-take-cover-2027-citi-fenway-t-mobile-2026-12-07",
+  "topic": "music",
+  "date": "2026-12-07",
+  "until": "2026-12-11",
+  "title": "Foo Fighters Book Citi Field, Fenway and T-Mobile Park for 2027",
+  "dek": "The Take Cover tour adds 19 North American shows, with Public Enemy in Queens, Cage The Elephant in Boston and Viagra Boys in Seattle.",
+  "body": [
+   "Foo Fighters aren't done yet, but they're telling you when they will be. The band announced 19 more North American shows for 2027 on December 2, extending its Take Cover world tour into ballparks, stadiums and amphitheaters from May through August, JamBase and Blabbermouth reported.",
+   "## The local dates",
+   "New York: Friday, July 16, 2027, Citi Field in Queens, with Public Enemy and Nisemono, plus another act JamBase says is still to be announced.",
+   "Boston: Tuesday, July 27, 2027, Fenway Park, with Cage The Elephant and Teen Mortgage.",
+   "Seattle: Wednesday, August 25, 2027, T-Mobile Park, with Viagra Boys and Sprints.",
+   "## The rest of the run",
+   "The tour opens May 11 at American Family Field in Milwaukee, with Garbage on all six May shows, according to JamBase. The July leg leans on Cage The Elephant, with stops in Pittsburgh, Bangor, Moncton and Montreal. August brings The Black Crowes and Bully out west, plus a two-night stand at Shoreline Amphitheatre in Mountain View, California, where St. Vincent opens the second night. The North American run closes August 27 at Providence Park in Portland, Oregon. JamBase says the tour then heads to Europe and is set to wrap September 18 at Croke Park in Dublin.",
+   "## Why now",
+   "The shows back the band's 12th studio album, Your Favorite Toy, which Blabbermouth notes picked up Grammy nominations for Best Rock Album and Best Rock Song. It also sounds like a last call for a while. JamBase, citing Billboard, says Dave Grohl called this the band's last tour for this cycle, after which they can go away for a while. No length was given for the break.",
+   "## Tickets",
+   "The artist presale sign-up closed December 6. Blabbermouth says a newsletter presale runs Tuesday, December 8 at 10 a.m. local time, followed by a general artist presale Wednesday, December 9 from 10 a.m. to 10 p.m. Everything else goes on sale to the general public Thursday, December 10 at 10 a.m. local time through Ticketmaster and AXS, according to JamBase."
+  ],
+  "sources": [
+   {
+    "outlet": "JamBase",
+    "title": "Foo Fighters Expand Take Cover Tour With 19 North American Shows In 2027",
+    "date": "2026-12-02",
+    "url": "https://www.jambase.com/article/foo-fighters-tour-dates-north-america-2027"
+   },
+   {
+    "outlet": "Blabbermouth",
+    "title": "FOO FIGHTERS Announce 2027 North American 'Take Cover' Stadium And Amphitheater Tour",
+    "date": "2026-12-02",
+    "url": "https://blabbermouth.net/news/foo-fighters-announce-2027-north-american-take-cover-stadium-and-amphitheater-tour"
+   }
+  ],
+  "minutes": 1
+ },
+ {
+  "slug": "pedro-the-lion-neumos-2026-12-12",
+  "topic": "music",
+  "date": "2026-12-07",
+  "until": "2026-12-12",
+  "title": "Pedro the Lion Bring David Bazan's Quiet Rock Back to Seattle",
+  "dek": "Saturday, Dec. 12, doors 7 p.m., Neumos, 925 East Pike Street, Capitol Hill, with St. Yuma. 21 and over.",
+  "body": [
+   "David Bazan has been writing sad, sharp songs under the Pedro the Lion name for years, and on Saturday, Dec. 12, the project lands at Neumos on East Pike Street. Doors open at 7 p.m. St. Yuma opens. The room is 21 and over, and the ticket link on the venue page says the show is on sale now.",
+   "The records are the reason to go. It's Hard to Find a Friend is the first album on the list the Neumos page gives, and the catalog runs through Control, Phoenix, Havasu and Santa Cruz. The current lineup is Erik Walters on guitar and backing vocals and Andrew Rudd on drums. Bazan has also put out five solo albums and a synth project called Headphones, which the page mentions too.",
+   "If you only know the name from a dusty CD in somebody's glovebox, this is the night to find out what the fuss was about. Hear the songs live, where Bazan's voice has nowhere to hide, and decide for yourself."
+  ],
+  "sources": [
+   {
+    "outlet": "Neumos",
+    "title": "Pedro the Lion, event listing at Neumos",
+    "date": "Dec 6, 2026",
+    "url": "https://www.neumos.com/events/detail/pedro-the-lion-tickets-1455616"
+   }
+  ],
+  "minutes": 1
+ },
+ {
+  "slug": "ruby-haunt-barboza-2026-12-12",
+  "topic": "music",
+  "date": "2026-12-07",
+  "until": "2026-12-12",
+  "title": "Ruby Haunt Bring Their Dream-Pop Haze to Seattle on Dec. 12",
+  "dek": "Saturday, Dec. 12, doors 6 p.m., Barboza, 925 East Pike Street, Capitol Hill. Show time and age limit not printed.",
+  "body": [
+   "Ruby Haunt are a dream-pop and slowcore duo from Los Angeles, and they stop at Barboza on Saturday, Dec. 12, on a run that starts in San Diego and goes through Vancouver and Portland. Songkick lists doors at 6 p.m. and sends tickets through AXS. The listing doesn't print a support act or an age limit, so check before you go.",
+   "The band is Wyatt Ininns and Victor Pakpour, childhood friends, according to Release Wave. Their eleventh album, Paper Halo, is self-released and came out Sept. 16, 2026. \"Big Room\" was the first single and video, out in July. Their debut was Hurt in 2015, so this is a band that has been at it a damn long time and still sounds hungry.",
+   "The music is hushed and wide, with soft singing and guitars that hang in the air a beat too long. Barboza's basement room is a good place to let that wash over you without a crowd elbowing your ribs."
+  ],
+  "sources": [
+   {
+    "outlet": "Songkick",
+    "title": "Ruby Haunt Seattle Tickets, Barboza, 12 Dec 2026",
+    "date": "Dec 6, 2026",
+    "url": "https://songkick.com/concerts/43325740-ruby-haunt-at-barboza"
+   },
+   {
+    "outlet": "Release Wave",
+    "title": "Ruby Haunt Share Big Room, First Single From New Album Paper Halo",
+    "date": "Jul 16, 2026",
+    "url": "https://www.releasewave.com/articles/ruby-haunt-share-big-room-first-single-from-new-album-paper-halo"
+   },
+   {
+    "outlet": "Post-Punk.com",
+    "title": "Been Stuck in a Forest Lately: Los Angeles Dreampop Duo Ruby Haunt Share Video for Big Room",
+    "date": "Jul 15, 2026",
+    "url": "https://post-punk.com/been-stuck-in-a-forest-lately-los-angeles-dreampop-duo-ruby-haunt-share-video-for-big-room/"
+   }
+  ],
+  "links": {
+   "Ruby Haunt": "https://rubyhaunt.com"
+  },
+  "minutes": 1
+ },
+ {
+  "slug": "save-ferris-georgetown-orbits-skalidays-2026-12-12",
+  "topic": "music",
+  "date": "2026-12-06",
+  "until": "2026-12-12",
+  "title": "Save Ferris and The Georgetown Orbits Turn Fremont Into a Ska Pit",
+  "dek": "Saturday, Dec. 12, doors 8 p.m., show 8:30, Nectar Lounge, Fremont. 21+.",
+  "body": [
+   "Pull the checkered Vans out of the closet. Save Ferris are rolling the Happy Skalidays Tour into Fremont on Saturday, Dec. 12, and Seattle's own Georgetown Orbits are on the bill.",
+   "## The headliner",
+   "Save Ferris came out of Orange County around 1995, named after the Ferris Bueller gag, and put out their debut EP, Introducing Save Ferris, in 1996, per the show listing. Horns up front, punk underneath, and a singer who goes at every chorus like she's trying to blow the roof off. They've been on the road all year, and this is the holiday run.",
+   "## The locals",
+   "The Georgetown Orbits are the reason a lot of Seattle will show up early. They're one of the most-booked bands in Seattle's clubs over the past year, a fixture on local bills. Simple Minded Symphony is also listed on one version of the lineup.",
+   "## The details",
+   "Saturday, Dec. 12. Doors at 8 p.m., show at 8:30. Nectar Lounge, 412 N. 36th St., Fremont. 21 and over. Nectar and The PBJ present. Ticket prices weren't on the listing, so check Nectar's site before you go."
+  ],
+  "sources": [
+   {
+    "outlet": "Discotech",
+    "title": "Save Ferris with Georgetown Orbits plus guests at Nectar Lounge",
+    "date": "Dec 6, 2026",
+    "url": "https://app.discotech.me/events/38270744-save-ferris-with-georgetown-orbits-plus-guests-at-nectar-lounge"
+   },
+   {
+    "outlet": "Discotech",
+    "title": "Save Ferris with Georgetown Orbits, Simple Minded Symphony",
+    "date": "Dec 6, 2026",
+    "url": "https://app.discotech.me/events/38270744-save-ferris-with-georgetown-orbits-simple-minded-symphony-at-nectar-lounge"
+   }
+  ],
+  "minutes": 1
  }
 ]
