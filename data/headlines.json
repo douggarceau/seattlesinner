@@ -110,6 +110,26 @@
    "town": "National",
    "date": "2026-12-12",
    "rank": 3
+  },
+  {
+   "h": "OpenAI releases GPT-6.3 Astra, a model that can work for a day",
+   "sum": "The new flagship reads video and audio directly and adds a persistent mode that lets it work on one problem for hours, at the same price as its predecessor.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=tech-openai-gpt-6-3-astra-video-persistent-mode-2026-12-13",
+   "story": "tech-openai-gpt-6-3-astra-video-persistent-mode-2026-12-13",
+   "town": "National",
+   "date": "2026-12-13",
+   "rank": 3
+  },
+  {
+   "h": "Avengers: Doomsday opens December 18 with record tracking",
+   "sum": "Robert Downey Jr. returns as Doctor Doom in the Russo brothers' film, which trackers project could open above $270 million.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=nat-avengers-doomsday-opens-dec-18-2026-12-13",
+   "story": "nat-avengers-doomsday-opens-dec-18-2026-12-13",
+   "town": "National",
+   "date": "2026-12-13",
+   "rank": 3
   }
  ]
 }
