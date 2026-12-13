@@ -1,18 +1,10 @@
-name: Story share pages
-# Builds a share page and preview card for every story so links posted to
-# Facebook, X or texts show the story itself. Runs on GitHub, not Claude.
+name: Distribution suspended
 on:
-  push:
-    branches: [main]
-    paths: [index.html, "data/**", tools/share_pages.py, tools/banned_words.py, tools/banned_extra.json]
-  workflow_dispatch:
-permissions:
-  contents: write
-concurrency:
-  group: share-pages
-  cancel-in-progress: false
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   build:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,3 +18,4 @@ jobs:
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git -c user.name="The Guitar Doug Report" -c user.email="actions@users.noreply.github.com" commit -m "Update story share pages"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+
