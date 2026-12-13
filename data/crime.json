@@ -1,6 +1,16 @@
 {
- "asof": "2026-12-10T06:20:36-08:00",
+ "asof": "2026-12-13T06:15:05-08:00",
  "items": [
+  {
+   "kind": "crash",
+   "headline": "Crashes block I-5 lanes in Seattle, slowing traffic both directions",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-12-11",
+   "url": "https://www.fox13seattle.com/news/crashes-block-lanes-i-5-seattle",
+   "outlet": "FOX 13 Seattle"
+  },
   {
    "kind": "courts",
    "headline": "Former King County inmate sentenced for defrauding veterans, more than 60 victims",
