@@ -97,7 +97,8 @@
   }, true);
   function show() {
     var box = document.getElementById('subBox');
-    if (box && (box.offsetParent || document.getElementById('nbSub'))) { // only when that box can actually be reached on this page // the news sites' own Subscribe / Log in box stays; add the reset link under it
+    var nb = document.getElementById('nbSub');
+    if (box && (box.offsetParent || (nb && nb.offsetParent))) { // only when that box can actually be reached on this page // the news sites' own Subscribe / Log in box stays; add the reset link under it
       if (!box.querySelector('.acct-fgl')) { var b = document.createElement('button'); b.type = 'button'; b.className = 'acct-fgl'; b.textContent = 'Forgot your password?'; b.onclick = function () { open('forgot'); }; box.appendChild(b); }
       vis(box.querySelector('.acct-fgl'), !session); return;
     }
