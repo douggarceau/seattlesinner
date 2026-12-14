@@ -299,3 +299,8 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
 let h='<a class="nx" href="'+home+'">← Home</a>';if(!sea)h+='<a class="nx" href="https://douggarceau.com/">DougGarceau.com</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher<span class="nxl">: Island News Media</span></a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
+
+/* Support line at the top of every page, in small type (owner's wording, Dec 14, 2026) */
+(()=>{const add=()=>{if(document.querySelector('.sup27'))return true;const m=document.querySelector('.wrap > header.mast');if(!m)return false;const p=document.createElement('p');p.className='sup27';
+p.innerHTML='Support independent media. <a href="support.html#advertise">Contact us about advertising</a> or <a href="https://donate.stripe.com/eVq28s4nr6fn32K0i42cg00" target="_blank" rel="noopener">please donate here</a>.';m.parentNode.insertBefore(p,m);return true};
+if(!add()){const o=new MutationObserver(()=>{if(add())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})}})();
