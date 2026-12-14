@@ -5,7 +5,7 @@
  var RX=/\bseniors\b|\bsenior[ -](?:citizens?|cent(?:er|re)s?|services|housing|living|lunch(?:es|eon)?|meals?|programs?|discounts?|expo|fair|trips?|club|exercise|fitness|yoga|bingo|day)\b|\bretirees?\b|\bretirement (?:homes?|communit(?:y|ies)|living)\b|\bmedicare\b|\bolder adults?\b|\baarp\b|\belderly\b|\bassisted living\b|\bnursing homes?\b/i;
  window.FPX=function(s){if(!s)return false;return RX.test([s.title,s.dek,s.slug?String(s.slug).replace(/-/g,' '):''].join(' '))};
  function front(){if(/[?&]story=/.test(location.search))return false;try{return typeof STATE==='undefined'||STATE.view==='front'}catch(e){return true}}
- var SKIP='nav,header,footer,select,form,[role="navigation"],[role="contentinfo"],#nav,#navToggle,.navbar,.clsbar';
+ var SKIP='header,footer,select,form,[role="contentinfo"],#nav,#navToggle,.navbar,.clsbar';
  function run(){
   var on=front(),h=document.querySelectorAll('[data-fpns]');
   if(!on){for(var i=0;i<h.length;i++){h[i].style.removeProperty('display');h[i].removeAttribute('data-fpns')}return}
@@ -13,6 +13,7 @@
   for(var j=0;j<els.length;j++){var el=els[j];if(el.hasAttribute('data-fpns')||el.closest(SKIP))continue;
    if(el.tagName==='LI'&&el.querySelector('li,ul,ol'))continue;
    if(el.tagName!=='LI'&&el.closest('li'))continue;
+   var lk=el.tagName==='A'?el:el.querySelector('a');if(lk&&/^\/info\//.test(lk.getAttribute('href')||''))continue;
    if(RX.test(el.textContent||'')||RX.test(decodeURIComponent((el.getAttribute('data-story')||el.getAttribute('href')||'').replace(/^.*story=/,'')).replace(/-/g,' '))&&/story=|data-story/.test((el.getAttribute('href')||'')+(el.hasAttribute('data-story')?'data-story':''))){
     el.setAttribute('data-fpns','1');el.style.setProperty('display','none','important')}}
   var g=document.querySelectorAll('details,[role="group"]');
