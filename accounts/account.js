@@ -1,15 +1,17 @@
 /* Reader accounts for all sites. One log-in everywhere: the news sites' existing Supabase accounts (email, password, username).
-   Reading stays open to everyone. Any form that sends something (method post, a text box, or data-needs-account) asks the
-   visitor to sign in first, then sends. Search forms are left alone; data-no-account skips a form.
-   Scripts can call SiteAccount.need(fn) before posting and send SiteAccount.header() with the request.
-   Pages that already have the news sites' Subscribe / Log in box (#subBox) keep it; this adds "Forgot your password?" to it.
-   Elsewhere a small "Sign in" link goes in [data-account-link] or at the end of the page footer.
+   Reading never needs an account, and nothing for accounts loads when a page opens.
+   Sign-in is asked for only when someone posts to a bulletin board, a personal ad, a chat room or story comments:
+   mark those forms data-needs-account, or call SiteAccount.need(fn) before posting. The sign-in library loads at that moment.
+   Pages with the news sites' Log in box (#subBox) get a "Forgot your password?" link in it.
+   A "Signed in as ... · Sign out" link shows only where a page puts an empty [data-account-link].
    Password reset links come back to the page they were asked from (the address must be listed in Supabase's redirect URLs). */
 (function () {
   var SB_URL = 'https://zldqymhtmhqyypzolxwq.supabase.co', SB_KEY = 'sb_publishable_rve_mz40jFF8Af0DJQZL3g_2u994LyG';
+  var TOKEN_KEY = 'sb-zldqymhtmhqyypzolxwq-auth-token';
   // Hard rule: this never blocks anyone from reading or entering a page. It only asks for a sign-in when someone posts.
-  var sb = null, session = null, dlg, mode = 'login', link, after = null;
+  var sb = null, session = null, dlg, mode = 'login', link, after = null, loading = null, failed = false;
   var recovering = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search); // read before any client clears the link
+  function stored() { try { var v = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null'); return v ? (v.access_token ? v : v.currentSession || null) : null; } catch (e) { return null; } }
   var css = '.acct-link{font:inherit;font-size:12px;background:none;border:0;padding:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}' +
     '.acct-box{border:1px solid var(--acct-fg);background:var(--acct-bg);color:var(--acct-fg);padding:22px;max-width:320px;width:90%;font-family:inherit;font-size:15px}.acct-box::backdrop{background:rgba(0,0,0,.6)}' +
     '.acct-box h2{font-size:18px;margin:0 0 12px}.acct-box label{display:block;font-size:13px;margin:10px 0 4px}' +
@@ -75,60 +77,63 @@
       if (r.error) throw r.error;
       if (mode === 'forgot') { note.textContent = 'If that email has an account, a reset link is on its way.'; return; }
       if (mode === 'register' && !(r.data && r.data.session)) { note.textContent = 'Check your email to confirm your account, then sign in.'; setMode('login'); q('.acct-note').textContent = 'Check your email to confirm your account, then sign in.'; return; }
-      recovering = false;
+      recovering = false; if (r.data && r.data.session) session = r.data.session;
       var fn = after; after = null; dlg.close(); if (fn) fn();
     }).catch(function (x) {
       var m = (x && x.message) || '';
       err.textContent = /invalid login/i.test(m) ? 'That email and password do not match.' : /already registered|already exists/i.test(m) ? 'That email already has an account. Please sign in.' : /rate limit|too many/i.test(m) ? 'Too many tries. Please wait a few minutes.' : (m || 'Please try again.');
     }).then(function () { go.disabled = false; });
   }
-  function need(fn) { if (!sb || session) return fn(); after = fn; open('login'); }
+  // Load the sign-in library only when someone needs it.
+  function ready() {
+    if (loading) return loading;
+    var urls = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', 'https://esm.sh/@supabase/supabase-js@2'];
+    loading = new Promise(function (res, rej) {
+      (function load(i) {
+        if (i >= urls.length) { failed = true; return rej(); } // library could not load: posting goes ahead as before
+        import(urls[i]).then(function (m) {
+          sb = m.createClient(SB_URL, SB_KEY); build();
+          sb.auth.onAuthStateChange(function (ev, s) {
+            session = s; show();
+            if (ev === 'PASSWORD_RECOVERY') { recovering = true; open('reset'); }
+          });
+          sb.auth.getSession().then(function (r) { session = r.data.session; show(); if (recovering && session) open('reset'); res(); }, function () { res(); });
+        }).catch(function () { load(i + 1); });
+      })(0);
+    });
+    return loading;
+  }
+  function need(fn) {
+    if (session) return fn();
+    ready().then(function () { if (session) return fn(); after = fn; open('login'); }, function () { fn(); });
+  }
   window.SiteAccount = {
     need: need,
-    header: function () { return session ? { Authorization: 'Bearer ' + session.access_token } : {}; },
-    user: function () { return session && session.user ? (session.user.user_metadata && session.user.user_metadata.username) || session.user.email : null; }
+    header: function () { var s = session || stored(); return s && s.access_token ? { Authorization: 'Bearer ' + s.access_token } : {}; },
+    user: function () { var s = session || stored(), u = s && s.user; return u ? (u.user_metadata && u.user_metadata.username) || u.email : null; }
   };
+  // Only forms marked data-needs-account (bulletin boards, personal ads, chat rooms, comments) ask for a sign-in.
   document.addEventListener('submit', function (e) {
-    var f = e.target; if (!sb || session || !f || !f.tagName || f.closest('.acct-box') || f.closest('#subBox') || f.hasAttribute('data-no-account')) return;
-    var sends = f.hasAttribute('data-needs-account') || (f.method || '').toLowerCase() === 'post' || f.querySelector('textarea');
-    if (!sends || f.getAttribute('role') === 'search') return;
+    var f = e.target; if (failed || session || !f || !f.hasAttribute || !f.hasAttribute('data-needs-account') || f.closest('.acct-box')) return;
     e.preventDefault(); e.stopImmediatePropagation();
     need(function () { if (f.requestSubmit) f.requestSubmit(); else f.submit(); });
   }, true);
-  // put the link in the footer that is actually showing (some sites draw their footer after loading)
-  function place(p) {
-    var fs = [].slice.call(document.querySelectorAll('footer,[role=contentinfo]')).filter(function (f) { return f.offsetParent && !f.closest('.acct-box'); });
-    var to = fs.length ? fs[fs.length - 1] : document.body;
-    if (p.parentNode !== to) to.appendChild(p);
-  }
   function show() {
-    var box = document.getElementById('subBox');
-    var nb = document.getElementById('nbSub');
-    if (box && (box.offsetParent || (nb && nb.offsetParent))) { // only when that box can actually be reached on this page // the news sites' own Subscribe / Log in box stays; add the reset link under it
-      if (!box.querySelector('.acct-fgl')) { var b = document.createElement('button'); b.type = 'button'; b.className = 'acct-fgl'; b.textContent = 'Forgot your password?'; b.onclick = function () { open('forgot'); }; box.appendChild(b); }
-      vis(box.querySelector('.acct-fgl'), !session); return;
-    }
-    if (!link) {
-      link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link';
-      var spot = document.querySelector('[data-account-link]');
-      if (spot) spot.appendChild(link); else { var p = document.createElement('div'); p.className = 'acct-row'; p.style.cssText = 'text-align:center;margin:10px 0;display:block !important;visibility:visible !important'; /* a div, since some footers hide every p */ p.appendChild(link); place(p); var n = 0, t = setInterval(function () { place(p); if (++n > 15) clearInterval(t); }, 1000); }
-    }
+    var spot = document.querySelector('[data-account-link]');
+    if (!spot) return;
+    if (!link) { link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link'; spot.appendChild(link); }
     if (session) { link.textContent = 'Signed in as ' + SiteAccount.user() + ' · Sign out'; link.onclick = function () { sb.auth.signOut(); }; }
     else { link.textContent = 'Sign in'; link.onclick = function () { open('login'); }; }
   }
   function start() {
-    var urls = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', 'https://esm.sh/@supabase/supabase-js@2'];
-    (function load(i) {
-      if (i >= urls.length) return; // library could not load: pages work as before, nothing shown
-      import(urls[i]).then(function (m) {
-        sb = m.createClient(SB_URL, SB_KEY); build();
-        sb.auth.onAuthStateChange(function (ev, s) {
-          session = s; show();
-          if (ev === 'PASSWORD_RECOVERY') { recovering = true; open('reset'); }
-        });
-        sb.auth.getSession().then(function (r) { session = r.data.session; show(); if (recovering && session) open('reset'); });
-      }).catch(function () { load(i + 1); });
-    })(0);
+    // the news sites' own Log in box: add a reset link that loads the library only when pressed
+    var f = document.getElementById('sbF') || document.getElementById('subBox');
+    if (f && !f.querySelector('.acct-fgl')) {
+      var st = document.createElement('style'); st.textContent = '.acct-fgl{font:inherit;font-size:12px;background:none;border:0;padding:0;margin-top:6px;color:inherit;opacity:.85;text-decoration:underline;cursor:pointer}'; document.head.appendChild(st);
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'acct-fgl'; b.textContent = 'Forgot your password?';
+      b.onclick = function () { ready().then(function () { open('forgot'); }, function () {}); }; f.appendChild(b);
+    }
+    if (recovering || (document.querySelector('[data-account-link]') && stored())) ready().catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
