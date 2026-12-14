@@ -209,3 +209,36 @@
  .np-set .np-revenue:is(:hover,:focus-visible){outline:2px solid #f3e9d2!important;outline-offset:2px!important;background:#1b365a!important}
  @media(max-width:899px){.np-set .np-revenue{font-size:clamp(20px,6.1vw,29px)!important}}
 }
+
+/* The publisher links, weather and directory must fit even with long update times.
+   Reserve a row for links first. Let the strip grow with zoom instead of clipping it. */
+@layer newsdesk {
+ :root:is([data-edition=scream],[data-edition=rambler],[data-edition=hurricane],[data-edition=jamestown],[data-edition=guitardoug],[data-edition=ghost]){
+  & .clsbar.top{display:flex!important;position:relative!important;inset:auto!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;height:auto!important;min-height:28px!important;max-width:100%!important;box-sizing:border-box!important;gap:4px 14px!important;padding:4px max(8px,env(safe-area-inset-left))!important;letter-spacing:.035em!important;overflow:visible!important}
+  & .clsbar.top .nav27x{display:flex!important;max-width:100%!important;flex-flow:row wrap!important;justify-content:center!important;gap:4px 6px!important;margin:0!important}
+  & .clsbar.top .nav27x .nx,& .clsbar.top .biz27{font:700 11px/1.25 'Libre Franklin',Arial,sans-serif!important;letter-spacing:.01em!important;min-height:24px!important;box-sizing:border-box!important;padding:4px 7px!important;margin:0!important;white-space:normal!important;display:inline-flex!important;align-items:center!important;color:#f3e9d2!important;pointer-events:auto!important}
+  & .clsbar.top .biz27{order:2!important;text-transform:none!important;text-decoration:underline!important}
+  & .clsbar.top .nx .nxl{display:none!important}
+  & .clsbar.top .twb{max-width:100%!important;flex-wrap:wrap!important;justify-content:center!important;min-height:24px!important;margin:0!important}
+  & .clsbar.top .cb-m{min-width:0!important;flex:1 1 0!important;overflow:hidden!important}
+  & #nav .lmn27{white-space:normal!important;max-width:100%!important;min-width:0!important;text-align:center!important;overflow-wrap:anywhere!important}
+  @media(max-width:1299px){
+   & .clsbar.top :is(.rec,.cb-m,.twc,.twd){display:none!important}
+  }
+  @media(max-width:899px){
+   & .clsbar.top{gap:3px 12px!important}
+   & .clsbar.top .nav27x{flex:1 0 100%!important}
+   & .clsbar.top .nav27x .nx{padding:4px 6px!important;font-size:clamp(10px,2.9vw,12px)!important}
+   & .clsbar.top .twb{font-size:11px!important}
+   & .clsbar.top .biz27{font-size:12px!important}
+   & .wm27 .n{font-size:clamp(25px,10.2vw,56px)!important;line-height:1.03!important;word-break:normal!important;overflow-wrap:normal!important}
+   & .wm27 .k{letter-spacing:.13em!important}
+   & .wm27 .k::before,& .wm27 .k::after{max-width:8vw!important}
+   & body:has(article.reader) header.mast{padding-block:12px!important;margin-block:0 12px!important;min-height:0!important}
+   & body:has(article.reader) .wm27 .n{font-size:clamp(23px,7.4vw,36px)!important}
+   & body:has(article.reader) .wm27 .r{display:none!important}
+   & body:has(article.reader) .wm27{gap:5px!important}
+   & body:has(article.reader) #nav{margin-block:10px 15px!important}
+  }
+ }
+}
