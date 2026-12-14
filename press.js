@@ -14,10 +14,11 @@
   ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Rhode Island'],
   ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Jamestown'],
   ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/','Seattle'],
+  ['dg','Doug Garceau',base+'/','Books and projects','type'],
   ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/','Arizona',asset+'/og/quartzsite.png'],
   ['future','Future Watch',base+'/future-watch/','Technology','type'],
   ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets','type']
- ].filter(p=>p[0]!==edition||edition==='enclave');
+ ].filter(p=>(p[0]!==edition||edition==='enclave')&&!(p[0]==='dg'&&edition==='guitardoug'));
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
  function tile([id,title,url,label,img],compact=false){
