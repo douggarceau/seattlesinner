@@ -7,7 +7,7 @@
    Password reset links come back to the page they were asked from (the address must be listed in Supabase's redirect URLs). */
 (function () {
   var SB_URL = 'https://zldqymhtmhqyypzolxwq.supabase.co', SB_KEY = 'sb_publishable_rve_mz40jFF8Af0DJQZL3g_2u994LyG';
-  var me = document.currentScript, REQUIRE = me && me.hasAttribute('data-require-account');
+  // Hard rule: this never blocks anyone from reading or entering a page. It only asks for a sign-in when someone posts.
   var sb = null, session = null, dlg, mode = 'login', link, after = null;
   var recovering = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search); // read before any client clears the link
   var css = '.acct-link{font:inherit;font-size:12px;background:none;border:0;padding:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}' +
@@ -36,8 +36,8 @@
       '<div class="acct-err" role="alert"></div><button class="acct-go" type="submit"></button></form>' +
       '<button type="button" class="acct-alt acct-sw"></button><br><button type="button" class="acct-alt acct-fg">Forgot your password?</button>';
     document.body.appendChild(dlg);
-    q('.acct-x').onclick = function () { if (!REQUIRE || session) dlg.close(); };
-    dlg.addEventListener('cancel', function (e) { if ((REQUIRE && !session) || recovering) e.preventDefault(); });
+    q('.acct-x').onclick = function () { dlg.close(); };
+    dlg.addEventListener('cancel', function (e) { if (recovering) e.preventDefault(); });
     dlg.addEventListener('close', function () { after = null; });
     q('.acct-sw').onclick = function () { setMode(mode === 'login' ? 'register' : 'login'); };
     q('.acct-fg').onclick = function () { setMode('forgot'); };
@@ -120,7 +120,7 @@
           session = s; show();
           if (ev === 'PASSWORD_RECOVERY') { recovering = true; open('reset'); }
         });
-        sb.auth.getSession().then(function (r) { session = r.data.session; show(); if (recovering && session) open('reset'); else if (REQUIRE && !session) open('register'); });
+        sb.auth.getSession().then(function (r) { session = r.data.session; show(); if (recovering && session) open('reset'); });
       }).catch(function () { load(i + 1); });
     })(0);
   }
