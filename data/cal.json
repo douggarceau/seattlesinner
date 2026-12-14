@@ -1,21 +1,6 @@
 {
- "asof": "2026-12-13T07:45:00-08:00",
+ "asof": "2026-12-14T07:50:00-08:00",
  "events": [
-  {
-   "date": "2026-12-13",
-   "time": "8:00 PM",
-   "artists": "Ignite w/ Year of the Cobra, Filth Is Eternal",
-   "venue": "El Corazon",
-   "hood": "Eastlake",
-   "genre": "punk",
-   "price": "$27.11",
-   "ages": "All ages",
-   "url": "https://www.elcorazonseattle.com/shows/ignite-w-year-of-the-cobra-13-dec",
-   "src": "El Corazon",
-   "hours": "Doors 7:00 PM",
-   "address": "109 Eastlake Ave E",
-   "blurb": "The show page may list it as sold out. Check before you go."
-  },
   {
    "date": "2026-12-16",
    "time": "",

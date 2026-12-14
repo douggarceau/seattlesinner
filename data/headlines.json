@@ -1,6 +1,16 @@
 {
- "asof": "2026-12-13T07:45:00-08:00",
+ "asof": "2026-12-14T07:50:00-08:00",
  "items": [
+  {
+   "h": "Sorcia Bring Seattle Stoner Doom to Rain City Doom Fest",
+   "sum": "Saturday, Dec. 19, music starts at 6 p.m. at El Corazón, 109 Eastlake Ave. E., Eastlake; 21 and over.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=sorcia-rain-city-doom-fest-2026-12-19",
+   "story": "sorcia-rain-city-doom-fest-2026-12-19",
+   "town": "Eastlake",
+   "date": "2026-12-14",
+   "rank": 3
+  },
   {
    "h": "Earthless Bring Their Epic Instrumentals to Rain City Doom Fest",
    "sum": "Friday, Dec. 18, doors at 6 p.m. and music at 6:30 p.m., at El Corazón, 109 Eastlake Ave. E., Eastlake; 21+.",
@@ -10,36 +20,6 @@
    "town": "Eastlake",
    "date": "2026-12-11",
    "rank": 3
-  },
-  {
-   "h": "Swervedriver Bring Their Guitar Racket Back to Neumos",
-   "sum": "Wednesday, Dec. 16, doors 7 p.m., 21 and over.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=swervedriver-neumos-2026-12-16",
-   "story": "swervedriver-neumos-2026-12-16",
-   "town": "Capitol Hill",
-   "date": "2026-12-06",
-   "rank": 3
-  },
-  {
-   "h": "JD McPherson Brings His Rock and Roll Christmas Show to Ballard",
-   "sum": "Wednesday, Dec. 16, 8 p.m., Tractor Tavern, Ballard, with Melissa Carper.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=jd-mcpherson-socks-christmas-tour-2026-12-16",
-   "story": "jd-mcpherson-socks-christmas-tour-2026-12-16",
-   "town": "Ballard",
-   "date": "2026-12-06",
-   "rank": 4
-  },
-  {
-   "h": "YOB Bring the Heaviest Saturday Night of the Year to Eastlake",
-   "sum": "Saturday, Dec. 19, doors 5:30 p.m., music at 6, Rain City Doom Fest Night 2 at El Corazón and The Funhouse, Eastlake. 21+.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=yob-rain-city-doom-fest-2026-12-19",
-   "story": "yob-rain-city-doom-fest-2026-12-19",
-   "town": "Eastlake",
-   "date": "2026-12-06",
-   "rank": 2
   },
   {
    "h": "Neuralink starts first U.S. pivotal trial of a brain implant",
