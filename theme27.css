@@ -721,3 +721,4 @@
 
 /* "Support local media" line above the masthead: small type */
 .sup27{margin:2px auto 8px!important;padding:0 10px;text-align:center;font:500 12px/1.45 "Libre Franklin",Geist,system-ui,sans-serif!important;letter-spacing:.06em!important;color:rgba(243,233,210,.82)!important;text-transform:none!important}
+.sup27 a{color:inherit!important;text-decoration:underline!important;text-decoration-color:rgba(243,233,210,.45)!important;text-underline-offset:3px;font:inherit!important}.sup27 a:hover{color:#fff!important}

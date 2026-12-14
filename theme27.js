@@ -301,5 +301,5 @@ let h='<a class="nx" href="'+home+'">← Home</a>';if(!sea)h+='<a class="nx" hre
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
 /* "Support local media" line above the masthead, small type, no links (owner's wording, Dec 14, 2026) */
-(()=>{const add=()=>{if(document.querySelector('.sup27'))return true;const m=document.querySelector('.wrap > header.mast');if(!m)return false;const p=document.createElement('p');p.className='sup27';p.textContent='Support local media';m.parentNode.insertBefore(p,m);return true};
+(()=>{const add=()=>{if(document.querySelector('.sup27'))return true;const m=document.querySelector('.wrap > header.mast');if(!m)return false;const p=document.createElement('p');p.className='sup27';p.innerHTML='<a href="/independent-media/" target="_blank" rel="noopener">Support local media</a>';m.parentNode.insertBefore(p,m);return true};
 if(!add()){const o=new MutationObserver(()=>{if(add())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})}})();

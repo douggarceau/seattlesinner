@@ -11,8 +11,8 @@
  var css='#imx27{clear:both;max-width:760px;margin:22px auto 18px;padding:0 16px;text-align:center;font:'+F+';letter-spacing:.02em;color:inherit;opacity:.85}'+
   '#imx27 a,#imc27 a{color:inherit;text-decoration:underline;text-underline-offset:2px}'+
   '#imc27{position:absolute;top:6px;right:10px;margin:0;font:'+F+';color:inherit;opacity:.85;z-index:5}'+
-  '.imb27{display:block;box-sizing:border-box;margin:0 0 16px;padding:12px 14px;border-radius:14px;text-decoration:none!important;font:500 14px/1.4 Georgia,serif;'+BOX+'}'+
-  '.imb27:hover{opacity:.92}.sbox.imb27q{font-size:14px;font-weight:500;line-height:1.35}'+
+  '.imb27{display:block;box-sizing:border-box;margin:0 0 16px;padding:12px 14px;border-radius:14px;text-decoration:none!important;font:700 18px/1.2 "Playfair Display",Georgia,serif;text-align:center;letter-spacing:.01em;padding:16px 14px;'+BOX+'}'+
+  '.imb27:hover{opacity:.92}.sbox.imb27q{font-size:17px;font-weight:700;line-height:1.2;text-align:center}'+
   '@media print{#imx27,#imc27,.imb27,.imb27q{display:none!important}}';
  function link(t){return '<a href="'+GO+'" target="_blank" rel="noopener">'+t+'</a>'}
  function line(){
@@ -31,7 +31,7 @@
  function box(){
   var have=document.querySelector('.imb27,.imb27q');
   if(qz){var sd=document.getElementById('side');if(!sd||!sd.children.length)return;if(have&&have.parentNode===sd)return;if(have)have.remove();
-   var q=document.createElement('a');q.className='sbox imb27q';q.href=GO;q.target='_blank';q.rel='noopener';q.textContent='You can help keep independent media alive.';sd.appendChild(q);return}
+   var q=document.createElement('a');q.className='sbox imb27q';q.href=GO;q.target='_blank';q.rel='noopener';q.textContent='Support local media';sd.appendChild(q);return}
   var ads=document.querySelector('.ads27'),rail=document.querySelector('#rails27 .c.r'),wide=rail&&rail.offsetParent!==null&&rail.getBoundingClientRect().width>0;
   var where=null,before=null;
   if(ads){where=ads.parentNode;before=ads.nextSibling}else if(wide){where=rail;before=rail.firstChild}
@@ -39,7 +39,7 @@
   if(have&&have.parentNode===where&&(ads?have.previousSibling===ads:have===rail.firstChild))return;
   if(have)have.remove();
   var b=document.createElement('a');b.className='imb27'+(ads&&ads.classList.contains('ads27m')?' ads27m':'');b.href=GO;b.target='_blank';b.rel='noopener';
-  b.textContent='You can help keep independent media alive.';where.insertBefore(b,before);
+  b.textContent='Support local media';where.insertBefore(b,before);
  }
  function run(){try{line()}catch(e){}try{contact()}catch(e){}try{box()}catch(e){}}
  function go(){var s=document.createElement('style');s.id='imx27css';s.textContent=css;document.head.appendChild(s);run();
