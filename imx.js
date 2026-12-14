@@ -1,5 +1,6 @@
 /* imx: owner's requests, Dec 14, 2026. On every page: a small support line at the bottom, a small "Contact the Publisher" link in the upper corner,
-   and, where the page has side boxes, one more small box. "Click here" and the box open the site's existing Stripe page through
+   and, where the page has side boxes, one more small box.
+   Each side column also gets one box that says only "Advertise your business here" and opens the advertising page (owner, Dec 14, 2026). "Click here" and the box open the site's existing Stripe page through
    /independent-media/, so no link or label names it. Small type only. */
 (function(){
  if(window.__imx27)return;window.__imx27=1;
@@ -29,7 +30,7 @@
   var c=document.createElement('p');c.id='imc27';c.innerHTML='<a href="'+MAIL+'">Contact the Publisher</a>';document.body.appendChild(c);
  }
  function box(){
-  var have=document.querySelector('.imb27,.imb27q');
+  var have=document.querySelector('.imb27:not(.imadv27),.imb27q:not(.imadv27)');
   if(qz){var sd=document.getElementById('side');if(!sd||!sd.children.length)return;if(have&&have.parentNode===sd)return;if(have)have.remove();
    var q=document.createElement('a');q.className='sbox imb27q';q.href=GO;q.target='_blank';q.rel='noopener';q.textContent='Support local media';sd.appendChild(q);return}
   var ads=document.querySelector('.ads27'),rail=document.querySelector('#rails27 .c.r'),wide=rail&&rail.offsetParent!==null&&rail.getBoundingClientRect().width>0;
@@ -41,7 +42,18 @@
   var b=document.createElement('a');b.className='imb27'+(ads&&ads.classList.contains('ads27m')?' ads27m':'');b.href=GO;b.target='_blank';b.rel='noopener';
   b.textContent='Support local media';where.insertBefore(b,before);
  }
- function run(){try{line()}catch(e){}try{contact()}catch(e){}try{box()}catch(e){}}
+ var AD=qz?'#advertise':'/?go=advertise',ADT='Advertise your business here';
+ function mk(cls){var a=document.createElement('a');a.className=cls;a.href=AD;if(!qz)a.setAttribute('data-go','advertise');a.textContent=ADT;return a}
+ function adbox(){
+  if(qz){var sd=document.getElementById('side');if(!sd||!sd.children.length)return;var x=sd.querySelector('.imadv27');
+   if(x&&x===sd.firstElementChild)return;if(x)x.remove();sd.insertBefore(mk('sbox imb27q imadv27'),sd.firstChild);return}
+  var l=document.querySelector('#rails27 .c.l');
+  if(l){var y=l.querySelector(':scope>.imadv27');if(!(y&&y===l.firstElementChild)){if(y)y.remove();l.insertBefore(mk('imb27 imadv27'),l.firstChild)}}
+  var sup=document.querySelector('.imb27:not(.imadv27)'),host=sup?sup.parentNode:document.querySelector('#rails27 .c.r');if(!host)return;
+  var z=host.querySelector(':scope>.imadv27');if(z&&(sup?z.previousSibling===sup:z===host.firstElementChild))return;if(z)z.remove();
+  host.insertBefore(mk('imb27 imadv27'+(sup&&sup.classList.contains('ads27m')?' ads27m':'')),sup?sup.nextSibling:host.firstChild);
+ }
+ function run(){try{line()}catch(e){}try{contact()}catch(e){}try{box()}catch(e){}try{adbox()}catch(e){}}
  function go(){var s=document.createElement('style');s.id='imx27css';s.textContent=css;document.head.appendChild(s);run();
   var t;try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,200)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,200)})}
