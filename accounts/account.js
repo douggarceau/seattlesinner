@@ -19,6 +19,7 @@
     '.acct-note{font-size:13px;margin:0 0 6px}.acct-err{color:var(--acct-fg);font-weight:700;font-size:13px;min-height:1em;margin-top:8px}.acct-hp{position:absolute;left:-9999px}' +
     '.acct-fgl{font:inherit;font-size:12px;background:none;border:0;padding:0;margin-top:6px;color:inherit;opacity:.85;text-decoration:underline;cursor:pointer}';
   function q(s) { return dlg.querySelector(s); }
+  function vis(el, on) { el.style.setProperty('display', on ? '' : 'none', 'important'); } // site styles can override the hidden attribute
   function build() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     // take the page's own colors so the box matches each site
@@ -45,11 +46,11 @@
   function setMode(m) {
     mode = m;
     var rows = { login: ['email', 'pw'], register: ['email', 'user', 'pw'], forgot: ['email'], reset: ['pw'] }[m];
-    ['email', 'user', 'pw'].forEach(function (k) { var on = rows.indexOf(k) > -1; q('label[for=acct-' + k + ']').hidden = q('#acct-' + k).hidden = !on; q('#acct-' + k).required = on; });
+    ['email', 'user', 'pw'].forEach(function (k) { var on = rows.indexOf(k) > -1; vis(q('label[for=acct-' + k + ']'), on); vis(q('#acct-' + k), on); q('#acct-' + k).required = on; });
     q('h2').textContent = { login: 'Sign in', register: 'Create an account', forgot: 'Reset your password', reset: 'Choose a new password' }[m];
     q('.acct-go').textContent = { login: 'Sign in', register: 'Create account', forgot: 'Email me a reset link', reset: 'Save new password' }[m];
     q('.acct-sw').textContent = m === 'login' ? 'New here? Create an account' : 'Already have an account? Sign in';
-    q('.acct-sw').hidden = m === 'reset'; q('.acct-fg').hidden = m !== 'login';
+    vis(q('.acct-sw'), m !== 'reset'); vis(q('.acct-fg'), m === 'login');
     q('label[for=acct-pw]').textContent = m === 'reset' ? 'New password' : 'Password';
     q('#acct-pw').autocomplete = m === 'login' ? 'current-password' : 'new-password';
     q('.acct-err').textContent = '';
@@ -98,7 +99,7 @@
     var box = document.getElementById('subBox');
     if (box) { // the news sites' own Subscribe / Log in box stays; add the reset link under it
       if (!box.querySelector('.acct-fgl')) { var b = document.createElement('button'); b.type = 'button'; b.className = 'acct-fgl'; b.textContent = 'Forgot your password?'; b.onclick = function () { open('forgot'); }; box.appendChild(b); }
-      box.querySelector('.acct-fgl').hidden = !!session; return;
+      vis(box.querySelector('.acct-fgl'), !session); return;
     }
     if (!link) {
       link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link';
