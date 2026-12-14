@@ -1,5 +1,5 @@
 /* Christmas decorations: evergreen garland with gold bows and colored lights around the masthead,
-   a strand of lights over the lead story and a few fir sprigs with ornaments. Decorative only:
+   a strand of lights over the lead story and a few fir sprigs with ornaments. Bulbs blink on and off (owner's request). Decorative only:
    aria-hidden, no clicks, no layout change. Everything stops showing on its own at the end date
    (data-end on the script tag, default Jan 2, 2027, 12:00 a.m. Eastern). data-nored drops red bulbs. */
 (function(){
@@ -13,8 +13,8 @@ var NS='http://www.w3.org/2000/svg';
 
 var css='.xm-o{position:absolute;pointer-events:none;z-index:3;overflow:visible}'+
 '.xm-o svg{display:block;overflow:visible}'+
-'.xm-b{animation:xmtw var(--d,3s) ease-in-out var(--dl,0s) infinite alternate}'+
-'@keyframes xmtw{0%{opacity:.62}100%{opacity:1}}'+
+'.xm-b{animation:xmbl calc(var(--d,3s)*.45) steps(1,end) var(--dl,0s) infinite}'+
+'@keyframes xmbl{0%{opacity:1}55%{opacity:.14}}'+
 '@media(prefers-reduced-motion:reduce){.xm-b{animation:none}}'+
 '@media print{.xm-o{display:none!important}}';
 
