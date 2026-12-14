@@ -95,6 +95,12 @@
     e.preventDefault(); e.stopImmediatePropagation();
     need(function () { if (f.requestSubmit) f.requestSubmit(); else f.submit(); });
   }, true);
+  // put the link in the footer that is actually showing (some sites draw their footer after loading)
+  function place(p) {
+    var fs = [].slice.call(document.querySelectorAll('footer,[role=contentinfo]')).filter(function (f) { return f.offsetParent && !f.closest('.acct-box'); });
+    var to = fs.length ? fs[fs.length - 1] : document.body;
+    if (p.parentNode !== to) to.appendChild(p);
+  }
   function show() {
     var box = document.getElementById('subBox');
     var nb = document.getElementById('nbSub');
@@ -104,8 +110,8 @@
     }
     if (!link) {
       link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link';
-      var spot = document.querySelector('[data-account-link]'), foot = document.querySelector('footer');
-      if (spot) spot.appendChild(link); else { var p = document.createElement('p'); p.style.cssText = 'text-align:center;margin:10px 0'; p.appendChild(link); (foot || document.body).appendChild(p); }
+      var spot = document.querySelector('[data-account-link]');
+      if (spot) spot.appendChild(link); else { var p = document.createElement('p'); p.style.cssText = 'text-align:center;margin:10px 0'; p.appendChild(link); place(p); var n = 0, t = setInterval(function () { place(p); if (++n > 15) clearInterval(t); }, 1000); }
     }
     if (session) { link.textContent = 'Signed in as ' + SiteAccount.user() + ' · Sign out'; link.onclick = function () { sb.auth.signOut(); }; }
     else { link.textContent = 'Sign in'; link.onclick = function () { open('login'); }; }
