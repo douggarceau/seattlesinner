@@ -8,6 +8,7 @@ These are the owner's own rules (Dec 2, 2026). They override older routine promp
 - Venue news and venue-owner news are a permanent story beat (see "Venue and owner news" below), for the Seattle venues and the South Sound and North Sound clubs in Club News Sources.
 - No DJ music and no electronic dance music: no DJ nights, EDM, raves, house or techno shows, in stories, headlines or the calendar. Do not use Dance Music NW or other EDM outlets as sources.
 - No tech, business, politics or sports stories. A filter at the top of index.html (script id "musicOnly") hides tech, DJ and EDM content even if it gets into the data files. Never remove or weaken that script.
+- Owner confirmed again Dec 14, 2026: every Seattle story is club and music venue news. No movies, TV, comedy, theater, holiday roundups or national news. Shared-story routines must not add tech-, movie or other non-venue stories here; tools/share_pages.py (run by GitHub on every push) removes any story whose topic is not "music" or "burlesque", any tech- story, and any nat- story without a Seattle-area date, and retires its share page. Never remove or weaken venue_only() in that file.
 
 ## Club News Sources
 The list of sources for Seattle club news, rock and punk stories and listings. Check them in this order.
