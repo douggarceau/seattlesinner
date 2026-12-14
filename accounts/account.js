@@ -1,7 +1,8 @@
 /* Reader accounts for all sites. One log-in everywhere: the news sites' existing Supabase accounts (email, password, username).
    Reading never needs an account, and nothing for accounts loads when a page opens.
-   Sign-in is asked for only when someone posts to a bulletin board, a personal ad, a chat room or story comments:
-   mark those forms data-needs-account, or call SiteAccount.need(fn) before posting. The sign-in library loads at that moment.
+   Nothing can be sent without a registered account whose email address is confirmed (Supabase sends the confirmation link):
+   posting, comments, chat, any form that sends something and any email link ask for a sign-in first.
+   The sign-in library loads at that moment. SiteAccount.need(fn) does the same for scripts.
    Pages with the news sites' Log in box (#subBox) get a "Forgot your password?" link in it.
    A "Signed in as ... · Sign out" link shows only where a page puts an empty [data-account-link].
    Password reset links come back to the page they were asked from (the address must be listed in Supabase's redirect URLs). */
@@ -11,6 +12,7 @@
   // Hard rule: this never blocks anyone from reading or entering a page. It only asks for a sign-in when someone posts.
   var sb = null, session = null, dlg, mode = 'login', link, after = null, loading = null, failed = false;
   var recovering = /type=recovery/.test(location.hash) || /type=recovery/.test(location.search); // read before any client clears the link
+  function confirmed(x) { var u = x && x.user; return !!(u && (u.email_confirmed_at || u.confirmed_at)); } // the email address was confirmed by its link
   function stored() { try { var v = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null'); return v ? (v.access_token ? v : v.currentSession || null) : null; } catch (e) { return null; } }
   var css = '.acct-link{font:inherit;font-size:12px;background:none;border:0;padding:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}' +
     '.acct-box{border:1px solid var(--acct-fg);background:var(--acct-bg);color:var(--acct-fg);padding:22px;max-width:320px;width:90%;font-family:inherit;font-size:15px}.acct-box::backdrop{background:rgba(0,0,0,.6)}' +
@@ -104,19 +106,35 @@
     return loading;
   }
   function need(fn) {
-    if (session) return fn();
-    ready().then(function () { if (session) return fn(); after = fn; open('login'); }, function () { fn(); });
+    if (confirmed(session)) return fn();
+    ready().then(function () {
+      if (confirmed(session)) return fn();
+      after = fn; open('login');
+      if (session) q('.acct-note').textContent = 'Please confirm your email address first, using the link in the confirmation email.';
+    }, function () { fn(); });
   }
   window.SiteAccount = {
     need: need,
     header: function () { var s = session || stored(); return s && s.access_token ? { Authorization: 'Bearer ' + s.access_token } : {}; },
     user: function () { var s = session || stored(), u = s && s.user; return u ? (u.user_metadata && u.user_metadata.username) || u.email : null; }
   };
-  // Only forms marked data-needs-account (bulletin boards, personal ads, chat rooms, comments) ask for a sign-in.
+  // Nothing is sent without a registered, confirmed account: any form that sends something (method post, a text box,
+  // or data-needs-account), any email link and anything marked data-needs-account asks for a sign-in first.
+  // Search forms are left alone; data-no-account skips a form. Reading never needs an account.
+  function blocked() { return failed || confirmed(session); }
   document.addEventListener('submit', function (e) {
-    var f = e.target; if (failed || session || !f || !f.hasAttribute || !f.hasAttribute('data-needs-account') || f.closest('.acct-box')) return;
+    var f = e.target; if (blocked() || !f || !f.tagName || f.closest('.acct-box') || f.closest('#subBox') || f.hasAttribute('data-no-account')) return;
+    var sends = f.hasAttribute('data-needs-account') || (f.method || '').toLowerCase() === 'post' || f.querySelector('textarea');
+    if (!sends || f.getAttribute('role') === 'search') return;
     e.preventDefault(); e.stopImmediatePropagation();
     need(function () { if (f.requestSubmit) f.requestSubmit(); else f.submit(); });
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (blocked()) return;
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"],[data-needs-account]:not(form)');
+    if (!a || a.closest('.acct-box')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    need(function () { a.click(); });
   }, true);
   function show() {
     var spot = document.querySelector('[data-account-link]');
