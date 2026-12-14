@@ -111,7 +111,7 @@
     if (!link) {
       link = document.createElement('button'); link.type = 'button'; link.className = 'acct-link';
       var spot = document.querySelector('[data-account-link]');
-      if (spot) spot.appendChild(link); else { var p = document.createElement('p'); p.style.cssText = 'text-align:center;margin:10px 0'; p.appendChild(link); place(p); var n = 0, t = setInterval(function () { place(p); if (++n > 15) clearInterval(t); }, 1000); }
+      if (spot) spot.appendChild(link); else { var p = document.createElement('div'); p.className = 'acct-row'; p.style.cssText = 'text-align:center;margin:10px 0;display:block !important;visibility:visible !important'; /* a div, since some footers hide every p */ p.appendChild(link); place(p); var n = 0, t = setInterval(function () { place(p); if (++n > 15) clearInterval(t); }, 1000); }
     }
     if (session) { link.textContent = 'Signed in as ' + SiteAccount.user() + ' · Sign out'; link.onclick = function () { sb.auth.signOut(); }; }
     else { link.textContent = 'Sign in'; link.onclick = function () { open('login'); }; }
