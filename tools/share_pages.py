@@ -24,6 +24,80 @@ NAME = 'The Guitar Doug Report'
 MASTHEAD = os.path.join(ROOT, 'img', 'masthead.png')
 
 
+# Owner's rule (Dec 2 and Dec 14, 2026): every Seattle story is club and music venue news.
+# Runs on GitHub before the pages are built, so no routine can slip a tech, movie or
+# general-news story onto the site, its feed, its sitemaps or its Headlines list.
+VENUE_TOPICS = {'music', 'burlesque'}
+SEA_AREA = re.compile(r'seattle|tacoma|olympia|everett|bellingham|bellevue|redmond|auburn|ballard|fremont|capitol hill|belltown|georgetown|sodo|eastlake', re.I)
+NOT_VENUE = {'josh-johnson-comedy-paramount-november-21', 'seattle-thanksgiving-weekend-2026-11-25',
+             'the-outsiders-musical-paramount-seattle', 'nat-avengers-doomsday-opens-dec-18-2026-12-13',
+             'nat-brad-bird-ray-gunn-70mm-netflix-2026-11-26', 'nat-cliff-booth-fincher-imax-netflix-dec-23-2026-12-01',
+             'nat-cliff-booth-fincher-imax-opens-2026-11-24', 'nat-focker-in-law-hexed-thanksgiving-box-office-2026-11-22',
+             'nat-frisco-king-samuel-l-jackson-paramount-dec-18-2026-12-08', 'nat-harry-potter-hbo-christmas-day-premiere-2026-12-06',
+             'nat-hunger-games-sunrise-on-the-reaping-opens-2026-11-21', 'nat-jumanji-open-world-christmas-day-release-2026-12-09',
+             'nat-ray-gunn-brad-bird-netflix-dec-18-2026-12-12', 'nat-violent-night-2-harbour-bell-dec-4-2026-11-29',
+             'nat-voyager-1-one-light-day-from-earth-2026-11-21', 'nat-werwulf-eggers-christmas-day-trailer-2026-11-28',
+             'nat-werwulf-robert-eggers-christmas-day-release-2026-12-10'}
+RETIRED_PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                '<meta http-equiv="refresh" content="0;url=/"><link rel="canonical" href="' + SITE + '/">'
+                '<title>' + NAME + '</title></head><body><p><a href="/">' + NAME + '</a></p></body></html>\n')
+
+
+def venue_news(x):
+    """True for a club or music venue story; tech, movies, comedy and general news are out."""
+    if not isinstance(x, dict):
+        return False
+    sl = str(x.get('slug') or '')
+    if sl in NOT_VENUE or sl.startswith('tech-') or x.get('topic') not in VENUE_TOPICS:
+        return False
+    if sl.startswith('nat-'):  # a national tour story needs a Seattle-area date
+        t = ' '.join([str(x.get('title') or ''), str(x.get('dek') or '')] + [str(b) for b in (x.get('body') or [])])
+        return bool(SEA_AREA.search(t))
+    return True
+
+
+def venue_only():
+    """Drop every story that isn't club or music venue news from the site data, and retire its page."""
+    off = set(NOT_VENUE)
+    ip = os.path.join(ROOT, 'index.html')
+    s = open(ip, encoding='utf-8').read()
+    i = s.index('const STORIES=') + len('const STORIES=')
+    arr, end = json.JSONDecoder().raw_decode(s[i:])
+    keep = [x for x in arr if venue_news(x)]
+    off |= {str(x.get('slug')) for x in arr if isinstance(x, dict) and not venue_news(x)}
+    if len(keep) != len(arr):
+        open(ip, 'w', encoding='utf-8').write(s[:i] + json.dumps(keep, ensure_ascii=False) + s[i + end:])
+    for name in ('archive.json', 'headlines.json'):
+        fp = os.path.join(ROOT, 'data', name)
+        if not os.path.exists(fp):
+            continue
+        try:
+            d = json.load(open(fp, encoding='utf-8'))
+        except Exception:
+            continue
+        if name == 'archive.json' and isinstance(d, list):
+            off |= {str(x.get('slug')) for x in d if isinstance(x, dict) and not venue_news(x)}
+            new = [x for x in d if venue_news(x)]
+        elif name == 'headlines.json' and isinstance(d, dict) and isinstance(d.get('items'), list):
+            def slug_of(h):
+                m = re.search(r'story=([a-z0-9-]+)', str(h.get('url') or ''))
+                return str(h.get('story') or (m.group(1) if m else ''))
+            new = dict(d); new['items'] = [h for h in d['items'] if not (isinstance(h, dict) and (slug_of(h) in off or slug_of(h).startswith('tech-')))]
+        else:
+            continue
+        if new != d:
+            open(fp, 'w', encoding='utf-8').write(json.dumps(new, indent=1, ensure_ascii=False))
+    sd = os.path.join(ROOT, 's')
+    for sl in os.listdir(sd) if os.path.isdir(sd) else []:
+        if sl in off or sl.startswith('tech-'):
+            pp = os.path.join(sd, sl, 'index.html')
+            if os.path.exists(pp) and open(pp, encoding='utf-8').read() != RETIRED_PAGE:
+                open(pp, 'w', encoding='utf-8').write(RETIRED_PAGE)
+            for f in os.listdir(os.path.join(ROOT, 'img', 'share')) if os.path.isdir(os.path.join(ROOT, 'img', 'share')) else []:
+                if f.endswith('.jpg') and f.rsplit('-', 1)[0] == sl:
+                    os.remove(os.path.join(ROOT, 'img', 'share', f))
+
+
 def stories():
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     i = s.index('const STORIES=') + len('const STORIES=')
@@ -282,6 +356,7 @@ def page(x, img):
 
 
 def main():
+    venue_only()
     L = stories()
     os.makedirs(os.path.join(ROOT, 'img', 'share'), exist_ok=True)
     keep_s, keep_i = set(), set()
