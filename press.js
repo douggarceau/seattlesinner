@@ -6,19 +6,22 @@
  const root=document.documentElement, $=s=>document.querySelector(s), by=id=>document.getElementById(id);
  const base='https://douggarceau.com', newsroom=base+'/enclave/', pediatric='https://douggarceau.github.io/irtc-site/';
  const asset=edition==='enclave'?'':base;
+ /* One list, one order, on every front page (owner's rule, Dec 14, 2026): the owner's projects first and foremost,
+    then the support and advertising boxes at the foot of each column. No page leaves anything out. */
  const homes=[
   ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Drum lessons',asset+'/news-layout/amadeus.png'],
-  ['enclave','Enclave · Global Cancer Resource Center',edition==='enclave'?pediatric:newsroom,edition==='enclave'?'Pediatric news':'Cancer news',asset+'/og/enclave-grc-v2.png'],
+  ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Jamestown'],
+  ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Rhode Island'],
   ['scream','New York City Scream','https://newyorkcityscream.com/','New York'],
   ['rambler','The Boston Rambler','https://thebostonrambler.com/','Boston'],
-  ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Rhode Island'],
-  ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Jamestown'],
   ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/','Seattle'],
-  ['dg','Doug Garceau',base+'/','Books and projects','type'],
-  ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/','Arizona',asset+'/og/quartzsite.png'],
+  ['enclave','Enclave · Global Cancer Resource Center',newsroom,'Cancer news',asset+'/og/enclave-grc-v2.png'],
+  ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community','type'],
+  ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/','Arizona'],
   ['future','Future Watch',base+'/future-watch/','Technology','type'],
-  ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets','type']
- ].filter(p=>(p[0]!==edition||edition==='enclave')&&!(p[0]==='dg'&&edition==='guitardoug'));
+  ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets','type'],
+  ['dg','Doug Garceau',base+'/','Books and projects','type']
+ ];
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
  function tile([id,title,url,label,img],compact=false){
@@ -27,12 +30,13 @@
   if(img==='type'){
    if(id==='ghost'){name.textContent='';name.append(element('small','','Wealth Systems'),element('b','','Ghost'))}
    if(id==='future')name.prepend(element('small','','Doug Garceau’s'));
+   if(id==='genclave')name.prepend(element('small','','Cancer news and community'));
    frame.append(name);
   }else{
    const art=new Image();art.alt=title;art.decoding='async';art.referrerPolicy='no-referrer';
    if(compact||!['amadeus','enclave'].includes(id))art.loading='lazy';
    art.onerror=()=>art.replaceWith(name);
-   art.src=img||(city&&!['ghost','guitardoug'].includes(edition)?'img/pubs/'+id+'.webp':asset+'/showcase/img/mast/'+id+'-2027.webp');
+   art.src=img||base+'/showcase/img/mast/'+id+'-2027.webp';
    frame.append(art);
   }
   const line=element('span','np-label',label);line.append(element('span','','→'));a.append(frame,line);return a;
@@ -50,12 +54,12 @@
   a.target='_blank';a.rel='noopener noreferrer';return a;
  }
  function phone(){
-  const g=group(homes.slice(0,2),'np-phone');g.append(revenue(0),revenue(1));
-  const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);
+  const g=group(homes.slice(0,2),'np-phone');
+  const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more,revenue(0),revenue(1));
   return g;
  }
  function stack(side){
-  const g=group(homes.filter((_,i)=>i%2===side),'np-rail');g.firstElementChild.after(revenue(side));return g;
+  const g=group(homes.filter((_,i)=>i%2===side),'np-rail');g.append(revenue(side));return g;
  }
  function cleanTime(s,zone){
   if(!s||typeof s!=='string'||!/^\d{4}-\d\d-\d\d/.test(s))return null;
