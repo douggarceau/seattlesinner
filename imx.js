@@ -54,7 +54,7 @@
   var z=host.querySelector(':scope>.imadv27');if(z&&(sup?z.previousSibling===sup:z===host.firstElementChild))return;if(z)z.remove();
   host.insertBefore(mk('imb27 imadv27'+(sup&&sup.classList.contains('ads27m')?' ads27m':'')),sup?sup.nextSibling:host.firstChild);
  }
- function run(){try{line()}catch(e){}try{contact()}catch(e){}try{box()}catch(e){}try{adbox()}catch(e){}}
+ function run(){try{line()}catch(e){}try{contact()}catch(e){}if(document.documentElement.hasAttribute('data-edition'))return;try{box()}catch(e){}try{adbox()}catch(e){}}
  function go(){var s=document.createElement('style');s.id='imx27css';s.textContent=css;document.head.appendChild(s);run();
   var t;try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,200)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,200)})}

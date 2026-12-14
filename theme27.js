@@ -4,7 +4,7 @@ window.WO_OTHER='More Events';window.WO_SKIP=/^(sports|support|worship|drag)$/i;
 (function(){
 const C=window.T27||{};const SEC0=(location.search.match(/[?&]section=(news|tech|music|calendar|explore)/)||[])[1]||'';const STORY0=/[?&]story=/.test(location.search);const R=document.documentElement;
 const CL=!!C.classic;if(CL&&C.pal)Object.entries(C.pal).forEach(([k,v])=>document.documentElement.style.setProperty('--c-'+k,v));/* classic: keep the site's own design; add only the six tabs, the new pages and the behavior fixes */
-R.setAttribute(CL?'data-t27c':'data-t27','');if(C.skin)R.setAttribute('data-skin27',C.skin);if(C.kTop)R.setAttribute('data-ktop27','');if(C.keepArt)R.setAttribute('data-keepart','');R.style.setProperty('--a',C.a||'#FFFFFF');
+R.setAttribute(CL?'data-t27c':'data-t27','');if(C.skin)R.setAttribute('data-skin27',C.skin);if(C.kTop)R.setAttribute('data-ktop27','');if(C.keepArt)R.setAttribute('data-keepart','');R.style.setProperty('--a',C.a||'#E10600');
 const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap';document.head.appendChild(f);
 /* calendar filter hook used by vCal: music only, or the weekend */
 const MUS=/^(live|rock|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|punk|experimental|world|goth|country|music|blues|soul|reggae|funk|classical|clubs)$/i;
@@ -46,8 +46,8 @@ function build0(){
  if(ft&&!ft.querySelector('.ft27')){const d=document.createElement('div');d.className='ft27';
   d.innerHTML=(C.foot||[]).map(f=>'<button type="button" '+(f[1][0]==='#'?'data-c="'+f[1].slice(1)+'"':'data-g="'+f[1]+'"')+'>'+f[0]+'</button>').join('')+'<button type="button" data-dir="1">Business Directory</button><button type="button" data-g="advertise">Advertising</button><button type="button" data-g="privacy">Privacy &amp; Contact</button><span class="cp">© '+new Date().getFullYear()+' Island News Media Productions LLC</span>';
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.dir){R.classList.toggle('dir27');return}if(b.dataset.c){const x=document.getElementById(b.dataset.c);if(x)x.click();return}cur='';mark();try{go(b.dataset.g)}catch(_){}});ft.insertBefore(d,ft.firstChild)}
- if(CL){ban27();hero();dedupe();cal1();upd();labels();rails27();sec27();const nt=document.getElementById('navToggle');if(nt){nt.style.setProperty('display','none','important');const n2=document.getElementById('nav');if(n2){n2.style.setProperty('display','flex','important');n2.style.setProperty('flex-wrap','wrap','important');n2.removeAttribute('hidden');n2.classList.remove('closed','collapsed')}}return}
- ban27();hero();dedupe();cal1();upd();labels();rails27();dress();fonts();sec27()}
+ if(CL){ban27();hero();dedupe();cal1();labels();rails27();sec27();const nt=document.getElementById('navToggle');if(nt){nt.style.setProperty('display','none','important');const n2=document.getElementById('nav');if(n2){n2.style.setProperty('display','flex','important');n2.style.setProperty('flex-wrap','wrap','important');n2.removeAttribute('hidden');n2.classList.remove('closed','collapsed')}}return}
+ ban27();hero();dedupe();cal1();labels();rails27();dress();fonts();sec27()}
 /* Banner art (opt-in: window.T27.banner, optional T27.bannerM for phones): a full-width band of the site's own art
    behind the masthead and menu, fading into the page. Decorative only; it never moves or covers anything. */
 function ban27(){if(!C.banner)return;let d=document.getElementById('ban27');
@@ -57,13 +57,13 @@ addEventListener('resize',()=>{clearTimeout(ban27.t);ban27.t=setTimeout(ban27,12
 /* Section accents (opt-in: window.T27.sec = {now,news,music,tech,calendar,explore}). The accent follows the
    page actually shown, so it stays right after Back, Forward and refresh. The masthead keeps the site's own color. */
 addEventListener('popstate',ev=>{const t=ev.state&&ev.state.t27tab;if(!t||t===cur||!TABV[t])return;cur=t;SF=t==='Tech'?TECHF:null;MODE=t==='Music'?'music':null;mark()});
-let lastSec='';R.style.setProperty('--brand',C.a||'#FFFFFF');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
+let lastSec='';R.style.setProperty('--brand',C.a||'#E10600');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
 function sec27(){let v='';try{v=STATE.view}catch(_){return}
  const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':null;
  if(want&&want!==cur){cur=want;mark()}
  if(v!=='read'&&want){try{const h=history.state;if(h&&h.ep&&h.view===v&&h.t27tab!==cur)history.replaceState(Object.assign({},h,{t27tab:cur}),'')}catch(_){}}
  if(!C.sec)return;const k=v==='read'?lastSec:(want?want.toLowerCase():'');if(v!=='read')lastSec=k;
- if(R.getAttribute('data-sec27')!==k){R.setAttribute('data-sec27',k);const c=(k&&C.sec[k])||C.a||'#FFFFFF';R.style.setProperty('--a',c);
+ if(R.getAttribute('data-sec27')!==k){R.setAttribute('data-sec27',k);const c=(k&&C.sec[k])||C.a||'#E10600';R.style.setProperty('--a',c);
   /* filled buttons: a deeper shade with white text where the site gives one (red, blue, purple, green); otherwise the bright color with dark text */
   R.style.setProperty('--a-fill',(k&&C.secFill&&C.secFill[k])||c);R.style.setProperty('--a-ink',(k&&C.secFill&&C.secFill[k])?'#FFFFFF':(C.secInk||'#0B0D12'))}}
 /* any old serif or display face left over from earlier styling switches to the new faces */
@@ -76,7 +76,7 @@ document.body.querySelectorAll(':is(b,strong,span,a,h1,h2,h3,h4,p,button,div,sma
 
 /* lead story at the top of the front page, and one place per story */
 function leadStory(){let L=[];try{L=STORIES}catch(_){return null}const td=ymd(new Date());
- const ok=s=>s&&s.title&&!/^today-(and-tonight|on-the-island)-/.test(s.slug)&&(!s.until||s.until>=td)&&s.topic!=='crime'&&!(window.FPX&&FPX(s));
+ const ok=s=>s&&s.title&&(!s.date||s.date<=td)&&!/^today-(and-tonight|on-the-island)-/.test(s.slug)&&(!s.until||s.until>=td)&&s.topic!=='crime'&&!(window.FPX&&FPX(s));
  const nd=L.filter(ok).reduce((m,s)=>String(s.date||'')>m?String(s.date||''):m,'');
  return L.find(s=>s.lead&&ok(s)&&String(s.date||'')>=nd)||L.filter(ok).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(/^tech-/.test(b.slug)?1:0)-(/^tech-/.test(a.slug)?1:0))[0]||null}
 function hero(){let v='';try{v=STATE.view}catch(_){}const old=document.getElementById('hero27');
@@ -90,7 +90,7 @@ function hero(){let v='';try{v=STATE.view}catch(_){}const old=document.getElemen
  b.innerHTML='<span class="hk">'+H(k)+'</span><span class="ht">'+H(s.title)+'</span>'+(s.dek?'<span class="hd">'+H(s.dek)+'</span>':'')+'<span class="hg">Read the story →</span>';
  anchor.parentNode.insertBefore(b,anchor)}
 function cal1(){const w=document.getElementById('whatsOn');if(!w||w.dataset.t27a)return;const d=w.querySelector('details.wo-d');if(!d)return;w.dataset.t27a='1';if(!w.querySelector('details[open]')){d.open=true;d.classList.add('t27auto');setTimeout(()=>d.addEventListener('toggle',()=>d.classList.remove('t27auto'),{once:true}),400)}}
-function layout(){const si=document.querySelector('#nav #nbSearch input');if(si)si.style.removeProperty('width');
+function layout(){const si=document.querySelector('#nav #nbSearch input');if(si){if(innerWidth<=760&&!CL&&document.activeElement!==si)si.style.setProperty('width','36px','important');else si.style.removeProperty('width')}
 const nt=document.getElementById('navToggle');if(nt){nt.style.setProperty('display','none','important');const n=document.getElementById('nav');if(n){n.style.setProperty('display','flex','important');n.removeAttribute('hidden');n.classList.remove('closed','collapsed')}}
 let v='';try{v=STATE.view}catch(_){}
  /* 10 one main landmark around the editorial column, with headings */
@@ -222,14 +222,14 @@ function pool2(){let P=[];try{P=window.jtEvPool?jtEvPool():[]}catch(_){}let U=[]
  U.filter(e=>e&&e.date>=td&&e.artists&&!SK.test(e.genre||'')).slice(0,80).forEach(e=>{const t=String(e.artists).trim();if(have.has(t.toLowerCase()))return;have.add(t.toLowerCase());P.push({bigText:t,name:e.venue||'',when:e.time||'',href:e.url||'#',ext:1,ev:e})});return P}
 let R27sig='';
 function fitRails(){const box=document.getElementById('rails27'),w=document.querySelector('.wrap'),c=document.getElementById('main27')||document.getElementById('view');if(!box||!w||!c)return;
- const W=w.getBoundingClientRect();if(W.width<760){c.style.removeProperty('max-width');box.style.setProperty('display','none','important');return}
+ const W=w.getBoundingClientRect();if(innerWidth<900||W.width<760){c.style.removeProperty('max-width');box.style.setProperty('display','none','important');return}
  const want=Math.round(Math.max(150,Math.min(250,W.width*.17)));c.style.setProperty('max-width',Math.round(W.width-2*(want+30))+'px','important');c.style.setProperty('margin-left','auto','important');c.style.setProperty('margin-right','auto','important');
  const M=c.getBoundingClientRect();const gl=M.left-W.left-16,gr=W.right-M.right-16;const cw=Math.min(250,gl,gr);
  if(cw<140){box.style.setProperty('display','none','important');return}box.style.setProperty('display','block','important');
  const l=box.querySelector('.l'),r=box.querySelector('.r');l.style.width=r.style.width=cw+'px';l.style.left=Math.max(6,gl-cw)+'px';r.style.right=Math.max(6,gr-cw)+'px'}
 addEventListener('resize',()=>{clearTimeout(fitRails.t);fitRails.t=setTimeout(fitRails,120)});
 function rails27(){const w=document.querySelector('.wrap');if(!w)return;let box=document.getElementById('rails27');
- const P=pool2();if(!P.length)return;
+ const P=pool2();
  const anchor=document.getElementById('hero27')||document.getElementById('main27')||document.getElementById('view');if(!anchor)return;
  const top=Math.max(0,Math.round(anchor.getBoundingClientRect().top-w.getBoundingClientRect().top));
  /* size from the content column, not the whole page: the rails themselves must not make the page taller */
@@ -257,9 +257,6 @@ function rails(){let P=pool2();if(!P.length)return;
   a.dataset.promoKey=key;a.href=e.href||'#';if(e.ext){a.target='_blank';a.rel='noopener'}a.removeAttribute('data-story');a.setAttribute('aria-label',e.bigText||'');
   a.innerHTML='<span class="t27ev"><span class="w">'+H(when)+'</span><span class="t">'+H(e.bigText)+'</span><span class="f"><span class="v">'+H([e.name,ev.hood].filter(Boolean).join(' · '))+'</span><span class="g">'+'Event details →'+'</span></span></span>'})}
 
-let updT=null;function upd(){const t=document.querySelector('.clsbar.top');if(!t||t.querySelector('.upd27'))return;const s=document.createElement('span');s.className='upd27';t.insertBefore(s,t.querySelector('.rec'));
- const show=d=>{if(!d)return;d=String(d);const dOnly=/^\d{4}-\d{2}-\d{2}$/.test(d);const x=new Date(dOnly?d+'T12:00:00':d);if(isNaN(x))return;s.textContent='Updated '+x.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:TZ})+(dOnly||!/[zZ]|[+-]\d{2}:?\d{2}$/.test(d)?'':', '+x.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ}))};
- const tryF=(fs)=>{if(!fs.length)return;fetch(fs[0]+'?'+Date.now(),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.asof)show(d.asof);else tryF(fs.slice(1))}).catch(()=>tryF(fs.slice(1)))};tryF(['data/headlines.json','data/cal.json','data/beyond.json'])}
 const HBG=['bg42-wireframe-terrain','bg44-particle-field','bg46-lidar-scan','bg50-orbit-lines','bg41-data-mesh','bg45-glass-panels'];
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 function dedupe(){const hb=document.getElementById('hlBox');if(hb){const vis=[...hb.querySelectorAll('a.hlr')].some(a=>!/^\?story=/.test(a.getAttribute('href')||''));hb.style.setProperty('display',vis?'':'none',vis?'':'important')}
@@ -293,13 +290,12 @@ addEventListener('popstate',()=>{const was=inRead,s=lastRead;if(!was||!s)return;
 (()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent='Business Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
-
-/* Home and DougGarceau.com links at the top of every page (owner's rule; Seattle gets Home only) */
+/* Home, Island News Media and Contact the Publisher links at the top of every page (owner's rule) */
 (()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
-let h='<a class="nx" href="'+home+'">← Home</a>';if(!sea)h+='<a class="nx" href="https://douggarceau.com/">DougGarceau.com</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher<span class="nxl">: Island News Media</span></a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
+let h='<a class="nx" href="'+home+'">← Home</a>';h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher<span class="nxl">: Island News Media</span></a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
-/* "Support local media" line above the masthead, small type, no links (owner's wording, Dec 14, 2026) */
+/* "Support local media" line above the masthead, small type (owner's wording, Dec 14, 2026) */
 (()=>{const add=()=>{if(document.querySelector('.sup27'))return true;const m=document.querySelector('.wrap > header.mast');if(!m)return false;const p=document.createElement('p');p.className='sup27';p.innerHTML='<a href="/independent-media/" target="_blank" rel="noopener">Support local media</a>';m.parentNode.insertBefore(p,m);return true};
 if(!add()){const o=new MutationObserver(()=>{if(add())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})}})();
