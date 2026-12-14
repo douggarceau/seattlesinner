@@ -297,5 +297,5 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 /* Home and DougGarceau.com links at the top of every page (owner's rule; Seattle gets Home only) */
 (()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
-let h='<a class="nx" href="'+home+'">← Home</a>';if(!sea)h+='<a class="nx" href="https://douggarceau.com/">DougGarceau.com</a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
+let h='<a class="nx" href="'+home+'">← Home</a>';if(!sea)h+='<a class="nx" href="https://douggarceau.com/">DougGarceau.com</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher<span class="nxl">: Island News Media</span></a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();

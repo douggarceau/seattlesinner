@@ -716,3 +716,5 @@
 .clsbar.top .nav27x .nx{pointer-events:auto!important;display:inline-block;padding:3px 10px;border:1px solid rgba(243,233,210,.75);border-radius:999px;color:#F3E9D2!important;font:700 11px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap;background:rgba(10,20,40,.6)}
 .clsbar.top .nav27x .nx:hover{background:#F3E9D2;color:#0a1428!important}
 /*don27seattle: accent is white here, so the Donate pill needs dark lettering*/:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6) #nav a.nb27.don27{color:#0B1B3A!important;-webkit-text-fill-color:#0B1B3A!important}
+/* Contact the Publisher pill: shorter on phones so the top strip fits */
+@media(max-width:600px){.clsbar.top .nav27x{gap:5px;margin-right:6px}.clsbar.top .nav27x .nx{padding:3px 7px!important;font-size:10px!important;letter-spacing:.02em!important}.clsbar.top .nav27x .nxl{display:none}}
