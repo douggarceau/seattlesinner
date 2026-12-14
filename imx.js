@@ -4,9 +4,10 @@
    /independent-media/, so no link or label names it. Small type only. */
 (function(){
  if(window.__imx27)return;window.__imx27=1;
- var h=location.hostname,qz=/douggarceau\.com$/i.test(h),sea=/guitardougreport|seattlesinner/i.test(h);
+ var h=location.hostname,dg=/douggarceau\.com$/i.test(h),qz=dg&&/^\/quartzsite\//.test(location.pathname),sea=/guitardougreport|seattlesinner/i.test(h);
+ // every douggarceau.com page uses the same Stripe forwarding page; Quartzsite keeps its own
  var GO=qz?'/quartzsite/independent-media/':'/independent-media/',MAIL='mailto:publisher@islandnewsmedia.com';
- var F='500 12px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+ var F='500 12px/1.5 "Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; // the sites' label font
  var BOX=sea?'background:linear-gradient(#1d1d21,#121215);border:1px solid rgba(255,255,255,.22);color:#EDEDED!important'
             :'background:linear-gradient(#1B3460,#12284A);border:1px solid rgba(243,233,210,.28);color:#F3E9D2!important';
  var css='#imx27{clear:both;max-width:760px;margin:22px auto 18px;padding:0 16px;text-align:center;font:'+F+';letter-spacing:.02em;color:inherit;opacity:.85}'+
@@ -42,7 +43,7 @@
   var b=document.createElement('a');b.className='imb27'+(ads&&ads.classList.contains('ads27m')?' ads27m':'');b.href=GO;b.target='_blank';b.rel='noopener';
   b.textContent='Support local media';where.insertBefore(b,before);
  }
- var AD=qz?'#advertise':'/?go=advertise',ADT='Advertise your business here';
+ var AD=qz?'#advertise':(dg?(location.pathname.match(/^\/[^\/]+\//)||['/'])[0]:'/')+'?go=advertise',ADT='Advertise your business here';
  function mk(cls){var a=document.createElement('a');a.className=cls;a.href=AD;if(!qz)a.setAttribute('data-go','advertise');a.textContent=ADT;return a}
  function adbox(){
   if(qz){var sd=document.getElementById('side');if(!sd||!sd.children.length)return;var x=sd.querySelector('.imadv27');
