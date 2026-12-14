@@ -129,16 +129,90 @@ def seo_title(x):
     return str(x.get('seo_title') or x['title']).strip()
 
 
+REGION = ['seattle']
+# Search words for stories that have no hand-written seo_desc / keywords (new stories from
+# the daily routines). Invisible metadata only: the headline and story text are never changed.
+_SKIP = {'the', 'a', 'an', 'and', 'or', 'of', 'at', 'in', 'on', 'for', 'to', 'with', 'by', 'from', 'its', 'his', 'her', 'their',
+         'this', 'that', 'these', 'next', 'last', 'more', 'most', 'every', 'several', 'some', 'many', 'each', 'after', 'before', 'still', 'today',
+         'tonight', 'tomorrow', 'week', 'weekend', 'free', 'dec', 'nov', 'jan', 'feb', 'mar', 'apr', 'jun', 'jul', 'aug', 'sep', 'sept', 'oct',
+         'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
+         'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'it', 'he', 'she', 'they', 'we', 'you', 'i',
+         'here', 'what', 'where', 'when', 'how', 'why', 'who', 'one', 'two', 'three', 'plus', 'also', 'but', 'so', 'as', 'is', 'are'}
+_GENERIC = {'u.s', 'day', 'days', 'year', 'avenue', 'street', 'road', 'north american', 'north america', 'america', 'american', 'tickets', 'doors', 'music', 'show', 'shows'}
+_JOIN = {'of', '&', 'de', 'du', 'la', 'le', 'von', 'van', 'the'}
+
+
+def _names(text, headline=False):
+    """Proper names in a headline or summary (runs of capitalized words), lower-cased.
+    A headline written in Title Case gives no names, because every word is capitalized."""
+    text = str(text or '').replace('’', "'")
+    words = re.findall(r"\w[\w'.&+-]*", text)
+    if headline and words:
+        big = [w for w in words if w[:1].isupper() and w.lower() not in _SKIP and w.lower() not in _JOIN]
+        small = [w for w in words if w[:1].islower() and w.lower() not in _JOIN]
+        if len(small) < len(big): return []
+    res = []
+    for sent in re.split(r'(?<=[a-z0-9][.!?])\s+(?=[A-Z])|[,;:()\[\]"!?|/]|\s[-–—]\s|\s\'|\'\s|\'$|^\'', text):
+        toks = re.findall(r"\w[\w'.&+-]*", sent or '')
+        runs, cur, start = [], [], 0
+        def close():
+            if cur: runs.append((start, list(cur)))
+            cur.clear()
+        for i, w in enumerate(toks):
+            b = w.rstrip('.')
+            low = b.lower()
+            poss = low.endswith("'s")
+            if poss: b, low = b[:-2], low[:-2]
+            if cur and low in _JOIN and i + 1 < len(toks) and toks[i + 1][:1].isupper() and toks[i + 1].lower() not in _SKIP:
+                cur.append(b); continue
+            if low in _SKIP or low in ('am', 'pm', 'a.m', 'p.m', 'st', 'nd', 'rd', 'th'):
+                close(); continue
+            if b[:1].isupper() or (b[:1].isdigit() and cur):
+                if not cur: start = i
+                cur.append(b)
+            else:
+                close()
+            if poss: close()
+        close()
+        for st, run in runs:
+            while run and run[-1].lower() in _JOIN: run = run[:-1]
+            if not run or len(run) > 5: continue
+            if len(run) == 1 and st == 0: continue  # a capital that only starts the sentence
+            p = ' '.join(run).lower().strip()
+            if len(p) > 2 and p not in _GENERIC and not re.fullmatch(r'[\d\s.-]+', p): res.append(p)
+    return list(dict.fromkeys(res))
+
+
+def _trim(t, n=160):
+    t = re.sub(r'\s+', ' ', str(t or '')).strip()
+    if len(t) <= n: return t
+    cut = t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:-')
+    return cut + '…'
+
+
 def seo_desc(x):
-    """Search description: the story's seo_desc, or its summary when it has none."""
-    return str(x.get('seo_desc') or x.get('dek') or NAME).strip()
+    """Search description: the story's seo_desc, else its summary (or first paragraph), kept under 160 characters."""
+    if x.get('seo_desc'): return str(x['seo_desc']).strip()
+    body = x.get('body')
+    first = body[0] if isinstance(body, list) and body else (body if isinstance(body, str) else '')
+    return _trim(x.get('dek') or re.sub(r'<[^>]+>', '', str(first or '')) or NAME)
 
 
 def seo_keywords(x):
+    """Search words: the story's own keywords, else names from its headline and summary plus the place."""
     k = x.get('keywords') or []
     if isinstance(k, str):
         k = k.split(',')
-    return ', '.join(dict.fromkeys(str(w).strip() for w in k if str(w).strip()))
+    k = [str(w).strip() for w in k if str(w).strip()]
+    if not k:
+        k = list(REGION)
+        body = x.get('body')
+        first = body[0] if isinstance(body, list) and body else (body if isinstance(body, str) else '')
+        k += (_names(x.get('title'), True)[:4] + _names(x.get('dek'))[:5] + _names(re.sub(r'<[^>]+>', '', str(first or '')))[:4])
+        lab = (LABEL.get(x.get('topic')) if isinstance(globals().get('LABEL'), dict) else '') or ''
+        if lab: k.append(lab.lower())
+        k = [w for w in k if not re.search(r'\bfree\b', w)][:9]
+    return ', '.join(dict.fromkeys(k))
 
 
 def font(names, size):
