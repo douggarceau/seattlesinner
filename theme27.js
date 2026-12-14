@@ -76,7 +76,7 @@ document.body.querySelectorAll(':is(b,strong,span,a,h1,h2,h3,h4,p,button,div,sma
 
 /* lead story at the top of the front page, and one place per story */
 function leadStory(){let L=[];try{L=STORIES}catch(_){return null}const td=ymd(new Date());
- const ok=s=>s&&s.title&&!/^today-(and-tonight|on-the-island)-/.test(s.slug)&&(!s.until||s.until>=td)&&s.topic!=='crime';
+ const ok=s=>s&&s.title&&!/^today-(and-tonight|on-the-island)-/.test(s.slug)&&(!s.until||s.until>=td)&&s.topic!=='crime'&&!(window.FPX&&FPX(s));
  const nd=L.filter(ok).reduce((m,s)=>String(s.date||'')>m?String(s.date||''):m,'');
  return L.find(s=>s.lead&&ok(s)&&String(s.date||'')>=nd)||L.filter(ok).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(/^tech-/.test(b.slug)?1:0)-(/^tech-/.test(a.slug)?1:0))[0]||null}
 function hero(){let v='';try{v=STATE.view}catch(_){}const old=document.getElementById('hero27');
