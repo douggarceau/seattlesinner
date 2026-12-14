@@ -20,6 +20,8 @@ jobs:
       - name: Banned words (owner rule) - no art or arts center, no old site names
         run: python3 tools/banned_words.py .
       - run: python3 tools/share_pages.py
+      - name: Support line and Contact the Publisher on every page (owner's request)
+        run: python3 tools/imx_inject.py .
       - name: Commit if anything changed
         run: |
           git add -A s img/share sitemap.xml news-sitemap.xml feed.xml index.html data
