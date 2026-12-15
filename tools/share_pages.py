@@ -10,6 +10,8 @@ Run from the repo root. Safe to run repeatedly; only changed stories are rewritt
 import hashlib, html, json, os, re, shutil, sys
 from email.utils import format_datetime
 from datetime import datetime, timezone
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo_links  # links between stories, the All Stories page and the pages of older stories
 SHARE_ART = 'img/og-share.jpg?v=mast1'
 
 SITE = 'https://theguitardougreport.com'
@@ -18,6 +20,7 @@ LABEL = {'crime': 'Crime Watch', 'streets': 'Seattle News', 'politics': 'City Ha
          'culture': 'Arts & Culture', 'music': 'Music', 'food': 'Food & Drink', 'people': 'People',
          'cover': 'Seattle Stories', 'sports': 'Sports', 'stage': 'On Stage', 'business': 'Business',
          'news': 'Seattle News', 'transit': 'Getting Around'}
+LINKS = None  # set in main()
 NAVY, GOLD, CREAM = (10, 26, 51), (232, 184, 24), (248, 244, 234)
 NAME = 'The Guitar Doug Report'
 
@@ -286,11 +289,26 @@ def write_if_changed(name, text):
         open(p, 'w', encoding='utf-8').write(text)
 
 
-def sitemap(L):
-    S = listed(L)
+def known_slugs():
+    """Every story the site still has in its data, listed or not."""
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    i = s.index('const STORIES=') + len('const STORIES=')
+    arr, _ = json.JSONDecoder().raw_decode(s[i:])
+    try:
+        arc = json.load(open(os.path.join(ROOT, 'data', 'archive.json'), encoding='utf-8'))
+    except Exception:
+        arc = []
+    return {x.get('slug') for x in arr + (arc if isinstance(arc, list) else []) if isinstance(x, dict)}
+
+
+def sitemap(L, older=()):
+    S = sorted(listed(L) + list(older), key=lambda x: x['date'], reverse=True)
     e = lambda v: html.escape(str(v), quote=False)
     top = S[0]['date'] if S else '2026-01-01'
-    rows = [f'<url><loc>{SITE}/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>']
+    rows = [f'<url><loc>{SITE}/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>',
+            f'<url><loc>{SITE}/s/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>']
+    if os.path.exists(os.path.join(ROOT, 'standards', 'index.html')):
+        rows.append(f'<url><loc>{SITE}/standards/</loc></url>')
     rows += [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><lastmod>{x["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' for x in S]
     write_if_changed('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 
@@ -357,13 +375,18 @@ def page(x, img):
 <script>location.replace({json.dumps(dest)})</script>
 <link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
 <style>body{{margin:0;background:#0A1428;color:#F4F6F9;font:19px/1.6 "PT Serif",Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}}a{{color:#F3E9D2}}</style>
-</head><body><main style="max-width:680px;padding:24px">{article_html(x)}<p><a href="{dest}">Read on The Guitar Doug Report</a></p></main></body></html>
+</head><body><main style="max-width:680px;padding:24px">{article_html(x)}<p><a href="{dest}">Read on The Guitar Doug Report</a></p>{LINKS.more(x['slug']) if LINKS else ''}</main></body></html>
 '''
 
 
 def main():
     venue_only()
+    global LINKS
     L = stories()
+    known = known_slugs() | {x['slug'] for x in L}
+    LINKS = seo_links.Links(ROOT, SITE, NAME)
+    older = LINKS.older(known)
+    LINKS.arrange(listed(L) + older)
     for x in L:
         img = SHARE_ART
         d = os.path.join(ROOT, 's', x['slug']); os.makedirs(d, exist_ok=True)
@@ -371,7 +394,9 @@ def main():
         if not os.path.exists(p) or open(p, encoding='utf-8').read() != new:
             open(p, 'w', encoding='utf-8').write(new)
     update_archived_mastheads()
-    sitemap(L)
+    LINKS.refresh_older(known)
+    LINKS.index(f'{SITE}/{SHARE_ART}')
+    sitemap(L, older)
     feed(L)
     news_sitemap(L)
     print(f'{len(L)} stories')
