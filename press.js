@@ -9,13 +9,13 @@
  const homes=[
   ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums',asset+'/showcase/img/drums-white-kit.webp'],
   ['enclave','Enclave · Global Cancer Resource Center',newsroom,'Cancer news','type'],
-  ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Local news'],
-  ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Local news'],
-  ['scream','New York City Scream','https://newyorkcityscream.com/','Local news'],
-  ['rambler','The Boston Rambler','https://thebostonrambler.com/','Local news'],
-  ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/','Local news'],
+  ['jamestown','Jamestown Island News','https://jamestownislandnews.com/',''],
+  ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/',''],
+  ['scream','New York City Scream','https://newyorkcityscream.com/',''],
+  ['rambler','The Boston Rambler','https://thebostonrambler.com/',''],
+  ['guitardoug','The Guitar Doug Report','https://theguitardougreport.com/',''],
   ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community','type'],
-  ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/','Local news'],
+  ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/',''],
   ['future','Future Watch',base+'/future-watch/','Technology','type'],
   ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets','type'],
   ['dg','Doug Garceau',base+'/','Books and projects','type']
@@ -23,7 +23,7 @@
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
  function tile([id,title,url,label,img],compact=false){
-  const a=element('a','news-promo');a.dataset.pub=id;a.href=(id===edition&&id!=='enclave')?url+(city?'?go=stories':id==='future'?'#fw-news':'#news'):url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',title+' — '+label+' (opens in a new tab)');
+  const a=element('a','news-promo');a.dataset.pub=id;a.href=(id===edition&&id!=='enclave')?url+(city?'?go=stories':id==='future'?'#fw-news':'#news'):url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',title+(label?' — '+label:'')+' (opens in a new tab)');
   const frame=element('span','np-art'),name=element('span','np-type',title);
   if(img==='type'){
    if(id==='ghost'){name.textContent='';name.append(element('small','','Wealth Systems'),element('b','','Ghost'))}
