@@ -8,7 +8,7 @@
  const asset=edition==='enclave'?'':base;
  const homes=[
   ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums',asset+'/showcase/img/drums-white-kit.webp'],
-  ['enclave','Enclave · Global Cancer Resource Center',edition==='enclave'?pediatric:newsroom,edition==='enclave'?'Pediatric news':'Cancer news','type'],
+  ['enclave','Enclave · Global Cancer Resource Center',newsroom,'Cancer news','type'],
   ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Jamestown'],
   ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Rhode Island'],
   ['scream','New York City Scream','https://newyorkcityscream.com/','New York'],
