@@ -453,3 +453,23 @@
 }
 
 .xm-o{position:absolute;pointer-events:none;z-index:3;overflow:visible}.xm-o svg{display:block;overflow:visible}.xm-b{animation:xmtw var(--d,3s) ease-in-out var(--dl,0s) infinite alternate}@keyframes xmtw{0%{opacity:.62}100%{opacity:1}}@media(prefers-reduced-motion:reduce){.xm-b{animation:none}}@media print{.xm-o{display:none!important}}
+
+/* Front-page headline limit follows the six cards in New York.
+   The native All stories link retains the whole archive. */
+@layer frontpage {
+ #main27:has(>#hero27) #coverSlot .sea-g>[data-story]:nth-child(n+7 of [data-story]:not([style*="display: none"],[hidden])){display:none!important}
+ @media(min-width:900px){
+  :root[data-edition] {--nd-col:var(--edition-center, min(1200px,calc(100vw - 92px - 2 * clamp(150px,calc(17vw - 5.44px),250px))));--nd-edge:var(--edition-side, min(250px,calc((100vw - 64px - var(--nd-col)) * .5)))}
+  #main27:has(>#hero27){width:var(--nd-col)!important}
+ }
+ @media(max-width:899px){
+  .nd-top.nd-strip .nd-stamp{display:none!important}
+  .nd-top.nd-strip+.nd-cap .nd-sup time{display:block!important}
+  :root[data-edition] .nd-top.nd-strip{align-content:flex-start!important}
+  .nd-top.nd-strip>.nd-secondary{flex:0 0 100%!important;display:flex!important;align-items:center!important;justify-content:center!important;height:24px!important}
+  .nd-top.nd-strip .nd-secondary a{font:700 11px/1.25 var(--nd-label)!important;text-decoration:underline!important;padding-inline:3px!important}
+ }
+ @media(min-width:900px){.nd-top.nd-strip>.nd-secondary{display:none!important}}
+ .np-set .news-promo[data-pub=amadeus] .np-art{position:relative!important}
+ .np-set .news-promo[data-pub=amadeus] .np-art::after{content:"";position:absolute;inset:auto 12px 2px;height:22%;background:#101011 url("https://douggarceau.com/news-layout/amadeus.png") center 45% / cover no-repeat;border-radius:0 0 8px 8px;pointer-events:none}
+}
