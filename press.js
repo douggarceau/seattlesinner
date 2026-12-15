@@ -44,7 +44,7 @@
   rows.forEach(p=>g.append(tile(p,kind==='np-more')));return g;
  }
  function revenue(side){
-  const a=element('a','np-revenue',side?'Advertise':'Support local media');
+  const a=element('a','np-revenue',side?'Advertise your business here':'Support local media');
   const local=city&&edition!=='ghost';
   const support=local?'/independent-media/':edition==='quartzsite'?'/quartzsite/independent-media/':base+'/independent-media/';
   const ads=city?'support.html#advertise':edition==='quartzsite'?'/quartzsite/#advertise':'https://islandnewsmedia.com/#advertise';
