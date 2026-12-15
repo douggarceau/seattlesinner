@@ -4,24 +4,22 @@
 For every story in index.html this writes:
   s/<slug>/index.html   share page with the story's headline, summary and card image
                         (people who open it are sent straight to the story on the site)
-  img/share/<slug>-<hash>.jpg   1200x630 headline card used as the preview picture
+  Each preview uses the publication masthead only. Article text stays on the article.
 Run from the repo root. Safe to run repeatedly; only changed stories are rewritten.
 """
 import hashlib, html, json, os, re, shutil, sys
 from email.utils import format_datetime
 from datetime import datetime, timezone
-from PIL import Image, ImageDraw, ImageFont
+SHARE_ART = 'img/og-share.jpg?v=mast1'
 
 SITE = 'https://theguitardougreport.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTS = os.path.join(ROOT, 'tools', 'fonts')
 LABEL = {'crime': 'Crime Watch', 'streets': 'Seattle News', 'politics': 'City Hall', 'housing': 'Homes',
          'culture': 'Arts & Culture', 'music': 'Music', 'food': 'Food & Drink', 'people': 'People',
          'cover': 'Seattle Stories', 'sports': 'Sports', 'stage': 'On Stage', 'business': 'Business',
          'news': 'Seattle News', 'transit': 'Getting Around'}
 NAVY, GOLD, CREAM = (10, 26, 51), (232, 184, 24), (248, 244, 234)
 NAME = 'The Guitar Doug Report'
-MASTHEAD = os.path.join(ROOT, 'img', 'masthead.png')
 
 
 # Owner's rule (Dec 2 and Dec 14, 2026): every Seattle story is club and music venue news.
@@ -215,89 +213,22 @@ def seo_keywords(x):
     return ', '.join(dict.fromkeys(k))
 
 
-def font(names, size):
-    for n in names:
-        for d in (FONTS, '/usr/share/fonts/truetype/dejavu'):
-            p = os.path.join(d, n)
-            if os.path.exists(p):
-                f = ImageFont.truetype(p, size)
-                try:
-                    f.set_variation_by_name('Bold')
-                except Exception:
-                    pass
-                return f
-    return ImageFont.load_default()
+def update_archived_mastheads():
+    """Keep the links for older stories. Change only the preview metadata."""
+    from pathlib import Path
+    mast = SITE + '/' + SHARE_ART
+    for file in (Path(ROOT) / 's').glob('*/index.html'):
+        original = file.read_text(encoding='utf-8')
+        head, end, body = original.partition('</head>')
+        if not end or 'og:image' not in head:
+            continue
+        head = re.sub(r'(<meta (?:property="og:image(?::secure_url)?"|name="twitter:image") content=")[^"]*"', lambda m: m[1] + mast + '"', head)
+        head = re.sub(r'(<meta property="og:image:alt" content=")[^"]*"', lambda m: m[1] + html.escape(NAME, quote=True) + '"', head)
+        head = re.sub(r'("image"\s*:\s*\[\s*")[^"]+/img/share/[^"]*"', lambda m: m[1] + mast + '"', head)
+        changed = head + end + body
+        if changed != original:
+            file.write_text(changed, encoding='utf-8')
 
-
-def wrap(d, text, f, width):
-    words, lines, cur = text.split(), [], ''
-    for w in words:
-        t = (cur + ' ' + w).strip()
-        if d.textlength(t, font=f) <= width or not cur:
-            cur = t
-        else:
-            lines.append(cur); cur = w
-    if cur:
-        lines.append(cur)
-    return lines
-
-
-_BG = None
-def _bg():
-    """Navy radial background, same as the site's page background."""
-    global _BG
-    if _BG is None:
-        W, H = 1200, 630
-        _BG = Image.new('RGB', (W, H)); px = _BG.load()
-        for yy in range(H):
-            for xx in range(W):
-                dx = (xx - W / 2) / (W * 1.2); dy = yy / (H * 0.6)
-                t = min(1.0, (dx * dx + dy * dy) ** 0.5 / 0.55)
-                px[xx, yy] = (int(18 - 8 * t), int(48 - 28 * t), int(92 - 52 * t))
-    return _BG
-
-
-def card(x, out):
-    """Share picture: the site's own masthead, navy background and Playfair headline. No labels, no slogans."""
-    W, H = 1200, 630
-    im = _bg().copy()
-    mh = Image.open(os.path.join(ROOT, 'img', 'mast-2027.png')).convert('RGB')
-    mw = 640; mh = mh.resize((mw, int(mh.height * mw / mh.width)), Image.LANCZOS)
-    im.paste(mh, ((W - mw) // 2, 34))
-    d = ImageDraw.Draw(im)
-    top = 34 + mh.height + 36
-    pf = os.path.join(ROOT, 'tools', 'fonts', 'PlayfairDisplay[wght].ttf')
-    for size in range(76, 32, -2):
-        f = ImageFont.truetype(pf, size)
-        try: f.set_variation_by_axes([700])
-        except Exception: pass
-        lines = wrap(d, x['title'], f, W - 140)
-        lh = int(size * 1.16)
-        if len(lines) <= 3 and top + lh * len(lines) <= H - 44:
-            break
-    y = top + (H - 44 - top - lh * len(lines)) // 2
-    for ln in lines:
-        lw = d.textlength(ln, font=f)
-        d.text(((W - lw) / 2, y), ln, font=f, fill=(255, 255, 255))
-        y += lh
-    d.rectangle((0, H - 8, W, H), fill=(232, 0, 11))
-    im.save(out, quality=88, optimize=True)
-
-
-def home_card(out, domain):
-    W, H = 1200, 630
-    im = _bg().copy()
-    mh = Image.open(os.path.join(ROOT, 'img', 'mast-2027.png')).convert('RGB')
-    mw = 1000; mh = mh.resize((mw, int(mh.height * mw / mh.width)), Image.LANCZOS)
-    im.paste(mh, ((W - mw) // 2, 110))
-    d = ImageDraw.Draw(im)
-    f = ImageFont.truetype(os.path.join(ROOT, 'tools', 'fonts', 'LibreFranklin[wght].ttf'), 30)
-    try: f.set_variation_by_axes([700])
-    except Exception: pass
-    t = domain.upper(); tw = d.textlength(t, font=f)
-    d.text(((W - tw) / 2, 110 + mh.height + 48), t, font=f, fill=(243, 233, 210))
-    d.rectangle((0, H - 8, W, H), fill=(232, 0, 11))
-    im.save(out, quality=88, optimize=True)
 
 def article_data(x, img):
     """schema.org NewsArticle block so search engines can read the story."""
@@ -308,7 +239,7 @@ def article_data(x, img):
          'mainEntityOfPage': f'{SITE}/s/{x["slug"]}/',
          'author': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'},
          'publisher': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/',
-                       'logo': {'@type': 'ImageObject', 'url': SITE + '/' + os.path.relpath(MASTHEAD, ROOT).replace(os.sep, '/')}}}
+                       'logo': {'@type': 'ImageObject', 'url': SITE + '/' + SHARE_ART}}}
     if seo_keywords(x):
         d['keywords'] = seo_keywords(x)
     if x.get('date'):
@@ -416,7 +347,7 @@ def page(x, img):
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(x["title"])}">
+<meta property="og:image:alt" content="{e(NAME)}">
 <meta property="article:published_time" content="{e(x.get("date"))}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(x["title"])}">
@@ -432,22 +363,13 @@ def page(x, img):
 def main():
     venue_only()
     L = stories()
-    os.makedirs(os.path.join(ROOT, 'img', 'share'), exist_ok=True)
-    keep_s, keep_i = set(), set()
     for x in L:
-        h = hashlib.sha1((x['title'] + '|' + str(x.get('topic')) + '|v3').encode()).hexdigest()[:8]
-        img = f'img/share/{x["slug"]}-{h}.jpg'
-        keep_i.add(os.path.basename(img)); keep_s.add(x['slug'])
-        if not os.path.exists(os.path.join(ROOT, img)):
-            card(x, os.path.join(ROOT, img))
+        img = SHARE_ART
         d = os.path.join(ROOT, 's', x['slug']); os.makedirs(d, exist_ok=True)
         p = os.path.join(d, 'index.html'); new = page(x, img)
         if not os.path.exists(p) or open(p, encoding='utf-8').read() != new:
             open(p, 'w', encoding='utf-8').write(new)
-    # remove cards for old headlines; keep pages for removed stories so old links still land on the site
-    for f in os.listdir(os.path.join(ROOT, 'img', 'share')):
-        if f.endswith('.jpg') and f not in keep_i and f.rsplit('-', 1)[0] in keep_s:
-            os.remove(os.path.join(ROOT, 'img', 'share', f))
+    update_archived_mastheads()
     sitemap(L)
     feed(L)
     news_sitemap(L)
