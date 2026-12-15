@@ -1,0 +1,20 @@
+@layer publication {
+ @media screen {
+  html:root body{background-image:none!important}
+  html:root body :is(main,.wrap,.w,.paper,.page,.shell,.content,.sheet,.book,.frame,.archive,.chapter,.page-wrap,.container,.main,.story,.article-body,.reader,.article,.document,.home-section,.home-container,.study,.case,.intro,.hero-inner){background-color:var(--publication-page)!important;color:var(--publication-ink)!important}
+  html:root body :is(header,aside,footer,nav,figure,figcaption,details,.row,.panel,.card,.table,.callout,.list,.tile,.summary,.record,.byline,.caption,.evidence,.block,.document-card,.box,.source,.notes,.note,.sources,.footnote,.fact,.notice,.paper,.body,.catalog,.entry,.section,.meta,.tabs,.tabs a,.btn,.tab,.tag,.pill,.index,.strip,.entry-card,.toc,.controls,.item,.banner,.rule,.submenu,.doc,.lead,.transcript,.info,.chapter-nav,.book-nav,.nav-links,.card-body,.foot,.bar,pre,code,table,th,td,tr,tbody,thead,summary,button){background-color:var(--publication-surface)!important;color:var(--publication-ink)!important;border-color:var(--publication-edge)!important}
+  html:root body :is(h1,h2,h3,h4,p,li,dd,dt,blockquote,strong,small,em,legend,label,.text,.copy,.description,.title,.date,.subtitle,.sub,.kicker,.label,.name,.eyebrow,.b,.deck,.dek,.quote,.nr,.ctitle,.source,.ch,.lead,.tagline,.muted,.badge,.tag){color:var(--publication-ink)!important}
+  html:root body :is(figcaption,.src,.cap,.note,.footnote,.byline,.meta,footer,.muted,.caption,.date,small){color:var(--publication-soft)!important}
+  html:root body :is(a:any-link,a:any-link strong,a:any-link span,a:any-link em,summary,.tab,.btn,button){color:var(--publication-cream)!important;overflow-wrap:anywhere}
+  html:root body :is(button,.btn,.tab,.tag,.badge,.pill,.nv a,.cta,.primary,.action,.button,th,.panel-title,.titlebar){background-color:var(--publication-panel)!important;background-image:none!important;color:var(--publication-cream)!important}
+  html:root body :is(button,.btn,.tab,summary,label,th){font:600 14px/1.4 var(--publication-ui)!important}
+  html:root body :is(button,.tab)[aria-pressed=true],html:root body :is(button,.tab)[aria-selected=true],html:root body :is(.active.tab,.active.btn){background-color:#0F4C9A!important;color:white!important;box-shadow:inset 0 -3px #F3E9D2!important}
+  html:root body a:any-link:hover{text-decoration:underline;text-underline-offset:3px}
+  html:root body :is(.w,.body-copy,.prose,.chapter-body,.article-body,.transcript){font:400 19px/1.6 var(--publication-text)!important}
+  html:root body :is(.nv,.nav,.chapter-nav,.page-nav,.book-nav){flex-wrap:wrap}
+  html:root body :is(.src,.cap,.caption,figcaption,footer,footer p){font:400 16px/1.5 var(--publication-text)!important}
+  html:root body :is(.card,.panel,.tile,.box)>p{font-size:16px!important;line-height:1.5!important}
+  html:root body :is(.w,.paper,.document,.entry,.card,.panel,.tile,.box) :is(p,li,td,dd,a){overflow-wrap:anywhere}
+  html:root body :is(.w,.paper,.document,.entry,.card,.panel,.tile,.box) img{max-width:100%}
+ }
+}
