@@ -34,7 +34,7 @@
    const art=new Image();art.alt=title;art.decoding='async';art.referrerPolicy='no-referrer';
    if(compact||!['amadeus','enclave'].includes(id))art.loading='lazy';
    art.onerror=()=>art.replaceWith(name);
-   art.src=img||(id==='quartzsite'?asset+'/og/quartzsite.png':null)||(city&&!['ghost','guitardoug'].includes(edition)?'img/pubs/'+id+'.webp':asset+'/showcase/img/mast/'+id+'-2027.webp');
+   art.src=img||(city&&!['ghost','guitardoug','quartzsite'].includes(id)&&!['ghost','guitardoug'].includes(edition)?'img/pubs/'+id+'.webp?v=3':asset+'/showcase/img/mast/'+id+'-2027.webp?v=3');
    frame.append(art);
   }
   const line=element('span','np-label',label);line.append(element('span','','→'));a.append(frame,line);return a;
