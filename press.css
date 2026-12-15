@@ -496,3 +496,16 @@
 }
 
 
+
+
+/* Side boxes: lettered publication boxes (full name and tagline, large and readable). Overrides the older art tiles above. */
+@layer newsdesk{
+.np-set .news-promo.np-lettered{aspect-ratio:auto!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:12px 10px!important;text-align:center!important;background:linear-gradient(155deg,#233964,#0b1b34)!important}
+.np-set .news-promo.np-lettered::before,.np-set .news-promo.np-lettered::after{content:none!important;display:none!important}
+.np-lettered .np-name{display:block!important;font:900 27px/1.06 'Playfair Display',Georgia,serif!important;color:#fff8e6!important;letter-spacing:0!important;text-transform:none!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+.np-lettered .np-name.np-long{font-size:21px!important}
+.np-lettered .np-tagline{display:block!important;font:600 15px/1.3 'Libre Franklin',Arial,sans-serif!important;color:#f5ecd6!important;letter-spacing:0!important;text-transform:none!important}
+.np-lettered .np-go{font-weight:700!important;white-space:nowrap!important}
+.np-set.np-more .np-lettered .np-name,.np-set.np-phone .np-lettered .np-name{font-size:22px!important}
+.np-set.np-more .np-lettered .np-tagline,.np-set.np-phone .np-lettered .np-tagline{font-size:14px!important}.np-set.np-more .np-lettered .np-name.np-long,.np-set.np-phone .np-lettered .np-name.np-long{font-size:18px!important}
+}

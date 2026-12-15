@@ -22,25 +22,14 @@
  ];
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
- function tile([id,title,url,label,img],compact=false){
-  const a=element('a','news-promo');a.dataset.pub=id;a.href=(id===edition&&id!=='enclave')?url+(city?'?go=stories':id==='future'?'#fw-news':'#news'):url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',title+(label?' — '+label:'')+' (opens in a new tab)');
-  const frame=element('span','np-art'),name=element('span','np-type',title);
-  if(img==='type'){
-   if(id==='ghost'){name.textContent='';name.append(element('small','','Wealth Systems'),element('b','','Ghost'))}
-   if(id==='genclave')name.prepend(element('small','','Cancer news and community'));
-   if(id==='enclave'){name.textContent='Enclave';name.prepend(element('small','','Global Cancer Resource Center'))}
-   if(id==='future')name.prepend(element('small','','Doug Garceau’s'));
-   if(id==='dg'){const s=element('small','','Publisher · Island News Media Productions LLC');s.style.marginTop='3px';name.append(s)}
-   if(['enclave','genclave','dg'].includes(id)){const st=(e,k,v)=>e.style.setProperty(k,v,'important');st(name,'font-size','clamp(16px,1.4vw,22px)');st(name,'line-height','1.05');st(name,'overflow-wrap','normal');name.querySelectorAll('small').forEach(s=>{st(s,'font-size','8.5px');st(s,'line-height','1.3');st(s,'letter-spacing','.05em')})}
-   frame.append(name);
-  }else{
-   const art=new Image();art.alt=title;art.decoding='async';art.referrerPolicy='no-referrer';
-   if(compact||!['amadeus','enclave'].includes(id))art.loading='lazy';
-   art.onerror=()=>art.replaceWith(name);
-   art.src=img||(city&&!['ghost','guitardoug','quartzsite'].includes(id)&&!['ghost','guitardoug'].includes(edition)?'img/pubs/'+id+'.webp?v=3':asset+'/showcase/img/mast/'+id+'-2027.webp?v=3');
-   frame.append(art);
-  }
-  const line=element('span','np-label',label);line.append(element('span','','→'));a.append(frame,line);return a;
+ /* Side boxes: every publication is lettered: its full name large, its tagline in full below it. No artwork. */
+ const TAG={"amadeus": ["Amadeus School of Drums", "Online drum lessons from beginner to advanced"], "enclave": ["Enclave Global Cancer Resource Center", "Cancer research, clinical trials and news"], "jamestown": ["Jamestown Island News", "News, harbor, tides and the island calendar"], "hurricane": ["Rhode Island Hurricane", "The most complete listings in Rhode Island"], "scream": ["New York City Scream", "The most complete listings in New York"], "rambler": ["The Boston Rambler", "Live music, shows and listings for Boston"], "guitardoug": ["The Guitar Doug Report", "Seattle club and music venue news"], "genclave": ["Global Enclave", "Cancer news and community"], "quartzsite": ["Quartzsite, Arizona", "Local news, events and the January shows"], "future": ["Future Watch", "Doug Garceau’s technology news"], "ghost": ["Ghost Wealth Systems", "Markets, the Fed, the economy and crypto"], "dg": ["Doug Garceau", "Books and projects · Island News Media Productions LLC"]};
+ function tile([id,title,url,label],compact=false){
+  const [full,tag]=TAG[id]||[title,label||''];
+  const a=element('a','news-promo np-lettered');a.dataset.pub=id;a.href=(id===edition&&id!=='enclave')?url+(city?'?go=stories':id==='future'?'#fw-news':'#news'):url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',full+(tag?' — '+tag:'')+' (opens in a new tab)');
+  const name=element('span','np-name',full);if(full.length>24)name.classList.add('np-long');
+  const line=element('span','np-tagline',tag);line.append(element('span','np-go',' →'));
+  a.append(name,line);return a;
  }
  function group(rows,kind){
   const g=element('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
