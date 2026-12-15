@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="fpns.js?v=2"></script><script id="musicOnly">/* Owner, Dec 2, 2026: Seattle runs club and music venue news only. Anything else that a
+<head><style>@layer tilefit;</style><script src="fpns.js?v=2"></script><script id="musicOnly">/* Owner, Dec 2, 2026: Seattle runs club and music venue news only. Anything else that a
    daily update adds (tech, movies, non-music headlines, non-music calendar items) is left off the page. */
 (()=>{const TECH=/\b(AI|A\.I\.|artificial intelligence|tech|robot\w*|startup|satellite\w*|crypto|bitcoin|chip\w*|Neuralink|SpaceX|Grok|OpenAI|Anthropic|Nvidia|Microsoft|Amazon|Google|Meta|Apple|software|data cent\w+)\b/i,
 TECHSRC=/geekwire|techcrunch|verge|engadget|wired|ars technica|cnbc|bloomberg|business journal|benzinga|zdnet|venturebeat/i,
@@ -3286,5 +3286,16 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <script>document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){var c=document.getElementById("t27cloak");c&&c.remove()})})</script>
 
 <script src="xmas.js?v=2" data-end="2027-01-02T00:00:00-08:00" data-nored defer></script><script src="/accounts/account.js?v=10" defer></script>
-<script src="/imx.js?v=b757e9b2d1" defer></script></body>
+<script src="/imx.js?v=b757e9b2d1" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
+@layer tilefit{
+a.news-promo,a.np-revenue,a.np-book{box-sizing:border-box!important;aspect-ratio:auto!important;height:120px!important;min-height:0!important;max-height:120px!important;overflow:hidden!important}
+a.news-promo .np-art{flex:1 1 auto!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:8px 8px 0!important}
+a.news-promo .np-art img{width:100%!important;height:100%!important;object-fit:contain!important}
+a.news-promo:is([data-pub=amadeus],[data-pub=enclave]) .np-art img{object-fit:cover!important}
+a.news-promo[data-pub=amadeus] .np-art::after{display:none!important}
+a.np-revenue{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;font-size:22px!important;line-height:1.15!important;padding:10px 14px!important}
+a.np-book{display:flex!important;align-items:center!important;gap:12px!important;padding:8px 12px!important}
+a.np-book img{height:100%!important;width:auto!important;max-width:72px!important;object-fit:cover!important}
+}</style>
+</body>
 </html>
