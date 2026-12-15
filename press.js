@@ -35,21 +35,13 @@
   const g=element('div','np-set '+kind);g.setAttribute('role','group');g.setAttribute('aria-label','Other publications');
   rows.forEach(p=>g.append(tile(p,kind==='np-more')));return g;
  }
- function revenue(side){
-  const a=element('a','np-revenue',side?'Advertise':'Support local media');if(side)a.title='Advertise your business here';
-  const local=city&&edition!=='ghost';
-  const support=local?'/independent-media/':edition==='quartzsite'?'/quartzsite/independent-media/':base+'/independent-media/';
-  const ads=city?'support.html#advertise':edition==='quartzsite'?'/quartzsite/#advertise':'https://islandnewsmedia.com/#advertise';
-  a.href=side?ads:support;
-  a.target='_blank';a.rel='noopener noreferrer';return a;
- }
  function phone(){
-  const g=group(homes.slice(0,2),'np-phone');g.append(revenue(0),revenue(1));
+  const g=group(homes.slice(0,2),'np-phone');
   const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);
   return g;
  }
  function stack(side){
-  const g=group(homes.filter((_,i)=>i%2===side),'np-rail');g.firstElementChild.after(revenue(side));return g;
+  const g=group(homes.filter((_,i)=>i%2===side),'np-rail');return g;
  }
  function cleanTime(s,zone){
   if(!s||typeof s!=='string'||!/^\d{4}-\d\d-\d\d/.test(s))return null;
@@ -300,8 +292,7 @@
   if(!mark)return;
   const sup=local?$('.sup27'):element('p','sup27');
   if(!local){
-   const support=element('a','','Support local media');support.href=base+'/independent-media/';support.target='_blank';support.rel='noopener noreferrer';
-   sup.append(support);box.append(sup,mark);
+   box.append(sup,mark);
   }
   box.classList.add('nd-cap');sup?.classList.add('nd-sup');mark.classList.add('nd-mark');
   // The current edition and its update date remain visible in the same place on phones.
@@ -415,8 +406,7 @@
    const more=action('Our Other Publications',()=>{const t=by('nd-pub-list');t.hidden=!t.hidden;more.setAttribute('aria-expanded',String(!t.hidden))});
    more.classList.add('nd-access');more.setAttribute('aria-expanded','false');more.setAttribute('aria-controls','nd-pub-list');
    const pub=by('nd-pub-list')||group(homes,'np-more');pub.id='nd-pub-list';pub.hidden=true;
-   const pay=revenue(0),adv=revenue(1);pay.className='nd-help';adv.className='nd-ad';pay.textContent='Help cover the costs';
-   nav.append(more,pay,adv);nav.after(pub);
+   nav.append(more);nav.after(pub);
   }
   links();if(qz)new MutationObserver(links).observe(nav,{childList:true});
   if(!city)document.addEventListener('keydown',e=>{if(e.key==='Escape'){by('nd-pub-list').hidden=true;nav.querySelector('.nd-access')?.setAttribute('aria-expanded','false')}});
