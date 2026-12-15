@@ -17,8 +17,7 @@
   ['genclave','Global Enclave','https://newspace.douggarceau.workers.dev/','Cancer community'],
   ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/',''],
   ['future','Future Watch',base+'/future-watch/','Technology'],
-  ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets'],
-  ['dg','Doug Garceau',base+'/','Books and projects']
+  ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets'] 
  ];
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
