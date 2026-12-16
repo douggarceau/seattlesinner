@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-16.1",
+  "version": "2026-12-16.2",
   "canonical_repo": "douggarceau/islandnewsmedia",
   "purpose": "Reusable local editorial source discovery and roster expansion for Seattle, Boston and New York City. This is a search vocabulary and operating specification, not a claim that any search has run or any subject exists.",
   "geography": {
@@ -1291,6 +1291,50 @@
       "Never invent artist, dates, prices, fees, sale times or ticket availability. Presale access conditions and local time zone must be explicit if known.",
       "Link to official primary ticket source; clearly label any resale offers and do not guarantee price or availability.",
       "Exclude expired sales from future on-sale list while preserving upcoming event listings. Sort on-sale dates chronologically; separate already-on-sale events from scheduled sales."
+    ]
+  },
+  "growth_targets": {
+    "current_active_categories": 68,
+    "target_categories": 100,
+    "target_unique_active_roster_subjects_per_city": 500,
+    "network_target_across_three_cities": 1500,
+    "subject_definition": "Distinct verified public professional person, independent creative collective, business, venue, organization or public program. A subject may belong to multiple categories but counts once per hub. Do not count individual events, social URLs, aliases, speculative leads, duplicates or generic keywords as subjects.",
+    "growth_method": "Start with current roster and expand every daily run, prioritizing thin categories. Work toward a balanced distribution with roughly five or more distinct eligible sources per category where feasible, rather than allowing music or photographers to crowd out other categories. Add confirmed unique source records before treating them as monitored. Maintain active/paused/unreachable/closed statuses with evidence; replacement must not silently delete valid records.",
+    "monitoring": "Maintain continuous editorial watch through daily incremental ordinary-web checks across all 500 active subjects per hub, using official announcements, event calendars, publicly accessible profiles/social posts and reliable supplementary sources. Prefer official feeds/updates, prioritize the oldest last-checked records and timely announcements, log every source checked and actual coverage gaps. Apify remains optional at most once every three days under the no-extra-expenditure constraint. Do not claim real-time surveillance or complete coverage if some records have not been checked; report exact counts and freshness.",
+    "category_expansion_policy": "Grow from the current 68 active category IDs to 100 over time, using verified local source density and editorial relevance. Proposed categories below are an expansion backlog, not published or active until reviewed and activated consistently in all three city editions. Do not renumber existing categories or introduce fake sources to meet a goal.",
+    "proposed_categories": [
+      "Independent bookstores and literary event organizers",
+      "Poetry and spoken-word performers",
+      "Independent theaters and stage companies",
+      "Comedy clubs and local comedians",
+      "Visual art galleries and exhibition curators",
+      "Muralists and public art creators",
+      "Independent arts collectives and community art spaces",
+      "Ceramic and glass artists",
+      "Jewelry makers and metalsmiths",
+      "Independent printmakers and illustrators",
+      "Art and craft market organizers",
+      "Flea market and vintage fair organizers",
+      "Record fairs and vinyl swap organizers",
+      "Tattoo convention organizers and exhibitors",
+      "Music and cultural festival organizers",
+      "Street fair and neighborhood celebration organizers",
+      "Independent film festivals and cinemas",
+      "Documentary and live performance screening organizers",
+      "Local dancers and dance companies",
+      "Community arts educators and workshop organizers",
+      "Independent coffeehouse arts programmers",
+      "Local restaurant and bar event programmers",
+      "Independent breweries with live events",
+      "Instrument retailers and musical gear shops",
+      "Music educators and lesson studios",
+      "Local choir and vocal ensembles",
+      "Community orchestras and chamber groups",
+      "Open mic and songwriter showcase organizers",
+      "Music video screening and premiere organizers",
+      "Independent theater costume and set builders",
+      "Independent craft and small business association organizers",
+      "Public art walks and neighborhood gallery nights"
     ]
   }
 }
