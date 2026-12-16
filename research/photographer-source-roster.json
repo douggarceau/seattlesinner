@@ -1,0 +1,584 @@
+{
+  "hub": "seattle",
+  "category_id": 1,
+  "as_of": "2026-12-16",
+  "description": "Initial source registry. Public professional evidence only; do not infer private information or handles. Existing imported links have not been independently reverified in this batch. New records have public source evidence of local professional activity. Unconfirmed social links remain pending. This is a research roster, not a published public directory or a claim of a newsworthy event.",
+  "counts": {
+    "existing_imported": 17,
+    "new_evidence_reviewed": 11,
+    "total": 28
+  },
+  "records": [
+    {
+      "public_professional_name": "Abby Williamson",
+      "official_urls": [
+        "https://backbeatseattle.com/tag/abby-williamson/"
+      ],
+      "source_evidence_urls": [
+        "https://backbeatseattle.com/tag/abby-williamson/"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Alex Crick",
+      "official_urls": [
+        "https://www.crickontour.com/live"
+      ],
+      "source_evidence_urls": [
+        "https://www.crickontour.com/live"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Andy Perkovich",
+      "official_urls": [
+        "https://www.ilikeloudmusic.com/"
+      ],
+      "source_evidence_urls": [
+        "https://www.ilikeloudmusic.com/"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Brenda Leyva",
+      "official_urls": [
+        "https://bleyvamedia.com/about.html"
+      ],
+      "source_evidence_urls": [
+        "https://bleyvamedia.com/about.html"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Christopher Butcher",
+      "official_urls": [
+        "https://www.ballardvox.org/christopher-butcher"
+      ],
+      "source_evidence_urls": [
+        "https://www.ballardvox.org/christopher-butcher"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "David Conger",
+      "official_urls": [
+        "https://www.davidconger.com/about.htm"
+      ],
+      "source_evidence_urls": [
+        "https://www.davidconger.com/about.htm"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Dennis Dey",
+      "official_urls": [
+        "https://geekchutney.com/she-and-him-moore/"
+      ],
+      "source_evidence_urls": [
+        "https://geekchutney.com/she-and-him-moore/"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Emma Hanks",
+      "official_urls": [
+        "https://www.ballardvox.org/emma-hanks"
+      ],
+      "source_evidence_urls": [
+        "https://www.ballardvox.org/emma-hanks"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Kirk Stauffer",
+      "official_urls": [
+        "https://guitargirlmag.com/author/kirks/"
+      ],
+      "source_evidence_urls": [
+        "https://guitargirlmag.com/author/kirks/"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Mari Tamura",
+      "official_urls": [
+        "https://www.maritamura.com/"
+      ],
+      "source_evidence_urls": [
+        "https://www.maritamura.com/"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Melissa X DeAun",
+      "official_urls": [
+        "https://www.ballardvox.org/melissa-x-deaun"
+      ],
+      "source_evidence_urls": [
+        "https://www.ballardvox.org/melissa-x-deaun"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Mike Baltierra",
+      "official_urls": [
+        "https://www.pnwmusicphoto.com/about"
+      ],
+      "source_evidence_urls": [
+        "https://www.pnwmusicphoto.com/about"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Richard Dizon",
+      "official_urls": [
+        "https://www.dizon.photos/about/"
+      ],
+      "source_evidence_urls": [
+        "https://www.dizon.photos/about/"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Sam Leung",
+      "official_urls": [
+        "https://www.ballardvox.org/sam-leung"
+      ],
+      "source_evidence_urls": [
+        "https://www.ballardvox.org/sam-leung"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Sebastián Hernandez",
+      "official_urls": [
+        "https://www.ballardvox.org/sebastian-hernandez"
+      ],
+      "source_evidence_urls": [
+        "https://www.ballardvox.org/sebastian-hernandez"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Sheri Foreman",
+      "official_urls": [
+        "https://www.ballardvox.org/sheri-foreman"
+      ],
+      "source_evidence_urls": [
+        "https://www.ballardvox.org/sheri-foreman"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Summerlyn Walker",
+      "official_urls": [
+        "https://www.ballardvox.org/summerlyn-walker"
+      ],
+      "source_evidence_urls": [
+        "https://www.ballardvox.org/summerlyn-walker"
+      ],
+      "status": "imported_from_existing_public_directory",
+      "specialties": [
+        "concert photography"
+      ],
+      "actual_city_state": "Seattle area (individual locality pending verification)",
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Marina Boichuk",
+      "actual_city_state": "Seattle, WA",
+      "official_urls": [
+        "https://www.marinaboichuk.com/"
+      ],
+      "source_evidence_urls": [
+        "https://www.marinaboichuk.com/"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "live music and band portraits"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Jeffrey P Martin",
+      "actual_city_state": "Seattle, WA",
+      "official_urls": [
+        "https://www.jpmartinmedia.com/about/"
+      ],
+      "source_evidence_urls": [
+        "https://www.jpmartinmedia.com/about/"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "music, concerts, event photography"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Jen Horton",
+      "actual_city_state": "Seattle, WA",
+      "official_urls": [
+        "https://www.mynameisjen.com/about"
+      ],
+      "source_evidence_urls": [
+        "https://www.mynameisjen.com/about"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "concert photography and visual art"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Alexandra Thomas",
+      "actual_city_state": "Port Orchard, WA",
+      "official_urls": [
+        "https://aetphotos.com/about"
+      ],
+      "source_evidence_urls": [
+        "https://aetphotos.com/about"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "music photography and videography"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Rachel Bennett",
+      "actual_city_state": "Seattle, WA",
+      "official_urls": [
+        "https://rachel-bennett-2g5s.squarespace.com/about"
+      ],
+      "source_evidence_urls": [
+        "https://rachel-bennett-2g5s.squarespace.com/about"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "live music and artist portraits"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Damon Kenner",
+      "actual_city_state": "Seattle metro, WA",
+      "official_urls": [
+        "https://www.damonkennerphoto.com/about"
+      ],
+      "source_evidence_urls": [
+        "https://www.damonkennerphoto.com/about"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "event, concert and editorial photography"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Mat Hayward",
+      "actual_city_state": "Seattle, WA",
+      "official_urls": [
+        "https://www.mathaywardphoto.com/about-me/"
+      ],
+      "source_evidence_urls": [
+        "https://www.mathaywardphoto.com/about-me/"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "concert, festival and entertainment photography"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Matt Shaw",
+      "actual_city_state": "South Puget Sound, WA",
+      "official_urls": [
+        "https://www.mattshawphoto.com/about-matt-shaw-photography"
+      ],
+      "source_evidence_urls": [
+        "https://www.mattshawphoto.com/about-matt-shaw-photography"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "burlesque, theater, music and performer photography"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Joseph Lambert",
+      "actual_city_state": "Seattle, WA",
+      "official_urls": [
+        "https://www.jazzyphoto.com/Other/About-Joseph-Lambert-Jazzy-Photo"
+      ],
+      "source_evidence_urls": [
+        "https://www.jazzyphoto.com/Other/About-Joseph-Lambert-Jazzy-Photo"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "dance, theater and burlesque photography"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "David Horvitz (Vitz Photography)",
+      "actual_city_state": "Seattle, WA",
+      "official_urls": [
+        "https://vitzphotography.com/"
+      ],
+      "source_evidence_urls": [
+        "https://vitzphotography.com/"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "public performance, alternative culture and portrait photography"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    },
+    {
+      "public_professional_name": "Anat Hanoch (Anat Photos)",
+      "actual_city_state": "Greater Seattle documented music coverage",
+      "official_urls": [
+        "https://www.anatphotos.com/anat-photos"
+      ],
+      "source_evidence_urls": [
+        "https://www.anatphotos.com/anat-photos"
+      ],
+      "public_social_urls": [],
+      "status": "public_portfolio_evidence_reviewed_social_urls_pending",
+      "specialties": [
+        "Latin music and public live events"
+      ],
+      "hub": "seattle",
+      "category_ids": [
+        1
+      ],
+      "entity_type": "photographer_or_public_photography_brand",
+      "verification_date": "2026-12-16"
+    }
+  ]
+}
