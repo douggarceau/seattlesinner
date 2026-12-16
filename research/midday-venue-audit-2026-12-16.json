@@ -1,0 +1,2577 @@
+{
+  "edition": "sea",
+  "run_date": "2026-12-16",
+  "run_type": "one_time_midday",
+  "rules_version": "2026-12-16.7",
+  "roster_candidates": 100,
+  "discovery_searches": 100,
+  "category_searches": 68,
+  "coverage_limitations": "One discovery query per category and venue; not all keyword variants or individual social accounts. Direct primary retrieval does not establish full date-level validation. Recurring schedules applied only to advertised days of the immediate week; holiday/special changes still require rechecking. No paid scraping.",
+  "counts": {
+    "primary_retrieved": 79,
+    "blocked": 0,
+    "pending": 21,
+    "venues_with_extracted_events": 25,
+    "new_events": 49,
+    "updated_existing": 4,
+    "duplicate_candidates_merged": 4,
+    "confirmed_cancellations": 0,
+    "skipped": []
+  },
+  "venues": [
+    {
+      "venue": "Neumos",
+      "locality": "Capitol Hill",
+      "roster_source": "https://www.neumos.com/events/detail/swervedriver-tickets-1443845",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.neumos.com/"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Music Venue in Seattle, WA | Neumos",
+          "url": "https://www.neumos.com/"
+        },
+        {
+          "title": "Neumos - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/102495/neumos-seattle-tickets"
+        },
+        {
+          "title": "Neumos - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/102495/neumos-seattle-tickets/staticDetails"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Tractor Tavern",
+      "locality": "Ballard",
+      "roster_source": "https://www.jambase.com/show/jd-mcpherson-tractor-tavern-20261216",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://tractortavern.com/calendar/",
+        "https://www.ticketmaster.com/tractor-tavern-billets-seattle/venue/123019?tt_scene=anchor_view"
+      ],
+      "primary_event_candidates": 4,
+      "discovery_leads": [
+        {
+          "title": "Tractor Tavern - Live Music Calendar | Seattle, WA",
+          "url": "https://tractortavern.com/calendar/"
+        },
+        {
+          "title": "Tractor Tavern - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/123396/tractor-tavern-seattle-tickets"
+        },
+        {
+          "title": "Tractor Tavern - Live Music Calendar | Seattle, WA",
+          "url": "https://tractortavern.com/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Slim's Last Chance",
+      "locality": "Georgetown",
+      "roster_source": "https://www.slimslastchance.com/shows",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Slim's Last Chance — Georgetown, Seattle — events & info | Showout",
+          "url": "https://showout.ai/venues/slim-s-last-chance"
+        },
+        {
+          "title": "Slim's Last Chance | Washington Live Music",
+          "url": "https://www.washingtonlivemusic.com/venues/slims-last-chance"
+        },
+        {
+          "title": "Next Up, Seattle!",
+          "url": "https://nextupseattle.com/"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Sunset Tavern",
+      "locality": "Ballard",
+      "roster_source": "https://www.jambase.com/show/king-youngblood-sunset-tavern-20261218",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://sunsettavern.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The Sunset Tavern – Live Music & Cocktails in Seattle",
+          "url": "https://sunsettavern.com/"
+        },
+        {
+          "title": "Next Up, Seattle!",
+          "url": "https://nextupseattle.com/"
+        },
+        {
+          "title": "Ballard Music Guide | Bon Voyage Vintage",
+          "url": "https://therealbonvoyagevintage.com/locations/ballard/music-guide"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "El Corazón",
+      "locality": "Eastlake",
+      "roster_source": "https://www.elcorazonseattle.com/shows/rain-city-doom-fest-2026-18-dec",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.elcorazonseattle.com/calendar"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Calendar | El Corazon",
+          "url": "https://www.elcorazonseattle.com/calendar"
+        },
+        {
+          "title": "El Corazon - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/127818/el-corazon-seattle-tickets"
+        },
+        {
+          "title": "El Corazon The Funhouse",
+          "url": "https://www.elcorazonseattle.com/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Triple Door",
+      "locality": "Downtown",
+      "roster_source": "https://thetripledoor.net/event/6699692/776200188/land-of-the-sweets-the-burlesque-nutcracker",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.thetripledoor.net/mainstage-calendar"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The Triple Door",
+          "url": "https://www.thetripledoor.net/mainstage-calendar"
+        },
+        {
+          "title": "The Triple Door",
+          "url": "https://tripledoor.net/mainstage-calendar"
+        },
+        {
+          "title": "The Triple Door",
+          "url": "https://www.thetripledoor.net/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Real Art Tacoma",
+      "locality": "Tacoma",
+      "roster_source": "https://www.realarttacoma.com/calendar/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.realarttacoma.com/calendar"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Calendar — Real Art Tacoma",
+          "url": "https://www.realarttacoma.com/calendar"
+        },
+        {
+          "title": "Real Art Tacoma Presents: I Can't Help Looking Down, Split Level, G-Loc, Weywot — Real Art Tacoma",
+          "url": "https://www.realarttacoma.com/calendar/12172026"
+        },
+        {
+          "title": "Real Art Tacoma Presents: R.A.T. Fest — Real Art Tacoma",
+          "url": "https://www.realarttacoma.com/calendar/12032026"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Central Saloon",
+      "locality": "Pioneer Square",
+      "roster_source": "https://centralsaloon.com/events/college-radio-ep-release-w-living-with-a-bear-digital-darlings/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://centralsaloon.com/music-events/"
+      ],
+      "primary_event_candidates": 2,
+      "discovery_leads": [
+        {
+          "title": "MUSIC & EVENTS – The Central Saloon",
+          "url": "https://centralsaloon.com/music-events/"
+        },
+        {
+          "title": "Events - The Central Saloon",
+          "url": "https://centralsaloon.com/events/"
+        },
+        {
+          "title": "Events - Visit Pioneer Square - Seattle, WA Visit Pioneer Square – Seattle, WA",
+          "url": "https://pioneersquare.org/events/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "McMenamins Elks Temple, Spanish Ballroom (Tacoma)",
+      "locality": "Tacoma",
+      "roster_source": "https://www.mcmenamins.com/events/278982-unwrapped-a-holiday-tease",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.mcmenamins.com/elks-temple/spanish-ballroom/elks-temple"
+      ],
+      "primary_event_candidates": 3,
+      "discovery_leads": [
+        {
+          "title": "McMenamins Historic Elks Temple - Spanish Ballroom - McMenamins",
+          "url": "https://www.mcmenamins.com/elks-temple/spanish-ballroom/elks-temple"
+        },
+        {
+          "title": "Ticket Summit Registration - Resultsvenue Tickets",
+          "url": "https://tn-widget.seatics.com/ResultsVenue.aspx?sortcol=venue&sortord=asc&venid=31715"
+        },
+        {
+          "title": "Spanish Ballroom Tacoma | Live Shows & Tickets",
+          "url": "https://www.tacoma-concerts.com/venues/upcoming-events-spanish-ballroom-at-mcmenamins-elks-temple-tacoma-tickets"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Paramount Theatre",
+      "locality": "Downtown",
+      "roster_source": "https://www.spinmagazine.com/2026/12/mark-lanegan-tribute-concert/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.stgpresents.org/stg-venues/paramount-theatre/events/?campaign=852359"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Paramount Theatre - Seattle - Broadway.org - Presented by The Broadway League",
+          "url": "https://www.broadway.org/theatres/paramount-theatre-seattle"
+        },
+        {
+          "title": "Paramount Theatre - Seattle, WA | Tickets, 2026-2027 Event Schedule, Seating Chart",
+          "url": "https://www.ticketmaster.com/paramount-theatre-tickets-seattle/venue/122980?language=en-us&tt_scene=anchor_view"
+        },
+        {
+          "title": "Paramount Theatre Events - Seattle Theatre Group",
+          "url": "https://www.stgpresents.org/stg-venues/paramount-theatre/events/?campaign=852359"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Funhouse",
+      "locality": "Seattle Center",
+      "roster_source": "https://www.elcorazonseattle.com/shows/saidan-three-stars-glimmering-between-astral-spacing-tour-31-jan",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The Funhouse Venue Calendar & Indie Shows | Indie DateBook",
+          "url": "https://indiedatebook.com/seattle/venue/the-funhouse-1icuk1v"
+        },
+        {
+          "title": "The Funhouse events calendar: 21 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-7022855731d6daf61373"
+        },
+        {
+          "title": "Funhouse — South Lake Union, Seattle — events & info | Showout",
+          "url": "https://showout.ai/venues/funhouse"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Baba Yaga",
+      "locality": "Pioneer Square",
+      "roster_source": "https://blabbermouth.net/news/dying-fetus-announces-winter-2027-north-american-tour-with-cryptopsy-and-gorgasm",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://babayagaseattle.com/events"
+      ],
+      "primary_event_candidates": 2,
+      "discovery_leads": [
+        {
+          "title": "Upcoming Events & Live Music — Baba Yaga, Pioneer Square Seattle",
+          "url": "https://babayagaseattle.com/events"
+        },
+        {
+          "title": "Must-Visit Music Venue in Seattle | Baba Yaga",
+          "url": "https://babayagaseattle.com/"
+        },
+        {
+          "title": "Baba Yaga Venue Calendar & Indie Shows | Indie DateBook",
+          "url": "https://indiedatebook.com/seattle/venue/baba-yaga-1s301yl"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "The Showbox",
+      "locality": "Downtown",
+      "roster_source": "https://blabbermouth.net/news/power-trip-announces-march-april-2027-north-american-headlining-tour",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.axs.com/venues/101491/the-showbox-seattle-tickets",
+        "https://www.audacy.com/kisw/events"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "The Showbox: events and what's on | The Drizzle List",
+          "url": "https://thedrizzlelist.com/v/the-showbox/"
+        },
+        {
+          "title": "The Showbox - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/101491/the-showbox-seattle-tickets"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Double Bluff Brewing Company",
+      "locality": "Langley (Whidbey Island)",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.dblfbrewing.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Double Bluff Brewing Company --- Whidbey Island, WA - Home",
+          "url": "https://www.dblfbrewing.com/"
+        },
+        {
+          "title": "Events for December 2026 – Langley Chamber of Commerce",
+          "url": "https://visitlangley.com/events/double-bluff-brewery-presents-winter-dance-with-rossaconn"
+        },
+        {
+          "title": "Double Bluff Brewing Co. in Langley",
+          "url": "https://visitlangley.com/places/double-bluff-brewing-co"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Prosecco Restaurant & Pizzeria",
+      "locality": "Kirkland",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://proseccorestaurantpizzeria.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Home - Prosecco Restaurant & Pizzeria",
+          "url": "https://proseccorestaurantpizzeria.com/"
+        },
+        {
+          "title": "Contact Us - Prosecco Restaurant & Pizzeria",
+          "url": "https://proseccorestaurantpizzeria.com/contact-us/"
+        },
+        {
+          "title": "Live Music in Kirkland, WA Tonight (Dec 15)",
+          "url": "https://seattlelivetonight.com/neighborhood/kirkland/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Headworks Brewing",
+      "locality": "Enumclaw",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.headworksbrewing.com/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events — Headworks Brewing",
+          "url": "https://www.headworksbrewing.com/events"
+        },
+        {
+          "title": "Upcoming Events at Headworks Brewing",
+          "url": "https://www.meetdaisy.co/calendars/headworks-brewing"
+        },
+        {
+          "title": "Trivia Night",
+          "url": "https://now.me/events/trivia-night-3629378340686368"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Willows Lodge – Fireside Lounge",
+      "locality": "Woodinville",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.willowslodge.com/woodinville-restaurants/fireside-lounge/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Fireside Lounge | Restaurants Woodinville | Willows Lodge",
+          "url": "https://www.willowslodge.com/woodinville-restaurants/fireside-lounge/"
+        },
+        {
+          "title": "Live Music @ Fireside Lounge",
+          "url": "https://woodinvillewinecountry.com/event/live-music-fireside-lounge-2/"
+        },
+        {
+          "title": "Willows Lodge – Fireside Lounge Live Music Schedule",
+          "url": "https://seattlelivetonight.com/venues/willows-lodge-fireside-lounge/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "El Gaucho Seattle",
+      "locality": "Belltown",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://elgaucho.com/events/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "El Gaucho Seattle Upcoming Events & Live Music Schedule",
+          "url": "https://seattlelivetonight.com/venues/el-gaucho-seattle/"
+        },
+        {
+          "title": "Upcoming Events & Promotions at El Gaucho",
+          "url": "https://elgaucho.com/events/"
+        },
+        {
+          "title": "El Gaucho - Visit Seattle",
+          "url": "https://visitseattle.org/members/el-gaucho/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Oxford Saloon",
+      "locality": "Snohomish",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://oxfordsaloonsnohomish.com/events-calendar/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events Calendar - Oxford Saloon Snohomish",
+          "url": "https://oxfordsaloonsnohomish.com/events-calendar/"
+        },
+        {
+          "title": "The Oxford Saloon events calendar: 7 upcoming dates, Snohomish, WA · Suumer",
+          "url": "https://suumer.com/places/venue-271e4d54bdb4aa2f4eb1"
+        },
+        {
+          "title": "Oxford Saloon Snohomish, WA - Restaurant and Saloon",
+          "url": "https://oxfordsaloonsnohomish.com/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Tipsy Blackbird Wine Bar",
+      "locality": "Bremerton",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.tipsyblackbirdwinebar.com/calendar"
+      ],
+      "primary_event_candidates": 3,
+      "discovery_leads": [
+        {
+          "title": "Calendar | Enjoy Events & Bookings - Join Today — Tipsy Blackbird Wine Bar",
+          "url": "https://www.tipsyblackbirdwinebar.com/calendar"
+        },
+        {
+          "title": "Calendar | Enjoy Events & Bookings - Join Today — Tipsy Blackbird Wine Bar",
+          "url": "https://www.tipsyblackbirdwinebar.com/calendar?category=Events+in+Bremerton"
+        },
+        {
+          "title": "Tipsy Blackbird Wine Bar",
+          "url": "https://www.tipsyblackbirdwinebar.com/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Collectors Choice Restaurant (Lounge)",
+      "locality": "Snohomish",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.ccrsnohomish.com/events"
+      ],
+      "primary_event_candidates": 3,
+      "discovery_leads": [
+        {
+          "title": "Events & Entertainment - Collectors Choice Restaurant in Snohomish, WA",
+          "url": "https://www.ccrsnohomish.com/events"
+        },
+        {
+          "title": "Seattle Live Music in December 2026: Acoustic & Covers",
+          "url": "https://seattlelivetonight.com/month/december-2026/"
+        },
+        {
+          "title": "Weeknight Live Music, Tuesday to Thursday, Around Seattle",
+          "url": "https://seattlelivetonight.com/articles/weeknight-live-music-tuesday-thursday/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "The Spar",
+      "locality": "Tacoma",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://thespartavern.com/live-music"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Live Music",
+          "url": "https://thespartavern.com/live-music"
+        },
+        {
+          "title": "Live Music - The Spar - Diner in Tacoma, WA",
+          "url": "https://www.thespartavern.com/live-music"
+        },
+        {
+          "title": "The Spar Upcoming Events & Live Music Schedule, Tacoma",
+          "url": "https://seattlelivetonight.com/venues/the-spar-tacoma/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Locöl Kitchen & Bar",
+      "locality": "Seattle",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.thelocolwestseattle.com/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events | The Locöl Kitchen & Bar",
+          "url": "https://www.thelocolwestseattle.com/events"
+        },
+        {
+          "title": "Info | Hours | Contact Us | The Locöl Kitchen & Bar",
+          "url": "https://www.thelocolwestseattle.com/contact-directions"
+        },
+        {
+          "title": "WHAT’S GOING ON AT",
+          "url": "https://www.thelocolwestseattle.com/_files/ugd/272a47_3484c5f034db4c42a7ac6707f8f1cf65.pdf#page=1"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Ty's Wine & Brew",
+      "locality": "Poulsbo",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Ty's Wine & Brew | Wine Bar & Bottle Shop in Poulsbo, WA",
+          "url": "https://visitpoulsbo.com/directory/tys-wine-brew/"
+        },
+        {
+          "title": "ACOTAR 6 Release Party – Poulsbo - Washington Peninsula Events - Your Peninsula",
+          "url": "https://www.yourpeninsula.com/events/acotar-6-release-party-poulsbo"
+        },
+        {
+          "title": "ACOTAR 6 Release Party at Ty's Wine and Brew, Poulsbo on 26th October, 2026",
+          "url": "https://happeningnext.com/event/acotar-6-release-party-eid3a0e7vtw9u"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "The SandBar & Grill",
+      "locality": "Tacoma",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://thesandbarandgrill.net/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The SandBar & Grill - Events",
+          "url": "https://thesandbarandgrill.net/events"
+        },
+        {
+          "title": "Sandbar & Grill events calendar: 2 upcoming dates, Tacoma, WA · Suumer",
+          "url": "https://suumer.com/places/venue-0f0db2f42347a41c3ccf"
+        },
+        {
+          "title": "The SandBar & Grill - Tacoma, WA",
+          "url": "https://thesandbarandgrill.net/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Pink Door",
+      "locality": "Pike Place",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.thepinkdoor.net/entertainment-calendar"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Entertainment Calendar | The Pink Door",
+          "url": "https://www.thepinkdoor.net/entertainment-calendar"
+        },
+        {
+          "title": "The Pink Door | Italian Restaurant in Pike Place Market, Seattle",
+          "url": "https://www.thepinkdoor.net/"
+        },
+        {
+          "title": "What's on at The Pink Door (Seattle, WA) · Moves",
+          "url": "https://moves.social/place/anqx/the-pink-door-seattle-wa"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "North City Bistro",
+      "locality": "Shoreline",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://northcitybistro.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "North City Bistro | Live Music & Dinner in Shoreline",
+          "url": "https://northcitybistro.com/"
+        },
+        {
+          "title": "Live Music in Shoreline | North City Bistro Calendar",
+          "url": "https://northcitybistro.com/pages/shows"
+        },
+        {
+          "title": "Contact – North City Bistro and Wine Shop",
+          "url": "https://northcitybistro.com/pages/contact"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Royal Room",
+      "locality": "Columbia City",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://theroyalroomseattle.com/events/"
+      ],
+      "primary_event_candidates": 4,
+      "discovery_leads": [
+        {
+          "title": "Events – The Royal Room",
+          "url": "https://theroyalroomseattle.com/events/"
+        },
+        {
+          "title": "The Royal Room – Live Music / Restaurant / Lounge / Project Room",
+          "url": "https://theroyalroomseattle.com/"
+        },
+        {
+          "title": "What's on at The Royal Room (Seattle, WA) · Moves",
+          "url": "https://moves.social/place/r5gk/the-royal-room-seattle-wa"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Aurora Borealis",
+      "locality": "Shoreline",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://borealisonaurora.com/"
+      ],
+      "primary_event_candidates": 2,
+      "discovery_leads": [
+        {
+          "title": "Aurora Borealis - Shoreline, WA | Restaurant, Food, Comedy, Live Music",
+          "url": "https://borealisonaurora.com/"
+        },
+        {
+          "title": "Events from December 15 – January 17, 2027 › Live Entertainment › – Aurora Borealis – Shoreline, WA",
+          "url": "https://borealisonaurora.com/events/category/live-entertainment/list/"
+        },
+        {
+          "title": "Events from December 16 – January 22, 2027 – Aurora Borealis – Shoreline, WA",
+          "url": "https://borealisonaurora.com/events/list/?direct=true"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Sea Monster Lounge",
+      "locality": "Wallingford",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Sea Monster Lounge events calendar: 13 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-8157e07e8e664bd59418"
+        },
+        {
+          "title": "Sea Monster Lounge: events and what's on | The Drizzle List",
+          "url": "https://thedrizzlelist.com/v/sea-monster-lounge/"
+        },
+        {
+          "title": "Sea Monster Lounge Venue Calendar & Indie Shows | Indie DateBook",
+          "url": "https://indiedatebook.com/seattle/venue/sea-monster-lounge-igdold"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Zig Zag Café",
+      "locality": "Pike Place",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Zig Zag Café Upcoming Events & Live Music Schedule, Seattle",
+          "url": "https://seattlelivetonight.com/venues/zig-zag-cafe/"
+        },
+        {
+          "title": "Zig Zag Cafe events calendar: 2 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-fa253e621692f275347d"
+        },
+        {
+          "title": "Zig Zag Cafe Schedule & Upcoming Jazz Shows | Seattle",
+          "url": "https://jazzdatebook.com/seattle/venue/zig-zag-cafe"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Salmon Bay Eagles",
+      "locality": "Ballard",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://salmonbayeagles.com/events/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Upcoming Events » Salmon Bay Eagles 2141",
+          "url": "https://salmonbayeagles.com/events/"
+        },
+        {
+          "title": "Upcoming Events » Salmon Bay Eagles 2141",
+          "url": "https://salmonbayeagles.com/events/list/"
+        },
+        {
+          "title": "Our Venue: \"The Aerie\" » Salmon Bay Eagles 2141",
+          "url": "https://salmonbayeagles.com/venue/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Rabbit Box",
+      "locality": "Pike Place",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.therabbitboxseattle.com/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events — The Rabbit Box ~ 94 Pike St. Seattle",
+          "url": "https://www.therabbitboxseattle.com/events"
+        },
+        {
+          "title": "The Rabbit Box Theatre | Linktree",
+          "url": "https://linktr.ee/rabbitbox"
+        },
+        {
+          "title": "The Rabbit Box - Pike Place Market",
+          "url": "https://www.pikeplacemarket.org/vendor/the-rabbit-box/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Conor Byrne Pub",
+      "locality": "Ballard",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events – Visit Ballard",
+          "url": "https://www.visitballard.com/events/"
+        },
+        {
+          "title": "Conor Byrne Pub – Visit Ballard",
+          "url": "https://www.visitballard.com/venue/conor-byrne-pub/"
+        },
+        {
+          "title": "Events for December 2026 – Visit Ballard",
+          "url": "https://www.visitballard.com/ballard-events/"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "The Swedish Club",
+      "locality": "Westlake",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.swedishclubnw.org/program-calendar"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Swedish Club events calendar: 37 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-43e543890cf8549b7d9a"
+        },
+        {
+          "title": "Program Calendar — The Swedish Club NW",
+          "url": "https://www.swedishclubnw.org/program-calendar"
+        },
+        {
+          "title": "Upcoming Events at The Swedish Club NW",
+          "url": "https://www.meetdaisy.co/calendars/swedish-club"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Madison Avenue Pub",
+      "locality": "Everett",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Karaoke Guide — Live in Everett",
+          "url": "https://www.liveineverett.com/karaoke"
+        },
+        {
+          "title": "Live Music in Everett & Snohomish This Week (Dec 15–21)",
+          "url": "https://seattlelivetonight.com/everett-snohomish-live-music/"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Cockrell Hard Cider",
+      "locality": "Puyallup",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Cockrell Hard Cider, live music in Puyallup, WA | BandSlate",
+          "url": "https://www.bandslate.com/venue/cockrell-hard-cider-puyallup"
+        },
+        {
+          "title": "Cockrell Hard Cider: Upcoming Events in Puyallup, WA · EventBuzza",
+          "url": "https://eventbuzza.com/venues/cockrell-hard-cider-puyallup-wa"
+        },
+        {
+          "title": "Cockrell Hard Cider, 6613 114th Avenue Ct E, Puyallup, WA",
+          "url": "https://www.businesses10.com/US/Puyallup/285838668291076/Cockrell-Hard-Cider"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "El Gaucho Bellevue",
+      "locality": "Bellevue",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://elgaucho.com/bellevue/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "El Gaucho Bellevue",
+          "url": "https://elgaucho.com/bellevue/"
+        },
+        {
+          "title": "Upcoming Events & Promotions at El Gaucho",
+          "url": "https://elgaucho.com/events/"
+        },
+        {
+          "title": "El Gaucho Bellevue Upcoming Events & Live Music Schedule",
+          "url": "https://seattlelivetonight.com/venues/el-gaucho-bellevue/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "425 Cellars",
+      "locality": "Woodinville",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://425cellars.com/event/live-music-with-howard-mack/"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "425 Cellars: Next Dec 16 · 6 Upcoming Events | VenuNite",
+          "url": "https://venunite.com/wa/venues/425-cellars-woodinville-wa"
+        },
+        {
+          "title": "Events for December 2026 – 425 Cellars Winery",
+          "url": "https://425cellars.com/event/live-music-with-howard-mack/"
+        },
+        {
+          "title": "Contact – 425 Cellars Winery",
+          "url": "https://425cellars.com/contact/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Rustic Cork Wine Bar (Lake Stevens)",
+      "locality": "Lake Stevens",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.sipandscript.com/venue/Rustic%20Cork%20Wine%20Bar%20-%20Lake%20Stevens"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Sip & Script | Rustic Cork Wine Bar - Lake Stevens",
+          "url": "https://www.sipandscript.com/venue/Rustic%20Cork%20Wine%20Bar%20-%20Lake%20Stevens"
+        },
+        {
+          "title": "Holiday & New Year's Eve Live Music Near Seattle 2026",
+          "url": "https://seattlelivetonight.com/holiday-live-music-seattle/"
+        },
+        {
+          "title": "Aaron Crawford: Upcoming Shows & Schedule Around Seattle",
+          "url": "https://seattlelivetonight.com/artists/aaron-crawford/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Casey's Bar and Grille",
+      "locality": "Belfair",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Casey's Bar and Grille Live Music Schedule (Belfair)",
+          "url": "https://seattlelivetonight.com/venues/caseys-bar-and-grille-belfair/"
+        },
+        {
+          "title": "Sub-Serious Rocks Casey’s Bar and Grill! – Belfair - Washington Peninsula Events - Your Peninsula",
+          "url": "https://www.yourpeninsula.com/events/sub-serious-rocks-caseys-bar-and-grill-belfair"
+        },
+        {
+          "title": "Afton Prater at Caseys Bar and Grille at Casey's Bar and Grille, Belfair on 10th December, 2026",
+          "url": "https://happeningnext.com/event/afton-prater-at-caseys-bar-and-grille-eid3a0edem1ms"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Whit's End Bar",
+      "locality": "Phinney Ridge",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.cydsmith.com/calendar"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Calendar | Cyd Smith",
+          "url": "https://www.cydsmith.com/calendar"
+        },
+        {
+          "title": "Live Music in Seattle Tonight (Wed, Dec 16)",
+          "url": "https://seattlelivetonight.com/"
+        },
+        {
+          "title": "Free Live Music Around Seattle: Confirmed No-Cover Dates",
+          "url": "https://seattlelivetonight.com/no-cover-live-music-seattle/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Darby Winery (Woodinville)",
+      "locality": "Woodinville",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://darbywinery.com/events/"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Events – Darby Winery",
+          "url": "https://darbywinery.com/events/"
+        },
+        {
+          "title": "Stand-Up Comedy with Jerry Miner feat. Duane Goad – Darby Winery",
+          "url": "https://darbywinery.com/events/dec-comedy-show/"
+        },
+        {
+          "title": "Woodinville Tasting Room – Darby Winery",
+          "url": "https://darbywinery.com/woodinville-tasting-room/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Tracyton Public House",
+      "locality": "Bremerton",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://tracytonpublichouse.com/contact/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Upcoming Events at The Tracyton Public House",
+          "url": "https://www.meetdaisy.co/calendars/the-tracyton-public-house"
+        },
+        {
+          "title": "Tracyton Public House — Bremerton — events & info | Showout",
+          "url": "https://showout.ai/venues/tracyton-public-house"
+        },
+        {
+          "title": "Contact | Welcome to The Tracyton Public House",
+          "url": "https://tracytonpublichouse.com/contact/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Shawn O'Donnell's (Everett)",
+      "locality": "Everett",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.shawnodonnells.com/everett"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Everett Irish Pub, Breakfast & Trivia | Shawn O'Donnell's",
+          "url": "https://www.shawnodonnells.com/everett"
+        },
+        {
+          "title": "Pub Trivia & Live Irish Music | Shawn O'Donnell's",
+          "url": "https://www.shawnodonnells.com/events"
+        },
+        {
+          "title": "Events | Shawn O'Donnell's",
+          "url": "https://49faa53e4df2b2d987bc37bbab77aec1cedf3991.web.ordersave.com/page/events"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "La Loba at 1 Hotel Seattle",
+      "locality": "South Lake Union",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.1hotels.com/seattle/do/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events in Downtown Seattle | 1 Hotel Seattle Events Calendar",
+          "url": "https://www.1hotels.com/seattle/do/events"
+        },
+        {
+          "title": "Events in Downtown Seattle | 1 Hotel Seattle Events Calendar",
+          "url": "https://www.1hotels.com/seattle/do/events?amp%3Bpage=1&location%5B3941%5D=3941"
+        },
+        {
+          "title": "1 Hotel Seattle: Sustainable Luxury Hotel in Downtown Seattle",
+          "url": "https://www.1hotels.com/seattle?trk=public_post_comment-text"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Vino Bella Wine & Espresso Bar",
+      "locality": "Issaquah",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Vino Bella Wine & Espresso Bar - Visit Issaquah",
+          "url": "https://www.visitissaquahwa.com/venue/vino-bella-wine-espresso-bar/"
+        },
+        {
+          "title": "Vino Bella Wine & Espresso Bar Events & Live Music, Issaquah",
+          "url": "https://seattlelivetonight.com/venues/vino-bella/"
+        },
+        {
+          "title": "Events from November 27 – December 18 › Wine › – Visit Issaquah",
+          "url": "https://www.visitissaquahwa.com/calendar/category/wine/"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "South Fork North Bend",
+      "locality": "North Bend",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://southforknorthbend.com/events"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Events: Live Music, Supper Club & More | South Fork North Bend",
+          "url": "https://southforknorthbend.com/events"
+        },
+        {
+          "title": "South Fork North Bend, live music in North Bend, WA | BandSlate",
+          "url": "https://www.bandslate.com/venue/south-fork-north-bend-north-bend"
+        },
+        {
+          "title": "Visit: Hours, Directions & FAQ | South Fork North Bend",
+          "url": "https://southforknorthbend.com/visit"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "LaShellé Wines",
+      "locality": "Woodinville",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.lashellewines.com/calendar"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Events | Experience & Join the Fun Today — LaShellé Wines",
+          "url": "https://www.lashellewines.com/calendar"
+        },
+        {
+          "title": "LaShellé Wines events calendar: 11 upcoming dates, Woodinville, WA · Suumer",
+          "url": "https://suumer.com/places/venue-8f02c6de78cc53f0c075"
+        },
+        {
+          "title": "LaShellé Wines | Discover Fine Wines Today",
+          "url": "https://www.lashellewines.com/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "16Eleven at APEX Everett",
+      "locality": "Everett",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.apexeverett.com/calendar"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "APEX — Live Music & Events | APEX Everett — APEX",
+          "url": "https://www.apexeverett.com/calendar"
+        },
+        {
+          "title": "16Eleven — Steakhouse & Supper Club | APEX Everett — APEX",
+          "url": "https://www.apexeverett.com/16eleven"
+        },
+        {
+          "title": "Frank Sinatra + Bing Crosby Christmas Classics at 16Eleven — APEX",
+          "url": "https://www.apexeverett.com/calendar/frank-sinstra-bing-crosby-christmas-classics-at-16eleven"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "El Sid at APEX",
+      "locality": "Everett",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.everettmusicinitiative.com/shows"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "EMI Presents: Open Mic Night — Late Shift Everett",
+          "url": "https://www.lateshifteverett.com/eventscalendar/rknapnedtdg3xxx-aab3e-zlae7-ta84b-apx7j-569cm-e2ysx-fd5rj-9lbfn-2mp5e"
+        },
+        {
+          "title": "Shows & Events",
+          "url": "https://www.everettmusicinitiative.com/shows"
+        },
+        {
+          "title": "EL SID at APEX 1611 events calendar: 1 upcoming date, Everett, WA · Suumer",
+          "url": "https://suumer.com/places/venue-1114c7ae7691501ea88c"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Blue Moon Tavern",
+      "locality": "U District",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.thebluemoonseattle.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Home | Blue Moon Tavern |Bar| Seattle",
+          "url": "https://www.thebluemoonseattle.com/"
+        },
+        {
+          "title": "CALENDAR | Blue Moon Tavern",
+          "url": "https://www.thebluemoonseattle.com/calendar"
+        },
+        {
+          "title": "Blue Moon Tavern Venue Calendar & Indie Shows | Indie DateBook",
+          "url": "https://indiedatebook.com/seattle/venue/blue-moon-tavern-bff967"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "George's Bonney Lake Tavern",
+      "locality": "Bonney Lake",
+      "roster_source": "https://seattlelivetonight.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://georgesblt.net/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "George's Bonney Lake Tavern - Events",
+          "url": "https://georgesblt.net/events"
+        },
+        {
+          "title": "George's Bonney Lake Tavern - Events",
+          "url": "https://georgesblt.net/events?destination=events&promotion=nfl_season&source=header&spot_id=478869"
+        },
+        {
+          "title": "George's Bonney Lake Tavern - Events",
+          "url": "https://georgesblt.net/events?destination=events&promotion=nye_party&source=pop_up&spot_id=478869"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Barboza",
+      "locality": "Capitol Hill",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.thebarboza.com/"
+      ],
+      "primary_event_candidates": 3,
+      "discovery_leads": [
+        {
+          "title": "Live Music Venue in Seattle, WA | Barboza",
+          "url": "https://www.thebarboza.com/"
+        },
+        {
+          "title": "Barboza - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/124813/barboza-seattle-tickets"
+        },
+        {
+          "title": "Barboza - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/124813/barboza-seattle-tickets/staticDetails"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Skylark Cafe & Club",
+      "locality": "West Seattle",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.skylarkcafe.com/calendar"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Calendar",
+          "url": "https://www.skylarkcafe.com/calendar"
+        },
+        {
+          "title": "Calendar",
+          "url": "https://skylarkcafe.webflow.io/calendar"
+        },
+        {
+          "title": "Skylark Cafe",
+          "url": "https://www.skylarkcafe.com/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Fremont Social",
+      "locality": "Fremont",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://thefremontsocial.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Fremont Social - Fremont, Seattle, WA",
+          "url": "https://thefremontsocial.com/"
+        },
+        {
+          "title": "Mingle and Jingle - Fremont Chamber of Commerce - WA",
+          "url": "https://business.fremont.com/calendar/details/mingle-and-jingle-1960697"
+        },
+        {
+          "title": "The Fremont Social events calendar: 3 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-371509f1972a6d63f6bb"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Cha Cha Lounge",
+      "locality": "Capitol Hill",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The Cha Cha Lounge: parties in Seattle | MATO",
+          "url": "https://ma.to/venue/chachalounge"
+        },
+        {
+          "title": "Cha Cha Lounge Karaoke Nights (Capitol Hill)",
+          "url": "https://seattlelivetonight.com/venues/cha-cha-lounge/"
+        },
+        {
+          "title": "Cha Cha Lounge | Seattle Doings",
+          "url": "https://seattledoings.com/venue/cha-cha-lounge/"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "The Hideout",
+      "locality": "First Hill",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.hideoutseattle.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "THE HIDEOUT",
+          "url": "https://www.hideoutseattle.com/"
+        },
+        {
+          "title": "The Hideout, Seattle: parties and events | MATO",
+          "url": "https://ma.to/venue/hideoutseattle"
+        },
+        {
+          "title": "Contact — THE HIDEOUT",
+          "url": "https://www.hideoutseattle.com/contact"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Grappa",
+      "locality": "Queen Anne",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://grappaseattle.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Grappa | Mediterranean Restaurant & Handmade Pasta in Queen Anne, Seattle",
+          "url": "https://grappaseattle.com/"
+        },
+        {
+          "title": "Contact | Grappa — Queen Anne, Seattle",
+          "url": "https://grappaseattle.com/contact-us/"
+        },
+        {
+          "title": "Events Near Queen Anne, Seattle: Concerts & Shows | Grappa",
+          "url": "https://grappaseattle.com/events-near-grappa/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Kraken Bar & Lounge",
+      "locality": "Roosevelt",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Open Mic @ The Kraken Bar & Lounge",
+          "url": "https://openjamevents.com/open-mic-kraken-bar-lounge"
+        },
+        {
+          "title": "The Kraken Bar & Lounge events calendar: 1 upcoming date, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-cafc63bd4263e87e7af1"
+        },
+        {
+          "title": "The Kraken Bar & Lounge | U District Seattle",
+          "url": "https://udistrictseattle.com/business/the-kraken-bar-and-lounge"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Fiddler's Inn",
+      "locality": "Seattle",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.thefiddlersinn.com/visit"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events | Join Our Events Today! — Fiddler's Inn",
+          "url": "https://www.thefiddlersinn.com/visit"
+        },
+        {
+          "title": "Head in the Clouds Trivia at Fiddler's Inn at Fiddler’s Inn, every Tuesday · Suumer",
+          "url": "https://suumer.com/nights/venue-345e1d0efdf4c2430e6f/trivia-tuesday"
+        },
+        {
+          "title": "Fiddler's Inn Pub & Pizza — Wedgwood, Seattle — events & info | Showout",
+          "url": "https://showout.ai/venues/fiddler-s-inn-pub-pizza-7098"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Sparrow",
+      "locality": "Kirkland",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://sparrowkirkland.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Sparrow events calendar: 25 upcoming dates, Kirkland, WA · Suumer",
+          "url": "https://suumer.com/places/venue-7e7b3484f847966162f5"
+        },
+        {
+          "title": "Sparrow | American Contemporary Restaurant in Kirkland, WA",
+          "url": "https://sparrowkirkland.com/"
+        },
+        {
+          "title": "Sparrow events calendar: 2 upcoming dates, Kirkland, WA · Suumer",
+          "url": "https://suumer.com/places/venue-553fda71ffe613f05f3a"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Bake's Place Bar & Bistro",
+      "locality": "Bellevue",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://bakesplacebellevue.com/bellevue-bellevue-bake-s-place-bar-and-bistro-reservations-and-general-information"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Bake's Place Bar & Bistro - Reservations",
+          "url": "https://bakesplacebellevue.com/bellevue-bellevue-bake-s-place-bar-and-bistro-reservations-and-general-information"
+        },
+        {
+          "title": "Bake's Place Bar & Bistro — Bellevue — events & info | Showout",
+          "url": "https://showout.ai/venues/bake-s-place-bar-bistro"
+        },
+        {
+          "title": "Bake's Place Bar & Bistro - Live Music",
+          "url": "https://www.bakesplacebellevue.com/bellevue-bellevue-bake-s-place-bar-and-bistro-live-music"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Chelan Ridge Winery (Woodinville)",
+      "locality": "Woodinville",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Chelan Ridge Winery - Woodinville Tasting Room - Visit Woodinville",
+          "url": "https://visitwoodinville.org/listing/chelan-ridge-winery-woodinville-tasting-room/"
+        },
+        {
+          "title": "Chelan Ridge Winery",
+          "url": "https://www.eventbrite.com/o/115049179031"
+        },
+        {
+          "title": "Events from December 18 – December 23 – Page 2 – Woodinville Chamber",
+          "url": "https://woodinvillechamber.org/cal-events/list/page/2/"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Barrels Wine Bar",
+      "locality": "Mercer Island",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://barrelswinebar.com/events/"
+      ],
+      "primary_event_candidates": 2,
+      "discovery_leads": [
+        {
+          "title": "Events for December 2026 – Barrels Wine Bar",
+          "url": "https://barrelswinebar.com/events/"
+        },
+        {
+          "title": "Trivia - Barrels Wine Bar",
+          "url": "https://barrelswinebar.com/event/trivia-45/"
+        },
+        {
+          "title": "Events from December 19 – December 23 › Public Event › – Barrels Wine Bar",
+          "url": "https://barrelswinebar.com/events/category/public-event/list/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Capri Cellars",
+      "locality": "Issaquah",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.capricellars.com/events"
+      ],
+      "primary_event_candidates": 2,
+      "discovery_leads": [
+        {
+          "title": "Events — Capri Cellars",
+          "url": "https://www.capricellars.com/events"
+        },
+        {
+          "title": "Trivia Night with Beat the Geek — Capri Cellars",
+          "url": "https://www.capricellars.com/events/trivia-night-with-beat-the-geek-december"
+        },
+        {
+          "title": "Capri Cellars events calendar: 4 upcoming dates, Issaquah, WA · Suumer",
+          "url": "https://suumer.com/places/venue-8c109eb845b37678d27a"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Remlinger Farms",
+      "locality": "Carnation",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://remlingerfarms.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Remlinger Farms Homepage - Remlinger Farms",
+          "url": "https://remlingerfarms.com/"
+        },
+        {
+          "title": "The Fabulous Orchids Christmas Party - Remlinger Farms",
+          "url": "https://remlingerfarms.com/the-fabulous-orchids-christmas-party/"
+        },
+        {
+          "title": "Open Mic Nights - Remlinger Farms",
+          "url": "https://remlingerfarms.com/open-mic-nights/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "SoulFood CoffeeHouse",
+      "locality": "Redmond",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://soulfoodcoffeehouse.com/events/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Upcoming Events - SoulFood CoffeeHouse",
+          "url": "https://soulfoodcoffeehouse.com/events/"
+        },
+        {
+          "title": "SoulFood CoffeeHouse | Redmond, WA",
+          "url": "https://www.redmond.gov/2035/SoulFood-CoffeeHouse"
+        },
+        {
+          "title": "SoulFood CoffeeHouse and Fair Trade Emporium events calendar: 2 upcoming dates, Redmond, WA · Suumer",
+          "url": "https://suumer.com/places/venue-c915c337298f7671c1e4"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Brian Carter Cellars",
+      "locality": "Woodinville",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://briancartercellars.com/woodinville/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events, Woodinville Tasting Room & Bistro, Brian Carter Cellars | Brian Carter Cellars",
+          "url": "https://briancartercellars.com/woodinville/events"
+        },
+        {
+          "title": "Visit Woodinville Tasting Room & Bistro | Brian Carter Cellars",
+          "url": "https://briancartercellars.com/woodinville/visit"
+        },
+        {
+          "title": "Events, Brian Carter Cellars | Brian Carter Cellars",
+          "url": "https://briancartercellars.com/winery/events"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Grape Choice",
+      "locality": "Kirkland",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://thegrapechoice.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The Grape Choice - The Grape Choice is a Wine Store and Wine Bar in Downtown Kirkland. We are a small female owned business with a big personality. We have been serving the Kirkland Community for 40 years with the largest privately owned wine selection on the eastside.",
+          "url": "https://thegrapechoice.com/"
+        },
+        {
+          "title": "The Grape Choice events calendar: 9 upcoming dates, Kirkland, WA · Suumer",
+          "url": "https://suumer.com/places/venue-204aef57adc9ff606c79"
+        },
+        {
+          "title": "The Grape Choice — Kirkland, WA Music Venue · Greenroom",
+          "url": "https://greenroom.live/venues/the-grape-choice"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Twin Dragon",
+      "locality": "Duvall",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Music events Events in Duvall, WA",
+          "url": "https://happeningnext.com/duvall/music"
+        },
+        {
+          "title": "Live Music Events in Duvall, WA",
+          "url": "https://happeningnext.com/duvall/live-music"
+        },
+        {
+          "title": "Twin Dragon Sports Bar, live music in Duvall, WA | BandSlate",
+          "url": "https://www.bandslate.com/venue/twin-dragon-sports-bar-duvall"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Añejo Small Plates and Tequila Bar",
+      "locality": "Snoqualmie",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://anejosmallplatesandtequila.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Authentic Mexican Restaurant in Snoqualmie | Añejo",
+          "url": "https://anejosmallplatesandtequila.com/"
+        },
+        {
+          "title": "Añejo Small Plates and Tequila Bar - Specials",
+          "url": "https://anejosmallplatesandtequila.com/snoqualmie-downtown-snoqualmie-anejo-small-plates-and-tequila-bar-happy-hours-specials"
+        },
+        {
+          "title": "Live Music in Snoqualmie, WA Tonight (Dec 15)",
+          "url": "https://seattlelivetonight.com/neighborhood/snoqualmie/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Copperworks Distilling – Kenmore",
+      "locality": "Kenmore",
+      "roster_source": "https://seattlelivetonight.com/venues/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://blog.copperworksdistilling.com/kenmore/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Events from December 14 – January 9, 2027 – Find Kenmore",
+          "url": "https://findkenmore.org/events/"
+        },
+        {
+          "title": "Copperworks Distilling events calendar: 26 upcoming dates, Kenmore, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-bdc172c71ca28426d984"
+        },
+        {
+          "title": "Kenmore - Copperworks Distilling",
+          "url": "https://blog.copperworksdistilling.com/kenmore/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "SLU BRU",
+      "locality": "South Lake Union",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://slubru.com/events/"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Upcoming Events in South Lake Union | SLU BRU Seattle",
+          "url": "https://slubru.com/events/"
+        },
+        {
+          "title": "SLU BRU schedule: 8 upcoming shows, Seattle | SideQuest",
+          "url": "https://dosidequests.com/us/wa/seattle/places/slu-bru"
+        },
+        {
+          "title": "SLU BRU events calendar: 24 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-f4bb0b4a4189d270fb77"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Sound Bite",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Sound Bite schedule: 6 upcoming shows, Seattle | SideQuest",
+          "url": "https://dosidequests.com/us/wa/seattle/places/sound-bite"
+        },
+        {
+          "title": "Upcoming Trivia Events at Sound Bite | TriviaScout",
+          "url": "https://triviascout.com/bar/sound-bite"
+        },
+        {
+          "title": "Jeopardy! Bar League at Sound Bite · Daily Auburn",
+          "url": "https://dailyauburn.com/events/evt_8KiGZ9DTcEwS"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Flying Bike Cooperative Brewery",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Flying Bike Cooperative Brewery events calendar: 2 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-4955c144c355f81b4542"
+        },
+        {
+          "title": "Upcoming Events at Flying Bike Cooperative Brewery",
+          "url": "https://www.meetdaisy.co/calendars/flying-bike-cooperative-brewery"
+        },
+        {
+          "title": "Flying Bike Cooperative Brewery schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/flying-bike-cooperative-brewery"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "The Octopus Bar",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://theoctopusbar.com/"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Merry XXXmas in Wallingford, Seattle | The Octopus Bar",
+          "url": "https://theoctopusbar.com/"
+        },
+        {
+          "title": "Merry XXXmas in Wallingford, Seattle | The Octopus Bar",
+          "url": "https://theoctopusbar.com/?eventDisplay=venue&tribe_venue=the-octopus-bar"
+        },
+        {
+          "title": "Merry XXXmas Christmas Pop-Up 2026 in Seattle | The Octopus Bar",
+          "url": "https://theoctopusbar.com/christmas"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Chuck's Hop Shop (Greenwood)",
+      "locality": "Greenwood",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Chuck's Hop Shop Greenwood events calendar: 1 upcoming date, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-a4718c05c2b2bff61d12"
+        },
+        {
+          "title": "Chuck's Hop Shop (Greenwood) events calendar: 26 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-a07ad75219319bb03114"
+        },
+        {
+          "title": "Chuck's Hop Shop (Greenwood) schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/chuck-s-hop-shop-greenwood"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Elysian Brewing - Capitol Hill",
+      "locality": "Capitol Hill",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Elysian Brewing - Capitol Hill schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/elysian-brewing-capitol-hill"
+        },
+        {
+          "title": "Elysian Capitol Hill Brewery events calendar: 47 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-3d13f65296842178d51e"
+        },
+        {
+          "title": "Untappd",
+          "url": "https://untappd.com/v/elysian-brewing-capitol-hill-pub/6046/events"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Zeeks Pizza - West Seattle",
+      "locality": "West Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://karaokeandtrivia.com/venue/zeeks-pizza-west-seattle-seattle"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Zeeks Pizza - West Seattle events calendar: 26 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-ca769221e04deedc8ea9"
+        },
+        {
+          "title": "Zeeks Pizza - West Seattle schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/zeeks-pizza-west-seattle"
+        },
+        {
+          "title": "Zeeks Pizza - West Seattle: Trivia Nights, Seattle WA | Karaoke and Trivia",
+          "url": "https://karaokeandtrivia.com/venue/zeeks-pizza-west-seattle-seattle"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Ivar's Acres of Clams",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.ivars.com/acres"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Ivar's Acres of Clams events calendar: 1 every week, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-b936c500eb0b37c0ffd7"
+        },
+        {
+          "title": "Ivar's Acres of Clams — Ivar's",
+          "url": "https://www.ivars.com/acres"
+        },
+        {
+          "title": "Upcoming Trivia Events at Ivar's Acres of Clams | TriviaScout",
+          "url": "https://triviascout.com/bar/ivars-acres-of-clams"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Queen Anne Beerhall",
+      "locality": "Queen Anne",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://thehall.group/queen-anne-beerhall"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Queen Anne Beerhall events calendar: 27 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-a731835ba84f0b1ab1e9"
+        },
+        {
+          "title": "Queen Anne Beerhall schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/queen-anne-beerhall"
+        },
+        {
+          "title": "Queen Anne Beerhall",
+          "url": "https://thehall.group/queen-anne-beerhall"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Buckley's In Belltown",
+      "locality": "Belltown",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://buckleyspubs.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Buckley's In Belltown schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/buckley-s-in-belltown"
+        },
+        {
+          "title": "Buckley’s Sports Bar | Queen Anne & Belltown",
+          "url": "https://buckleyspubs.com/"
+        },
+        {
+          "title": "Trivia at Buckley's in Belltown in Seattle, WA | TriviaNearMe",
+          "url": "https://trivianearme.net/seattle/venues/buckley-s-in-belltown"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Jules Maes Saloon",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Jules Maes Saloon Seattle: Upcoming Events Calendar and Tickets (4) | Go See Shows",
+          "url": "https://goseeshows.com/seattle/venues/jules-maes-saloon/"
+        },
+        {
+          "title": "Jules Maes Saloon schedule: 14 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/jules-maes-saloon"
+        },
+        {
+          "title": "Jules Maes Saloon events calendar: 1 upcoming date, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-2d39b49dcaab6b92428c"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Chuck's Hop Shop (Central District)",
+      "locality": "Central District",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.chuckshopshop.com/central-district-events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Central District Food Trucks & Events | Chuck's Hop Shop",
+          "url": "https://www.chuckshopshop.com/central-district-events"
+        },
+        {
+          "title": "Chuck's Hop Shop (Central District) events calendar: 30 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-d8708f813da78c5dea1d"
+        },
+        {
+          "title": "Chuck's Hop Shop (Central District) schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/chuck-s-hop-shop-central-district"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Chuck's Hop Shop (Seward Park)",
+      "locality": "Seward Park",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.chuckshopshop.com/seward-park-events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Seward Park Events | Chuck's Hop Shop",
+          "url": "https://www.chuckshopshop.com/seward-park-events"
+        },
+        {
+          "title": "News & Events | Chuck's Hop Shop",
+          "url": "https://www.chuckshopshop.com/copy-of-news-events"
+        },
+        {
+          "title": "Chuck's Hop Shop (Seward Park) events: 5 coming up, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/chuck-s-hop-shop-seward-park"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Ozzie's Seattle",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://ozziesinseattle.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Ozzie's | Seattle's 5 Star Dive Bar | Queen Anne",
+          "url": "https://ozziesinseattle.com/"
+        },
+        {
+          "title": "Contact Ozzie's | Queen Anne Seattle",
+          "url": "https://ozziesinseattle.com/contact"
+        },
+        {
+          "title": "Ozzie's Bar events calendar: 40 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-5a90bb53ee108936109c"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Teku Tavern",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Teku Tavern events calendar: 34 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-fea2ebaf3c641e3941ce"
+        },
+        {
+          "title": "Upcoming Trivia Events at TeKu Tavern | TriviaScout",
+          "url": "https://triviascout.com/bar/teku-tavern-seattle"
+        },
+        {
+          "title": "Teku Tavern schedule: 5 upcoming shows, Seattle | SideQuest",
+          "url": "https://dosidequests.com/us/wa/seattle/places/teku-tavern"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Ivar's Salmon House",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.ivars.com/salmon-house"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Ivar's Salmon House schedule: 6 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/ivar-s-salmon-house"
+        },
+        {
+          "title": "Ivar’s Salmon House events calendar: 33 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-7969f8d507e851be335d"
+        },
+        {
+          "title": "Salmon House — Ivar's",
+          "url": "https://www.ivars.com/salmon-house"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Rhein Haus Seattle",
+      "locality": "Seattle",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.rheinhausseattle.com/event-calendar"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Sports & Event Calendar | Join the Excitement - Attend Events Now — Rhein Haus Seattle",
+          "url": "https://www.rheinhausseattle.com/event-calendar"
+        },
+        {
+          "title": "Rhein Haus Seattle | German Restaurant and Bier Hall",
+          "url": "https://www.rheinhausseattle.com/"
+        },
+        {
+          "title": "Seahawks — Rhein Haus Seattle",
+          "url": "https://www.rheinhausseattle.com/seattle-seahawks"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Magnolia Village Pub",
+      "locality": "Magnolia",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://magnolia-village-pub.com/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Magnolia Village Pub - Events",
+          "url": "https://magnolia-village-pub.com/events"
+        },
+        {
+          "title": "Magnolia Village Pub - Magnolia, Seattle, WA",
+          "url": "https://magnolia-village-pub.com/"
+        },
+        {
+          "title": "Magnolia Village Pub events calendar: 29 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-d62dca1388ca2101d1c9"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Clock-Out Lounge",
+      "locality": "Beacon Hill",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://clockoutlounge.com/"
+      ],
+      "primary_event_candidates": 3,
+      "discovery_leads": [
+        {
+          "title": "Clock Out Lounge – An intimate Venue in Seattle, Washington",
+          "url": "https://clockoutlounge.com/"
+        },
+        {
+          "title": "Clock-out Lounge - Seattle - Events and Tickets - AXS US",
+          "url": "https://www.axs.com/venues/128701/clock-out-lounge-seattle-tickets"
+        },
+        {
+          "title": "Venues – Clock Out Lounge",
+          "url": "https://clockoutlounge.com/tm-venue/"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "The Redd Dog - Bellevue",
+      "locality": "Bellevue",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://theredddog.com/events"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The Redd Dog Bellevue - Events",
+          "url": "https://theredddog.com/events"
+        },
+        {
+          "title": "The Redd Dog Bellevue - Events",
+          "url": "https://theredddog.com/bellevue-the-redd-dog-bellevue-events"
+        },
+        {
+          "title": "The Redd Dog - Bellevue · Bellevue: shows and what’s on, 12 coming up | SideQuest",
+          "url": "https://dosidequests.com/us/wa/bellevue/places/redd-dog-bellevue"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Resonate Brewery",
+      "locality": "Bellevue",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://resonatebrewery.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Home - Resonate Brewery",
+          "url": "https://resonatebrewery.com/"
+        },
+        {
+          "title": "Events from December 1 – February 16, 2027 – Resonate Brewery",
+          "url": "https://resonatebrewery.com/events/list/"
+        },
+        {
+          "title": "Resonate Brewery events calendar: 26 upcoming dates, Bellevue, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-863250fa9f1c8e1ba118"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "The Moss Bay Hall",
+      "locality": "Kirkland",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "pending",
+      "primary_pages": [],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "The Moss Bay Hall schedule: 5 upcoming shows, Kirkland",
+          "url": "https://dosidequests.com/us/wa/kirkland/places/moss-bay-hall"
+        },
+        {
+          "title": "The Moss Bay Hall, Kirkland: next event Tue 15 Dec 2026 · Wombie",
+          "url": "https://wombie.com/venues/the-moss-bay-hall"
+        },
+        {
+          "title": "The Moss Bay Hall, Kirkland, WA: events & schedule · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-d2a30c6a882caf6dd337"
+        }
+      ],
+      "notes": "No verified primary calendar retrieval; follow-up needed."
+    },
+    {
+      "venue": "Trenchers Kitchen and Tap",
+      "locality": "Renton",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.trencherskitchenandtap.com/event/trivia/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Trivia every Wednesday - 6.30pm | Trencher's Kitchen & Tap | Craft drafts, full bar service & fine gastropub food in Renton, WA",
+          "url": "https://www.trencherskitchenandtap.com/event/trivia/"
+        },
+        {
+          "title": "Trenchers Kitchen and Tap events calendar: 27 upcoming dates, Renton, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-6e01cf1ce95c41bb315e"
+        },
+        {
+          "title": "About | Trencher's Kitchen & Tap in Renton, WA",
+          "url": "https://www.trencherskitchenandtap.com/about/"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Joker Pub and Grill",
+      "locality": "Issaquah",
+      "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://jokerpubandgrill.com/"
+      ],
+      "primary_event_candidates": 0,
+      "discovery_leads": [
+        {
+          "title": "Joker Pub and Grill – Best Sports Bar in Issaquah, WA",
+          "url": "https://jokerpubandgrill.com/"
+        },
+        {
+          "title": "Joker Pub and Grill events calendar: 26 upcoming dates, Issaquah, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-d597551f6e600f70d8f4"
+        },
+        {
+          "title": "Joker Pub and Grill schedule: 6 upcoming shows, Issaquah",
+          "url": "https://dosidequests.com/us/wa/issaquah/places/joker-pub-and-grill"
+        }
+      ],
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+    },
+    {
+      "venue": "Montana",
+      "locality": "Capitol Hill",
+      "roster_source": "https://seattlebartrivia.com/",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://seattlebartrivia.com/"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Join Seattle's Best Pub Trivia Nights!",
+          "url": "https://seattlebartrivia.com/"
+        },
+        {
+          "title": "Seattle Pub Trivia at Montana, every Thursday · Suumer",
+          "url": "https://suumer.com/nights/venue-0313b5ec740ca3ef6f47/trivia-thursday"
+        },
+        {
+          "title": "Montana - Thursday Trivia",
+          "url": "https://seattlebartrivia.com/cap-hill-seattle-trivia/f/montana---thursday-trivia"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Unicorn",
+      "locality": "Capitol Hill",
+      "roster_source": "https://www.unicornseattle.com/events/2j67rrmk7sxa9bw-bcn3d-4xwn2-2lzs5-9l7pr-mw374",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.unicornseattle.com/locations",
+        "https://www.unicornseattle.com/events/2j67rrmk7sxa9bw-bcn3d-4xwn2-2lzs5-9l7pr-mw374"
+      ],
+      "primary_event_candidates": 1,
+      "discovery_leads": [
+        {
+          "title": "Locations & Contact Info — Unicorn",
+          "url": "https://www.unicornseattle.com/locations"
+        },
+        {
+          "title": "Events — Unicorn",
+          "url": "https://www.unicornseattle.com/events/"
+        },
+        {
+          "title": "Unicorn (Seattle) — Queer Bar | Gay Map",
+          "url": "https://www.gaymap.live/unicorn?period=upcoming"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    },
+    {
+      "venue": "Admiral Pub",
+      "locality": "West Seattle",
+      "roster_source": "https://admiralpubseattle.com/f/trivia-nights-at-the-admiral-pub-in-west-seattle?blogcategory=Trivia",
+      "discovery_search_completed": true,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://admiralpubseattle.com/events",
+        "https://admiralpubseattle.com/f/trivia-nights-at-the-admiral-pub-in-west-seattle?blogcategory=Trivia"
+      ],
+      "primary_event_candidates": 4,
+      "discovery_leads": [
+        {
+          "title": "Events at The Admiral Pub | Trivia, Sports, Pinball & More in West Seattle",
+          "url": "https://admiralpubseattle.com/events"
+        },
+        {
+          "title": "Discover the Best West Seattle Sports Bar at Admiral Pub",
+          "url": "https://admiralpubseattle.com/"
+        },
+        {
+          "title": "Admiral Pub, Upcoming Events in Seattle on Do206",
+          "url": "https://do206.com/venues/admiral-pub"
+        }
+      ],
+      "notes": "One or more dated or recurring schedule listings extracted."
+    }
+  ]
+}
