@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-16.6",
+  "version": "2026-12-16.7",
   "canonical_repo": "douggarceau/islandnewsmedia",
   "purpose": "Reusable local editorial source discovery and roster expansion across Seattle, Boston, New York City, Quartzsite and Rhode Island Hurricane. This is a search vocabulary and operating specification, not proof that any search ran or that a subject exists.",
   "geography": {
@@ -1452,7 +1452,7 @@
     },
     "venue_calendar_sweep": {
       "scope": "Mandatory for every active hub (Seattle, Boston, New York City, Quartzsite, Rhode Island Hurricane). Read each edition's current local club, live music venue, theater, bar, performance space, festival organizer and other event-host directory; keep all verified independent venues in scope, not just arena and corporate venues. Use each hub's existing geographic and publication-specific rules; Jamestown Island News is excluded.",
-      "daily": "Every daily editorial run, pull listings directly from official venue event calendars, lineup and show announcement pages, ticket links, and public official social announcements. If a venue has no reachable calendar, check its verified organizer/promoter calendar and official public announcements; use secondary listings for leads only, then verify with primary sources. Check all active directory venues, or rotate and prioritize overdue venues within the existing run budget, documenting exact checked, pending and unreachable counts. Expand the local venue roster continually; do not invent venues or assume a business presents shows.",
+      "daily": "Every daily editorial run, read all records in research/venue-event-source-roster.json for Seattle, Boston, New York City and Rhode Island Hurricane, and check every venue's official calendar, show announcements, ticket pages and public official social announcements; this is mandatory, never silently rotate the roster. For missing or inaccessible primary sources, check verified organizer/promoter schedules and public announcements, log actual checked, pending and unreachable totals, and report shortfalls explicitly. Secondary listings are discovery leads; verify directly before publishing. Include small actual public events including trivia, karaoke, pool tournaments, comedy and live music. Maintain at least 100 distinct event-backed candidates in each of those four editions; replace invalid or duplicate entries rather than padding. Quartzsite follows its existing venue coverage rules without the 100-venue quota; Jamestown excluded.",
       "publish": "Extract all verified upcoming public events that meet the local editorial criteria, not just major touring acts. Save event title, performers, venue, actual municipality, local date/time and timezone, direct official event and primary ticket links, admission/age restrictions when confirmed, status and last verified date; deduplicate by event/venue/start time, update corrections and cancellations, exclude expired listings from upcoming views. Calendar entries remain distinct from new original news stories. Use a venue's new consequential announcements for separate editorial stories when newsworthy; no filler.",
       "budget": "Use ordinary web and public sources daily. Apify remains optional supplemental at most once every three days under existing authorized configuration and without added cost. No separate paid scrape or duplicate schedules.",
       "registry_fields": [
@@ -1467,7 +1467,20 @@
         "last_checked_at",
         "last_verified_event",
         "verification_status"
-      ]
+      ],
+      "roster_contract": {
+        "required_editions": [
+          "Seattle",
+          "Boston",
+          "New York City",
+          "Rhode Island Hurricane"
+        ],
+        "path": "research/venue-event-source-roster.json",
+        "per_edition_target": 100,
+        "review_every_day": true,
+        "source_priority": "Official venue calendar, official organizer, then corroborated public announcements. Secondary sources for discovery; unresolved candidates are not certified venues.",
+        "homepage_counter": "One small, unobtrusive, clickable line on the front page of the four editions, preserving existing layout. Count unique verified qualifying events occurring today in each local timezone, never the number of venues or a fabricated target. No other visual changes."
+      }
     }
   },
   "major_events_ticket_watch": {
