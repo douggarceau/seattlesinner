@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-16T09:37:00-08:00",
+  "asof": "2026-12-16T09:41:30-08:00",
   "events": [
     {
       "date": "2026-12-16",
@@ -791,19 +791,20 @@
       "date": "2026-12-16",
       "time": "7:30 PM",
       "artists": "Keith Baggerly & the Roadside Attraction Big Band Holiday Show",
-      "venue": "Aurora Borealis",
+      "venue": "Aurora Borealis – Borealis Event Center",
       "hood": "Shoreline",
       "genre": "jazz",
-      "price": "",
+      "price": "No cover",
       "ages": "",
-      "url": "https://borealisonaurora.com/",
+      "url": "https://borealisonaurora.com/event/keith-baggerly-the-roadside-attraction-big-band-holiday-show/",
       "src": "Aurora Borealis",
-      "hours": "",
-      "address": "",
+      "hours": "7:30–10 PM",
+      "address": "16708 Aurora Avenue North, Shoreline, WA 98133",
       "blurb": "",
       "verification_status": "primary_source_checked",
       "last_verified_at": "2026-12-16",
-      "source_url": "https://borealisonaurora.com/"
+      "source_url": "https://borealisonaurora.com/event/keith-baggerly-the-roadside-attraction-big-band-holiday-show/",
+      "doors_time": "6:30 PM"
     },
     {
       "date": "2026-12-17",
