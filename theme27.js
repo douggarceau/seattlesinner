@@ -299,3 +299,44 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 /* "Support local media" line above the masthead, small type (owner's wording, Dec 14, 2026) */
 (()=>{const add=()=>{if(document.querySelector('.sup27'))return true;const m=document.querySelector('.wrap > header.mast');if(!m)return false;const p=document.createElement('p');p.className='sup27';return true};
 if(!add()){const o=new MutationObserver(()=>{if(add())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})}})();
+
+/* Owner: 2026-12-16 — compact front-page count only; preserve all existing layout. */
+(function todayEntertainmentCount(){
+  const tz=(window.T27&&window.T27.tz)||'America/New_York';
+  const dayKey=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const x=Object.fromEntries(p.map(v=>[v.type,v.value]));return x.year+'-'+x.month+'-'+x.day};
+  const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  function count(rows,day){
+    const seen=new Map();
+    for(const e of rows){
+      if(!e||e.date!==day||!e.artists||!e.venue||!/^(https?:\/\/)/i.test(e.url||e.source_url||'')||/cancelled|canceled/i.test(e.reported_status||e.status||'')||/^(support|worship|sports|volunteer)$/i.test(e.genre||'')||/\b(basketball|soccer|hockey|football|baseball|softball|volleyball|lacrosse|pickleball|wrestling|AA|Al-Anon|Alcoholics|Narcotics|recovery|support group|grief|worship|bible study|prayer (group|meeting))\b/i.test(e.artists))continue;
+      const key=norm(e.venue)+'|'+norm(e.artists);
+      const raw=String(e.time||'').trim();let time=raw.toLowerCase();
+      if(window.__tm){const m=window.__tm(raw);if(m!=null)time=String(m);}
+      const times=seen.get(key)||new Set();
+      if(time){times.delete('');times.add(time)}else if(!times.size)times.add('');
+      seen.set(key,times);
+    }
+    return Array.from(seen.values()).reduce((sum,times)=>sum+times.size,0);
+  }
+  function refresh(){
+    if(!/^\/(?:index\.html)?$/.test(location.pathname))return;
+    let rows,front=false;try{rows=up;front=STATE.view==='front'}catch(_){return}
+    if(!Array.isArray(rows))return;
+    const nav=document.getElementById('nav');if(!nav)return;
+    let box=document.getElementById('todayEntertainmentCount');
+    if(!box){
+      box=document.createElement('a');box.id='todayEntertainmentCount';
+      box.href='/?section=calendar&d=tonight';
+      box.style.cssText='display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin:4px 0 4px auto;padding:3px 8px;border:1px solid currentColor;border-radius:3px;font-size:12px;font-weight:600;line-height:1.3;font-family:inherit;color:inherit;text-decoration:none;box-sizing:border-box;background:transparent;';
+      const star=document.createElement('span');star.textContent='★';star.setAttribute('aria-hidden','true');box.appendChild(star);
+      const label=document.createElement('span');label.id='todayEntertainmentLabel';box.appendChild(label);
+      nav.insertAdjacentElement('afterend',box);
+    }
+    box.style.display=front?'flex':'none';
+    const n=count(rows,dayKey());const value='Today’s Entertainment Listings · '+n.toLocaleString('en-US')+(n===1?' event listed':' events listed');
+    const label=box.querySelector('#todayEntertainmentLabel');if(label&&label.textContent!==value)label.textContent=value;
+    box.setAttribute('aria-label',value+' — open today’s calendar');
+  }
+  function start(){refresh();setTimeout(refresh,1000);setTimeout(refresh,4000);setInterval(refresh,10000);document.addEventListener('click',()=>setTimeout(refresh,80),{passive:true})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
