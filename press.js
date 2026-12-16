@@ -3,6 +3,7 @@
  'use strict';
  const edition=document.currentScript.dataset.edition;
  const city=['scream','rambler','hurricane','jamestown','guitardoug','ghost'].includes(edition);
+ const musicCity=['scream','rambler','guitardoug'].includes(edition);
  const root=document.documentElement, $=s=>document.querySelector(s), by=id=>document.getElementById(id);
  const base='https://douggarceau.com', newsroom=base+'/enclave/', pediatric='https://douggarceau.github.io/irtc-site/';
  const asset=edition==='enclave'?'':base;
@@ -18,7 +19,7 @@
   ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/',''],
   ['future','Future Watch',base+'/future-watch/','Technology'],
   ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets'] 
- ];
+ ].filter(([id])=>!musicCity||['scream','rambler','guitardoug'].includes(id));
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
  function tile([id,title,url,label],compact=false){
@@ -108,9 +109,12 @@
  function installCity(){
   const mobile=phone(),panels=[stack(0),stack(1)];
   panels.forEach(decorate);
-  const book=element('a','np-book');book.href=base+'/blizzard1978/';book.target='_blank';book.rel='noopener noreferrer';
-  const cover=new Image();cover.src=base+'/blizzard-anniversary-cover.webp';cover.alt='';cover.loading='lazy';cover.onerror=()=>cover.remove();
-  book.append(cover,element('span','','The Blizzard of ’78'));
+  let book;
+  if(!musicCity){
+   book=element('a','np-book');book.href=base+'/blizzard1978/';book.target='_blank';book.rel='noopener noreferrer';
+   const cover=new Image();cover.src=base+'/blizzard-anniversary-cover.webp';cover.alt='';cover.loading='lazy';cover.onerror=()=>cover.remove();
+   book.append(cover,element('span','','The Blizzard of ’78'));
+  }
   let scheduled=0;
   function arrange(){
    scheduled=0;publicationMenu();
@@ -137,7 +141,7 @@
     const decoration=group.querySelector('.np-christmas');
     if(decoration)decoration.style.display=front?'block':'none';
     if(c.firstElementChild!==group)c.prepend(group);
-    if(i===1&&book.previousElementSibling!==group)group.after(book);
+    if(i===1&&book&&book.previousElementSibling!==group)group.after(book);
     const cards=[...c.querySelectorAll(':scope > a.t27ev')];
     const end=m.getBoundingClientRect().bottom;
     const first=group.getBoundingClientRect();
