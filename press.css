@@ -324,7 +324,7 @@
  }
 }
 @layer newsdesk{
- [data-edition=guitardoug] .mast .wm27 .k{margin:0!important}
+
  @media(min-width:900px){[data-edition=quartzsite] .sup27 .nd-stamp{display:none!important}}
 }
 @layer newsdesk{
@@ -491,3 +491,9 @@
   .np-set a.news-promo .np-art>img {display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important}
   .np-set a.news-promo[data-pub=amadeus] .np-art>img {object-fit:cover!important}
 }
+
+/* Keep text in the article heading, without a second title in a decorative poster. */
+html body #view article.reader > .rart[aria-hidden=true]{display:none!important}
+html body #view article.reader .kick time{color:#c2cede!important}
+#view .edition-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0 18px}
+#view .edition-links a{font:700 17px/1.4 "PT Serif",Georgia,serif;color:#f3e9d2;text-decoration:underline;text-underline-offset:3px}

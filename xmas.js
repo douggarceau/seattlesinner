@@ -142,14 +142,6 @@ var t,lastSig='';
 function sig(){var a=[],q=['header.mast','#hero27'];q.forEach(function(s){var e=document.querySelector(s);a.push(e?e.offsetWidth+'x'+e.offsetHeight+(e.querySelector(':scope>.xm-o')?'y':'n'):'-')});return a.join('|')}
 function soon(){clearTimeout(t);t=setTimeout(function(){if(Date.now()>=Date.parse(END)){[].forEach.call(document.querySelectorAll('.xm-o'),function(o){o.remove()});return}var s=sig();if(s!==lastSig){run();lastSig=sig()}},250)}
 function go(){run();lastSig=sig();try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(_){}addEventListener('resize',soon);setTimeout(soon,1500);setTimeout(soon,4000)}
-/* sleigh bells: three shakes on the visitor's first click or key press, once per visit */
-(function(){var KEY='xmbells',src;try{if(sessionStorage.getItem(KEY))return}catch(_){}
- try{src=new URL('snd/sleighbells.mp3',(me&&me.src)||location.href).href}catch(_){src='snd/sleighbells.mp3'}
- var a=new Audio();a.preload='auto';a.src=src;a.volume=.55;
- var evs=['pointerdown','keydown'];
- function ring(){evs.forEach(function(e){removeEventListener(e,ring,true)});if(Date.now()>=Date.parse(END))return;
-  try{sessionStorage.setItem(KEY,'1')}catch(_){}try{var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(_){}}
- evs.forEach(function(e){addEventListener(e,ring,true)});
-})();
+/* Seasonal audio and its replay button are handled by sleigh-bell.js. */
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();

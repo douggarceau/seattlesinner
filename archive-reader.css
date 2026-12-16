@@ -1,0 +1,51 @@
+/* Load ahead of network-type and network-reading. Only static archive pages use this file. */
+@layer archiveReader, publication;
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+.clsbar.top{display:flex;align-items:center;justify-content:center;padding:5px 8px}
+.clsbar.top .nav27x{flex-wrap:wrap;justify-content:center}
+.archive-page{max-width:1792px;margin:0 auto;padding:clamp(28px,3vw,56px) 16px 0}
+.archive-page .mast{display:flex;justify-content:center;text-align:center}
+.archive-page .mast>div{max-width:100%}
+.archive-page #nav{width:fit-content}
+.archive-page main{margin:0 auto;max-width:760px;padding:22px clamp(16px,4vw,40px);overflow-wrap:anywhere}
+.archive-page h1{margin:0 0 18px}
+.archive-page .byline{margin:0 0 14px}
+.archive-page main p,.archive-page main li{margin:0 0 1em}
+.archive-page main ul{padding-left:1.25em}
+.archive-page main img,.archive-page main video{max-width:100%;height:auto}
+.archive-page main table{display:block;overflow-x:auto;border-collapse:collapse}
+.archive-page main td,.archive-page main th{padding:6px 10px;text-align:left;border-bottom:1px solid #6688ae}
+.archive-page main a{text-underline-offset:3px}
+.archive-page main nav{margin-top:22px;padding:16px;border-top:1px solid #6688ae}
+.archive-page main nav h2{margin:0 0 12px}
+.archive-page main nav li{margin-bottom:10px}
+.archive-page main nav p:last-child{margin-bottom:0}
+@layer archiveReader {
+ @media screen {
+  .archive-page .wm27 .k{color:white!important;-webkit-text-fill-color:white!important}
+  .archive-page .wm27 .k::before,.archive-page .wm27 .k::after{background:white!important}
+  .archive-page .wm27 .n{line-height:1!important}
+  .archive-page .wm27 .r{display:block!important}
+  .archive-page #nav{width:fit-content!important;position:relative!important;top:0!important;justify-content:center!important;flex-wrap:wrap!important;margin:34px auto 22px!important}
+  .archive-page #nav .nb27{font:600 13.5px/1 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:white!important}
+  .archive-page #nav .nb27:focus-visible{outline:3px solid #f3e9d2!important;outline-offset:2px!important}
+  .archive-page main :is(p:not(.byline),li,td,th){font-size:18px!important;line-height:1.55!important}
+  .archive-page main :is(p:not(.byline),li,em){color:#fff!important}
+  .archive-page main nav a{font-size:16px!important}
+  .archive-page main .byline{background:transparent!important}
+  .archive-page main .reader{background:transparent!important}
+  .archive-page main{border:1px solid #6688ae;border-radius:8px}
+  a.skip27{background-color:#0a1428!important}
+ }
+ @media screen and (max-width:760px){
+  .archive-page .wm27 .n{font-size:clamp(32px,10.2vw,64px)!important}
+  .archive-page .wm27 .k{gap:6px!important;letter-spacing:.14em!important}
+  .archive-page .wm27 .k::before,.archive-page .wm27 .k::after{width:clamp(12px,6vw,35px)!important}
+ }
+}
+@media print{
+ .clsbar.top,.skip27,#nav,main nav,#imx27,.wm27 .r,.xm-o{display:none!important}
+ body,body *{color:black!important;-webkit-text-fill-color:black!important;background:none!important;box-shadow:none!important}
+ .archive-page main,.archive-page{padding:0;max-width:none}
+}

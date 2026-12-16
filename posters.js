@@ -283,10 +283,10 @@ function dress(){return;/* owner: no auto artwork in stories; only art he suppli
 new MutationObserver(()=>requestAnimationFrame(dress)).observe(document.documentElement,{childList:true,subtree:true});
 })();
 /* Address bar and tab title follow the story being read; each story counts as its own page in Analytics */
-(function(){let last=null;setInterval(()=>{if(!window.__epT0)window.__epT0=document.title;let s='';try{if(STATE.view==='read'&&STATE.story&&typeof STORIES!=='undefined'&&STORIES.some(x=>x.slug===STATE.story))s=STATE.story}catch(_){return}
+(function(){let last=null;setInterval(()=>{if(!window.__epT0)window.__epT0=document.title;let s='';try{if(window.pendingArchiveStory&&STATE.view==='front')return;if(STATE.view==='read'&&STATE.story&&typeof STORIES!=='undefined'&&(window.ALL_STORIES||STORIES).some(x=>x.slug===STATE.story))s=STATE.story}catch(_){return}
  if(s===last)return;last=s;
  const q=new URLSearchParams(location.search);q.delete('story');const qs=q.toString();const want=(s?'/s/'+s+'/':'/')+(qs?'?'+qs:'');if(location.pathname+location.search!==want){try{history.replaceState(history.state,'',want+location.hash)}catch(_){}}
- const st=s&&STORIES.find(x=>x.slug===s);document.title=st?st.title+' | '+window.__epT0:window.__epT0;
+ const st=s&&(window.ALL_STORIES||STORIES).find(x=>x.slug===s);document.title=st?st.title+' | '+window.__epT0:window.__epT0;
  try{if(s&&typeof gtag==='function')gtag('event','page_view',{page_title:document.title,page_location:location.href})}catch(_){}},700)})();
 /* Browser back arrow: every tab or story a reader opens gets its own history step, and returning restores the screen and scroll position. */
 (function wait(n){
@@ -311,6 +311,6 @@ const draw=render;render=function(){const r=draw.apply(this,arguments);sync();re
 addEventListener('popstate',e=>{if(e.state&&e.state.ep)restore(e.state)});
 /* Coming back from another site reloads the page: put the reader back on the screen they left. */
 const was=history.state;
-if(was&&was.ep&&(was.view!=='read'||STORIES.some(s=>s.slug===was.story))&&(was.view!==STATE.view||was.story!==STATE.story))restore(was);
+if(was&&was.ep&&(was.view!=='read'||(window.ALL_STORIES||STORIES).some(s=>s.slug===was.story))&&(was.view!==STATE.view||was.story!==STATE.story))restore(was);
 else{try{history.replaceState(snap(window.scrollY),'')}catch(_){}}
 })(0);

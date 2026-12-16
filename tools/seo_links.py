@@ -22,14 +22,57 @@ CRIME = re.compile(r'crime watch|\b(murder|homicide|stabb\w+|shooting|gunman|man
 JUMP = re.compile(r'<script>location\.replace\([^<]*\)</script>\n?')
 BOX = re.compile(r'<!--more-->.*?<!--/more-->', re.S)
 MONTHS = ('January February March April May June July August September October November December').split()
-CSS = ('<style id="older-story">body{display:block!important;text-align:left!important;padding:24px 16px!important}'
-       'main{margin:0 auto!important;max-width:720px!important}main nav li{margin:0 0 10px}</style>')
 E = lambda v: html.escape(str(v or ''), quote=True)
 
 
 def nice(d):
     m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(d or ''))
     return f'{MONTHS[int(m[2]) - 1]} {int(m[3])}, {m[1]}' if m else ''
+
+
+# Static editions use the same wordmark and section routes as the live reader.
+WORDMARK = {
+    'New York City Scream': ('New York City', 'SCREAM'),
+    'The Boston Rambler': ('Boston', 'RAMBLER'),
+    'Rhode Island Hurricane': ('Rhode Island', 'HURRICANE'),
+    'The Guitar Doug Report': ('Guitar Doug Report', 'SEATTLE'),
+}
+
+
+def archive_page(name, src='', unavailable=False):
+    """Keep article markup and metadata intact. Retired URLs expose no story content."""
+    top, bottom = WORDMARK[name]
+    if unavailable:
+        head = (f'<title>Story unavailable | {E(name)}</title>\n'
+                '<meta name="robots" content="noindex">')
+        body = ('<h1>Story unavailable</h1><p>This story is no longer available.</p>'
+                '<p><a href="/s/">All Stories</a> · <a href="/">Home</a></p>')
+        marker = ''
+    else:
+        head = src.split('</head>', 1)[0].split('<title>', 1)[1]
+        head = '<title>' + re.sub(r'<style[^>]*>.*?</style>|<link rel="stylesheet"[^>]*>', '', head, flags=re.S).strip()
+        body = re.search(r'<main[^>]*>(.*?)</main>', src, re.S)[1]
+        marker = ' id="older-story"'
+    sections = (('Now', '/'), ('News', '/?section=news'), ('Music', '/?section=music'),
+                ('Tech', '/?section=tech'), ('Calendar', '/?section=calendar'),
+                ('Explore', '/?section=explore'), ('All Stories', '/s/'))
+    menu = ''.join(f'<a class="nb27" href="{url}">{label}</a>' for label, url in sections)
+    return f'''<!doctype html>
+<html lang="en" data-t27 data-skin27="nautical" data-ktop27><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{head}
+<link{marker} rel="stylesheet" href="/archive-reader.css?v=20261216">
+<link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
+<link rel="stylesheet" href="/theme27.css?v=archive20261216">
+</head><body>
+<a class="skip27" href="#main27">Skip to content</a>
+<div class="clsbar top"><span class="nav27x"><a class="nx" href="/">← Home</a><a class="nx" href="https://islandnewsmedia.com/">Island News Media</a><a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher</a></span></div>
+<div class="archive-page">
+<header class="mast"><div><a class="wm27" href="/" aria-label="{E(name)}"><span class="k">{E(top)}</span><span class="n">{E(bottom)}</span><span class="r" aria-hidden="true"></span></a></div></header>
+<nav id="nav" class="open27" aria-label="Sections">{menu}</nav>
+<main id="main27"><article class="reader styled">{body}</article></main></div>
+<script src="/imx.js?v=6036095c" defer></script></body></html>
+'''
 
 
 class Links:
@@ -77,17 +120,17 @@ class Links:
                 new = re.sub(r'(<link rel="canonical" href=")[^"]*"', lambda m: f'{m[1]}{self.base}/s/{to}/"', new)
                 new = JUMP.sub(lambda m: f'<script>location.replace({json.dumps(self.path + "s/" + to + "/")})</script>\n', new)
             elif slug.startswith('today-and-tonight-') or words < MIN_WORDS or not (date and title) or BAN.search(src):
-                new = new.replace('</head>', '<meta name="robots" content="noindex"></head>', 1)
+                new = archive_page(self.name, unavailable=True)
             else:
                 new = JUMP.sub('', new)
                 new = re.sub(r'<p><a href="/[^"]*\?story=[^"]*">[^<]*</a></p>', '', new)
                 if 'id="older-story"' not in new:
-                    new = new.replace('</head>', CSS + '</head>', 1)
                     new = re.sub(r'(<main[^>]*>)', lambda m: f'{m[1]}<p class="byline"><a href="{self.path}">{E(self.name)}</a> · {nice(date[1])}</p>', new, count=1)
+                    new = archive_page(self.name, new)
                 if not re.match(r'(tech|nat)-', slug) and not CRIME.search(title[1] + ' ' + slug.replace('-', ' ') + ' ' + ' '.join(re.findall(r'<meta name="keywords" content="([^"]*)"', src))):
                     keep.append({'slug': slug, 'title': html.unescape(title[1]), 'date': date[1]})
                 if '<!--more-->' not in new:
-                    new = new.replace('</main>', '<!--more--><!--/more--></main>', 1)
+                    new = new.replace('</article></main>', '<!--more--><!--/more--></article></main>', 1)
             if new != src:
                 open(p, 'w', encoding='utf-8').write(new)
         return keep
@@ -157,3 +200,4 @@ class Links:
         # imx_inject.py adds its script line afterwards; ignore that line when deciding whether anything changed
         if re.sub(r'<script src="[^"]*imx\.js[^"]*" defer></script>', '', old) != page:
             open(p, 'w', encoding='utf-8').write(page)
+

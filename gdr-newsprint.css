@@ -1,9 +1,10 @@
 /* Seattle only. Let the underlying navy and cream edition set the palette. */
 @layer gdrPrint {
  /* Shared publication rails and mobile publication navigation are intentionally not overridden. */
+ #music-links:not([data-open]), #thisWknd:not([data-music-view]), #thisWknd[hidden]{display:none!important}
  html:not(.vw-front) #music-links,html:not(.vw-front) .gdr-side .gl-block:not(:first-child),html:not(.vw-front) .gdr-side .gl-grid>a:nth-child(n+8){display:none!important}
  #music-links,.gdr-side,.gl-block,.gl-grid,.gl-grid a,.gl-search,.gl-filters,.gl-bar{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
- #music-links{display:block!important;scroll-margin-top:85px!important;margin:0 0 22px!important;width:100%!important;grid-column:1/-1!important;color:#f3e9d2!important;text-align:left!important}
+ #music-links[data-open]{display:block!important;scroll-margin-top:85px!important;margin:0 0 22px!important;width:100%!important;grid-column:1/-1!important;color:#f3e9d2!important;text-align:left!important}
  #music-links [hidden],#music-links.gl-split:not(.gl-focused) .gl-block[data-side]{display:none!important}
  .gl-bar{border-top:3px double #98b0cd!important;padding:14px 0 11px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 22px!important;justify-content:space-between!important}
  .gl-bar h2{margin:0!important;font:900 clamp(27px,2.5vw,36px)/1.1 "Playfair Display",Georgia,serif!important;text-transform:none!important;letter-spacing:-.4px!important;color:#f3e9d2!important}

@@ -3,24 +3,26 @@
 const RD=()=>{const s=document.getElementById('coverSlot');document.documentElement.classList.toggle('rd',!(s&&s.offsetParent!==null&&s.childElementCount>0))};setInterval(RD,400);document.addEventListener('click',()=>setTimeout(RD,60),true);
 const H=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SKIP=window.WO_SKIP||/^(sports|support)$/i;
-const TZ=/seattle/i.test(location.hostname+' '+document.title)?'America/Los_Angeles':'America/New_York';
+const TZ=window.T27?.tz||(/seattle|guitardougreport/i.test(location.hostname)?'America/Los_Angeles':'America/New_York');
 const ymd=d=>d.toLocaleDateString('en-CA',{timeZone:TZ});
-const add=(d,n)=>new Date(d.getTime()+n*864e5);
+const shiftDay=(day,offset)=>new Date(Date.parse(day+'T12:00:00Z')+offset*864e5).toISOString().slice(0,10);
 function mins(t){const m=String(t||'').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);if(!m)return 9999;let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+(+m[2]||0)}
-function nowMins(){const p=new Date().toLocaleTimeString('en-US',{timeZone:TZ,hour12:false,hour:'2-digit',minute:'2-digit'}).split(':');return (+p[0])*60+(+p[1])}
+function nowMins(){const p=new Date().toLocaleTimeString('en-US',{timeZone:TZ,hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).split(':');return (+p[0])*60+(+p[1])}
 let EV=null,tab=0;
-function ranges(){const n=new Date(),td=ymd(n),tm=ymd(add(n,1));
+function ranges(){const n=new Date(),td=ymd(n),tm=shiftDay(td,1);
  const dow=new Date(td+'T12:00:00').getDay();/* 0 Sun .. 6 Sat */
- const fri=dow===0?ymd(add(n,-2)):dow===6?ymd(add(n,-1)):ymd(add(n,5-dow));const sun=ymd(add(new Date(fri+'T12:00:00'),2));
+ const fri=shiftDay(td,dow===0?-2:5-dow);const sun=shiftDay(fri,2);
  const late=nowMins()>=17*60;
  return [
   {k:late?'Tonight':'Today',from:td,to:td},
   {k:'Tomorrow',from:tm,to:tm},
-  {k:'This Week',from:td,to:ymd(add(n,6))},
+  {k:'This Week',from:td,to:shiftDay(td,6)},
   {k:'This Weekend',from:fri<td?td:fri,to:sun}]}
 function endMins(t){const m=String(t||'').match(/[-–—]\s*(?:to\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i)||String(t||'').match(/\bto\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);if(!m)return null;let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+(+m[2]||0)}
 /* Today/Tonight: only what is still ahead or still going on. Unknown times stay, listed last. */
-function stillOn(e,nm,late){const s=mins(e.time);if(s===9999)return true;const en=endMins(e.time);if(en!==null&&en>s)return en>nm;if(late&&s<16*60)return false;return s>=nm-60}
+function stillOn(e,nm,late){const s=mins(e.time||e.hours);const en=endMins(e.time)??endMins(e.hours);
+ if(en!==null){if(s===9999||en>s)return en>nm;if(en<s)return true}
+ if(s===9999)return true;if(late&&s<16*60)return false;return s>=nm-60}
 function list(r){const td=ymd(new Date()),nm=nowMins(),late=nm>=17*60;
  return EV.filter(e=>e.date>=r.from&&e.date<=r.to&&(r.from!==td||r.to!==td||stillOn(e,nm,late)))
   .sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:mins(a.time)-mins(b.time))}
@@ -46,7 +48,7 @@ function mount(){const slot=document.getElementById('coverSlot');if(!slot)return
   box.addEventListener('click',e=>{if(e.target.closest('.wo-c')){FLAT=!FLAT;render(box);return}
    const a=e.target.closest('a[href="#cal"]');if(a){e.preventDefault();try{go('cal')}catch(_){location.hash='cal'}}});render(box)}
  box.style.display=''}
-function expandMeetings(M){const DN=['sun','mon','tue','wed','thu','fri','sat'],out=[],n=new Date();for(let i=0;i<8;i++){const ds=ymd(add(n,i)),d=new Date(ds+'T12:00:00'),wd=DN[d.getDay()],nth=Math.floor((d.getDate()-1)/7)+1,last=new Date(d.getTime()+7*864e5).getMonth()!==d.getMonth();
+function expandMeetings(M){const DN=['sun','mon','tue','wed','thu','fri','sat'],out=[],n=new Date();for(let i=0;i<8;i++){const ds=shiftDay(ymd(n),i),d=new Date(ds+'T12:00:00'),wd=DN[d.getDay()],nth=Math.floor((d.getDate()-1)/7)+1,last=new Date(d.getTime()+7*864e5).getMonth()!==d.getMonth();
  for(const m of M){if(m.d!==wd)continue;const w=m.w;if(!(w==='every'||(w==='last'&&last)||(/^\d/.test(w)&&+w[0]===nth)))continue;out.push({date:ds,time:m.t,artists:m.n,venue:(m.v||'')+(m.h?(m.v?' · ':'')+m.h:''),genre:'support',url:m.u})}}return out}
 fetch('data/cal.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{EV=(d.events||[]).filter(e=>e&&e.date&&!SKIP.test(e.genre||''));
 

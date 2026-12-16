@@ -19,7 +19,8 @@
   ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/',''],
   ['future','Future Watch',base+'/future-watch/','Technology'],
   ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets'] 
- ].filter(([id])=>!musicCity||(id!==edition&&['scream','rambler','guitardoug'].includes(id))); // the three city papers link to each other, never to themselves (owner, Dec 16, 2026)
+ ].filter(([id])=>musicCity ? id!==edition&&['scream','rambler','guitardoug'].includes(id)
+    : edition!=='hurricane'||!['scream','rambler','guitardoug','hurricane'].includes(id)); // the three city papers link to each other, never to themselves (owner, Dec 16, 2026)
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
  function tile([id,title,url,label],compact=false){
@@ -54,11 +55,11 @@
  function phone(){
   const g=group(homes.slice(0,2),'np-phone');
   decorate(g,0);decorate(g,1);
-  if(homes.length>2){const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);}
+  if(homes.length>2 && edition!=='hurricane'){const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);}
   return g;
  }
  function stack(side){
-  const g=group(homes.filter((_,i)=>i%2===side),'np-rail');return g;
+  const g=group(homes.slice(0,2).filter((_,i)=>i%2===side),'np-rail');return g;
  }
  function cleanTime(s,zone){
   if(!s||typeof s!=='string'||!/^\d{4}-\d\d-\d\d/.test(s))return null;
@@ -100,6 +101,11 @@
  function publicationMenu(){
   const n=by('nav');if(!n||!n.querySelector('.more27')||by('pubs27'))return;
   const list=group(homes,'np-more');list.id='pubs27';list.hidden=true;
+  if(edition==='hurricane'){
+   const book=element('a','np-book');book.href=base+'/blizzard1978/';
+   const cover=new Image();cover.src=base+'/blizzard-anniversary-cover.webp';cover.alt='';cover.loading='lazy';
+   book.append(cover,element('span','','The Blizzard of ’78'));list.append(book);
+  }
   const b=element('button','nb27 pubs27b','Our Other Publications');b.type='button';b.dataset.k='pubs';b.setAttribute('aria-controls','pubs27');
   function show(yes){list.hidden=!yes;b.setAttribute('aria-expanded',String(yes))}
   b.onclick=()=>show(list.hidden);show(false);n.append(b);n.after(list);
@@ -110,7 +116,7 @@
   const mobile=phone(),panels=[stack(0),stack(1)];
   panels.forEach(decorate);
   let book;
-  if(!musicCity){
+  if(!musicCity && edition!=='hurricane'){
    book=element('a','np-book');book.href=base+'/blizzard1978/';book.target='_blank';book.rel='noopener noreferrer';
    const cover=new Image();cover.src=base+'/blizzard-anniversary-cover.webp';cover.alt='';cover.loading='lazy';cover.onerror=()=>cover.remove();
    book.append(cover,element('span','','The Blizzard of ’78'));
@@ -124,9 +130,6 @@
    if(front){
     if(edition==='ghost'){
      const stock=by('notd27'),slot=by('coverSlot');if(stock&&slot&&stock.previousElementSibling!==slot)slot.after(stock);
-    }
-    if(edition==='guitardoug'){
-     const wk=by('thisWknd'),slot=by('coverSlot');if(slot&&wk&&wk.previousElementSibling!==slot)slot.after(wk);
     }
     if(mobile.previousElementSibling!==h)h.after(mobile);
    }else if(mobile.isConnected)mobile.remove();
