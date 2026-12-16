@@ -10,23 +10,16 @@ if (/^(www\.)?seattlesinner\.com$/i.test(location.hostname) &&
 }
 </script>
 <link rel="stylesheet" href="/network-type.css?v=20261214a">
-<style>@layer tilefit;</style><script src="fpns.js?v=2"></script><script id="musicOnly">/* Owner, Dec 2, 2026: Seattle runs club and music venue news only. Anything else that a
-   daily update adds (tech, movies, non-music headlines, non-music calendar items) is left off the page. */
-(()=>{const TECH=/\b(AI|A\.I\.|artificial intelligence|tech|robot\w*|startup|satellite\w*|crypto|bitcoin|chip\w*|Neuralink|SpaceX|Grok|OpenAI|Anthropic|Nvidia|Microsoft|Amazon|Google|Meta|Apple|software|data cent\w+)\b/i,
-TECHSRC=/geekwire|techcrunch|verge|engadget|wired|ars technica|cnbc|bloomberg|business journal|benzinga|zdnet|venturebeat/i,
-MUS=/^(live|rock|indie|jazz|pop|folk|r&b|latin|metal|hip-hop|rap|punk|experimental|world|goth|country|soul|funk|blues|hardcore|emo|americana|bluegrass|reggae|ska|rockabilly|psychobilly|garage|grunge|stoner|doom|burlesque|cabaret)$/i,
-/* Owner, Dec 2, 2026: no DJ music and no electronic dance music on the Seattle site. */
-EDM=/\b(DJs?|EDM|electronic dance|dance music|techno|trance|dubstep|drum (?:and|&|n) bass|house music|Emo Nite|Sorry For Party Rocking|Insomniac|Bassnectar|Nghtmre|Slander|Sippy|Tape B|Will Sparks|Gabss|Flamingosis|BOLO THE DJ|White Rabbit Group)\b/i,
+<style>@layer tilefit;</style><script src="fpns.js?v=2"></script><script id="seattleEdmExclusion">/* Dec 16: broader Seattle editorial coverage restored. Retain only the separate no-DJ/EDM-music rule. */
+(()=>{const EDM=/\b(DJs?|EDM|electronic dance|dance music|techno|trance|dubstep|drum (?:and|&|n) bass|house music|Emo Nite|Sorry For Party Rocking|Insomniac|Bassnectar|Nghtmre|Slander|Sippy|Tape B|Will Sparks|Gabss|Flamingosis|BOLO THE DJ|White Rabbit Group)\b/i,
 EDMSRC=/dance ?music ?nw|dancemusicnw|edm\.com|dancing astronaut|your ?edm|run the trap|ra\.co|resident advisor|19hz/i,
-EDMGEN=/^(electronic|edm|dj|club|clubs|house|techno|trance|dubstep|dance|drum and bass|bass)$/i,
-OK=s=>s&&(s.topic==='music'||s.topic==='burlesque')&&!/^tech-/.test(s.slug||'')&&!EDM.test((s.title||'')+' '+(s.dek||'')+' '+(s.slug||''))&&!(s.sources||[]).some(x=>EDMSRC.test((x.outlet||'')+' '+(x.url||'')));window.MUSIC_ONLY={OK,TECH,TECHSRC,MUS,EDM,EDMSRC,EDMGEN};
-const keep=()=>{try{return new Set((window.STORIES||[]).filter(OK).map(s=>s.slug))}catch(_){return new Set()}};
-const hl=d=>{if(!d||!Array.isArray(d.items))return d;const k=keep();d.items=d.items.filter(x=>{const st=x.story||((String(x.url||'').match(/[?&]story=([a-z0-9-]+)/)||[])[1]);if(st)return k.has(st);return !TECHSRC.test(x.outlet||'')&&!EDMSRC.test((x.outlet||'')+' '+(x.url||''))&&!TECH.test((x.h||'')+' '+(x.sum||''))&&!EDM.test((x.h||'')+' '+(x.sum||''))});return d};
-const cal=d=>{if(!d||!Array.isArray(d.events))return d;d.events=d.events.filter(e=>{const g=String(e.genre||'').trim();return MUS.test(g)&&!EDMGEN.test(g)&&!EDM.test((e.artists||'')+' '+(e.blurb||''))&&!EDMSRC.test((e.src||'')+' '+(e.url||''))});return d};
-const f0=window.fetch.bind(window);window.fetch=function(u,o){const url=String(u&&u.url||u||'');const w=/data\/headlines\.json/.test(url)?hl:/data\/cal\.json/.test(url)?cal:null;const p=f0(u,o);if(!w)return p;
-return p.then(r=>{if(!r.ok)return r;return r.clone().json().then(d=>new Response(JSON.stringify(w(d)),{status:200,headers:{'Content-Type':'application/json'}})).catch(()=>r)})};
-const hide=()=>document.querySelectorAll('#nav .nb27,#nav button,#nav a').forEach(b=>{if(b.textContent.trim()==='Tech')b.style.setProperty('display','none','important')});
-let n=0;const t=setInterval(()=>{hide();if(++n>40)clearInterval(t)},250);document.addEventListener('DOMContentLoaded',hide)})();</script>
+EDMGEN=/^(electronic|edm|dj|house|techno|trance|dubstep|drum and bass|bass)$/i,
+
+OK=s=>s&&!EDM.test((s.title||'')+' '+(s.dek||'')+' '+(s.slug||''))&&!(s.sources||[]).some(x=>EDMSRC.test((x.outlet||'')+' '+(x.url||'')));window.SEATTLE_EDM_FILTER={OK,EDM,EDMSRC,EDMGEN};
+const hl=d=>{if(!d||!Array.isArray(d.items))return d;d.items=d.items.filter(x=>!EDMSRC.test((x.outlet||'')+' '+(x.url||''))&&!EDM.test((x.h||'')+' '+(x.sum||'')));return d};
+const cal=d=>{if(!d||!Array.isArray(d.events))return d;d.events=d.events.filter(e=>!EDMGEN.test(String(e.genre||'').trim())&&!EDM.test((e.artists||'')+' '+(e.blurb||''))&&!EDMSRC.test((e.src||'')+' '+(e.url||'')));return d};
+const f0=window.fetch.bind(window);window.fetch=function(u,o){const url=String(u&&u.url||u||'');const w=/data\/headlines\.json/.test(url)?hl:/data\/cal\.json/.test(url)?cal:null;const p=f0(u,o);if(!w)return p;return p.then(r=>{if(!r.ok)return r;return r.clone().json().then(d=>new Response(JSON.stringify(w(d)),{status:200,headers:{'Content-Type':'application/json'}})).catch(()=>r)})};
+})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6EP1DJLX5Z"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6EP1DJLX5Z');</script>
 
 <meta charset="utf-8">
@@ -1428,7 +1421,7 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
   const add=n=>{const x=new Date(iso(now)+'T12:00:00');x.setDate(x.getDate()+n);return x};
   const fri=add(dow===6?-1:dow===0?5:5-dow),sat=add(dow===6?0:dow===0?6:6-dow);
   const days=(dow===6?[sat]:[fri,sat]).map(x=>({d:x.toLocaleDateString('en-CA'),lab:x.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}));
-  const M=window.MUSIC_ONLY||{},esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const M=window.SEATTLE_EDM_FILTER||{},esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const q='?'+Math.floor(Date.now()/6e5);Promise.all([fetch('data/cal.json'+q,{cache:'no-cache'}).then(r=>r.ok?r.json():null),fetch('data/weekend.json'+q,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,w])=>{if(!j)return;const W={};((w&&w.notes)||[]).forEach(x=>{if(x&&x.date&&x.venue)W[x.date+'|'+x.venue.toLowerCase()]=x});const ev=(j.events||[]).filter(e=>G.test(String(e.genre||'').trim())&&rank(e)>=0&&!(M.EDM&&M.EDM.test((e.artists||'')+' '+(e.blurb||'')))&&!(M.EDMSRC&&M.EDMSRC.test((e.src||'')+' '+(e.url||''))));
   let html='',n=0;days.forEach(D=>{const seen=new Set(),rows=ev.filter(e=>e.date===D.d).sort((a,b)=>rank(a)-rank(b)).filter(e=>{const k=V[rank(e)][1];if(seen.has(k))return false;seen.add(k);return true}).slice(0,3);if(!rows.length)return;n+=rows.length;
   html+='<div><h3>'+esc(D.lab)+'</h3><ul>'+rows.map(e=>{const u=/^https:\/\//.test(e.url||'')?e.url:'';const N=W[e.date+'|'+V[rank(e)][1].toLowerCase()];const vt='<span class="twk-v">'+esc(V[rank(e)][1])+'</span>'+(e.time?'<span class="twk-t">'+esc(e.time)+'</span>':'');const bl=esc(e.artists);const inner=(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+vt+'</a>':vt)+'<span class="twk-b">'+(N&&N.links&&typeof bandLinks==='function'?bandLinks(bl,N,new Set()):bl)+'</span>';const ph=N&&N.photo&&N.photo.credit&&/^(img\/[\w\/.-]+|https:\/\/[^\s"'<>]+)$/.test(N.photo.src||'')?'<img class="twk-ph" src="'+esc(N.photo.src)+'" alt="'+esc(N.photo.alt||'')+'" loading="lazy">':'';const note=N&&N.blurb?ph+'<p class="twk-n">'+esc(N.blurb)+((N.sources||[]).length?' <span class="twk-s">'+N.sources.filter(x=>/^https:\/\//.test(x.url||'')).map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.outlet)+'</a>').join(' · ')+'</span>':'')+'</p>'+(ph?'<span class="twk-pc">Photo: '+esc(N.photo.credit)+(N.photo.license?' · '+esc(N.photo.license):'')+'</span>':''):'';return '<li>'+inner+note+'</li>'}).join('')+'</ul></div>'});
@@ -1967,7 +1960,7 @@ const STORIES=[
    "Mecca Cafe": "https://mecca-cafe.com/"
   }
  }
-];for(let i=STORIES.length;i--;)if(!(window.MUSIC_ONLY?window.MUSIC_ONLY.OK(STORIES[i]):(STORIES[i]||{}).topic==="music"))STORIES.splice(i,1);(()=>{const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");window.EXPIRED=new Set(STORIES.filter(s=>s.until&&s.until<k).map(s=>s.slug));const L=STORIES.filter(s=>!s.until||s.until>=k);STORIES.length=0;STORIES.push(...L)})();
+];for(let i=STORIES.length;i--;)if(window.SEATTLE_EDM_FILTER&&!window.SEATTLE_EDM_FILTER.OK(STORIES[i]))STORIES.splice(i,1);(()=>{const d=new Date(),k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");window.EXPIRED=new Set(STORIES.filter(s=>s.until&&s.until<k).map(s=>s.slug));const L=STORIES.filter(s=>!s.until||s.until>=k);STORIES.length=0;STORIES.push(...L)})();
 __mfirst(STORIES);
 const CAL=[];
 const SCENE=[];
