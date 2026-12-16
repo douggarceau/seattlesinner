@@ -81,3 +81,12 @@ html.gdr-feature .flags i{display:none}
 html.gdr-feature a:hover,html.gdr-feature .share button:focus-visible{color:var(--ink);text-decoration-thickness:2px}
 html.gdr-feature :focus-visible{outline-color:#17344b}
 html.gdr-feature .info{border-radius:0}
+@layer gdrPrint {
+ /* Keep long headlines printable at narrower widths. */
+ html.vw-front #main27 #hero27{height:auto!important;min-height:0!important}
+ html.vw-front #main27 #hero27 :is(.ht,.hd),html.vw-front #main27 #coverSlot .sea-g [data-story]>b{display:block!important;white-space:normal!important;overflow:visible!important;-webkit-line-clamp:unset!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+ html.vw-front #main27 #coverSlot .cvside>.sea-g{grid-auto-rows:minmax(112px,auto)!important}
+ html.vw-front #main27 #coverSlot .sea-g [data-story]{height:auto!important;min-height:112px!important;align-self:stretch!important;overflow:visible!important}
+ html.vw-front #main27 #hero27 .ht{font-size:clamp(27px,2.65vw,43px)!important}
+ @media(min-width:901px) and (max-width:1200px){html.vw-front #main27 #coverSlot .cvside>.sea-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+}
