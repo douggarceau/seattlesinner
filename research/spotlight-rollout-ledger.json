@@ -169,10 +169,15 @@
       "verified_both": 0,
       "remaining_categories_by_committed": 64,
       "remaining_categories_by_both_domains_verified": 68,
-      "live_calendar_note": "Primary calendar UI and first 70 additions verified. Six automotive and eight arts additions committed; final live totals and legacy domain pending verification.",
+      "live_calendar_note": "Primary public JSON dataset matched the complete committed 177-record array (84 new, 93 retained). Live UI category filters verified for tattoo/body art, markets/fairs, art/film, theater/shows, community (including Easy Street and car meets). Legacy mirror still pending as of 2026-12-16 20:44 UTC.",
       "initial_commit": "fd89e815954d400a84f0873e782bc045950dd0e3",
       "share_page_workflow": "success",
-      "category_query_retry_no_result": 4
+      "category_query_retry_no_result": 4,
+      "calendar_verified_primary": 84,
+      "calendar_verified_legacy": 0,
+      "calendar_verified_both": 0,
+      "calendar_data_count": 177,
+      "latest_public_cal_commit": "30d844791752a5ae8f025e714a74919973bd53f1"
     }
   ]
 }
