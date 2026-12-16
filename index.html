@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
-<head><link rel="stylesheet" href="/network-type.css?v=20261214a">
+<head><script id="seattleEdition">
+/* Both domains share this file. Preserve existing story, search and calendar links. */
+if (/^(www\.)?seattlesinner\.com$/i.test(location.hostname) &&
+    /^\/(index\.html)?$/.test(location.pathname) && !location.hash &&
+    ![...new URLSearchParams(location.search).keys()].some(k=>!/^(utm_.*|fbclid|gclid)$/i.test(k))) {
+  location.replace('/cover/'+location.search);
+}
+</script>
+<link rel="stylesheet" href="/network-type.css?v=20261214a">
 <style>@layer tilefit;</style><script src="fpns.js?v=2"></script><script id="musicOnly">/* Owner, Dec 2, 2026: Seattle runs club and music venue news only. Anything else that a
    daily update adds (tech, movies, non-music headlines, non-music calendar items) is left off the page. */
 (()=>{const TECH=/\b(AI|A\.I\.|artificial intelligence|tech|robot\w*|startup|satellite\w*|crypto|bitcoin|chip\w*|Neuralink|SpaceX|Grok|OpenAI|Anthropic|Nvidia|Microsoft|Amazon|Google|Meta|Apple|software|data cent\w+)\b/i,
@@ -3629,7 +3637,7 @@ html body #appBtn.mastApp::after{content:none!important;display:none!important}
 </style>
 <style id="coverGapFix">/* Nov 8 2026: stop the story list from reserving an empty band under the cover */
 html body div#coverSlot div.cvr div.cvside>div.sea-g{overflow:hidden!important}</style>
-<style id="bigEvCss">/* owner, Nov 16: no magazine cover; the two top spots feature Seattle's biggest upcoming shows */
+<style id="bigEvCss">/* Keep both upcoming show positions below the newsstand. */
 html body #coverSlot .cvr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto!important;gap:14px!important;align-items:stretch!important}
 html body #coverSlot .cvr .pbx{display:none!important}
 html body #coverSlot .cvr .bigev[data-bigev="0"]{grid-column:1!important;grid-row:1!important}
@@ -3698,5 +3706,58 @@ a.np-book{display:flex!important;align-items:center!important;gap:12px!important
 a.np-book img{height:100%!important;width:auto!important;max-width:72px!important;object-fit:cover!important}
 }</style>
 <style id="noAdvTab">#nav .nb[data-go=advertise],#nav #nbAdv,#nav .nb[data-go=support]{display:none!important}</style>
+<style id="printEditionCSS">
+.gdr-sheet{display:block;position:relative;width:100%;aspect-ratio:3/4;box-shadow:0 8px 22px #0005}
+.gdr-sheet .gdr-main,.gdr-sheet .gdr-main img{display:block;width:100%;height:auto;border:none;border-radius:0}
+.gdr-sheet .gdr-spot{position:absolute;display:block;box-sizing:border-box;z-index:1}
+.gdr-sheet .gdr-domain,.gdr-sheet .gdr-bottom{min-height:24px}
+.gdr-sheet a:is(:hover,:focus-visible){outline:3px solid #315674;outline-offset:-3px;background:#24567820}
+.gdr-sheet .gdr-main:focus-visible{outline:3px solid white;outline-offset:3px}
+#gdr-edition{display:none;min-width:0;box-sizing:border-box}
+html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;align-self:start;margin:0 auto 22px}
+#gdr-edition figcaption{text-align:center;font:700 17px/1.35 "Playfair Display",Georgia,serif;margin:9px 0 0}
+#gdr-edition figcaption a{color:#f3e9d2;text-decoration:underline;text-underline-offset:3px}
+@layer tilefit {
+ @media screen and (min-width:901px) {
+  html.vw-front #main27:has(>#gdr-edition):has(>#hero27){display:grid!important;grid-template-columns:minmax(0,37.5%) minmax(0,1fr);column-gap:20px;align-content:start}
+  html.vw-front #main27:has(>#gdr-edition)>*{grid-column:1/-1}
+  html.vw-front #main27:has(>#hero27)>#gdr-edition{grid-area:1/1/2/2}
+  html.vw-front #main27:has(>#gdr-edition)>#hero27{grid-area:1/2/2/3;align-self:stretch!important;min-width:0!important;height:auto!important;justify-content:center!important;box-sizing:border-box!important;padding:clamp(22px,2.2vw,40px)!important}
+  html.vw-front #main27:has(>#gdr-edition)>#hero27 .ht{font-size:clamp(28px,2.5vw,43px)!important;overflow-wrap:break-word}
+ }
+}
+</style>
+<template id="gdr-issue-template">
+<figure id="gdr-edition" aria-label="December 2026 issue">
+<div class="gdr-sheet">
+  <a class="gdr-main" href="https://theguitardougreport.com/them/"><img src="/img/cover-them-2026-12.jpg?v=d2a4acda" width="1200" height="1600" alt="Guitar Doug Report, Seattle, December 2026. THEM come home for an all-ages show with Rainbow Jackson at Barboza on January 8." fetchpriority="high"></a>
+  <a class="gdr-spot gdr-name" href="https://theguitardougreport.com/" style="top:0%;left:0%;width:100%;height:15%" aria-label="Open the full Guitar Doug Report" title="Open the full Guitar Doug Report"></a>
+  <a class="gdr-spot gdr-domain" href="https://theguitardougreport.com/" style="top:15%;left:0%;width:50%;height:3.8%" aria-label="theguitardougreport.com" title="theguitardougreport.com"></a>
+  <a class="gdr-spot gdr-domain" href="https://seattlesinner.com/" style="top:15%;left:50%;width:50%;height:3.8%" aria-label="seattlesinner.com" title="seattlesinner.com"></a>
+  <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/six-bands/" style="top:83.2%;left:0%;width:34.25%;height:10.55%" aria-label="Show guide · Six local bands" title="Show guide · Six local bands"></a>
+  <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/s/ayron-jones-tractor-tavern-2026-12-26/" style="top:83.2%;left:34.25%;width:31.5%;height:10.55%" aria-label="Ayron Jones in Ballard" title="Ayron Jones in Ballard"></a>
+  <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/s/living-with-a-bear-college-radio-ep-2026-12-18/" style="top:83.2%;left:65.75%;width:34.25%;height:10.55%" aria-label="Living With a Bear in Pioneer Square" title="Living With a Bear in Pioneer Square"></a>
+  <a class="gdr-spot gdr-bottom" href="https://theguitardougreport.com/s/sorcia-rain-city-doom-fest-2026-12-19/" style="top:93.75%;left:0%;width:34.25%;height:6.25%" aria-label="Rain City Doom Fest · Sorcia" title="Rain City Doom Fest · Sorcia"></a>
+  <a class="gdr-spot gdr-bottom" href="https://theguitardougreport.com/burlesque/" style="top:93.75%;left:34.25%;width:31.5%;height:6.25%" aria-label="Seattle burlesque shows" title="Seattle burlesque shows"></a>
+  <a class="gdr-spot gdr-bottom" href="https://theguitardougreport.com/?go=cal" style="top:93.75%;left:65.75%;width:34.25%;height:6.25%" aria-label="Seattle club calendar" title="Seattle club calendar"></a>
+</div>
+<figcaption><a href="/cover/">Open the December issue →</a></figcaption>
+</figure>
+</template>
+<script id="gdr-issue-install">
+/* Keep the daily lead, current news, weekend listings and navigation independent of the print issue. */
+(() => {
+ const insert = () => {
+   const column = document.getElementById('main27');
+   if (!column) return false;
+   if (!document.getElementById('gdr-edition')) column.prepend(document.getElementById('gdr-issue-template').content.cloneNode(true));
+   return true;
+ };
+ if (!insert()) {
+   const observer = new MutationObserver(() => { if (insert()) observer.disconnect(); });
+   observer.observe(document.querySelector('.wrap'), {childList:true,subtree:true});
+ }
+})();
+</script>
 </body>
 </html>
