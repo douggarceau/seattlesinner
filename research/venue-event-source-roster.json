@@ -3,8 +3,8 @@
   "edition": "Seattle",
   "last_updated": "2026-12-16",
   "target_distinct_event_active_venues": 100,
-  "roster_count": 103,
-  "official_organizer_or_venue_schedule_count": 10,
+  "roster_count": 104,
+  "official_organizer_or_venue_schedule_count": 12,
   "verification_note": "Discovery roster, not a claim that every venue has an event today or that each calendar has been independently verified. Revalidate event dates, locations, accessibility and actual public schedule before publication. Recurring day/time clues require holiday and cancellation checks.",
   "mandatory_daily_review": {
     "required": true,
@@ -58,12 +58,20 @@
       "name": "Sunset Tavern",
       "locality": "Ballard",
       "event": "King Youngblood w/ Sharkeologist, Asterhouse, Death by Overkill",
-      "when": "2026-12-18",
-      "source": "https://www.jambase.com/show/king-youngblood-sunset-tavern-20261218",
-      "source_type": "existing_calendar_record",
+      "when": "2026-12-18 8:00 PM",
+      "source": "https://dice.fm/event/8v3mev-kisw-presents-the-3rd-annual-anti-x-mas-party-ft-king-youngblood-sharkeologist-asterhouse-death-by-overkill-dj-brian-foss-18th-dec-the-sunset-tavern-seattle-tickets",
+      "source_type": "official_venue_or_organizer_schedule",
       "evidence_review_date": "2026-12-16",
       "mandatory_daily_review": true,
-      "official_source_status": "primary_calendar_verification_required"
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://sunsettavern.com/shows/",
+      "last_verified_event": {
+        "date": "2026-12-18",
+        "artists": "King Youngblood w/ Sharkeologist, Asterhouse, Death by Overkill",
+        "source_url": "https://dice.fm/event/8v3mev-kisw-presents-the-3rd-annual-anti-x-mas-party-ft-king-youngblood-sharkeologist-asterhouse-death-by-overkill-dj-brian-foss-18th-dec-the-sunset-tavern-seattle-tickets",
+        "checked": "2026-12-16"
+      }
     },
     {
       "name": "El Corazón",
@@ -1238,6 +1246,25 @@
         "date": "2027-01-23",
         "artists": "Great Falls record release w/ Lana Del Rabies, Total Power Exchange, Beautiful Light",
         "source_url": "https://app.opendate.io/e/great-falls-record-release-january-23-2027-759101",
+        "checked": "2026-12-16"
+      }
+    },
+    {
+      "name": "Quality Flea Center",
+      "locality": "Capitol Hill",
+      "event": "Sun Over Static album release",
+      "when": "2026-12-18 6:30 PM",
+      "source": "https://qualityfleacenter.com/events/sun-over-static-album-release",
+      "source_type": "official_venue_or_organizer_schedule",
+      "evidence_review_date": "2026-12-16",
+      "mandatory_daily_review": true,
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://qualityfleacenter.com/calendar",
+      "last_verified_event": {
+        "date": "2026-12-18",
+        "artists": "Sun Over Static album release",
+        "source_url": "https://qualityfleacenter.com/events/sun-over-static-album-release",
         "checked": "2026-12-16"
       }
     }

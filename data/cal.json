@@ -705,18 +705,22 @@
   },
   {
    "date": "2026-12-18",
-   "time": "",
+   "time": "8:00 PM",
    "artists": "King Youngblood w/ Sharkeologist, Asterhouse, Death by Overkill",
    "venue": "Sunset Tavern",
    "hood": "Ballard",
    "genre": "rock",
-   "price": "",
-   "ages": "",
-   "url": "https://www.jambase.com/show/king-youngblood-sunset-tavern-20261218",
-   "src": "JamBase",
-   "hours": "",
+   "price": "$20.06 advance, $31.93 day of show including fees",
+   "ages": "21+",
+   "url": "https://dice.fm/event/8v3mev-kisw-presents-the-3rd-annual-anti-x-mas-party-ft-king-youngblood-sharkeologist-asterhouse-death-by-overkill-dj-brian-foss-18th-dec-the-sunset-tavern-seattle-tickets",
+   "src": "Sunset Tavern / DICE",
+   "hours": "Doors 7:30 PM",
    "address": "5433 Ballard Ave NW",
-   "blurb": ""
+   "blurb": "The third annual Anti-Xmas Party benefits Ryther Child Center. Bring a toy donation for a discount on tickets bought at the door. The venue does not accept vertical IDs.",
+   "doors_time": "7:30 PM",
+   "source_url": "https://dice.fm/event/8v3mev-kisw-presents-the-3rd-annual-anti-x-mas-party-ft-king-youngblood-sharkeologist-asterhouse-death-by-overkill-dj-brian-foss-18th-dec-the-sunset-tavern-seattle-tickets",
+   "verification_status": "primary_source_checked",
+   "last_verified_at": "2026-12-16"
   },
   {
    "date": "2026-12-18",
@@ -801,10 +805,11 @@
    "src": "Quality Flea Center",
    "hours": "",
    "address": "416 15th Ave E, Seattle, WA",
-   "blurb": "Release party for The Static; lineup details pending.",
+   "blurb": "Sun Over Static plays its new album, The Static. Visitor Coach also lists this date at Quality Flea Center, with tickets at the door.",
    "source_url": "https://qualityfleacenter.com/events/sun-over-static-album-release",
    "verification_status": "primary_source_checked",
-   "last_verified_at": "2026-12-16"
+   "last_verified_at": "2026-12-16",
+   "additional_source_url": "https://www.visitorcoachofficial.com/shows"
   },
   {
    "date": "2026-12-18",
