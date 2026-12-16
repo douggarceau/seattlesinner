@@ -87,6 +87,28 @@
       "timezone": "America/Los_Angeles"
     },
     {
+      "event_end": null,
+      "id": "stray-kids-seattle27",
+      "event_name": "Stray Kids",
+      "event_type": "Concert",
+      "venue": "Lumen Field",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-05-16T19:30:00",
+      "official_event_url": "https://www.lumenfield.com/events/stray-kids-2027",
+      "primary_ticket_url": "https://www.ticketmaster.com/stray-kids-world-tour-run-it-seattle-washington-05-16-2027/event/0F00656215B2C500?preferredOfferProvider=LN",
+      "ticket_status": "Official ticket link available",
+      "general_on_sale_start": "2026-11-19T15:00:00",
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.lumenfield.com/events/stray-kids-2027",
+        "https://www.ticketmaster.com/stray-kids-world-tour-run-it-seattle-washington-05-16-2027/event/0F00656215B2C500?preferredOfferProvider=LN"
+      ],
+      "notes": "Venue confirms doors at 5:30 PM.",
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
       "id": "zach27",
       "event_name": "Zach Bryan",
       "event_type": "Concert",
@@ -125,6 +147,27 @@
         "https://www.mlb.com/mariners/tickets/concerts/fall-out-boy",
         "https://www.mlb.com/mariners/tickets/events"
       ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "event_end": null,
+      "id": "foo-fighters-seattle27",
+      "event_name": "Foo Fighters",
+      "event_type": "Concert",
+      "venue": "T-Mobile Park",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-08-25T17:30:00",
+      "official_event_url": "https://www.ticketmaster.com/event/0F006573B37CA4B7",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F006573B37CA4B7",
+      "ticket_status": "On sale now",
+      "general_on_sale_start": "2026-12-10T10:00:00",
+      "presale_start": "2026-12-08T10:00:00",
+      "presale_end": "2026-12-09T22:00:00",
+      "source_urls": [
+        "https://www.ticketmaster.com/event/0F006573B37CA4B7"
+      ],
+      "notes": "Doors at 4 PM; newsletter presale Dec 8 and artist presale Dec 9 were separate windows.",
       "verified_at": "2026-12-16",
       "timezone": "America/Los_Angeles"
     },
