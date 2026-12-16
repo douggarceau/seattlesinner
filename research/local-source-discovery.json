@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "version": "2026-12-16.3",
+  "version": "2026-12-16.4",
   "canonical_repo": "douggarceau/islandnewsmedia",
-  "purpose": "Reusable local editorial source discovery and roster expansion for Seattle, Boston and New York City. This is a search vocabulary and operating specification, not a claim that any search has run or any subject exists.",
+  "purpose": "Reusable local editorial source discovery and roster expansion across Seattle, Boston, New York City, Quartzsite and Rhode Island Hurricane. This is a search vocabulary and operating specification, not proof that any search ran or that a subject exists.",
   "geography": {
-    "definition": "50-mile straight-line radius from the named hub. Location terms are search seeds, not eligibility proof. Verify public professional location or documented local cultural activity and event venue location; calculate radius using publicly documented city or venue coordinates, never a private home address. Store actual city and state; for practical event listings optionally include driving distance only if verified. Nearby-state activity can qualify if inside radius and editorially relevant."
+    "definition": "50-mile straight-line radius from the named hub. Location terms are search seeds, not eligibility proof. Verify public professional location or documented local cultural activity and event venue location; calculate radius using publicly documented city or venue coordinates, never a private home address. Store actual city and state; for practical event listings optionally include driving distance only if verified. Nearby-state activity can qualify if inside radius and editorially relevant. Rhode Island Hurricane preserves its statewide Rhode Island eligibility; other hubs use the 50-mile radius."
   },
   "cities": [
     {
@@ -146,6 +146,122 @@
         "Oyster Bay",
         "Nyack",
         "Tarrytown"
+      ]
+    },
+    {
+      "id": "quartzsite",
+      "label": "Quartzsite",
+      "publication": "Quartzsite, Arizona Community Website",
+      "repo": "douggarceau/douggarceau-site",
+      "repo_subdirectory": "quartzsite",
+      "timezone": "America/Phoenix",
+      "radius_miles": 50,
+      "center": {
+        "lat": 33.6639137,
+        "lon": -114.2299486
+      },
+      "center_source": "https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/0009866",
+      "location_terms": [
+        "Quartzsite AZ",
+        "Blythe CA",
+        "Ehrenberg AZ",
+        "Parker AZ",
+        "Bouse AZ",
+        "Salome AZ",
+        "Brenda AZ",
+        "Vicksburg AZ",
+        "Poston AZ",
+        "Cibola AZ",
+        "La Paz County AZ",
+        "Palo Verde CA"
+      ],
+      "local_specialty_seeds": [
+        "rock and gem show",
+        "crystal and mineral artists",
+        "lapidary artists",
+        "RV show exhibitors",
+        "desert craft fair",
+        "swap meet vendors",
+        "RV community music",
+        "desert art photographers",
+        "winter visitor musicians",
+        "community dances",
+        "off-road meet"
+      ],
+      "source_seeds": [
+        "https://www.qzcoc.org/chamber-of-commerce-visitor-center",
+        "https://tysonwells.com/",
+        "https://quartzsitervshow.com/"
+      ],
+      "eligibility": "Apply a 50-mile verified straight-line radius; distinguish seasonal local creators and exhibitors with documented regional engagement from generic national vendor lists. Event times use the actual venue time zone. Preserve the existing town-specific business directory and events."
+    },
+    {
+      "id": "rhode-island",
+      "label": "Rhode Island",
+      "publication": "Rhode Island Hurricane",
+      "repo": "douggarceau/rhode-island-hurricane",
+      "timezone": "America/New_York",
+      "radius_miles": 50,
+      "center": {
+        "lat": 41.824,
+        "lon": -71.4128
+      },
+      "eligibility": "Statewide Rhode Island and its municipalities, preserving existing in-state editorial eligibility and no-sports rule; Providence is a search hub, not a restriction on statewide coverage. Do not automatically publish out-of-state events.",
+      "location_terms": [
+        "Providence",
+        "Warwick",
+        "Cranston",
+        "Pawtucket",
+        "East Providence",
+        "Newport",
+        "Central Falls",
+        "Woonsocket",
+        "Barrington",
+        "Bristol",
+        "Warren",
+        "East Greenwich",
+        "West Warwick",
+        "Coventry",
+        "North Kingstown",
+        "South Kingstown",
+        "Narragansett",
+        "Westerly",
+        "Charlestown",
+        "Tiverton",
+        "Portsmouth",
+        "Middletown",
+        "Smithfield",
+        "North Providence",
+        "Lincoln",
+        "Cumberland",
+        "Foster",
+        "Glocester",
+        "Scituate",
+        "Johnston",
+        "Burrillville",
+        "Richmond",
+        "Hopkinton",
+        "Exeter",
+        "West Greenwich",
+        "Little Compton",
+        "North Smithfield",
+        "New Shoreham",
+        "Block Island",
+        "Jamestown"
+      ],
+      "source_seeds": [
+        "https://www.visitri.com/state/fairs-and-festivals/",
+        "https://arts.ri.gov/artist-directories",
+        "https://arts.ri.gov/opportunities",
+        "https://wickfordart.org/connect/jamdirectory/"
+      ],
+      "local_specialty_seeds": [
+        "Newport music festival",
+        "Providence independent music",
+        "Rhode Island artists",
+        "Rhode Island arts market",
+        "Rhode Island tattoo convention",
+        "Rhode Island event photographer"
       ]
     }
   ],
@@ -1309,10 +1425,10 @@
     "target_categories": 100,
     "target_unique_active_roster_subjects_per_city": 500,
     "network_target_across_three_cities": 1500,
-    "subject_definition": "Distinct verified public professional person, independent creative collective, business, venue, organization or public program. A subject may belong to multiple categories but counts once per hub. Do not count individual events, social URLs, aliases, speculative leads, duplicates or generic keywords as subjects.",
+    "subject_definition": "Distinct verified public professional person, independent creative collective, business, venue, organization or public program. A subject may belong to multiple categories but counts once per hub. Do not count individual events, social URLs, aliases, speculative leads, duplicates or generic keywords as subjects. Prioritize locally active people, artists and creatives; retain organizations as source entities but do not inflate the distinct individual artist/people count with venue or event records. Track those counts separately.",
     "growth_method": "Start with current roster and expand every daily run, prioritizing thin categories. Work toward a balanced distribution with roughly five or more distinct eligible sources per category where feasible, rather than allowing music or photographers to crowd out other categories. Add confirmed unique source records before treating them as monitored. Maintain active/paused/unreachable/closed statuses with evidence; replacement must not silently delete valid records.",
     "monitoring": "Maintain continuous editorial watch through daily incremental ordinary-web checks across all 500 active subjects per hub, using official announcements, event calendars, publicly accessible profiles/social posts and reliable supplementary sources. Prefer official feeds/updates, prioritize the oldest last-checked records and timely announcements, log every source checked and actual coverage gaps. Apify remains optional at most once every three days under the no-extra-expenditure constraint. Do not claim real-time surveillance or complete coverage if some records have not been checked; report exact counts and freshness.",
-    "category_expansion_policy": "Grow from the current 68 active category IDs to 100 over time, using verified local source density and editorial relevance. Proposed categories below are an expansion backlog, not published or active until reviewed and activated consistently in all three city editions. Do not renumber existing categories or introduce fake sources to meet a goal.",
+    "category_expansion_policy": "Grow from the current 68 active category IDs to 100 over time, using verified local source density and editorial relevance. Proposed categories below are an expansion backlog, not published or active until reviewed and activated consistently in all five participating editions. Do not renumber existing categories or introduce fake sources to meet a goal.",
     "proposed_categories": [
       "Independent bookstores and literary event organizers",
       "Poetry and spoken-word performers",
@@ -1346,6 +1462,23 @@
       "Independent theater costume and set builders",
       "Independent craft and small business association organizers",
       "Public art walks and neighborhood gallery nights"
-    ]
+    ],
+    "network_target_across_all_hubs": 2500,
+    "roster_target_individuals_per_hub": 500,
+    "cross_promotion_policy": {
+      "allowed_group": [
+        "seattle",
+        "boston",
+        "nyc"
+      ],
+      "separate": [
+        "quartzsite",
+        "rhode-island"
+      ],
+      "excluded": [
+        "jamestown"
+      ],
+      "note": "Shared editorial architecture is not a shared public link network. Jamestown Island News remains a standalone town paper; do not deploy this matrix there."
+    }
   }
 }
