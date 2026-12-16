@@ -307,9 +307,15 @@ if(!add()){const o=new MutationObserver(()=>{if(add())o.disconnect()});o.observe
   const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   function count(rows,day){
     const seen=new Map();
+    const entertainment=/^(rock|metal|punk|indie|alternative|jazz|blues|folk|country|classical|opera|live|music|comedy|theater|theatre|dance|film|arts|family|hiphop|hip-hop|soul|rnb|r&b|electronic|edm|pop|burlesque|nightlife|festival)$/i;
+    const activity=/\b(trivia|karaoke|bingo|feud time|feud for thought|pool tournament|billiards|open mic|concert|live music|performance|show|festival|exhibition|gallery|art|craft|workshop|book club|book group|chess|mahjong|knitting|nature walk|bird walk|dungeons\s*&\s*dragons|storytime|holiday lights?|illuminated trees|tasting|anniversary|comedy|film|movie|screening|tattoo|convention|dance|market|guitar circle|sparkle)\b/i;
+    const nonEntertainment=/\b(basketball|soccer|hockey|football|baseball|softball|volleyball|lacrosse|pickleball|wrestling|AA|Al-Anon|Alcoholics|Narcotics|recovery|support group|grief|worship|bible study|prayer (group|meeting)|yoga|tai chi|mindful stretch|masters swimming|group run|heart wise walking|counseling|counselling|medicaid|medicare|volunteer|afternoon gathering hours|food pantry|friends of the .*library)\b/i;
     for(const e of rows){
-      if(!e||e.date!==day||!e.artists||!e.venue||!/^(https?:\/\/)/i.test(e.url||e.source_url||'')||/cancelled|canceled/i.test(e.reported_status||e.status||'')||/^(support|worship|sports|volunteer)$/i.test(e.genre||'')||/\b(basketball|soccer|hockey|football|baseball|softball|volleyball|lacrosse|pickleball|wrestling|AA|Al-Anon|Alcoholics|Narcotics|recovery|support group|grief|worship|bible study|prayer (group|meeting))\b/i.test(e.artists))continue;
-      const key=norm(e.venue)+'|'+norm(e.artists);
+      if(!e||e.date!==day||!e.artists||!e.venue||!/^(https?:\/\/)/i.test(e.url||e.source_url||'')||/cancelled|canceled/i.test(e.reported_status||e.status||'')||/^(support|worship|sports|volunteer)$/i.test(e.genre||''))continue;
+      if(nonEntertainment.test(e.artists)||/\byoga\b/i.test(e.venue)&&!entertainment.test(e.genre||''))continue;
+      if(!entertainment.test(e.genre||'')&&!entertainment.test(e.event_type||'')&&!activity.test(e.artists))continue;
+      const title=norm(e.artists).replace(/^aliciakeys(?=hellskitchen)/,'').replace(/^(dj)?trivianight$/,'trivia').replace(/^djtrivia$/,'trivia');
+      const key=norm(e.venue)+'|'+norm(e.hood||e.address||'')+'|'+title;
       const raw=String(e.time||'').trim();let time=raw.toLowerCase();
       if(window.__tm){const m=window.__tm(raw);if(m!=null)time=String(m);}
       const times=seen.get(key)||new Set();
