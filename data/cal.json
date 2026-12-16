@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-15T04:50:00-08:00",
+ "asof": "2026-12-16T07:50:00-08:00",
  "events": [
   {
    "date": "2026-12-16",
@@ -107,6 +107,34 @@
    "blurb": "PNW Burlesque's holiday show. Doors 6 PM. Prices go up $5 on show day."
   },
   {
+   "date": "2026-12-18",
+   "time": "7:00 PM",
+   "artists": "Sunbather Die, Bee Creeping, K. Williams, BaptationN, Breakneck Love",
+   "venue": "Real Art Tacoma",
+   "hood": "Tacoma",
+   "genre": "rock",
+   "price": "$10 advance, $15 day of show",
+   "ages": "",
+   "url": "https://www.realarttacoma.com/calendar/",
+   "src": "Real Art Tacoma",
+   "hours": "Doors 6:30 PM",
+   "address": "5412 South Tacoma Way"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "8:00 PM",
+   "artists": "College Radio EP release w/ Living With a Bear, Digital Darlings",
+   "venue": "Central Saloon",
+   "hood": "Pioneer Square",
+   "genre": "punk",
+   "price": "$10 advance, $17 day of show",
+   "ages": "21+",
+   "url": "https://centralsaloon.com/events/college-radio-ep-release-w-living-with-a-bear-digital-darlings/",
+   "src": "Central Saloon",
+   "hours": "Doors 7:00 PM",
+   "address": "207 1st Ave S"
+  },
+  {
    "venue": "Slim's Last Chance",
    "hood": "Georgetown",
    "ages": "21+",
@@ -167,6 +195,34 @@
    "blurb": "PNW Burlesque Festival's holiday burlesque and circus show, emceed by Sailor St. Claire. Doors 7 PM."
   },
   {
+   "date": "2026-12-20",
+   "time": "6:00 PM",
+   "artists": "Reaper Punx with special guests",
+   "venue": "Central Saloon",
+   "hood": "Pioneer Square",
+   "genre": "punk",
+   "price": "",
+   "ages": "",
+   "url": "https://centralsaloon.com/music-events/",
+   "src": "Central Saloon",
+   "hours": "",
+   "address": "207 1st Ave S"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "7:00 PM",
+   "artists": "No Neighbors Mixtape: A Night of Rock with Vera and the Mirrors, special guests TBA",
+   "venue": "Central Saloon",
+   "hood": "Pioneer Square",
+   "genre": "rock",
+   "price": "",
+   "ages": "",
+   "url": "https://centralsaloon.com/music-events/",
+   "src": "Central Saloon",
+   "hours": "",
+   "address": "207 1st Ave S"
+  },
+  {
    "date": "2026-12-24",
    "time": "3:00 PM and 6:00 PM",
    "artists": "Land of the Sweets: The Burlesque Nutcracker",
@@ -183,21 +239,6 @@
   },
   {
    "date": "2026-12-26",
-   "time": "",
-   "artists": "Ayron Jones",
-   "venue": "Tractor Tavern",
-   "hood": "Ballard",
-   "genre": "rock",
-   "price": "",
-   "ages": "",
-   "url": "https://www.jambase.com/show/ayron-jones-tractor-tavern-20261226",
-   "src": "JamBase",
-   "hours": "",
-   "address": "5213 Ballard Ave NW",
-   "blurb": ""
-  },
-  {
-   "date": "2026-12-26",
    "time": "6:30 PM and 9:30 PM",
    "artists": "Land of the Sweets: The Burlesque Nutcracker",
    "venue": "The Triple Door",
@@ -210,6 +251,34 @@
    "hours": "",
    "address": "216 Union St",
    "blurb": "Verlaine and McCann's burlesque Nutcracker, directed by Lily Verlaine, with a live band led by Kate Olson. Runs Dec 9-27."
+  },
+  {
+   "date": "2026-12-26",
+   "time": "8:30 PM",
+   "artists": "Ayron Jones w/ Annie J (benefitting Treehouse)",
+   "venue": "Tractor Tavern",
+   "hood": "Ballard",
+   "genre": "rock",
+   "price": "",
+   "ages": "21+",
+   "url": "https://app.opendate.io/e/ayron-jones-w-guests-benefitting-treehouse-december-26-2026-795731",
+   "src": "Opendate",
+   "hours": "Doors 8:00 PM",
+   "address": "5213 Ballard Ave NW"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "7:00 PM",
+   "artists": "Static, Trinity, No Leaders! Please, The May After, Actualize!, Toy Soldier",
+   "venue": "Real Art Tacoma",
+   "hood": "Tacoma",
+   "genre": "rock",
+   "price": "$10 advance, $15 day of show",
+   "ages": "",
+   "url": "https://www.realarttacoma.com/calendar/",
+   "src": "Real Art Tacoma",
+   "hours": "Doors 6:30 PM",
+   "address": "5412 South Tacoma Way"
   },
   {
    "venue": "Slim's Last Chance",
