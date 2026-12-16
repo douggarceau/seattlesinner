@@ -131,7 +131,7 @@
       "prior_active_story_count": 14,
       "prior_archive_count": 12,
       "prior_public_story_index_reviewed": true,
-      "calendar_new": 70,
+      "calendar_new": 76,
       "calendar_updated": 0,
       "calendar_genres": {
         "jazz": 51,
@@ -140,13 +140,13 @@
         "metal": 2,
         "market": 1,
         "film": 2,
-        "community": 2,
+        "community": 8,
         "dance": 6
       },
       "registry_counts": {
-        "total": 139,
-        "attempted": 139,
-        "retrieved": 118,
+        "total": 149,
+        "attempted": 149,
+        "retrieved": 128,
         "unreachable": 21,
         "unconfirmed": 0,
         "queued": 0
@@ -159,7 +159,8 @@
         "Easy Street Records Dec 28 music quiz verified and added. No new live in-store performances were verified from named stores; some official calendar/social endpoints were inaccessible. Retry.",
         "Sun Over Static release: calendar verified, story photo permission not verified.",
         "WASABI tattoo guest slots are appointment-based; no public event time; next flash day not announced.",
-        "Additional candidate categories lacked new verified news or photo clearance; retry unfinished categories."
+        "Additional candidate categories lacked new verified news or photo clearance; retry unfinished categories.",
+        "Can Can French Kiss season dates verified, but individual performance dates and times not available in public text ticket view; withheld unverified performance times. Member-only car club events not included unless public eligibility established."
       ],
       "committed": 4,
       "verified_primary": 4,
@@ -167,7 +168,7 @@
       "verified_both": 0,
       "remaining_categories_by_committed": 64,
       "remaining_categories_by_both_domains_verified": 68,
-      "live_calendar_note": "Primary calendar loaded initial new records; dictionary and menu categories corrected by follow-up. Additional seven source-verified listings committed; latest totals and legacy domain deployment pending verification.",
+      "live_calendar_note": "Primary calendar UI categories and first 70 new records verified live; six additional verified automotive culture events under Community committed; latest counts and legacy deployment pending verification.",
       "initial_commit": "fd89e815954d400a84f0873e782bc045950dd0e3",
       "share_page_workflow": "success"
     }

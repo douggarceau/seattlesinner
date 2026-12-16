@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "run_date": "2026-12-16",
-  "run_completed_at": "2026-12-16T20:40:34Z",
+  "run_completed_at": "2026-12-16T20:42:31Z",
   "scope": "Original What We Cover index source URLs; existing venue and photographer rosters; specific record-store/PRFM/observance sources; newly checked official announcements. Retrieval is not proof all events or pages were examined.",
   "source_counts": {
-    "total": 139,
-    "attempted": 139,
-    "retrieved": 118,
+    "total": 149,
+    "attempted": 149,
+    "retrieved": 128,
     "unreachable": 21,
     "unconfirmed": 0,
     "queued": 0
@@ -2321,6 +2321,150 @@
       "status": "retrieved",
       "last_checked": "2026-12-16",
       "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://www.avants.com/events/2026/12-17/avants-social",
+      "category_ids": [
+        21,
+        22
+      ],
+      "subjects": [
+        "Avants",
+        "The Shop Club Seattle"
+      ],
+      "evidence": "2026-12-17 5:30 PM: Avants End-of-Year Social & Hot Wheels Exchange",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.avants.com/events/2026/12-19/ring-rods-rebuilds-rennen-motorhaus",
+      "category_ids": [
+        21,
+        22
+      ],
+      "subjects": [
+        "Avants",
+        "Rennen Motorhaus"
+      ],
+      "evidence": "2026-12-19 10:00 AM: Rings, Rods & Rebuilds — A Morning With Rennen Motorhaus",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.avants.com/events/2027/02-13/avants-off-the-grid",
+      "category_ids": [
+        21,
+        22
+      ],
+      "subjects": [
+        "Avants",
+        "Allied Motorsport"
+      ],
+      "evidence": "2027-02-13 10:00 AM: Off The Grid — Avants",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.avants.com/events/2027/6-12/miata-mingle",
+      "category_ids": [
+        21,
+        22
+      ],
+      "subjects": [
+        "Avants",
+        "Griot’s Garage"
+      ],
+      "evidence": "2027-06-12 10:00 AM: Miata Mingle",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.avants.com/events/2027/6-26/sovren-pacific-northwest-historics",
+      "category_ids": [
+        21,
+        22
+      ],
+      "subjects": [
+        "Avants",
+        "Pacific Raceways"
+      ],
+      "evidence": "2027-06-26 9:00 AM: Avants at Pacific Northwest Historics",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.avants.com/events/2027/9-18/wagonfest",
+      "category_ids": [
+        21,
+        22
+      ],
+      "subjects": [
+        "Avants",
+        "LeMay – America's Car Museum"
+      ],
+      "evidence": "2027-09-18 10:00 AM: WagonFest Seattle",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.avants.com/events/2027/1-20/avants-social",
+      "category_ids": [
+        21
+      ],
+      "subjects": [
+        "Avants"
+      ],
+      "evidence": "Member social; public eligibility not established, excluded.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://theshopclubs.com/event/avants-end-of-year-social-hot-wheels-exchange/",
+      "category_ids": [
+        21
+      ],
+      "subjects": [
+        "The Shop Club Seattle"
+      ],
+      "evidence": "Venue confirms date and time and all-age participation.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.cancanseattle.com/french-kiss-2027",
+      "category_ids": [
+        18,
+        25
+      ],
+      "subjects": [
+        "Can Can Culinary Cabaret"
+      ],
+      "evidence": "Jan 7–Mar 28 production confirmed, individual performance times not exposed.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.cancanseattle.com/tickets",
+      "category_ids": [
+        18,
+        25
+      ],
+      "subjects": [
+        "Can Can Culinary Cabaret"
+      ],
+      "evidence": "Ticket page retrieved, individual performance dates/times not available in text view.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
     }
   ]
 }
