@@ -1,0 +1,45 @@
+{
+  "checked": "2026-12-16",
+  "items": [
+    {
+      "category": "Near a club",
+      "date": "2026-12-05",
+      "published": "2026-12-05",
+      "place": "Pioneer Square",
+      "headline": "Man wounded near a Pioneer Square nightclub",
+      "summary": "Police found a man at Second Avenue South and South Main Street around 2 a.m. Medics took him to Harborview in serious condition. Police did not say whether he had been inside the club.",
+      "source": "KIRO 7",
+      "url": "https://www.kiro7.com/news/local/man-seriously-injured-shooting-near-seattle-nightclub/NH7YPUZH7FEALJ5E67Q5S72LDE/"
+    },
+    {
+      "category": "Bars",
+      "date": "2026-11-28",
+      "published": "2026-12-01",
+      "place": "Seattle",
+      "headline": "Seattle bar owner reports another attempted break-in",
+      "summary": "Farshid Varamini, who runs Gantry Public House and Sid’s Tavern, said someone damaged a key box at one of his bars but did not get inside. He put repair costs across multiple incidents at $60,000 to $70,000.",
+      "source": "Seattle Red · Interview",
+      "url": "https://seattlered.com/crime/gantry-public-house-owner-says-hes-paid-70000-in-burglary-damage-and-seattle-cops-arent-responding"
+    },
+    {
+      "category": "Near a club",
+      "date": "2026-11-26",
+      "published": "2026-11-26",
+      "place": "Seattle",
+      "headline": "Police investigate reports of shots in a lot across from a nightclub",
+      "summary": "Transit security reported hearing two shots. Officers found no witnesses and reported no injuries or property damage. The police account did not connect anyone at the club to the incident.",
+      "source": "Seattle Police · 2026-351277",
+      "url": "https://spdblotter.seattle.gov/2026/11/26/thursday-november-26-2026/"
+    },
+    {
+      "category": "Club fight",
+      "date": "2026-11-08",
+      "published": "2026-11-19",
+      "place": "Second Avenue South",
+      "headline": "Police take two into custody after fight outside a nightclub",
+      "summary": "Seattle officers reported seeing several people fighting on the 300 block of Second Avenue South around 2 a.m. Police said they intervened and took two people to the West Precinct.",
+      "source": "Seattle Police · 2026-332877",
+      "url": "https://spdblotter.seattle.gov/2026/11/19/sunday-november-8-2026/"
+    }
+  ]
+}

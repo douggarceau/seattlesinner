@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><script id="seattleEdition">
+<head><style>@layer gdrPrint;</style><link rel="stylesheet" href="/gdr-newsprint.css?v=1">
+<script id="seattleEdition">
 /* Both domains share this file. Preserve existing story, search and calendar links. */
 if (/^(www\.)?seattlesinner\.com$/i.test(location.hostname) &&
     /^\/(index\.html)?$/.test(location.pathname) && !location.hash &&
@@ -30,7 +31,7 @@ let n=0;const t=setInterval(()=>{hide();if(++n>40)clearInterval(t)},250);documen
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="The Guitar Doug Report: the most complete listings in Seattle. Live music, concerts and shows, top headlines, harbor tides, restaurants, the visitor guide and Crime Watch, updated every morning.">
+<meta name="description" content="The Guitar Doug Report: the most complete listings in Seattle. Live music, concerts and shows, top headlines, harbor tides, restaurants, the visitor guide and Night Scene Crime Watch.">
 <meta property="og:title" content="The Guitar Doug Report">
 <meta property="og:description" content="The most complete listings in Seattle: live music, concerts and shows, top headlines, restaurants and the visitor guide, updated every morning.">
 <meta property="og:type" content="website">
@@ -1394,7 +1395,7 @@ h2.room{text-shadow:0 2px 0 #0D0D0F,0 0 30px rgba(13,13,15,.7)!important;filter:
     <button class="nb" data-go="front">Front page</button>
     <button class="nb" data-go="stories">Seattle Stories</button>
     <button class="nb" data-go="bars">Seattle News</button>
-    <button class="nb" data-go="crime"><img class="cwmark xs" src="img/prowler-mark.jpg" alt="">Crime Watch</button>
+    <button class="nb" data-go="crime"><img class="cwmark xs" src="img/prowler-mark.jpg" alt="">Night Scene Crime Watch</button>
     <button class="nb pmnb" data-go="tech">Tech &amp; AI</button>
     <button class="nb" data-go="cal">Seattle Calendar</button>
     <button class="nb" data-go="visit">Visit Seattle</button>
@@ -2296,11 +2297,35 @@ setInterval(()=>{if(document.getElementById('cwSpd')||document.getElementById('c
 const SCAN=[["45933","Seattle PD","North, South, East and West precincts","#FFFFFF"],["40168","Seattle PD Downtown","Downtown police","#DDE1E6"],["20365","Seattle Fire & Rescue","Fire, rescue and medic dispatch","#FFFFFF"]];
 const scanBox=()=>`<div class="lbl"><b>Live scanner</b><span>Fire, police and medic radio across Seattle</span></div><div class="scn">${SCAN.map(c=>`<div class="scu" style="--k:${c[3]}"><div class="lcd"><small>CH ${c[0]} · LIVE</small>${esc(c[1])}<br><span style="color:#FFFFFF;font-size:12px">${esc(c[2])}</span></div><div class="row"><span class="rx"><i></i>RX</span><span class="bars"><b></b><b></b><b></b><b></b><b></b></span><a class="scbtn" href="https://www.broadcastify.com/webPlayer/${c[0]}" target="_blank" rel="noopener">▶ Listen live</a></div><div class="scfine">Opens Broadcastify in a new tab; sign in there, then hit play.</div></div>`).join('')}</div>`;
 function cwSiren(){}
-function vCrime(){setTimeout(()=>{cwFill();cwLoad()},0);cwSiren();
-  return `<div class="crw"><h2 class="room cwh"><img class="cwmark" src="img/prowler-mark.jpg" alt="">Crime Watch</h2>
-  <div class="intro"><b><span class="live">● LIVE</span> Seattle only</b><p>Real crime news from Seattle police, courts and local reporters. Accused means accused: everyone is presumed innocent until a court says otherwise.</p></div>
-  <p class="jtemg"><b>Emergency: 911</b> · Seattle Police (non-emergency) <a href="tel:+12066255011">(206) 625-5011</a> · Outside Seattle: call your town's non-emergency line</p><div class="crstat" id="cwStat" hidden></div><div id="cwSpd" hidden></div><div id="cwFire" hidden></div><span id="cwUp" hidden></span>
-  <section class="box" style="--c:#FFFFFF"><div class="bh"><b>Crime headlines</b><span>refreshed daily</span></div><div id="cwNews"></div></section><section class="box" style="--c:#FFFFFF">${scanBox()}</section></div>`}
+// Night Scene Crime Watch has its own verified list. Keep the general feed separate.
+async function fillNightScene(){
+  const list=document.getElementById('night-reports');
+  if(!list)return;
+  const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+  try{
+    const response=await fetch('/data/night-scene.json',{cache:'no-store'});
+    if(!response.ok)throw Error('News unavailable');
+    const feed=await response.json();
+    if(!Array.isArray(feed.items))throw Error('Invalid feed');
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
+    const reports=feed.items.filter(n=>n.date<=today && n.published<=today && (Date.parse(today)-Date.parse(n.date))<60*86400000 && /^https:\/\//i.test(n.url)).sort((a,b)=>b.date.localeCompare(a.date));
+    const rows=reports.map(n=>'<article class="night-item"><div class="night-meta">'+esc(n.category)+' · <time datetime="'+esc(n.date)+'">'+esc(date(n.date))+'</time></div><h3><a href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.headline)+'</a></h3><p>'+esc(n.summary)+'</p><a class="night-source" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+esc(n.source)+' · Published '+esc(date(n.published))+' ↗</a></article>').join('');
+    list.innerHTML='<p class="night-checked">Last checked '+esc(date(feed.checked))+'</p>'+(rows||'<p>No verified nightlife reports are listed for the past 60 days.</p>');
+  }catch(_){
+    list.innerHTML='<p>Reports couldn’t load. <a href="https://spdblotter.seattle.gov/significant-incident-reports/">Open Seattle Police reports</a></p>';
+  }
+}
+function vCrime(){setTimeout(()=>{cwFill();cwLoad();fillNightScene()},0);cwSiren();
+  return `<div class="crw" id="night-scene">
+  <h2 class="room">Night Scene Crime Watch</h2>
+  <p class="night-intro">Seattle bars and clubs, fights outside shows, stolen instruments and break-ins involving touring bands.</p>
+  <div id="night-reports" aria-live="polite"><p>Loading reports…</p></div>
+  <p class="night-tips"><a href="mailto:publisher@islandnewsmedia.com?subject=Night%20Scene%20Crime%20Watch">Send a tip about stolen gear or a venue incident</a></p>
+  <details class="night-more"><summary>Citywide reports and scanner</summary>
+  <p class="jtemg"><b>Emergency services</b> 911 · Seattle Police (non-emergency) <a href="tel:+12066255011">206-625-5011</a></p>
+  <div class="crstat" id="cwStat" hidden></div><div id="cwSpd" hidden></div><div id="cwFire" hidden></div><span id="cwUp" hidden></span>
+  <section class="box" style="--c:#fff"><div class="bh"><b>Citywide headlines</b></div><div id="cwNews"></div></section><section class="box" style="--c:#fff">${scanBox()}</section></details>
+  </div>`}
 function vBars(){
   const ks=[...new Set(BARS.map(b=>b.kind))];
   const hn=h=>{h=(h||'').replace(/\(.*?\)/g,'').split(/,| and | & |\//)[0].trim();if(!h||/citywide|statewide|regional|various|multiple|king county|puget sound|western washington|washington state|pacific northwest/i.test(h))return'';if(/^seattle$/i.test(h))return'';if(/^u[ -]?district$|^university district$/i.test(h))return'University District';if(/^pike place/i.test(h))return'Pike Place Market';if(/^(chinatown|international district)/i.test(h))return'Chinatown-International District';if(/^downtown (bellevue|edmonds|renton)$/i.test(h))return h.split(' ')[1];return h};
@@ -2755,7 +2780,7 @@ p.addEventListener('click',e=>{const a=e.target.closest('[data-sh]');if(!a)retur
 (function(){
 const PM=[];
 const NW=[];const NWX=()=>{try{if(typeof STF!=='undefined'&&STF.length)return STF.slice().reverse()}catch(_){}return CWX};
-let CWX=[{tag:"CRIME WATCH",big:"Who's<em>out there tonight</em>",name:"Crime Watch",sub:"Police log, fire and crime news for Seattle",go:"Check your block",theme:"cw",href:"#crime",view:"crime"}];
+let CWX=[{tag:"CRIME WATCH",big:"Who's<em>out there tonight</em>",name:"Night Scene Crime Watch",sub:"Seattle bars, clubs, musicians and concertgoers",go:"Check your block",theme:"cw",href:"#crime",view:"crime"}];
 let ST=[];try{const bySlug={};STORIES.forEach(x=>bySlug[x.slug]=x);
   const lines=(typeof ISSUES!=='undefined'&&ISSUES[0]&&ISSUES[0].lines)||[];
   ST=['clavicular-business-of-contempt','nancy-mace-gets-inked','satanic-cabal','the-mushroom-map','we-turned-our-lights-off'].map(k=>bySlug[k]).concat(lines.map(l=>bySlug[l[0]])).filter((x,i,arr)=>x&&arr.findIndex(y=>y&&y.slug===x.slug)===i);const seen=new Set(ST.map(x=>x.slug));STORIES.forEach(x=>{if(!seen.has(x.slug))ST.push(x)})}catch(e){ST=STORIES.slice()}
@@ -2836,11 +2861,11 @@ function pmTeaser(a){if(!a)return;const box=a.parentNode;box.className=box.class
   setInterval(()=>{if(live())showC(false)},4200)}).catch(()=>{})}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function flipTo(a,s){if(!a)return;clearTimeout(promoTimers.get(a));if(still){fill(a,s);return}const b=a.parentNode;b.classList.add('flip');promoTimers.set(a,setTimeout(()=>{fill(a,s);b.classList.remove('flip')},460))}
-let i=0,j=0;fill($('lsA'),{tag:'SEATTLE CRIME',bigText:'Crime headlines',name:'Seattle',sub:'Loading the latest…',go:'Crime Watch',theme:'cw',href:'#crime',view:'crime'});fill($('lsB'),NWX()[0]);fill($('lsC'),CWX[0]);j=Math.min(4,Math.max(0,WRF.length-1));showPromo('lsD',WRF.length?WRF:NWX(),WRF.length?j:1);let q=0;showPromo('lsE',SCF);let a2=0;const BEAT=/corrupt|scandal|misconduct|fraud|brib|ethic|indict|lawsuit|\bsued\b|investigat|reprimand|complaint|probe|resign|fired|deficit|hiding|cover-?up|subpoena|audit|kickback|embezzl|police chief|lieutenant|officers? (fired|charged|disciplined)/i;
+let i=0,j=0;fill($('lsA'),{tag:'SEATTLE CRIME',bigText:'Crime headlines',name:'Seattle',sub:'Loading the latest…',go:'Night Scene Crime Watch',theme:'cw',href:'#crime',view:'crime'});fill($('lsB'),NWX()[0]);fill($('lsC'),CWX[0]);j=Math.min(4,Math.max(0,WRF.length-1));showPromo('lsD',WRF.length?WRF:NWX(),WRF.length?j:1);let q=0;showPromo('lsE',SCF);let a2=0;const BEAT=/corrupt|scandal|misconduct|fraud|brib|ethic|indict|lawsuit|\bsued\b|investigat|reprimand|complaint|probe|resign|fired|deficit|hiding|cover-?up|subpoena|audit|kickback|embezzl|police chief|lieutenant|officers? (fired|charged|disciplined)/i;
 const CORR=(typeof BARS!=='undefined'?BARS:[]).filter(x=>x&&x.url&&x.headline&&BEAT.test(x.headline)).slice(0,40).map(x=>({tag:'SEATTLE · TOWN HALL & SCANDAL',bigText:x.headline,name:(x.venue||x.hood||'Seattle'),when:(typeof shortDay==='function'&&x.date?shortDay(x.date):(x.date||''))+(x.outlet?' · '+x.outlet:''),sub:x.blurb||'',go:'Read it',theme:'cw',cwi:1,href:x.url,ext:1}));
 if(!CORR.length)CORR.push(...STF);
 let CRX=[];showPromo('lsH',CORR.length?CORR:AIF);
-const spdIntro={tag:'CRIME WATCH · Seattle',big:'Daily<em>crime headlines</em>',name:'Updated every morning',sub:'Seattle police, courts and crime news, checked every day.',go:'Crime Watch',theme:'spd',href:'#crime',view:'crime'};
+const spdIntro={tag:'CRIME WATCH · Seattle',big:'Daily<em>crime headlines</em>',name:'Updated every morning',sub:'Seattle police, courts and crime news, checked every day.',go:'Night Scene Crime Watch',theme:'spd',href:'#crime',view:'crime'};
 let sp=0,SPF=[spdIntro];fill($('lsG'),spdIntro);
 const spdPull=()=>{try{const g=(typeof CW!=='undefined'&&CW.spd)||[];const V=g.filter(r=>/shooting|homicide|robbery|assault/.test(cwSpdKind(r))&&!/simple assault|intimidation/i.test(r.nibrs_offense_code_description||'')).slice(0,20);if(!V.length)return;
  SPF=V.map(r=>{const k=CRK[cwSpdKind(r)]||CRK.other;const cap=t=>(t||'').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());return {tag:'BPD LIVE · '+k[1],big:esc(r.nibrs_offense_code_description||k[1])+'<em>'+esc(cap(r.neighborhood||r.precinct||'Seattle'))+'</em>',name:cap(r.block_address||''),when:(typeof cwLocal==='function'?cwLocal(r.offense_date):''),go:'See it on Crime Watch',theme:'spd',href:'#crime',rep:r.report_number,hood:r.neighborhood||'',k:k[0]}})}catch(e){}};
@@ -3706,6 +3731,20 @@ a.np-book{display:flex!important;align-items:center!important;gap:12px!important
 a.np-book img{height:100%!important;width:auto!important;max-width:72px!important;object-fit:cover!important}
 }</style>
 <style id="noAdvTab">#nav .nb[data-go=advertise],#nav #nbAdv,#nav .nb[data-go=support]{display:none!important}</style>
+<style id="night-type">
+#night-scene{max-width:880px;margin:12px auto 44px;color:#f4f6f9}
+#night-scene h2.room{font:900 clamp(32px,5vw,56px)/1.1 "Playfair Display",Georgia,serif;text-transform:none;letter-spacing:0;animation:none;text-shadow:none}
+#night-scene .night-intro{font:400 clamp(18px,2vw,22px)/1.4 "PT Serif",Georgia,serif;color:#eee9df}
+#night-scene .night-checked,#night-scene .night-source,#night-scene .night-meta{font:600 14px/1.5 "Libre Franklin",system-ui,sans-serif}
+#night-scene .night-meta{letter-spacing:.06em;text-transform:uppercase;color:#d7e6f5}
+#night-scene .night-item{padding:23px 0 25px;border-top:1px solid #6688ae}
+#night-scene .night-item h3{font:700 clamp(25px,3.4vw,33px)/1.17 "Playfair Display",Georgia,serif;text-wrap:balance;margin:6px 0 9px}
+#night-scene .night-item p{font:400 19px/1.5 "PT Serif",Georgia,serif;margin:7px 0 12px}
+#night-scene a{color:#f3e9d2;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#night-scene h3 a{text-decoration:none}#night-scene a:hover,#night-scene a:focus-visible{text-decoration:underline;color:white}
+#night-scene .night-tips{margin:0;padding:20px 0;border-block:3px double #6688ae}
+#night-scene summary{padding-block:20px;cursor:pointer;font:700 17px/1.35 "Libre Franklin",system-ui,sans-serif}
+</style>
 <style id="printEditionCSS">
 .gdr-sheet{display:block;position:relative;width:100%;aspect-ratio:3/4;box-shadow:0 8px 22px #0005}
 .gdr-sheet .gdr-main,.gdr-sheet .gdr-main img{display:block;width:100%;height:auto;border:none;border-radius:0}
@@ -3730,11 +3769,11 @@ html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;alig
 <template id="gdr-issue-template">
 <figure id="gdr-edition" aria-label="December 2026 issue">
 <div class="gdr-sheet">
-  <a class="gdr-main" href="https://theguitardougreport.com/them/"><img src="/img/cover-them-2026-12.jpg?v=350d5636" width="1200" height="1600" alt="Guitar Doug Report, Seattle, December 2026. THEM come home for an all-ages show with Rainbow Jackson at Barboza on January 8." fetchpriority="high"></a>
+  <a class="gdr-main" href="https://theguitardougreport.com/them/"><img src="/img/cover-them-2026-12.jpg?v=0f35e099" width="1200" height="1600" alt="Guitar Doug Report, Seattle, December 2026. THEM come home for an all-ages show with Rainbow Jackson at Barboza on January 8." fetchpriority="high"></a>
   <a class="gdr-spot gdr-name" href="https://theguitardougreport.com/" style="top:0%;left:0%;width:100%;height:15%" aria-label="Open the full Guitar Doug Report" title="Open the full Guitar Doug Report"></a>
-  <a class="gdr-spot gdr-domain" href="https://theguitardougreport.com/" style="top:15%;left:0%;width:41%;height:3.8%" aria-label="theguitardougreport.com" title="theguitardougreport.com"></a>
-  <a class="gdr-spot gdr-domain" href="https://theguitardougreport.com/?go=crime" style="top:15%;left:41%;width:25.92%;height:3.8%" aria-label="Crime Watch" title="Crime Watch"></a>
-  <a class="gdr-spot gdr-domain" href="https://seattlesinner.com/" style="top:15%;left:66.92%;width:33.08%;height:3.8%" aria-label="seattlesinner.com" title="seattlesinner.com"></a>
+  <a class="gdr-spot gdr-domain" href="https://theguitardougreport.com/" style="top:15%;left:0%;width:35.5%;height:3.8%" aria-label="theguitardougreport.com" title="theguitardougreport.com"></a>
+  <a class="gdr-spot gdr-domain" href="https://theguitardougreport.com/?go=crime" style="top:15%;left:35.5%;width:36%;height:3.8%" aria-label="Night Scene Crime Watch" title="Night Scene Crime Watch"></a>
+  <a class="gdr-spot gdr-domain" href="https://seattlesinner.com/" style="top:15%;left:71.5%;width:28.5%;height:3.8%" aria-label="seattlesinner.com" title="seattlesinner.com"></a>
   <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/six-bands/" style="top:83.2%;left:0%;width:34.25%;height:10.55%" aria-label="Show guide · Six local bands" title="Show guide · Six local bands"></a>
   <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/s/ayron-jones-tractor-tavern-2026-12-26/" style="top:83.2%;left:34.25%;width:31.5%;height:10.55%" aria-label="Ayron Jones in Ballard" title="Ayron Jones in Ballard"></a>
   <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/s/living-with-a-bear-college-radio-ep-2026-12-18/" style="top:83.2%;left:65.75%;width:34.25%;height:10.55%" aria-label="Living With a Bear in Pioneer Square" title="Living With a Bear in Pioneer Square"></a>
@@ -3758,6 +3797,52 @@ html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;alig
    const observer = new MutationObserver(() => { if (insert()) observer.disconnect(); });
    observer.observe(document.querySelector('.wrap'), {childList:true,subtree:true});
  }
+})();
+</script>
+<script id="gdr-inside">
+/* Populate the existing removable side groups without replacing the day's lead, publications or events. */
+(() => {
+ function inside(slot, side) {
+   if (slot.querySelector('.gdr-stories')) return;
+   const links = [
+    ['Cover story','THEM come home','/them/'],
+    ['Seattle clubs','Night Scene Crime Watch','/?go=crime'],
+    ['Show guide','Six local bands to catch live','/six-bands/'],
+    ['Burlesque','Three shows in Seattle','/burlesque/']
+   ];
+   const seen=new Set([...document.querySelectorAll('#hero27[data-story],#coverSlot .sea-g [data-story]')].filter(n=>n.offsetWidth).map(n=>n.dataset.story));
+   const primary=document.querySelector('#hero27')?.dataset.story;
+   const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
+   if(typeof STORIES!=='undefined'){
+     const choices=STORIES.filter(s=>s.slug && s.title && s.topic==='music' && s.date<=day && (!s.until||s.until>=day) && s.slug!==primary && !(window.FPX&&FPX(s)));
+     choices.sort((a,b)=>Number(seen.has(a.slug))-Number(seen.has(b.slug))||b.date.localeCompare(a.date));
+     for(const s of choices){
+       if(links.length===8)break;
+       const href='/?story='+encodeURIComponent(s.slug);
+       if(!links.some(row=>row[2]===href))links.push(['Music',s.title,href]);
+     }
+   }
+   const items=side<0?links.slice(0,4):links.filter((_,i)=>i%2===side);
+   const nav=document.createElement('nav');nav.className='gdr-stories';
+   nav.setAttribute('aria-label',side===1?'More Seattle stories':'Inside the Report');
+   for(const [label,title,path] of items){
+     const a=document.createElement('a');a.href=path;
+     const section=document.createElement('span');section.textContent=label;
+     const b=document.createElement('strong');b.textContent=title;
+     a.append(section,b);nav.append(a);
+   }
+   slot.prepend(nav);
+   if(side>=0)slot.setAttribute('aria-label','Stories and publications');
+ }
+ function refresh(){
+   if(!document.querySelector('#main27>#hero27'))return;
+   document.querySelectorAll('#rails27 .np-rail').forEach(group=>inside(group,group.closest('.c.r')?1:0));
+   const narrow=document.querySelector('#main27>.np-phone');if(narrow)inside(narrow,-1);
+ }
+ let id=0;
+ function queue(){if(!id)id=requestAnimationFrame(()=>{id=0;refresh()})}
+ new MutationObserver(queue).observe(document.querySelector('.wrap'),{childList:true,subtree:true});
+ queue();
 })();
 </script>
 </body>
