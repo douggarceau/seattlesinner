@@ -1,0 +1,1296 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-16.1",
+  "canonical_repo": "douggarceau/islandnewsmedia",
+  "purpose": "Reusable local editorial source discovery and roster expansion for Seattle, Boston and New York City. This is a search vocabulary and operating specification, not a claim that any search has run or any subject exists.",
+  "geography": {
+    "definition": "50-mile straight-line radius from the named hub. Location terms are search seeds, not eligibility proof. Verify public professional location or documented local cultural activity and event venue location; calculate radius using publicly documented city or venue coordinates, never a private home address. Store actual city and state; for practical event listings optionally include driving distance only if verified. Nearby-state activity can qualify if inside radius and editorially relevant."
+  },
+  "cities": [
+    {
+      "id": "seattle",
+      "label": "Seattle",
+      "publication": "The Guitar Doug Report",
+      "repo": "douggarceau/seattlesinner",
+      "timezone": "America/Los_Angeles",
+      "radius_miles": 50,
+      "center": {
+        "lat": 47.6062,
+        "lon": -122.3321
+      },
+      "location_terms": [
+        "Seattle",
+        "Tacoma",
+        "Bellevue",
+        "Everett",
+        "Renton",
+        "Kent",
+        "Auburn",
+        "Federal Way",
+        "Redmond",
+        "Kirkland",
+        "Bothell",
+        "Woodinville",
+        "Edmonds",
+        "Lynnwood",
+        "Shoreline",
+        "Snohomish",
+        "Marysville",
+        "Monroe",
+        "Issaquah",
+        "North Bend",
+        "Bremerton",
+        "Port Orchard",
+        "Poulsbo",
+        "Bainbridge Island",
+        "Gig Harbor",
+        "Puyallup",
+        "Burien",
+        "Des Moines",
+        "Lakewood",
+        "Enumclaw"
+      ]
+    },
+    {
+      "id": "boston",
+      "label": "Boston",
+      "publication": "The Boston Rambler",
+      "repo": "douggarceau/New-England-News",
+      "timezone": "America/New_York",
+      "radius_miles": 50,
+      "center": {
+        "lat": 42.3601,
+        "lon": -71.0589
+      },
+      "location_terms": [
+        "Boston",
+        "Cambridge",
+        "Somerville",
+        "Brookline",
+        "Quincy",
+        "Medford",
+        "Malden",
+        "Everett",
+        "Chelsea",
+        "Revere",
+        "Newton",
+        "Waltham",
+        "Watertown",
+        "Dedham",
+        "Norwood",
+        "Framingham",
+        "Natick",
+        "Lowell",
+        "Lawrence",
+        "Haverhill",
+        "Salem MA",
+        "Beverly",
+        "Gloucester",
+        "Peabody",
+        "Lynn",
+        "Plymouth",
+        "Brockton",
+        "Taunton",
+        "Worcester",
+        "Nashua",
+        "Providence",
+        "Pawtucket"
+      ]
+    },
+    {
+      "id": "nyc",
+      "label": "New York City",
+      "publication": "New York City Scream",
+      "repo": "douggarceau/newyorkcityscream",
+      "timezone": "America/New_York",
+      "radius_miles": 50,
+      "center": {
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "location_terms": [
+        "Manhattan",
+        "Brooklyn",
+        "Queens",
+        "Bronx",
+        "Staten Island",
+        "New York City",
+        "Jersey City",
+        "Hoboken",
+        "Newark",
+        "Montclair",
+        "Paterson",
+        "Elizabeth",
+        "Union City",
+        "Fort Lee",
+        "Hackensack",
+        "Ridgewood NJ",
+        "Morristown",
+        "New Brunswick",
+        "Edison",
+        "Asbury Park",
+        "Red Bank",
+        "Long Island City",
+        "Yonkers",
+        "White Plains",
+        "New Rochelle",
+        "Port Chester",
+        "Stamford",
+        "Greenwich",
+        "Hempstead",
+        "Garden City",
+        "Long Beach NY",
+        "Freeport",
+        "Huntington",
+        "Farmingdale",
+        "Oyster Bay",
+        "Nyack",
+        "Tarrytown"
+      ]
+    }
+  ],
+  "query_templates": [
+    "{keyword} {locality} {state}",
+    "{keyword} {locality} portfolio",
+    "{keyword} {locality} official",
+    "{keyword} {locality} public Instagram",
+    "{keyword} {locality} Facebook page",
+    "{keyword} {locality} calendar events",
+    "{keyword} {locality} new announcement",
+    "{keyword} {locality} interview exhibition release"
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "original_category": "Photographers",
+      "display_template": "Photographers",
+      "keywords": [
+        "event photographer",
+        "live photographer",
+        "live concert photographer",
+        "rock and roll photographer",
+        "burlesque photographer",
+        "cabaret photographer",
+        "music photographer",
+        "concert photographer",
+        "performance photographer",
+        "festival photographer",
+        "punk rock photographer",
+        "metal concert photographer",
+        "hardcore show photographer",
+        "indie music photographer",
+        "live band photographer",
+        "gig photographer",
+        "tour photographer",
+        "backstage photographer",
+        "band portrait photographer",
+        "artist promo photographer",
+        "music photojournalist",
+        "event photojournalist",
+        "street culture photographer",
+        "nightlife photographer",
+        "club photographer",
+        "theater photographer",
+        "dance photographer",
+        "drag performance photographer",
+        "tattoo convention photographer",
+        "roller derby photographer",
+        "circus photographer",
+        "sideshow photographer",
+        "car show photographer",
+        "photography collective",
+        "photography exhibition",
+        "documentary photographer"
+      ]
+    },
+    {
+      "id": 2,
+      "original_category": "Models",
+      "display_template": "Models",
+      "keywords": [
+        "alternative model",
+        "pinup model",
+        "tattoo model",
+        "fashion model",
+        "editorial model",
+        "runway model",
+        "vintage model",
+        "art model"
+      ]
+    },
+    {
+      "id": 3,
+      "original_category": "Bands and solo artists",
+      "display_template": "Bands and solo artists",
+      "keywords": [
+        "local band",
+        "solo musician",
+        "independent musician",
+        "punk band",
+        "rock band",
+        "metal band",
+        "indie artist",
+        "local singer songwriter"
+      ]
+    },
+    {
+      "id": 4,
+      "original_category": "Videographers and filmmakers",
+      "display_template": "Videographers and filmmakers",
+      "keywords": [
+        "live music videographer",
+        "concert videographer",
+        "music video director",
+        "independent filmmaker",
+        "documentary filmmaker",
+        "event videographer",
+        "live performance film",
+        "short film collective"
+      ]
+    },
+    {
+      "id": 5,
+      "original_category": "Podcast hosts",
+      "display_template": "Podcast hosts",
+      "keywords": [
+        "independent podcast host",
+        "music podcast",
+        "arts podcast",
+        "culture podcast",
+        "local interview podcast",
+        "band interview podcast",
+        "community podcast",
+        "podcast producer"
+      ]
+    },
+    {
+      "id": 6,
+      "original_category": "Music journalists and bloggers",
+      "display_template": "Music journalists and bloggers",
+      "keywords": [
+        "music journalist",
+        "music blogger",
+        "concert reviewer",
+        "local music writer",
+        "arts reporter",
+        "independent music magazine",
+        "culture editor",
+        "music publication contributor"
+      ]
+    },
+    {
+      "id": 7,
+      "original_category": "Radio personalities and DJs",
+      "display_template": "Radio personalities and DJs",
+      "keywords": [
+        "community radio host",
+        "college radio presenter",
+        "music radio personality",
+        "radio music director",
+        "independent radio station",
+        "specialty music program",
+        "radio interview host",
+        "local broadcast producer"
+      ]
+    },
+    {
+      "id": 8,
+      "original_category": "Club owners and booking agents",
+      "display_template": "Club owners and booking agents",
+      "keywords": [
+        "live music club owner",
+        "venue owner",
+        "booking agent",
+        "talent buyer",
+        "club booker",
+        "independent music venue manager",
+        "bar music coordinator",
+        "concert venue proprietor"
+      ]
+    },
+    {
+      "id": 9,
+      "original_category": "Concert and event promoters",
+      "display_template": "Concert and event promoters",
+      "keywords": [
+        "concert promoter",
+        "event promoter",
+        "independent promoter",
+        "local festival organizer",
+        "punk show promoter",
+        "burlesque event producer",
+        "arts event organizer",
+        "live music production company"
+      ]
+    },
+    {
+      "id": 10,
+      "original_category": "Digital artists and album cover designers",
+      "display_template": "Digital artists and album cover designers",
+      "keywords": [
+        "album cover designer",
+        "record sleeve artist",
+        "digital illustrator",
+        "band branding designer",
+        "music graphic designer",
+        "album art photographer",
+        "independent visual artist",
+        "music artwork designer"
+      ]
+    },
+    {
+      "id": 11,
+      "original_category": "Record producers",
+      "display_template": "Record producers",
+      "keywords": [
+        "record producer",
+        "independent music producer",
+        "album producer",
+        "rock producer",
+        "punk recording producer",
+        "producer engineer",
+        "music mixing producer",
+        "local studio producer"
+      ]
+    },
+    {
+      "id": 12,
+      "original_category": "Recording studio owners and engineers",
+      "display_template": "Recording studio owners and engineers",
+      "keywords": [
+        "recording studio owner",
+        "audio engineer",
+        "recording engineer",
+        "mixing engineer",
+        "mastering engineer",
+        "analog recording studio",
+        "independent recording studio",
+        "studio technician"
+      ]
+    },
+    {
+      "id": 13,
+      "original_category": "Independent record label owners",
+      "display_template": "Independent record label owners",
+      "keywords": [
+        "independent record label",
+        "DIY record label",
+        "local record company",
+        "vinyl label",
+        "punk label",
+        "indie label founder",
+        "record label owner",
+        "cassette label"
+      ]
+    },
+    {
+      "id": 14,
+      "original_category": "Band and artist managers",
+      "display_template": "Band and artist managers",
+      "keywords": [
+        "artist manager",
+        "band manager",
+        "music management",
+        "independent artist management",
+        "touring artist manager",
+        "talent management",
+        "artist development manager",
+        "band representation"
+      ]
+    },
+    {
+      "id": 15,
+      "original_category": "Live sound and lighting technicians",
+      "display_template": "Live sound and lighting technicians",
+      "keywords": [
+        "live sound engineer",
+        "front of house engineer",
+        "monitor engineer",
+        "lighting technician",
+        "concert lighting designer",
+        "stage technician",
+        "production technician",
+        "audio visual crew"
+      ]
+    },
+    {
+      "id": 16,
+      "original_category": "Independent record store owners",
+      "display_template": "Independent record store owners",
+      "keywords": [
+        "independent record store",
+        "vinyl shop",
+        "used record store",
+        "record shop owner",
+        "record swap organizer",
+        "record store in-store events",
+        "record store day participating store",
+        "independent music retailer"
+      ]
+    },
+    {
+      "id": 17,
+      "original_category": "Vintage fashion designers and stylists",
+      "display_template": "Vintage fashion designers and stylists",
+      "keywords": [
+        "vintage fashion designer",
+        "retro clothing designer",
+        "rockabilly clothing",
+        "alternative stylist",
+        "vintage clothing shop",
+        "pinup fashion",
+        "independent fashion boutique",
+        "costume stylist"
+      ]
+    },
+    {
+      "id": 18,
+      "original_category": "Burlesque and cabaret performers",
+      "display_template": "Burlesque and cabaret performers",
+      "keywords": [
+        "burlesque performer",
+        "cabaret performer",
+        "burlesque troupe",
+        "neo burlesque",
+        "drag cabaret",
+        "variety show performer",
+        "burlesque producer",
+        "cabaret show organizer"
+      ]
+    },
+    {
+      "id": 19,
+      "original_category": "Seattle music historians and archivists",
+      "display_template": "{hub} music historians and archivists",
+      "keywords": [
+        "local music historian",
+        "music archivist",
+        "music history archive",
+        "recording history researcher",
+        "punk history historian",
+        "oral history music",
+        "music museum curator",
+        "local scene archivist"
+      ]
+    },
+    {
+      "id": 20,
+      "original_category": "Social media influencers and fan page administrators",
+      "display_template": "Social media influencers and fan page administrators",
+      "keywords": [
+        "local culture creator",
+        "music content creator",
+        "venue fan page",
+        "band fan community",
+        "local scene social account",
+        "independent arts influencer",
+        "music community administrator",
+        "public event community"
+      ]
+    },
+    {
+      "id": 21,
+      "original_category": "Hot rod and classic car club leaders",
+      "display_template": "Hot rod and classic car club leaders",
+      "keywords": [
+        "hot rod club",
+        "classic car club",
+        "custom car club",
+        "rockabilly car club",
+        "car show organizer",
+        "vintage car meet",
+        "hot rod event promoter",
+        "motor club president"
+      ]
+    },
+    {
+      "id": 22,
+      "original_category": "Custom car painters and pinstripers",
+      "display_template": "Custom car painters and pinstripers",
+      "keywords": [
+        "custom car painter",
+        "automotive pinstriper",
+        "airbrush car artist",
+        "custom automotive paint",
+        "hot rod painter",
+        "motorcycle paint artist",
+        "automotive graphics designer",
+        "custom paint shop"
+      ]
+    },
+    {
+      "id": 23,
+      "original_category": "Tattoo artists and piercing specialists",
+      "display_template": "Tattoo artists and piercing specialists",
+      "keywords": [
+        "tattoo artist",
+        "tattoo studio",
+        "body piercing studio",
+        "piercing specialist",
+        "tattoo convention organizer",
+        "traditional tattoo artist",
+        "flash tattoo event",
+        "independent tattoo shop"
+      ]
+    },
+    {
+      "id": 24,
+      "original_category": "Pinup hair and makeup artists",
+      "display_template": "Pinup hair and makeup artists",
+      "keywords": [
+        "pinup hair stylist",
+        "retro hair salon",
+        "vintage makeup artist",
+        "burlesque makeup artist",
+        "rockabilly hairstylist",
+        "alternative makeup artist",
+        "editorial makeup artist",
+        "vintage beauty specialist"
+      ]
+    },
+    {
+      "id": 25,
+      "original_category": "Burlesque costume designers",
+      "display_template": "Burlesque costume designers",
+      "keywords": [
+        "burlesque costume designer",
+        "cabaret costumer",
+        "showgirl costume maker",
+        "stage costume designer",
+        "performance wardrobe",
+        "corsetry designer",
+        "drag costume maker",
+        "custom theatrical costume"
+      ]
+    },
+    {
+      "id": 26,
+      "original_category": "Swing and rockabilly dance instructors",
+      "display_template": "Swing and rockabilly dance instructors",
+      "keywords": [
+        "swing dance instructor",
+        "rockabilly dance teacher",
+        "lindy hop instructor",
+        "jive dance teacher",
+        "swing dance social",
+        "balboa dance class",
+        "rock and roll dance",
+        "vintage dance studio"
+      ]
+    },
+    {
+      "id": 27,
+      "original_category": "Show hosts and emcees",
+      "display_template": "Show hosts and emcees",
+      "keywords": [
+        "show emcee",
+        "event host",
+        "cabaret host",
+        "burlesque emcee",
+        "concert host",
+        "variety show host",
+        "open mic host",
+        "live event presenter"
+      ]
+    },
+    {
+      "id": 28,
+      "original_category": "Nightclub bartenders",
+      "display_template": "Nightclub bartenders",
+      "keywords": [
+        "nightclub bartender",
+        "music venue bartender",
+        "bar manager",
+        "cocktail event bartender",
+        "dive bar bartender",
+        "bartender competition",
+        "bartender appreciation event",
+        "hospitality industry event"
+      ]
+    },
+    {
+      "id": 29,
+      "original_category": "Band merchandise designers and printers",
+      "display_template": "Band merchandise designers and printers",
+      "keywords": [
+        "band merch designer",
+        "screen printing studio",
+        "tour merchandise printer",
+        "independent t-shirt printer",
+        "band poster printer",
+        "merchandise artist",
+        "patch maker",
+        "music merchandise shop"
+      ]
+    },
+    {
+      "id": 30,
+      "original_category": "Street teams and grassroots fan organizers",
+      "display_template": "Street teams and grassroots fan organizers",
+      "keywords": [
+        "music street team",
+        "grassroots music promoter",
+        "local fan organizer",
+        "independent music community",
+        "DIY promotional collective",
+        "show flyer distributor",
+        "music volunteer group",
+        "fan-run concert community"
+      ]
+    },
+    {
+      "id": 31,
+      "original_category": "House show hosts",
+      "display_template": "House show hosts",
+      "keywords": [
+        "DIY house show",
+        "house concert organizer",
+        "basement show organizer",
+        "living room concert",
+        "backyard show",
+        "independent house venue",
+        "acoustic house concert",
+        "public house show announcement"
+      ]
+    },
+    {
+      "id": 32,
+      "original_category": "All-ages music collectives",
+      "display_template": "All-ages music collectives",
+      "keywords": [
+        "all ages music venue",
+        "all ages concert collective",
+        "youth music organization",
+        "all ages punk show",
+        "community arts music program",
+        "youth concert promoter",
+        "all ages DIY space",
+        "teen music showcase"
+      ]
+    },
+    {
+      "id": 33,
+      "original_category": "Independent zine publishers",
+      "display_template": "Independent zine publishers",
+      "keywords": [
+        "independent zine publisher",
+        "punk zine",
+        "music fanzine",
+        "art zine",
+        "zine fest organizer",
+        "DIY print publisher",
+        "independent comic zine",
+        "local zine collective"
+      ]
+    },
+    {
+      "id": 34,
+      "original_category": "Concert poster and flyer artists",
+      "display_template": "Concert poster and flyer artists",
+      "keywords": [
+        "concert poster artist",
+        "show flyer designer",
+        "gig poster printer",
+        "screen printed gig poster",
+        "rock poster art",
+        "music event illustrator",
+        "poster exhibition",
+        "concert poster collective"
+      ]
+    },
+    {
+      "id": 35,
+      "original_category": "Fans who record live sets",
+      "display_template": "Fans who record live sets",
+      "keywords": [
+        "live concert recording fan",
+        "live music taper",
+        "bootleg archive authorized",
+        "concert footage creator",
+        "live set video",
+        "fan concert photographer",
+        "live session archivist",
+        "community music videographer"
+      ]
+    },
+    {
+      "id": 36,
+      "original_category": "Guitar builders and repair technicians",
+      "display_template": "Guitar builders and repair technicians",
+      "keywords": [
+        "guitar luthier",
+        "guitar repair shop",
+        "custom guitar builder",
+        "bass repair technician",
+        "instrument setup technician",
+        "guitar pedal repair",
+        "guitar restoration",
+        "independent instrument maker"
+      ]
+    },
+    {
+      "id": 37,
+      "original_category": "Rehearsal space operators",
+      "display_template": "Rehearsal space operators",
+      "keywords": [
+        "band rehearsal studio",
+        "music practice room",
+        "hourly rehearsal space",
+        "rehearsal space operator",
+        "band lockout studio",
+        "shared rehearsal collective",
+        "music practice facility",
+        "rehearsal room rental"
+      ]
+    },
+    {
+      "id": 38,
+      "original_category": "Roller derby teams and announcers",
+      "display_template": "Roller derby teams and announcers",
+      "keywords": [
+        "roller derby league",
+        "roller derby team",
+        "roller derby announcer",
+        "roller derby media coordinator",
+        "roller derby event",
+        "roller skate club",
+        "roller derby tournament",
+        "roller derby volunteer organizer"
+      ]
+    },
+    {
+      "id": 39,
+      "original_category": "Circus, sideshow and freak show performers",
+      "display_template": "Circus, sideshow and freak show performers",
+      "keywords": [
+        "circus performer",
+        "sideshow performer",
+        "freak show performer",
+        "circus arts collective",
+        "variety performer",
+        "aerial arts troupe",
+        "circus festival",
+        "sideshow show producer"
+      ]
+    },
+    {
+      "id": 40,
+      "original_category": "Band publicists",
+      "display_template": "Band publicists",
+      "keywords": [
+        "band publicist",
+        "music public relations",
+        "independent music PR",
+        "artist publicity agency",
+        "record release publicist",
+        "concert press relations",
+        "music media relations",
+        "local artist promotion service"
+      ]
+    },
+    {
+      "id": 41,
+      "original_category": "Band-to-band couch swaps",
+      "display_template": "Band-to-band couch swaps",
+      "keywords": [
+        "touring band hospitality network",
+        "musician couch swap",
+        "band lodging exchange",
+        "artist hospitality program",
+        "consensual touring musician housing",
+        "music community accommodation",
+        "performer lodging network",
+        "touring band overnight resources"
+      ]
+    },
+    {
+      "id": 42,
+      "original_category": "House concert hosts who put up performers",
+      "display_template": "House concert hosts who put up performers",
+      "keywords": [
+        "house concert hospitality",
+        "house concert network",
+        "performer accommodation program",
+        "house concert host program",
+        "artist lodging policy",
+        "folk concert network",
+        "traveling musician hosting",
+        "public artist hospitality resource"
+      ]
+    },
+    {
+      "id": 43,
+      "original_category": "Venues with guest rooms for touring acts",
+      "display_template": "Venues with guest rooms for touring acts",
+      "keywords": [
+        "touring artist accommodation venue",
+        "music venue artist lodging",
+        "residency venue accommodation",
+        "venue guest rooms musicians",
+        "artist green room lodging",
+        "performer housing venue",
+        "tour hospitality venue",
+        "music retreat accommodation"
+      ]
+    },
+    {
+      "id": 44,
+      "original_category": "Airbnb hosts who welcome bands",
+      "display_template": "Airbnb hosts who welcome bands",
+      "keywords": [
+        "short term group accommodation musicians",
+        "vacation rental musician friendly policy",
+        "group lodging touring bands",
+        "artist friendly rental listing",
+        "band travel accommodation",
+        "short term rental group policy",
+        "touring group lodging",
+        "music festival group accommodation"
+      ]
+    },
+    {
+      "id": 45,
+      "original_category": "Hostels with private bunk rooms for bands",
+      "display_template": "Hostels with private bunk rooms for bands",
+      "keywords": [
+        "hostel group room",
+        "hostel private bunk room",
+        "budget hostel bands",
+        "group travel lodging",
+        "music tour hostel",
+        "hostel dorm private booking",
+        "budget accommodation group travelers",
+        "hostel group booking policy"
+      ]
+    },
+    {
+      "id": 46,
+      "original_category": "Live-work artist lofts",
+      "display_template": "Live-work artist lofts",
+      "keywords": [
+        "artist live work space",
+        "creative loft program",
+        "artist studio apartment",
+        "arts live work housing",
+        "artist workspace directory",
+        "affordable artist loft",
+        "creative studio housing",
+        "artist housing development"
+      ]
+    },
+    {
+      "id": 47,
+      "original_category": "Artist housing co-ops",
+      "display_template": "Artist housing co-ops",
+      "keywords": [
+        "artist housing cooperative",
+        "creative housing co-op",
+        "artist collective housing",
+        "community arts housing",
+        "nonprofit artist housing",
+        "artist cooperative residency",
+        "artist shared work live program",
+        "cooperative studio housing"
+      ]
+    },
+    {
+      "id": 48,
+      "original_category": "Income-restricted apartments for artists",
+      "display_template": "Income-restricted apartments for artists",
+      "keywords": [
+        "income restricted artist housing",
+        "affordable arts housing",
+        "artist affordable apartment program",
+        "artist housing application",
+        "affordable creative housing",
+        "artist housing nonprofit",
+        "housing lottery artist program",
+        "income qualified artist apartment"
+      ]
+    },
+    {
+      "id": 49,
+      "original_category": "Sublets from musicians away on tour",
+      "display_template": "Sublets from musicians away on tour",
+      "keywords": [
+        "musician touring sublet public listing",
+        "artist temporary rental",
+        "creative housing exchange",
+        "public furnished short term rental",
+        "music community housing board",
+        "artist studio sublease",
+        "temporary artist lodging",
+        "musician relocation resources"
+      ]
+    },
+    {
+      "id": 50,
+      "original_category": "Artist residencies that include housing",
+      "display_template": "Artist residencies that include housing",
+      "keywords": [
+        "artist residency housing",
+        "live in artist residency",
+        "residential music residency",
+        "artist residency application",
+        "creative retreat lodging",
+        "arts fellowship housing",
+        "residency accommodation program",
+        "composer residency lodging"
+      ]
+    },
+    {
+      "id": 51,
+      "original_category": "Van rentals for small bands",
+      "display_template": "Van rentals for small bands",
+      "keywords": [
+        "passenger van rental",
+        "touring band van rental",
+        "crew van rental",
+        "affordable passenger van",
+        "cargo van rental musicians",
+        "van hire touring artists",
+        "group vehicle rental",
+        "band tour vehicle rental"
+      ]
+    },
+    {
+      "id": 52,
+      "original_category": "Bands sharing vans and fuel costs",
+      "display_template": "Bands sharing vans and fuel costs",
+      "keywords": [
+        "shared band transport",
+        "tour van cost sharing",
+        "musician transportation collective",
+        "band equipment rideshare",
+        "tour vehicle sharing program",
+        "shared tour itinerary",
+        "tour fuel budget planning",
+        "music community transport resource"
+      ]
+    },
+    {
+      "id": 53,
+      "original_category": "Tour drivers and relief drivers",
+      "display_template": "Tour drivers and relief drivers",
+      "keywords": [
+        "professional tour driver",
+        "band tour chauffeur",
+        "relief driver service",
+        "touring crew transport",
+        "tour bus driver service",
+        "artist transportation company",
+        "tour driver public listing",
+        "licensed passenger transport"
+      ]
+    },
+    {
+      "id": 54,
+      "original_category": "Gear trailers and equipment transport",
+      "display_template": "Gear trailers and equipment transport",
+      "keywords": [
+        "band gear trailer rental",
+        "cargo trailer rental musicians",
+        "music equipment transportation",
+        "backline freight",
+        "instrument transport service",
+        "tour logistics equipment",
+        "secure gear transport",
+        "stage equipment delivery"
+      ]
+    },
+    {
+      "id": 55,
+      "original_category": "Secure overnight parking for loaded vans",
+      "display_template": "Secure overnight parking for loaded vans",
+      "keywords": [
+        "secured vehicle parking",
+        "overnight commercial van parking",
+        "gated parking facility",
+        "secure garage for touring vehicles",
+        "venue secure parking policy",
+        "insured vehicle storage",
+        "overnight parking facility",
+        "tour vehicle parking guidance"
+      ]
+    },
+    {
+      "id": 56,
+      "original_category": "Route planning around ferry times and load-in deadlines",
+      "display_template": "Route planning around ferry times and load-in deadlines",
+      "keywords": [
+        "ferry schedule route planning",
+        "tour drive time planning",
+        "venue load-in schedule",
+        "regional ferry travel",
+        "tour route logistics",
+        "transportation service alerts",
+        "concert venue access directions",
+        "touring route travel advisory"
+      ]
+    },
+    {
+      "id": 57,
+      "original_category": "Local amp and drum kit rentals or swaps",
+      "display_template": "Local amp and drum kit rentals or swaps",
+      "keywords": [
+        "backline rental",
+        "guitar amp rental",
+        "drum kit rental",
+        "instrument rental",
+        "concert backline service",
+        "stage equipment hire",
+        "shared band equipment program",
+        "local music gear rental"
+      ]
+    },
+    {
+      "id": 58,
+      "original_category": "Show swaps with local bands to fill gaps between dates",
+      "display_template": "Show swaps with local bands to fill gaps between dates",
+      "keywords": [
+        "band show swap",
+        "DIY show exchange",
+        "local support act booking",
+        "tour date fill-in show",
+        "independent booking network",
+        "local band booking contact",
+        "regional gig exchange",
+        "touring band support slots"
+      ]
+    },
+    {
+      "id": 59,
+      "original_category": "Tour managers and venue load-in coordinators",
+      "display_template": "Tour managers and venue load-in coordinators",
+      "keywords": [
+        "tour manager",
+        "venue production manager",
+        "load-in coordinator",
+        "stage manager",
+        "concert advance coordinator",
+        "tour production manager",
+        "artist liaison",
+        "show logistics coordinator"
+      ]
+    },
+    {
+      "id": 60,
+      "original_category": "Tour budgets and break-even pay per show",
+      "display_template": "Tour budgets and break-even pay per show",
+      "keywords": [
+        "tour budget planning",
+        "band performance fee guide",
+        "tour break even calculator",
+        "music business workshop",
+        "tour financing guidance",
+        "independent musician budgeting",
+        "concert revenue model",
+        "touring grant resources"
+      ]
+    },
+    {
+      "id": 61,
+      "original_category": "Established independent producers",
+      "display_template": "Established independent producers",
+      "keywords": [
+        "established independent producer",
+        "independent album producer credits",
+        "local established producer",
+        "studio production discography",
+        "independent musician production mentor",
+        "record producer interview",
+        "artist producer portfolio",
+        "music production workshop"
+      ]
+    },
+    {
+      "id": 62,
+      "original_category": "Musicians who produce other bands",
+      "display_template": "Musicians who produce other bands",
+      "keywords": [
+        "musician producer",
+        "band member producer",
+        "artist producing bands",
+        "independent musician recording producer",
+        "producer musician collaborations",
+        "band recording credits",
+        "artist production studio",
+        "self producing musician"
+      ]
+    },
+    {
+      "id": 63,
+      "original_category": "Band members recording demos on the side",
+      "display_template": "Band members recording demos on the side",
+      "keywords": [
+        "band demo recording",
+        "musician demo producer",
+        "demo recording service",
+        "DIY band demo",
+        "independent demo engineer",
+        "artist recording side project",
+        "band member mix engineer",
+        "demo recording workshop"
+      ]
+    },
+    {
+      "id": 64,
+      "original_category": "Home studios and DIY recording collectives",
+      "display_template": "Home studios and DIY recording collectives",
+      "keywords": [
+        "home recording studio",
+        "DIY recording collective",
+        "bedroom producer collective",
+        "community recording studio",
+        "home studio engineer",
+        "music recording cooperative",
+        "low cost recording studio",
+        "independent recording group"
+      ]
+    },
+    {
+      "id": 65,
+      "original_category": "Basement and four-track tape recordists",
+      "display_template": "Basement and four-track tape recordists",
+      "keywords": [
+        "four track recording",
+        "cassette four track recorder artist",
+        "analog tape producer",
+        "basement recording studio",
+        "lo-fi recording artist",
+        "tape recording workshop",
+        "DIY cassette label",
+        "analog recording collective"
+      ]
+    },
+    {
+      "id": 66,
+      "original_category": "Phone Camera Artists and Phone Camera Journalists",
+      "display_template": "Phone Camera Artists and Phone Camera Journalists",
+      "keywords": [
+        "phone camera artist",
+        "mobile phone photographer",
+        "smartphone concert photographer",
+        "phone camera journalist",
+        "mobile photojournalist",
+        "iPhone street photographer",
+        "mobile documentary filmmaker",
+        "smartphone live event videographer"
+      ]
+    },
+    {
+      "id": 67,
+      "original_category": "Your Local Gig · venue directory",
+      "display_template": "Your Local Gig · venue directory",
+      "keywords": [
+        "neighborhood live music venue",
+        "local gig calendar",
+        "dive bar live bands",
+        "coffeehouse music venue",
+        "independent club concert calendar",
+        "small venue live performance",
+        "pub live music listing",
+        "community music stage"
+      ]
+    },
+    {
+      "id": 68,
+      "original_category": "Most active local bar and club players",
+      "display_template": "Most active local bar and club players",
+      "keywords": [
+        "local bar band",
+        "working club musician",
+        "resident live band",
+        "weekly gig musician",
+        "local cover band",
+        "local jazz player",
+        "pub acoustic musician",
+        "regional live performer"
+      ]
+    }
+  ],
+  "keyword_counts": {
+    "categories": 68,
+    "total": 572,
+    "unique": 572,
+    "photography": 36
+  },
+  "workflow": {
+    "daily": "Run ordinary web research each day. Import each existing public directory roster member as a canonical record and monitor their official public website, social accounts, official calendars and announcements first. Secondary local publications, event directories, community news and other public posts are also valid discovery paths. Prioritize new publishable developments; no generic profiles or stories invented to fill a target.",
+    "discovery": "Rotate keyword × city/community × source-type query combinations across all categories, prioritize low-coverage categories, and log last searched, verified candidates, duplicates, unreachable results and remaining queue. Expand verified source pools with professions, genres, community names, alternative wording, events, operators, creators and organizations. Do not mistake search keywords for actual stories. Search beyond famous names and large venues.",
+    "apify": "Optional supplemental comprehensive sweep of configured public sources at most once every three days, only under existing authorized configuration and without additional expenditure. Verify last successful run, cap scope and use incremental changes; if marginal cost/access is unknown, skip. No unbounded paid runs.",
+    "source_record_fields": [
+      "canonical_id",
+      "public_professional_name",
+      "entity_type",
+      "hub",
+      "actual_city_state",
+      "category_ids",
+      "verified_specialties",
+      "official_urls",
+      "public_social_urls",
+      "source_evidence_urls",
+      "verification_date",
+      "last_checked_at",
+      "status",
+      "last_news_date"
+    ],
+    "rules": [
+      "Require verified public professional or organizational evidence, no invented names/handles, private accounts or private residential addresses. Never infer a public social handle from a name. Do not collect private host locations, personal contact data, license plates or security vulnerabilities; housing and parking only documented public commercial and institutional offerings.",
+      "Deduplicate aliases, domains, public profile URLs and cross-city entities; distinguish local affiliation from visiting acts. Preserve existing published links and layouts.",
+      "Calendar listings are distinct from news articles. Verify dates, time zone, location, admission, age restrictions and cancellation/reschedule status with organizer or venue. Use rights-cleared credited media, never rehost arbitrary public photos.",
+      "Search independent holidays/observances, relevant unofficial celebrations, association calendars, artist openings, local shops, tattoo conventions, in-store record events, flea markets and other cultural gatherings. Confirm local participation; do not invent event or observance.",
+      "No mass publication of unverified search results; report verified additions, checked/total sources, shortfalls and blockers. Existing individual publication quotas, music/nonmusic ratio and music rules remain city specific. National acts do not displace local coverage."
+    ]
+  },
+  "major_events_ticket_watch": {
+    "scope": "Dedicated separate front-page section for major upcoming concerts, large festivals and major conventions within each city's 50-mile region; summer 2027 is an initial focus, not a cutoff. Include big touring acts as verified exceptions to a local-artist roster. Do not imply named example acts have announced dates unless independently confirmed.",
+    "fields": [
+      "event_name",
+      "headliners_or_organizer",
+      "event_type",
+      "venue",
+      "actual_city_state",
+      "event_start",
+      "event_end",
+      "presale_start",
+      "presale_end",
+      "general_on_sale_start",
+      "timezone",
+      "ticket_status",
+      "official_event_url",
+      "primary_ticket_url",
+      "authorized_resale_url_if_verified",
+      "source_urls",
+      "verified_at"
+    ],
+    "query_terms": [
+      "arena concert announcement",
+      "stadium concert ticket on sale",
+      "major tour dates",
+      "festival lineup announcement",
+      "festival tickets on sale",
+      "summer music festival",
+      "large arts festival",
+      "tattoo convention tickets",
+      "major convention announcement",
+      "presale announcement",
+      "general on sale ticket date",
+      "outdoor concert series",
+      "festival early bird tickets",
+      "festival passes"
+    ],
+    "source_precedence": [
+      "Official artist or festival/organizer announcement",
+      "Official venue listing",
+      "Official primary ticket seller such as Ticketmaster or AXS when named by organizer",
+      "Resale marketplace such as StubHub only as separately labeled resale, not primary on-sale verification"
+    ],
+    "rules": [
+      "Distinguish announced, presale, general on sale, available, sold out, rescheduled, canceled and date unannounced.",
+      "Never invent artist, dates, prices, fees, sale times or ticket availability. Presale access conditions and local time zone must be explicit if known.",
+      "Link to official primary ticket source; clearly label any resale offers and do not guarantee price or availability.",
+      "Exclude expired sales from future on-sale list while preserving upcoming event listings. Sort on-sale dates chronologically; separate already-on-sale events from scheduled sales."
+    ]
+  }
+}
