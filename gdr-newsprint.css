@@ -1,6 +1,6 @@
 /* Seattle only. Let the underlying navy and cream edition set the palette. */
 @layer gdrPrint {
- html body>.nd-cap:not(:has(*)),#rails27 .c::before,#rails27 .c>:not(.np-rail),#rails27 .np-rail>:not(.gdr-side),#main27>.np-phone{display:none!important}
+ /* Shared publication rails and mobile publication navigation are intentionally not overridden. */
  html:not(.vw-front) #music-links,html:not(.vw-front) .gdr-side .gl-block:not(:first-child),html:not(.vw-front) .gdr-side .gl-grid>a:nth-child(n+8){display:none!important}
  #music-links,.gdr-side,.gl-block,.gl-grid,.gl-grid a,.gl-search,.gl-filters,.gl-bar{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
  #music-links{display:block!important;scroll-margin-top:85px!important;margin:0 0 22px!important;width:100%!important;grid-column:1/-1!important;color:#f3e9d2!important;text-align:left!important}
@@ -26,7 +26,6 @@
  .gdr-side .gl-block h3{font-size:21px!important}
  .gdr-side .gl-grid a{font-size:19px!important;padding:7px 11px!important}
  #gl-pool [data-kind=video] .gl-grid a{flex-basis:calc((100% - 2px) / 3)!important}
- #hero27 .hg{background:#f3e9d2!important;color:#0a1428!important;-webkit-text-fill-color:#0a1428!important;box-shadow:0 0 12px #ffffff33!important}
  #main27:has(#music-links.gl-focused){min-height:0!important}
  .wrap:has(#music-links.gl-focused) #rails27 .c .gdr-side .gl-block:not(:first-child),.wrap:has(#music-links.gl-focused) #rails27 .c .gdr-side a:nth-child(n+8){display:none!important}
  #coverSlot{scroll-margin-top:82px!important}
@@ -38,13 +37,4 @@
   #gl-count{font-size:14px!important}
   #gl-query{padding:8px 7px!important}
  }
-}
-@layer gdrPrint {
- /* Keep long headlines printable at narrower widths. */
- html.vw-front #main27 #hero27{height:auto!important;min-height:0!important}
- html.vw-front #main27 #hero27 :is(.ht,.hd),html.vw-front #main27 #coverSlot .sea-g [data-story]>b{display:block!important;white-space:normal!important;overflow:visible!important;-webkit-line-clamp:unset!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
- html.vw-front #main27 #coverSlot .cvside>.sea-g{grid-auto-rows:minmax(112px,auto)!important}
- html.vw-front #main27 #coverSlot .sea-g [data-story]{height:auto!important;min-height:112px!important;align-self:stretch!important;overflow:visible!important}
- html.vw-front #main27 #hero27 .ht{font-size:clamp(27px,2.65vw,43px)!important}
- @media(min-width:901px) and (max-width:1200px){html.vw-front #main27 #coverSlot .cvside>.sea-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 }
