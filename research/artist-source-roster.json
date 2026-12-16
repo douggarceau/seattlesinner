@@ -1,0 +1,876 @@
+{
+  "schema_version": 1,
+  "hub": "Seattle",
+  "as_of": "2026-12-16",
+  "category_id": 3,
+  "scope": "Verified artist sources for the Seattle music desk. The complete published directory remains in index.html. Dates reflect identity and source review. A verified source does not confirm a future appearance or establish a release date.",
+  "daily_review": {
+    "rosters": [
+      "index.html#music-links",
+      "data/network.json",
+      "data/venue_survey.json",
+      "data/kexp_sonic_reducer.json",
+      "research/venue-event-source-roster.json"
+    ],
+    "method": "Review official artist announcements, recordings, interviews, professional public profiles and venue bills. Check openers and independent acts against names, aliases, URLs and locality. Treat survey counts and radio play as leads only. Preserve artists with the same name when identity differs. Track source checks separately from coverage. Add confirmed dates to data/cal.json and retain evidence of shared bills in data/network.json.",
+    "time_zone": "America/Los_Angeles"
+  },
+  "media_sources": [
+    {
+      "name": "Band in Seattle",
+      "url": "https://www.bandinseattle.com/episodes/",
+      "announcements": "https://www.bandinseattle.com/",
+      "watch": [
+        "Fan Club",
+        "Terra Nobody",
+        "TV Star",
+        "44go"
+      ],
+      "reason": "Check for an actual episode or dated broadcast announcement. A scheduled taping does not establish an air date.",
+      "evidence": [
+        "https://centralsaloon.com/events/dead-bars-terra-nobody-live-band-in-seattle-taping/",
+        "https://centralsaloon.com/events/tv-star-44go-live-band-in-seattle-taping/"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "canonical_id": "seattle:artist:44go",
+      "public_professional_name": "44go",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "shoegaze"
+      ],
+      "official_urls": [
+        "https://linktr.ee/44go"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://linktr.ee/44go",
+        "https://centralsaloon.com/events/tv-star-44go-live-band-in-seattle-taping/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:asterhouse",
+      "public_professional_name": "Asterhouse",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Kenmore, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "rock"
+      ],
+      "official_urls": [
+        "https://asterhouse.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://asterhouse.bandcamp.com/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:aurora-ave",
+      "public_professional_name": "Aurora Ave.",
+      "aliases": [
+        "Aurora Avenue"
+      ],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "indie"
+      ],
+      "official_urls": [
+        "https://auroraavetheband.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://auroraavetheband.bandcamp.com/",
+        "https://www.stgpresents.org/events/rock-out-feed-seattle/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:bexley",
+      "public_professional_name": "Bexley",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "rock"
+      ],
+      "official_urls": [
+        "https://bexley.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://bexley.bandcamp.com/",
+        "https://www.axs.com/events/1698165/monsterwatch-tickets?skin=neumos"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:caustic-wound",
+      "public_professional_name": "Caustic Wound",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "metal"
+      ],
+      "official_urls": [
+        "https://profoundlorerecords.bandcamp.com/album/grinding-mechanism-of-torment",
+        "https://causticwound.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://profoundlorerecords.bandcamp.com/album/grinding-mechanism-of-torment",
+        "https://causticwound.bandcamp.com/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:cofgod",
+      "public_professional_name": "Cofgod",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "doom metal"
+      ],
+      "official_urls": [
+        "https://cofgoddoom.bandcamp.com/album/who-goes-there"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://cofgoddoom.bandcamp.com/album/who-goes-there"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:college-radio",
+      "public_professional_name": "College Radio",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "pop punk"
+      ],
+      "official_urls": [
+        "https://collegeradioband.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://collegeradioband.bandcamp.com/music",
+        "https://centralsaloon.com/events/college-radio-ep-release-w-living-with-a-bear-digital-darlings/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:dean-johnson",
+      "public_professional_name": "Dean Johnson",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "music"
+      ],
+      "official_urls": [
+        "https://deanjohnsongs.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://deanjohnsongs.bandcamp.com/music"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:death-by-overkill",
+      "public_professional_name": "Death by Overkill",
+      "aliases": [
+        "DBO"
+      ],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "rock"
+      ],
+      "official_urls": [
+        "https://deathbyoverkill.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://deathbyoverkill.bandcamp.com/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:digital-darlings",
+      "public_professional_name": "Digital Darlings",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "emo"
+      ],
+      "official_urls": [
+        "https://digitaldarlings.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://digitaldarlings.bandcamp.com/",
+        "https://centralsaloon.com/events/college-radio-ep-release-w-living-with-a-bear-digital-darlings/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:endless-joy",
+      "public_professional_name": "Endless Joy",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle and Tacoma, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "hardcore punk"
+      ],
+      "official_urls": [
+        "https://endlessjoypnw.bandcamp.com/album/endless-joy"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://endlessjoypnw.bandcamp.com/album/endless-joy"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:eric-blu-and-the-soul-revue",
+      "public_professional_name": "Eric Blu & the Soul Revue",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "soul"
+      ],
+      "official_urls": [
+        "https://polybanderousproductions.com/ericbluandthesoulrevue"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://polybanderousproductions.com/ericbluandthesoulrevue",
+        "https://centralsaloon.com/events/new-years-eve-with-eric-blu-the-soul-revue/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:fan-club",
+      "public_professional_name": "Fan Club",
+      "aliases": [
+        "Lysol"
+      ],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "punk"
+      ],
+      "official_urls": [
+        "https://officialfanclubfanclub.bandcamp.com/music"
+      ],
+      "public_social_urls": [
+        "https://www.instagram.com/officialfanclubfanclub/"
+      ],
+      "source_evidence_urls": [
+        "https://officialfanclubfanclub.bandcamp.com/music",
+        "https://centralsaloon.com/events/dead-bars-terra-nobody-live-band-in-seattle-taping/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:filth-is-eternal",
+      "public_professional_name": "Filth Is Eternal",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "music"
+      ],
+      "official_urls": [
+        "https://filthiseternal.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://filthiseternal.bandcamp.com/",
+        "https://www.axs.com/events/1698165/monsterwatch-tickets?skin=neumos"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:fish-teeth",
+      "public_professional_name": "Fish Teeth",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "music"
+      ],
+      "official_urls": [
+        "https://www.fishteethmusic.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://www.fishteethmusic.com/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:greyhawk",
+      "public_professional_name": "Greyhawk",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "power metal"
+      ],
+      "official_urls": [
+        "https://greyhawkmetal.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://greyhawkmetal.bandcamp.com/",
+        "https://centralsaloon.com/events/greyhawk-spell-skelator/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:hate-knife",
+      "public_professional_name": "Hate Knife",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "punk"
+      ],
+      "official_urls": [
+        "https://hateknife.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://hateknife.bandcamp.com/",
+        "https://www.axs.com/events/1698165/monsterwatch-tickets?skin=neumos"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:iron-lung",
+      "public_professional_name": "Iron Lung",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "hardcore punk"
+      ],
+      "official_urls": [
+        "https://ironlungrecords.bandcamp.com/album/adapting-crawling-lungs-300"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://ironlungrecords.bandcamp.com/album/adapting-crawling-lungs-300"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:living-with-a-bear",
+      "public_professional_name": "Living With a Bear",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "emo pop"
+      ],
+      "official_urls": [
+        "https://livingwithabear.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://livingwithabear.bandcamp.com/music",
+        "https://centralsaloon.com/events/college-radio-ep-release-w-living-with-a-bear-digital-darlings/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:monsterwatch",
+      "public_professional_name": "Monsterwatch",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "music"
+      ],
+      "official_urls": [
+        "https://monsterwatch.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://monsterwatch.bandcamp.com/music",
+        "https://www.axs.com/events/1698165/monsterwatch-tickets?skin=neumos"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:nox-novacula",
+      "public_professional_name": "Nox Novacula",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "deathrock"
+      ],
+      "official_urls": [
+        "https://noxnovacula.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://noxnovacula.bandcamp.com/music"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:sharkeologist",
+      "public_professional_name": "Sharkeologist",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "music"
+      ],
+      "official_urls": [
+        "https://sharkeologist.com/",
+        "https://sharkeologist.com/shows"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://sharkeologist.com/",
+        "https://sharkeologist.com/shows"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:skelator",
+      "public_professional_name": "Skelator",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "heavy metal"
+      ],
+      "official_urls": [
+        "https://trueskelator.bandcamp.com/album/blood-empire"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://trueskelator.bandcamp.com/album/blood-empire",
+        "https://centralsaloon.com/events/greyhawk-spell-skelator/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:so-pitted",
+      "public_professional_name": "So Pitted",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "rock"
+      ],
+      "official_urls": [
+        "https://sopitted.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://sopitted.bandcamp.com/music"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:sunbather-die",
+      "public_professional_name": "Sunbather Die",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "music"
+      ],
+      "official_urls": [
+        "https://sunbatherdie.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://sunbatherdie.bandcamp.com/",
+        "https://chopsuey.com/tm-event/visitor-coach-sunbather-die-killbuzz-sun-over-static/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:sux",
+      "public_professional_name": "SUX",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "punk"
+      ],
+      "official_urls": [
+        "https://suxmusic.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://suxmusic.bandcamp.com/",
+        "https://babaobscura.com/stages/central-saloon"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:teenage-jesus",
+      "public_professional_name": "Teenage Jesus",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "rock"
+      ],
+      "official_urls": [
+        "https://teenagejesus.band/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://teenagejesus.band/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:terra-nobody",
+      "public_professional_name": "Terra Nobody",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "dark pop"
+      ],
+      "official_urls": [
+        "https://terranobody.com/",
+        "https://terranobody.bandcamp.com/music"
+      ],
+      "public_social_urls": [
+        "https://www.instagram.com/terra_nobody/"
+      ],
+      "source_evidence_urls": [
+        "https://terranobody.com/",
+        "https://terranobody.bandcamp.com/music",
+        "https://centralsaloon.com/events/dead-bars-terra-nobody-live-band-in-seattle-taping/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:the-divorce",
+      "public_professional_name": "The Divorce",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "music"
+      ],
+      "official_urls": [
+        "https://thedivorce.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://thedivorce.bandcamp.com/music"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:total-power-exchange",
+      "public_professional_name": "Total Power Exchange",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "hardcore"
+      ],
+      "official_urls": [
+        "https://totalpowerexchange.bandcamp.com/"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://totalpowerexchange.bandcamp.com/",
+        "https://app.opendate.io/e/great-falls-record-release-january-23-2027-759101"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:visitor-coach",
+      "public_professional_name": "Visitor Coach",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "alternative rock"
+      ],
+      "official_urls": [
+        "https://www.visitorcoachofficial.com/",
+        "https://www.visitorcoachofficial.com/shows"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://www.visitorcoachofficial.com/",
+        "https://www.visitorcoachofficial.com/shows",
+        "https://www.eventbrite.com/e/alien-ant-farm-tickets-2005719779854",
+        "https://www.elcorazonseattle.com/shows/codefendants-jakob-nowell-and-the-castle-24-feb",
+        "https://chopsuey.com/tm-event/visitor-coach-sunbather-die-killbuzz-sun-over-static/"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    },
+    {
+      "canonical_id": "seattle:artist:xoth",
+      "public_professional_name": "Xoth",
+      "aliases": [],
+      "entity_type": "music_act",
+      "hub": "Seattle",
+      "actual_city_state": "Seattle, WA",
+      "category_ids": [
+        3
+      ],
+      "verified_specialties": [
+        "metal"
+      ],
+      "official_urls": [
+        "https://xoth.bandcamp.com/music"
+      ],
+      "public_social_urls": [],
+      "source_evidence_urls": [
+        "https://xoth.bandcamp.com/music"
+      ],
+      "verification_date": "2026-12-16",
+      "last_checked_at": "2026-12-16T22:43:55.929Z",
+      "status": "local_artist_verified",
+      "last_news_date": null
+    }
+  ]
+}

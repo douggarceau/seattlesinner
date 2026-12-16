@@ -3,8 +3,8 @@
   "edition": "Seattle",
   "last_updated": "2026-12-16",
   "target_distinct_event_active_venues": 100,
-  "roster_count": 100,
-  "official_organizer_or_venue_schedule_count": 3,
+  "roster_count": 103,
+  "official_organizer_or_venue_schedule_count": 10,
   "verification_note": "Discovery roster, not a claim that every venue has an event today or that each calendar has been independently verified. Revalidate event dates, locations, accessibility and actual public schedule before publication. Recurring day/time clues require holiday and cancellation checks.",
   "mandatory_daily_review": {
     "required": true,
@@ -22,7 +22,15 @@
       "source_type": "existing_calendar_record",
       "evidence_review_date": "2026-12-16",
       "mandatory_daily_review": true,
-      "official_source_status": "primary_calendar_verification_required"
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://www.neumos.com/events/",
+      "last_verified_event": {
+        "date": "2027-01-27",
+        "artists": "Monsterwatch w/ Filth Is Eternal, Bexley, Hate Knife",
+        "source_url": "https://www.axs.com/events/1698165/monsterwatch-tickets?skin=neumos",
+        "checked": "2026-12-16"
+      }
     },
     {
       "name": "Tractor Tavern",
@@ -66,7 +74,15 @@
       "source_type": "existing_calendar_record",
       "evidence_review_date": "2026-12-16",
       "mandatory_daily_review": true,
-      "official_source_status": "primary_calendar_verification_required"
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://www.elcorazonseattle.com/calendar",
+      "last_verified_event": {
+        "date": "2027-02-24",
+        "artists": "Codefendants, Jakob Nowell and THE CASTLE, Visitor Coach",
+        "source_url": "https://www.elcorazonseattle.com/shows/codefendants-jakob-nowell-and-the-castle-24-feb",
+        "checked": "2026-12-16"
+      }
     },
     {
       "name": "The Triple Door",
@@ -99,7 +115,15 @@
       "source_type": "existing_calendar_record",
       "evidence_review_date": "2026-12-16",
       "mandatory_daily_review": true,
-      "official_source_status": "primary_calendar_verification_required"
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://centralsaloon.com/music-events/",
+      "last_verified_event": {
+        "date": "2026-12-16",
+        "artists": "TV Star and 44GO: Band in Seattle live taping",
+        "source_url": "https://centralsaloon.com/events/tv-star-44go-live-band-in-seattle-taping/",
+        "checked": "2026-12-16"
+      }
     },
     {
       "name": "McMenamins Elks Temple, Spanish Ballroom (Tacoma)",
@@ -622,7 +646,15 @@
       "event_source_domain": "seattle.showlists.net",
       "evidence_review_date": "2026-12-16",
       "mandatory_daily_review": true,
-      "official_source_status": "primary_calendar_verification_required"
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://www.thebluemoonseattle.com/calendar",
+      "last_verified_event": {
+        "date": "2026-12-19",
+        "artists": "Visitor Coach",
+        "source_url": "https://www.visitorcoachofficial.com/shows",
+        "checked": "2026-12-16"
+      }
     },
     {
       "name": "George's Bonney Lake Tavern",
@@ -1152,6 +1184,62 @@
       "evidence_review_date": "2026-12-16",
       "mandatory_daily_review": true,
       "official_source_status": "organizer_or_venue_schedule_found"
+    },
+    {
+      "name": "Neptune Theatre",
+      "locality": "U District",
+      "event": "Rock Out, Feed Seattle with meldrop, Daughters of Venus, Aurora Ave., Missmanaged and manisha",
+      "when": "2027-01-15 7:00 PM",
+      "source": "https://www.stgpresents.org/events/rock-out-feed-seattle/",
+      "source_type": "official_venue_or_organizer_schedule",
+      "evidence_review_date": "2026-12-16",
+      "mandatory_daily_review": true,
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://www.stgpresents.org/stg-venues/neptune-theatre/events/",
+      "last_verified_event": {
+        "date": "2027-01-15",
+        "artists": "Rock Out, Feed Seattle with meldrop, Daughters of Venus, Aurora Ave., Missmanaged and manisha",
+        "source_url": "https://www.stgpresents.org/events/rock-out-feed-seattle/",
+        "checked": "2026-12-16"
+      }
+    },
+    {
+      "name": "Substation",
+      "locality": "Ballard",
+      "event": "Alien Ant Farm w/ Moon Fever, Visitor Coach",
+      "when": "2027-01-29 7:00 PM",
+      "source": "https://www.eventbrite.com/e/alien-ant-farm-tickets-2005719779854",
+      "source_type": "official_venue_or_organizer_schedule",
+      "evidence_review_date": "2026-12-16",
+      "mandatory_daily_review": true,
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "official_event_calendar": "https://substationseattle.com/",
+      "last_verified_event": {
+        "date": "2027-01-29",
+        "artists": "Alien Ant Farm w/ Moon Fever, Visitor Coach",
+        "source_url": "https://www.eventbrite.com/e/alien-ant-farm-tickets-2005719779854",
+        "checked": "2026-12-16"
+      }
+    },
+    {
+      "name": "Black Lodge",
+      "locality": "Eastlake",
+      "event": "Great Falls record release w/ Lana Del Rabies, Total Power Exchange, Beautiful Light",
+      "when": "2027-01-23 7:00 PM",
+      "source": "https://app.opendate.io/e/great-falls-record-release-january-23-2027-759101",
+      "source_type": "official_venue_or_organizer_schedule",
+      "evidence_review_date": "2026-12-16",
+      "mandatory_daily_review": true,
+      "official_source_status": "organizer_or_venue_schedule_found",
+      "actual_municipality": "Seattle",
+      "last_verified_event": {
+        "date": "2027-01-23",
+        "artists": "Great Falls record release w/ Lana Del Rabies, Total Power Exchange, Beautiful Light",
+        "source_url": "https://app.opendate.io/e/great-falls-record-release-january-23-2027-759101",
+        "checked": "2026-12-16"
+      }
     }
   ]
 }

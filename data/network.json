@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-02",
+ "asof": "2026-12-16",
  "note": "Core coverage network: Seattle-area bands at the level of 38 Coffin, the heavy rock circle and Tony Reed's circle, built from shared bills. Priority in listings and stories. Add a band only when a verified bill shows it playing with a network band. Survey bands added Dec 2, 2026 from data/venue_survey.json.",
  "bands": [
   {
@@ -201,7 +201,7 @@
    "name": "Sunbather Die",
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "7 shows in 4 rooms",
-   "url": "",
+   "url": "https://sunbatherdie.bandcamp.com/",
    "priority": true,
    "survey_rank": 4,
    "survey_count": 7
@@ -210,7 +210,7 @@
    "name": "Living with a Bear",
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 6 rooms",
-   "url": "",
+   "url": "https://livingwithabear.bandcamp.com/music",
    "priority": true,
    "survey_rank": 5,
    "survey_count": 6
@@ -219,7 +219,7 @@
    "name": "Zailee Haze",
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 6 rooms",
-   "url": "",
+   "url": "https://music.apple.com/us/artist/zailee-haze/1831591094",
    "priority": true,
    "survey_rank": 6,
    "survey_count": 6
@@ -349,6 +349,58 @@
    "priority": true,
    "survey_rank": 20,
    "survey_count": 5
+  },
+  {
+   "name": "Visitor Coach",
+   "circle": "Seattle club bills",
+   "genre": "Alternative rock",
+   "url": "https://www.visitorcoachofficial.com/",
+   "priority": true,
+   "shared_bill": {
+    "with": "Sunbather Die",
+    "date": "2026-10-08",
+    "venue": "Chop Suey",
+    "source_url": "https://chopsuey.com/tm-event/visitor-coach-sunbather-die-killbuzz-sun-over-static/"
+   }
+  },
+  {
+   "name": "SUX",
+   "circle": "Seattle club bills",
+   "genre": "Punk",
+   "url": "https://suxmusic.bandcamp.com/",
+   "priority": true,
+   "shared_bill": {
+    "with": "Zailee Haze",
+    "date": "2026-11-07",
+    "venue": "Central Saloon",
+    "source_url": "https://babaobscura.com/stages/central-saloon"
+   }
+  },
+  {
+   "name": "College Radio",
+   "circle": "Seattle club bills",
+   "genre": "Pop punk",
+   "url": "https://collegeradioband.bandcamp.com/music",
+   "priority": true,
+   "shared_bill": {
+    "with": "Living with a Bear",
+    "date": "2026-12-18",
+    "venue": "Central Saloon",
+    "source_url": "https://centralsaloon.com/events/college-radio-ep-release-w-living-with-a-bear-digital-darlings/"
+   }
+  },
+  {
+   "name": "Digital Darlings",
+   "circle": "Seattle club bills",
+   "genre": "Emo",
+   "url": "https://digitaldarlings.bandcamp.com/",
+   "priority": true,
+   "shared_bill": {
+    "with": "Living with a Bear",
+    "date": "2026-12-18",
+    "venue": "Central Saloon",
+    "source_url": "https://centralsaloon.com/events/college-radio-ep-release-w-living-with-a-bear-digital-darlings/"
+   }
   }
  ]
 }
