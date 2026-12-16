@@ -1,7 +1,7 @@
 {
   "window_start": "2026-12-16",
   "window_end": "2027-03-16",
-  "as_of": "2026-12-16T20:32:45Z",
+  "as_of": "2026-12-16T20:44:49Z",
   "watchlist": [
     {
       "name": "World Radio Day",
@@ -51,6 +51,31 @@
       "organizer": "Record Store Day",
       "source": "https://recordstoreday.com/Venues?state=WA",
       "local_participation": "No 2027 date or local store event established by official organizer in this run; monitor even if outside 90-day horizon"
+    },
+    {
+      "name": "International Clash Day",
+      "date": null,
+      "classification": "unofficial Seattle-origin music and radio tradition",
+      "organizer": "KEXP",
+      "source": "https://www.kexp.org/internationalclashday/",
+      "local_participation": "The organizer's page still describes February 6, 2026. 2027 date not confirmed; monitor for a new official announcement."
+    },
+    {
+      "name": "Martin Luther King Jr. Day",
+      "date": "2027-01-18",
+      "classification": "U.S. federal and Seattle municipal holiday",
+      "organizer": "City of Seattle; local organizers vary",
+      "source": "https://www.seattle.gov/documents/departments/retirement/publications/accessible%20publications/holidays2026and2027dec31ac.pdf#page=1",
+      "local_participation": "Visit Seattle describes the annual local culture events; 2027 individual times still need confirmation."
+    },
+    {
+      "name": "Black History Month",
+      "date": "2027-02-01",
+      "end_date": "2027-02-28",
+      "classification": "cultural and historical observance month",
+      "organizer": "Local participating organizations and venues",
+      "source": "https://www.visitseattle.org/things-to-do/arts-culture/cultural-heritage/african-american/",
+      "local_participation": "Visit Seattle describes annual February cultural events; specific 2027 listings and organizer details must be verified before publication."
     }
   ],
   "rule": "Only publish dated, verified local participation; watch-only entries are not calendar events."

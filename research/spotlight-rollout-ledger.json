@@ -144,9 +144,9 @@
         "dance": 8
       },
       "registry_counts": {
-        "total": 161,
-        "attempted": 161,
-        "retrieved": 140,
+        "total": 164,
+        "attempted": 164,
+        "retrieved": 143,
         "unreachable": 21,
         "unconfirmed": 0,
         "queued": 0

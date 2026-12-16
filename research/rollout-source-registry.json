@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "run_date": "2026-12-16",
-  "run_completed_at": "2026-12-16T20:43:17Z",
+  "run_completed_at": "2026-12-16T20:44:49Z",
   "scope": "Original What We Cover index source URLs; existing venue and photographer rosters; specific record-store/PRFM/observance sources; newly checked official announcements. Retrieval is not proof all events or pages were examined.",
   "source_counts": {
-    "total": 161,
-    "attempted": 161,
-    "retrieved": 140,
+    "total": 164,
+    "attempted": 164,
+    "retrieved": 143,
     "unreachable": 21,
     "unconfirmed": 0,
     "queued": 0
@@ -2655,6 +2655,48 @@
       "status": "retrieved",
       "last_checked": "2026-12-16",
       "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.kexp.org/internationalclashday/",
+      "category_ids": [
+        7,
+        19
+      ],
+      "subjects": [
+        "KEXP"
+      ],
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "evidence": "The organizer's page still describes February 6, 2026. 2027 date not confirmed; monitor for a new official announcement.",
+      "last_checked_run_completed_at": "2026-12-16T20:44:49Z"
+    },
+    {
+      "url": "https://www.seattle.gov/documents/departments/retirement/publications/accessible%20publications/holidays2026and2027dec31ac.pdf#page=1",
+      "category_ids": [
+        9,
+        67
+      ],
+      "subjects": [
+        "City of Seattle; local organizers vary"
+      ],
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "evidence": "Visit Seattle describes the annual local culture events; 2027 individual times still need confirmation.",
+      "last_checked_run_completed_at": "2026-12-16T20:44:49Z"
+    },
+    {
+      "url": "https://www.visitseattle.org/things-to-do/arts-culture/cultural-heritage/african-american/",
+      "category_ids": [
+        9,
+        67
+      ],
+      "subjects": [
+        "Local participating organizations and venues"
+      ],
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "evidence": "Visit Seattle describes annual February cultural events; specific 2027 listings and organizer details must be verified before publication.",
+      "last_checked_run_completed_at": "2026-12-16T20:44:49Z"
     }
   ]
 }
