@@ -26,7 +26,13 @@
         "page": "https://commons.wikimedia.org/wiki/File:Seattle,_Washington,_USA_-_August_2024_-_52.jpg"
       },
       "public_path": "/s/pcnw-female-gaze-wah-lui-exhibition/",
-      "deployment_verification": "pending post-commit live check"
+      "deployment_verification": {
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
+        "legacy": "HTTP 404 on public article path; deployment not yet verified",
+        "checked_at": "2026-12-16 20:36:20 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com"
+      }
     },
     {
       "category_id": 3,
@@ -49,7 +55,13 @@
         "page": "https://commons.wikimedia.org/wiki/File:Sera_Cahoone_01.jpg"
       },
       "public_path": "/s/sera-cahoone-dean-johnson-problem-with-it/",
-      "deployment_verification": "pending post-commit live check"
+      "deployment_verification": {
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
+        "legacy": "HTTP 404 on public article path; deployment not yet verified",
+        "checked_at": "2026-12-16 20:36:20 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com"
+      }
     },
     {
       "category_id": 23,
@@ -71,7 +83,13 @@
         "page": "https://commons.wikimedia.org/wiki/File:Tacoma_Dome_2499.jpg"
       },
       "public_path": "/s/tacoma-tattoo-expo-expands-to-dome/",
-      "deployment_verification": "pending post-commit live check"
+      "deployment_verification": {
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
+        "legacy": "HTTP 404 on public article path; deployment not yet verified",
+        "checked_at": "2026-12-16 20:36:20 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com"
+      }
     },
     {
       "category_id": 11,
@@ -93,7 +111,13 @@
         "page": "https://commons.wikimedia.org/wiki/File:Steve_Fisk_and_Ben_Gibbard_04.jpg"
       },
       "public_path": "/s/steve-fisk-prison-redux-new-mix/",
-      "deployment_verification": "pending post-commit live check"
+      "deployment_verification": {
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
+        "legacy": "HTTP 404 on public article path; deployment not yet verified",
+        "checked_at": "2026-12-16 20:36:20 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com"
+      }
     }
   ],
   "runs": [
@@ -135,7 +159,16 @@
         "Sun Over Static release: calendar verified, story photo permission not verified.",
         "WASABI tattoo guest slots are appointment-based; no public event time; next flash day not announced.",
         "Additional candidate categories lacked new verified news or photo clearance; retry unfinished categories."
-      ]
+      ],
+      "committed": 4,
+      "verified_primary": 4,
+      "verified_legacy": 0,
+      "verified_both": 0,
+      "remaining_categories_by_committed": 64,
+      "remaining_categories_by_both_domains_verified": 68,
+      "live_calendar_note": "Primary calendar loaded new records; taxonomy remapped nonmusic market/film/tattoo to other. Corrected dictionary in follow-up. Legacy domain deployment pending/404; verify both on next run.",
+      "initial_commit": "fd89e815954d400a84f0873e782bc045950dd0e3",
+      "share_page_workflow": "success"
     }
   ]
 }
