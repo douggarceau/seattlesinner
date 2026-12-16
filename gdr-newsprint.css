@@ -1,37 +1,37 @@
 /* Seattle front page and Night Scene Crime Watch. Keep the publication's measured masthead. */
 @layer gdrPrint {
- html:is(.vw-front,:has(#night-scene)){
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)){
   --newsink:#171f25;--newsblue:#17344b;--paper:#e6e1d2;--rule:#4a4b44;
   --sheet:url("/img/edition-stock.jpg?v=4bd8e80f");
   color-scheme:light!important;background:var(--paper)!important;
  }
- html:is(.vw-front,:has(#night-scene)) body {
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) body {
   background:var(--paper) var(--sheet) center top / max(100%,920px) auto repeat-y!important;
   color:var(--newsink)!important;
  }
- html:is(.vw-front,:has(#night-scene)) :is(body::before,body::after,.aurora,.sparks,.ovl-scan,.ovl-vig,.wrap::before,.wrap::after,.mast::before,.mast::after,#hero27::before,#hero27::after,.xm-o){display:none!important}
- html:is(.vw-front,:has(#night-scene)) :is(header.mast,.dg-archive-link,.clsbar,#nav,#hero27,#coverSlot .box,section.box,#whatsOn,#thisWknd,.jtwk,#view,.wrap,.wm27,footer,.sup27,.nd-strip,#night-scene) {
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) :is(body::before,body::after,.aurora,.sparks,.ovl-scan,.ovl-vig,.wrap::before,.wrap::after,.mast::before,.mast::after,#hero27::before,#hero27::after,.xm-o){display:none!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) :is(header.mast,.dg-archive-link,.clsbar,#nav,#hero27,#coverSlot .box,section.box,#whatsOn,#thisWknd,.jtwk,#view,.wrap,.wm27,footer,.sup27,.nd-strip,#night-scene) {
   background:transparent!important;border-color:var(--rule)!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;
  }
- html:is(.vw-front,:has(#night-scene)) :is(.mast,.clsbar,.dg-archive-link,.sup27,#nav,#hero27,#coverSlot,#thisWknd,#whatsOn,#view,footer,#night-scene,#gdr-edition figcaption,#imx27,#imc27,.gdr-stories),
- html:is(.vw-front,:has(#night-scene)) :is(.mast,.clsbar,.dg-archive-link,.sup27,#nav,#hero27,#coverSlot,#thisWknd,#whatsOn,#view,footer,#night-scene,#gdr-edition figcaption,#imx27,#imc27,.gdr-stories) :where(*) {
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) :is(.mast,.clsbar,.dg-archive-link,.sup27,#nav,#hero27,#coverSlot,#thisWknd,#whatsOn,#view,footer,#night-scene,#gdr-edition figcaption,#imx27,#imc27,.gdr-stories),
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) :is(.mast,.clsbar,.dg-archive-link,.sup27,#nav,#hero27,#coverSlot,#thisWknd,#whatsOn,#view,footer,#night-scene,#gdr-edition figcaption,#imx27,#imc27,.gdr-stories) :where(*) {
   color:var(--newsink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;text-shadow:none!important;
   border-color:#68675e!important;
  }
- html:is(.vw-front,:has(#night-scene)) :is(.mast,.clsbar,.dg-archive-link,#nav,#hero27,#coverSlot,#thisWknd,#whatsOn,#view,footer,#imx27,#imc27) :where(a,button,summary,input,span,b,h1,h2,h3,h4,li,ul,section,aside,div,p,small,form,em,time,details,strong,article,label) {
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) :is(.mast,.clsbar,.dg-archive-link,#nav,#hero27,#coverSlot,#thisWknd,#whatsOn,#view,footer,#imx27,#imc27) :where(a,button,summary,input,span,b,h1,h2,h3,h4,li,ul,section,aside,div,p,small,form,em,time,details,strong,article,label) {
   background-color:transparent!important;background-image:none!important;border-radius:0!important;
  }
- html:is(.vw-front,:has(#night-scene)) .wm27 :is(.n,.k){color:var(--newsblue)!important}
- html:is(.vw-front,:has(#night-scene)) .wm27 .k::before,html:is(.vw-front,:has(#night-scene)) .wm27 .k::after{background:var(--newsblue)!important}
- html:is(.vw-front,:has(#night-scene)) .wm27 .r{height:6px!important;background:none!important;border-block:2px solid var(--newsblue)!important}
- html:is(.vw-front,:has(#night-scene)) header.mast{border-block:4px double var(--newsink)!important}
- html:is(.vw-front,:has(#night-scene)) .clsbar.top{background:var(--paper) var(--sheet) center 27%/100% auto!important;border-bottom:1px solid var(--newsink)!important}
- html:is(.vw-front,:has(#night-scene)) #nav{background:var(--paper) var(--sheet) center 16%/100% auto!important;border-block:3px double var(--newsink)!important}
- html:is(.vw-front,:has(#night-scene)) #nav :is(.menu27,.menu,.pop27,.drop27,.nb-sub,[role=menu],#pubs27,.np-more,.nb-dd,#nbSearch.open,.ng-pop,ul){background:#e6e1d2!important}
- html:is(.vw-front,:has(#night-scene)) #nav ::placeholder{color:#1b2c39!important;opacity:1!important}
- html:is(.vw-front,:has(#night-scene)) #nav svg{color:#112b42!important}
- html:is(.vw-front,:has(#night-scene)) :is(#hero27,#coverSlot .sea-g [data-story],#thisWknd a,#whatsOn a,#night-scene a,#nav button,.gdr-stories a):hover{text-decoration:underline!important;text-underline-offset:.13em!important}
- html:is(.vw-front,:has(#night-scene)) :focus-visible{outline:3px solid #214867!important;outline-offset:2px!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) .wm27 :is(.n,.k){color:var(--newsblue)!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) .wm27 .k::before,html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) .wm27 .k::after{background:var(--newsblue)!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) .wm27 .r{height:6px!important;background:none!important;border-block:2px solid var(--newsblue)!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) header.mast{border-block:4px double var(--newsink)!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) .clsbar.top{background:var(--paper) var(--sheet) center 27%/100% auto!important;border-bottom:1px solid var(--newsink)!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav{background:var(--paper) var(--sheet) center 16%/100% auto!important;border-block:3px double var(--newsink)!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav :is(.menu27,.menu,.pop27,.drop27,.nb-sub,[role=menu],#pubs27,.np-more,.nb-dd,#nbSearch.open,.ng-pop,ul){background:#e6e1d2!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav ::placeholder{color:#1b2c39!important;opacity:1!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav svg{color:#112b42!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) :is(#hero27,#coverSlot .sea-g [data-story],#thisWknd a,#whatsOn a,#night-scene a,#nav button,.gdr-stories a):hover{text-decoration:underline!important;text-underline-offset:.13em!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) :focus-visible{outline:3px solid #214867!important;outline-offset:2px!important}
  html.vw-front #main27 #hero27{border:1px solid #565449!important;border-block:5px double var(--newsink)!important;background:var(--sheet) 74% 20% / 160% auto!important}
  html.vw-front #hero27 .ht{font-family:"Playfair Display",Georgia,serif!important;line-height:1.08!important;text-wrap:balance}
  html.vw-front #hero27 .hd{font:400 clamp(17px,1.35vw,22px)/1.42 "PT Serif",Georgia,serif!important}
@@ -55,3 +55,29 @@
  html.vw-front .np-phone .gdr-stories a{padding:12px 7px!important}
  html.vw-front .np-phone .gdr-stories a strong{font-size:19px!important}
 }
+@layer gdrPrint {
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) body>.nd-cap:not(:has(*)){display:none!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav #nbSearch input#nbQ{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231a303e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") 10px center/16px 16px no-repeat!important;box-sizing:border-box!important;padding-left:34px!important;color:var(--newsink)!important;-webkit-text-fill-color:currentColor!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav .nb27[aria-current=page]::after{background:var(--newsblue)!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #srPop{background:#e8e3d5!important;border:2px solid var(--newsink)!important;box-shadow:0 4px 20px #0003!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #srPop :is(a,span,b,small,div){color:#15202a!important;-webkit-text-fill-color:currentColor!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #srPop a:hover,html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #srPop a.on{background:#d3cdb8!important}
+ html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav #nbQ::-webkit-search-cancel-button{filter:none!important}
+ @media(max-width:760px){
+  html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav #nbSearch input#nbQ:not(:focus){padding:0!important;width:40px!important;height:40px!important;background-position:center!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+  html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav #nbSearch input#nbQ:not(:focus)::placeholder{opacity:0!important}
+  html:is(.vw-front,:has(#night-scene),:has(#view article.reader)) #nav #nbSearch input#nbQ:focus{width:min(198px,68vw)!important;font-size:16px!important}
+ }
+ html:has(#view article.reader) #view article.reader{background:none!important;border-block:4px double var(--newsblue)!important;border-radius:0!important}
+ html:has(#view article.reader) #view article.reader::before,html:has(#view article.reader) #view article.reader::after{display:none!important}
+ html:has(#view article.reader) #view .reader a{text-decoration:underline;text-underline-offset:3px}
+ html:has(#night-scene) #night-scene h2.room::after{background-color:#17344b!important}
+}
+html.gdr-feature:root{--page:#e2ded2;--surface:#ded8c988;--panel:#dad8cc;--ink:#151e26;--soft:#323d45;--cream:#17344b;--edge:#4d5050;color-scheme:light}
+html.gdr-feature body{background:var(--page) url('/img/edition-stock.jpg?v=4bd8e80f') center top/max(100%,900px) auto repeat-y}
+html.gdr-feature .mast{background:none;border-block:4px double var(--ink)}
+html.gdr-feature .flags{height:4px;max-width:365px;border-block:1px solid var(--ink);margin:14px auto 0}
+html.gdr-feature .flags i{display:none}
+html.gdr-feature a:hover,html.gdr-feature .share button:focus-visible{color:var(--ink);text-decoration-thickness:2px}
+html.gdr-feature :focus-visible{outline-color:#17344b}
+html.gdr-feature .info{border-radius:0}
