@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-16.2",
+  "version": "2026-12-16.3",
   "canonical_repo": "douggarceau/islandnewsmedia",
   "purpose": "Reusable local editorial source discovery and roster expansion for Seattle, Boston and New York City. This is a search vocabulary and operating specification, not a claim that any search has run or any subject exists.",
   "geography": {
@@ -1241,7 +1241,18 @@
       "Calendar listings are distinct from news articles. Verify dates, time zone, location, admission, age restrictions and cancellation/reschedule status with organizer or venue. Use rights-cleared credited media, never rehost arbitrary public photos.",
       "Search independent holidays/observances, relevant unofficial celebrations, association calendars, artist openings, local shops, tattoo conventions, in-store record events, flea markets and other cultural gatherings. Confirm local participation; do not invent event or observance.",
       "No mass publication of unverified search results; report verified additions, checked/total sources, shortfalls and blockers. Existing individual publication quotas, music/nonmusic ratio and music rules remain city specific. National acts do not displace local coverage."
-    ]
+    ],
+    "newsworthiness_and_coverage_equity": {
+      "principle": "Consistent creative work earns consideration for coverage through real, demonstrable newsworthiness. Evaluate verified new work and local relevance, not follower count, commercial scale, popularity, personal relationship, or mere posting frequency. An actively producing independent artist, creator, small business or organizer is eligible for repeated coverage of genuinely distinct developments; no arbitrary exclusion because a subject was previously covered.",
+      "eligible_developments": [
+        "New original release, recording, collaboration, premiere or exhibition",
+        "New verified event, tour stop, class, convention, festival, performance or show announcement",
+        "Significant achievement, award, professional milestone, business opening or meaningful community project",
+        "A documented consequential change or substantive new follow-up to previously reported news"
+      ],
+      "ranking": "Prioritize freshness, novelty, local relevance, credible public evidence and distinct value to readers. Rotate among overlooked sources and undercovered categories. Separate story deduplication from subject deduplication: multiple genuine developments from the same person may be separately covered, while identical/recycled updates are not stories. Avoid favoritism, filler, and quotas that force unsupported coverage. Respect current publication-specific music/nonmusic balance and count repeat-subject followups separately from new roster membership.",
+      "monitoring_status": "Track last verified development, last publication, active coverage queue and reason for nonpublication when a candidate has no new material. Continue ordinary monitored source checks even for quiet or inactive subjects; do not publish about a subject simply because they are on the roster."
+    }
   },
   "major_events_ticket_watch": {
     "scope": "Dedicated separate front-page section for major upcoming concerts, large festivals and major conventions within each city's 50-mile region; summer 2027 is an initial focus, not a cutoff. Include big touring acts as verified exceptions to a local-artist roster. Do not imply named example acts have announced dates unless independently confirmed.",
