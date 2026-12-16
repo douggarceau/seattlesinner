@@ -1,0 +1,57 @@
+{
+  "window_start": "2026-12-16",
+  "window_end": "2027-03-16",
+  "as_of": "2026-12-16T20:32:45Z",
+  "watchlist": [
+    {
+      "name": "World Radio Day",
+      "date": "2027-02-13",
+      "classification": "official UN/UNESCO observance",
+      "organizer": "UNESCO",
+      "source": "https://www.unesco.org/en/days/world-radio",
+      "local_participation": "not confirmed; monitor KEXP, KUOW and community radio calendars"
+    },
+    {
+      "name": "Valentine’s Day",
+      "date": "2027-02-14",
+      "classification": "unofficial cultural tradition",
+      "organizer": "none (calendar convention)",
+      "source": "https://www.rabidhands.com/events",
+      "local_participation": "Confirmed Rabid Hands Tattoo flash event; calendar entry added."
+    },
+    {
+      "name": "World Bartender Day",
+      "date": "2027-02-24",
+      "classification": "unofficial professional observance",
+      "organizer": "year-specific organizer confirmation pending",
+      "source": "https://www.bartendersassociation.org/on-this-day/02-24",
+      "secondary": "https://www.awarenessdays.com/awareness-days-calendar/world-bartender-day/",
+      "local_participation": "not confirmed; date treated as watch-only until organizer verification"
+    },
+    {
+      "name": "Read Across America",
+      "date": "2027-03-02",
+      "classification": "professional/educational campaign",
+      "organizer": "National Education Association",
+      "source": "https://www.nea.org/professional-excellence/student-engagement/read-across-america",
+      "local_participation": "local participation and year-specific event confirmation pending"
+    },
+    {
+      "name": "International Women’s Day",
+      "date": "2027-03-08",
+      "classification": "official UN observance",
+      "organizer": "United Nations",
+      "source": "https://www.un.org/en/observances/womens-day",
+      "local_participation": "watch only; official page retrieval failed this run; verify local announcement before publication"
+    },
+    {
+      "name": "Record Store Day 2027",
+      "date": null,
+      "classification": "unofficial industry event",
+      "organizer": "Record Store Day",
+      "source": "https://recordstoreday.com/Venues?state=WA",
+      "local_participation": "No 2027 date or local store event established by official organizer in this run; monitor even if outside 90-day horizon"
+    }
+  ],
+  "rule": "Only publish dated, verified local participation; watch-only entries are not calendar events."
+}

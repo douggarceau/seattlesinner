@@ -131,12 +131,12 @@ function news27(){let v='';try{v=STATE.view}catch(_){}R.classList.toggle('sec27'
  const yd=ymd(new Date(Date.now()-864e5)),wk=ymd(new Date(Date.now()-6*864e5));
  const grp=d=>d>=td?'Today':d>=yd?'Yesterday':d>=wk?'Earlier this week':'Older';
  const isTech=cur==='Tech';const title=isTech?'Tech':'News';
- const nd2=L.reduce((m,s)=>String(s.date||'')>m?String(s.date||''):m,'');const lead=L.find(s=>s.lead&&String(s.date||'')>=nd2)||L.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];const rest=L.filter(s=>s!==lead);
- const row=s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"><h3 style="font-size:20px!important;line-height:1.25!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+'<span class="m">'+day(s.date)+(s.minutes>2?' · '+s.minutes+' min read':'')+'</span></a>';
+ const nd2=L.reduce((m,s)=>String(s.date||'')>m?String(s.date||''):m,'');const lead=L.find(s=>s.lead&&String(s.date||'')>=nd2)||L.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];const rest=L.filter(s=>s!==lead&&!s.rollout_undated).concat(L.filter(s=>s!==lead&&s.rollout_undated));
+ const row=s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"><h3 style="font-size:20px!important;line-height:1.25!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+(s.rollout_undated?'':'<span class="m">'+day(s.date)+(s.minutes>2?' · '+s.minutes+' min read':'')+'</span>')+'</a>';
  let html='<section id="news27" aria-labelledby="n27h"><h1 id="n27h" style="font-size:clamp(34px,4vw,48px)!important">'+title+'</h1><p class="cnt">'+(L.length?L.length+' stories, newest first':'No current '+(isTech?'tech ':'')+'stories.')+'</p>';
- if(lead)html+='<a class="lead27" href="?story='+encodeURIComponent(lead.slug)+'" data-story="'+E(lead.slug)+'"><span class="m">'+day(lead.date)+'</span><h2>'+E(lead.title)+'</h2>'+(lead.dek?'<p>'+E(lead.dek)+'</p>':'')+'<span class="go">Read the story →</span></a>';
+ if(lead)html+='<a class="lead27" href="?story='+encodeURIComponent(lead.slug)+'" data-story="'+E(lead.slug)+'">'+(lead.rollout_undated?'':'<span class="m">'+day(lead.date)+'</span>')+'<h2>'+E(lead.title)+'</h2>'+(lead.dek?'<p>'+E(lead.dek)+'</p>':'')+'<span class="go">Read the story →</span></a>';
  html+=(rest.length?'<h2 class="lh">Latest</h2>':'')+'<div class="list27">';let g='';
- rest.forEach((s,i)=>{const k=grp(s.date||'');if(k!==g){g=k;html+='<h3 class="grp27" data-i="'+i+'">'+k+'</h3>'}html+=row(s).replace('class="row27"','class="row27" data-i="'+i+'"')});
+ rest.forEach((s,i)=>{const k=s.rollout_undated?'Category news':grp(s.date||'');if(k!==g){g=k;html+='<h3 class="grp27" data-i="'+i+'">'+k+'</h3>'}html+=row(s).replace('class="row27"','class="row27" data-i="'+i+'"')});
  html+='</div><div class="more27w"><span class="cnt2"></span><button type="button" class="lm27">Load more</button></div>';
  if(!isTech)html+='<section class="ln27" aria-labelledby="ln27h"><h2 id="ln27h">From local newsrooms</h2><div class="ln27l"></div></section>';
  html+='</section>';host.innerHTML=html;

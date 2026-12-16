@@ -165,7 +165,12 @@ class Links:
         url, title = f'{self.base}/s/', f'All Stories | {self.name}'
         desc = f'Every story from {self.name}, newest first.'
         out, month = [], None
+        undated = [x for x in self.order if x.get('rollout_undated')]
+        if undated:
+            out.append('<h2>Category news</h2><ul>' + ''.join(self.item(x) for x in undated) + '</ul>')
         for x in self.order:
+            if x.get('rollout_undated'):
+                continue
             m = x['date'][:7]
             if m != month:
                 out.append(('</ul>' if month else '') + f'<h2>{MONTHS[int(m[5:]) - 1]} {m[:4]}</h2><ul>')

@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "rollout_start": "2026-12-16",
+  "rollout_end": "2026-12-22",
+  "policy": "News only, 5 music + 5 nonmusic daily target; final 4+4 target. Reduce proportionally for verification shortfall. One completed story per original category, distinct subjects, internal dates only. Not a profile rollout.",
+  "source_head": "c1b17eaed8949268969f0248a3943fb6c89fb2c8",
+  "records": [
+    {
+      "category_id": 1,
+      "category": "Photographers",
+      "subject": "Photographic Center Northwest",
+      "story_id": "pcnw-female-gaze-wah-lui-exhibition",
+      "internal_publication_date": "2026-12-16",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://pcnw.org/gallery/exhibitions/the-female-gaze/",
+        "https://pcnw.org/events/artist-reception-the-female-gaze/"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Seattle%2C_Washington%2C_USA_-_August_2024_-_52.jpg",
+        "alt": "Photographic Center Northwest location in Seattle in August 2024",
+        "credit": "Another Believer (2024; archival, unmodified)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle,_Washington,_USA_-_August_2024_-_52.jpg"
+      },
+      "public_path": "/s/pcnw-female-gaze-wah-lui-exhibition/",
+      "deployment_verification": "pending post-commit live check"
+    },
+    {
+      "category_id": 3,
+      "category": "Bands and solo artists",
+      "subject": "Sera Cahoone and Dean Johnson",
+      "story_id": "sera-cahoone-dean-johnson-problem-with-it",
+      "internal_publication_date": "2026-12-16",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://www.subpop.com/news/2026/12/03/sera_cahoone_teams_up_with_dean_johnson_to_deliver_new_cover_of_plains_katie_crutchfield_and_jess_williamson_problem_with_it",
+        "https://www.subpop.com/releases/sera_cahoone/problem_with_it_with_dean_johnson"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/4/40/Sera_Cahoone_01.jpg",
+        "alt": "Sera Cahoone performing at the Tractor Tavern in Seattle in 2011",
+        "credit": "Joe Mabel (2011; archival, unmodified)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Sera_Cahoone_01.jpg"
+      },
+      "public_path": "/s/sera-cahoone-dean-johnson-problem-with-it/",
+      "deployment_verification": "pending post-commit live check"
+    },
+    {
+      "category_id": 23,
+      "category": "Tattoo artists and piercing specialists",
+      "subject": "Tacoma Tattoo Expo",
+      "story_id": "tacoma-tattoo-expo-expands-to-dome",
+      "internal_publication_date": "2026-12-16",
+      "topic": "ink",
+      "balance": "nonmusic",
+      "sources": [
+        "https://www.tacomadome.org/events/detail/tacoma-tattoo-expo-2027"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Tacoma_Dome_2499.jpg",
+        "alt": "Tacoma Dome exterior photographed from Interstate 5 in 2022",
+        "credit": "Chris Light (2022; archival, unmodified)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Tacoma_Dome_2499.jpg"
+      },
+      "public_path": "/s/tacoma-tattoo-expo-expands-to-dome/",
+      "deployment_verification": "pending post-commit live check"
+    },
+    {
+      "category_id": 11,
+      "category": "Record producers",
+      "subject": "Steve Fisk and Steven Jesse Bernstein",
+      "story_id": "steve-fisk-prison-redux-new-mix",
+      "internal_publication_date": "2026-12-16",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://www.subpop.com/news/2026/12/08/sub_pop_will_release_steven_jesse_bernsteins_prison_redux_a_new_edition_of_the_beloved_posthumous_album_prison_meticulously_updated_by_producer_steve_fisk_available_worldwide_march_19th_2027"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/8/81/Steve_Fisk_and_Ben_Gibbard_04.jpg",
+        "alt": "Steve Fisk at left and Ben Gibbard at Seattle’s Neptune Theater in 2007",
+        "credit": "Joe Mabel (2007; archival, unmodified)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "page": "https://commons.wikimedia.org/wiki/File:Steve_Fisk_and_Ben_Gibbard_04.jpg"
+      },
+      "public_path": "/s/steve-fisk-prison-redux-new-mix/",
+      "deployment_verification": "pending post-commit live check"
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-16",
+      "prepared": 4,
+      "music": 2,
+      "nonmusic": 2,
+      "unmet": 6,
+      "remaining_categories_after_commit": 64,
+      "prior_active_story_count": 14,
+      "prior_archive_count": 12,
+      "prior_public_story_index_reviewed": true,
+      "calendar_new": 63,
+      "calendar_updated": 0,
+      "calendar_genres": {
+        "jazz": 51,
+        "tattoo": 4,
+        "arts": 2,
+        "metal": 2,
+        "market": 1,
+        "film": 2,
+        "community": 1
+      },
+      "registry_counts": {
+        "total": 130,
+        "attempted": 130,
+        "retrieved": 109,
+        "unreachable": 21,
+        "unconfirmed": 0,
+        "queued": 0
+      },
+      "category_queries": 68,
+      "category_query_no_result": 6,
+      "shortfall_reasons": [
+        "Only four distinct developments with verified primary sources and relevant rights-cleared photographs passed review in the run. No generic profiles or filler.",
+        "PRFM December 11–13 concluded; no new PRFM date on organizer page. CHASM December 19 verified instead.",
+        "Store in-store listings: some primary calendar/public-social endpoints inaccessible; no verified new event from named stores was published.",
+        "Sun Over Static release: calendar verified, story photo permission not verified.",
+        "WASABI tattoo guest slots are appointment-based; no public event time; next flash day not announced.",
+        "Additional candidate categories lacked new verified news or photo clearance; retry unfinished categories."
+      ]
+    }
+  ]
+}

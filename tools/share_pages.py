@@ -175,7 +175,7 @@ def article_data(x, img):
                        'logo': {'@type': 'ImageObject', 'url': SITE + '/' + SHARE_ART}}}
     if seo_keywords(x):
         d['keywords'] = seo_keywords(x)
-    if x.get('date'):
+    if x.get('date') and not x.get('rollout_undated'):
         d['datePublished'] = d['dateModified'] = x['date']
     return json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
 
@@ -186,6 +186,9 @@ def article_html(x):
     out = [f'<h1>{e(x["title"])}</h1>']
     if x.get('dek'):
         out.append(f'<p><em>{e(x["dek"])}</em></p>')
+    if x.get('rollout_undated') and isinstance(x.get('photo'), dict):
+        p = x['photo']
+        out.append(f'<figure><img src="{e(p.get("src"))}" alt="{e(p.get("alt"))}" style="max-width:100%;height:auto"><figcaption>Photo: {e(p.get("credit"))} · <a href="{e(p.get("license_url"))}">{e(p.get("license"))}</a> · <a href="{e(p.get("page"))}">source</a></figcaption></figure>')
     for p in x.get('body') or []:
         if not isinstance(p, str) or not p.strip():
             continue
@@ -244,7 +247,7 @@ def sitemap(L, older=()):
 
 
 def feed(L):
-    S = listed(L)[:50]
+    S = [x for x in listed(L) if not x.get('rollout_undated')][:50]
     e = lambda v: html.escape(str(v or ''), quote=False)
     rfc = lambda d: format_datetime(datetime(int(d[:4]), int(d[5:7]), int(d[8:10]), 12, tzinfo=timezone.utc))
     items = [f'<item><title>{e(x["title"])}</title><link>{SITE}/s/{e(x["slug"])}/</link><guid isPermaLink="true">{SITE}/s/{e(x["slug"])}/</guid><pubDate>{rfc(x["date"])}</pubDate><description>{e(x.get("dek"))}</description></item>' for x in S]
@@ -256,7 +259,7 @@ def news_sitemap(L):
     """Google News sitemap: stories from the last two days, newest first."""
     from datetime import date, timedelta
     cut = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
-    S = [x for x in listed(L) if x['date'] >= cut]
+    S = [x for x in listed(L) if x['date'] >= cut and not x.get('rollout_undated')]
     e = lambda v: html.escape(str(v or ''), quote=False)
     rows = [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><news:news><news:publication><news:name>{e(NAME)}</news:name><news:language>en</news:language></news:publication><news:publication_date>{x["date"]}</news:publication_date><news:title>{e(x["title"])}</news:title></news:news></url>' for x in S]
     write_if_changed('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + '\n'.join(rows) + ('\n' if rows else '') + '</urlset>\n')
@@ -266,7 +269,7 @@ def news_sitemap(L):
     """Google News sitemap: stories from the last two days, newest first."""
     from datetime import date, timedelta
     cut = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
-    S = [x for x in listed(L) if x['date'] >= cut]
+    S = [x for x in listed(L) if x['date'] >= cut and not x.get('rollout_undated')]
     e = lambda v: html.escape(str(v or ''), quote=False)
     rows = [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><news:news><news:publication><news:name>{e(NAME)}</news:name><news:language>en</news:language></news:publication><news:publication_date>{x["date"]}</news:publication_date><news:title>{e(x["title"])}</news:title></news:news></url>' for x in S]
     write_if_changed('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + '\n'.join(rows) + ('\n' if rows else '') + '</urlset>\n')
@@ -279,6 +282,7 @@ def page(x, img):
     desc = seo_desc(x)
     kw = seo_keywords(x)
     kwtag = f'<meta name="keywords" content="{e(kw)}">\n' if kw else ''
+    pubtag = '' if x.get('rollout_undated') else f'<meta property="article:published_time" content="{e(x.get("date"))}">'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -296,7 +300,7 @@ def page(x, img):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(NAME)}">
-<meta property="article:published_time" content="{e(x.get("date"))}">
+{pubtag}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(x["title"])}">
 <meta name="twitter:description" content="{e(desc)}">
