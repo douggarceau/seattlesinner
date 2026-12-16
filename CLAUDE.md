@@ -204,6 +204,7 @@ Bookers (talent buyers):
 - Facts only. Rock, punk, rockabilly, metal and burlesque only. Turn anything newsworthy into a story under the rules here; write nothing when nothing is news.
 
 ## Hard rules
+- **Newsstand covers (owner, December 16, 2026).** Every Seattle cover must look like a local alternative paper you would pick up at a newsstand. Use the December 2026 THEM issue as the reference. Set a bold print masthead, Seattle and the issue date, a prominent TAKE ONE mark, one dominant headline and short, verified inside stories on high-contrast newsprint. Keep all faces clear in a real, credited photograph. Never invent issue numbers, page numbers, prices or quotes. Link the cover to the lead story and the secondary headlines to their stories. Update the cover page and both share images together. Check phone and desktop layouts before sign-off.
 - No red anywhere on the site (owner, Dec 9, 2026, asked many times): no red text, links, buttons, boxes, borders or glows, Crime Watch included. Use white glowing light on the dark site instead.
 - No exclamation marks. Never the word "free" (write "no charge"). Never the word "Sinner". Never the site owner's name or personal info. (Venue owners and bookers named in public sources are part of the beat.)
 - Nothing LGBT-related, no sports, no injured or dead animals, no AI art, no fiction.
