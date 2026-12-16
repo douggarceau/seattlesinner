@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><style>@layer gdrPrint;</style><link rel="stylesheet" href="/gdr-newsprint.css?v=2">
+<head><style>@layer gdrPrint;</style><link rel="stylesheet" href="/gdr-newsprint.css?v=3">
 <script id="seattleEdition">
 /* Both domains share this file. Preserve existing story, search and calendar links. */
 if (/^(www\.)?seattlesinner\.com$/i.test(location.hostname) &&
@@ -3803,27 +3803,32 @@ html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;alig
 /* Populate the existing removable side groups without replacing the day's lead, publications or events. */
 (() => {
  function inside(slot, side) {
-   if (slot.querySelector('.gdr-stories')) return;
+   const current=document.querySelector('#view article.reader h1')?.textContent?.trim();
+   const night=Boolean(document.getElementById('night-scene'));
+   const context=current || (night?'night':'front');
+   const old=slot.querySelector('.gdr-stories');
+   if(old?.dataset.page===context)return;
    const links = [
     ['Cover story','THEM come home','/them/'],
     ['Seattle clubs','Night Scene Crime Watch','/?go=crime'],
     ['Show guide','Six local bands to catch live','/six-bands/'],
     ['Burlesque','Three shows in Seattle','/burlesque/']
    ];
+   if(night)links[1]=['Inside the issue','December show guide','/cover/'];
    const seen=new Set([...document.querySelectorAll('#hero27[data-story],#coverSlot .sea-g [data-story]')].filter(n=>n.offsetWidth).map(n=>n.dataset.story));
    const primary=document.querySelector('#hero27')?.dataset.story;
    const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
    if(typeof STORIES!=='undefined'){
-     const choices=STORIES.filter(s=>s.slug && s.title && s.topic==='music' && s.date<=day && (!s.until||s.until>=day) && s.slug!==primary && !(window.FPX&&FPX(s)));
+     const choices=STORIES.filter(s=>s.slug && s.title && s.topic==='music' && s.date<=day && (!s.until||s.until>=day) && s.slug!==primary && s.title.trim()!==current && !(window.FPX&&FPX(s)));
      choices.sort((a,b)=>Number(seen.has(a.slug))-Number(seen.has(b.slug))||b.date.localeCompare(a.date));
      for(const s of choices){
-       if(links.length===8)break;
+       if(links.length===(current||night?6:8))break;
        const href='/?story='+encodeURIComponent(s.slug);
        if(!links.some(row=>row[2]===href))links.push(['Music',s.title,href]);
      }
    }
    const items=side<0?links.slice(0,4):links.filter((_,i)=>i%2===side);
-   const nav=document.createElement('nav');nav.className='gdr-stories';
+   const nav=document.createElement('nav');nav.className='gdr-stories';nav.dataset.page=context;
    nav.setAttribute('aria-label',side===1?'More Seattle stories':'Inside the Report');
    for(const [label,title,path] of items){
      const a=document.createElement('a');a.href=path;
@@ -3831,11 +3836,11 @@ html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;alig
      const b=document.createElement('strong');b.textContent=title;
      a.append(section,b);nav.append(a);
    }
-   slot.prepend(nav);
+   if(old)old.replaceWith(nav);else slot.prepend(nav);
    if(side>=0)slot.setAttribute('aria-label','Stories and publications');
  }
  function refresh(){
-   if(!document.querySelector('#main27>#hero27'))return;
+   if(!document.querySelector('#main27>#hero27,#view article.reader,#night-scene'))return;
    document.querySelectorAll('#rails27 .np-rail').forEach(group=>inside(group,group.closest('.c.r')?1:0));
    const narrow=document.querySelector('#main27>.np-phone');if(narrow)inside(narrow,-1);
  }
