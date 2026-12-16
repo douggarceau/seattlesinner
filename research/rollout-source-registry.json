@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "run_date": "2026-12-16",
-  "run_completed_at": "2026-12-16T20:42:31Z",
+  "run_completed_at": "2026-12-16T20:43:17Z",
   "scope": "Original What We Cover index source URLs; existing venue and photographer rosters; specific record-store/PRFM/observance sources; newly checked official announcements. Retrieval is not proof all events or pages were examined.",
   "source_counts": {
-    "total": 149,
-    "attempted": 149,
-    "retrieved": 128,
+    "total": 161,
+    "attempted": 161,
+    "retrieved": 140,
     "unreachable": 21,
     "unconfirmed": 0,
     "queued": 0
@@ -64,7 +64,9 @@
       "category_id": 9,
       "name": "Concert and event promoters",
       "status": "no_result",
-      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid."
+      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid.",
+      "retry_status": "result_returned",
+      "retry_evidence": "Lumen Field official event calendar"
     },
     {
       "category_id": 10,
@@ -76,7 +78,8 @@
       "category_id": 11,
       "name": "Record producers",
       "status": "no_result",
-      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid."
+      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid.",
+      "retry_status": "no matching result returned"
     },
     {
       "category_id": 12,
@@ -100,7 +103,8 @@
       "category_id": 15,
       "name": "Live sound and lighting technicians",
       "status": "no_result",
-      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid."
+      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid.",
+      "retry_status": "no matching result returned"
     },
     {
       "category_id": 16,
@@ -172,7 +176,8 @@
       "category_id": 27,
       "name": "Show hosts and emcees",
       "status": "no_result",
-      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid."
+      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid.",
+      "retry_status": "no matching result returned"
     },
     {
       "category_id": 28,
@@ -214,7 +219,9 @@
       "category_id": 34,
       "name": "Concert poster and flyer artists",
       "status": "no_result",
-      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid."
+      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid.",
+      "retry_status": "result_returned",
+      "retry_evidence": "Seattle Center official arts program; no specific poster-artist news found."
     },
     {
       "category_id": 35,
@@ -262,7 +269,8 @@
       "category_id": 42,
       "name": "House concert hosts who put up performers",
       "status": "no_result",
-      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid."
+      "discovery_result": "Found no tool response. This likely means the arguments you provided were not valid.",
+      "retry_status": "no matching result returned"
     },
     {
       "category_id": 43,
@@ -2465,6 +2473,188 @@
       "status": "retrieved",
       "last_checked": "2026-12-16",
       "last_checked_run_completed_at": "2026-12-16T20:42:31Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-northwest-tap-connection",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Northwest Tap Connection: The Rhythm We Carry"
+      ],
+      "evidence": "2026-12-20 12:00 PM, free event: Artists at the Center: Northwest Tap Connection: The Rhythm We Carry",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-tlalokan",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Tlalokan: Offerings"
+      ],
+      "evidence": "2026-12-27 3:00 PM, free event: Artists at the Center: Tlalokan: Offerings",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-golden-sun-athletic-association",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Golden Sun Athletic Association"
+      ],
+      "evidence": "2026-12-27 5:00 PM, free event: Artists at the Center: Golden Sun Athletic Association",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-rhythm-and-release",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Rhythm & Release"
+      ],
+      "evidence": "2027-02-11 6:00 PM, free event: Artists at the Center: Rhythm & Release",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-seattle-qabila-project",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Seattle Qabila Project"
+      ],
+      "evidence": "2027-02-20 2:00 PM, free event: Artists at the Center: Seattle Qabila Project",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-oni-arts-foundation",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Oni Arts Foundation"
+      ],
+      "evidence": "2027-02-21 2:00 PM, free event: Artists at the Center: Oni Arts Foundation",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-naga-lakshmi-bhagavatula",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Naga Lakshmi Bhagavatula"
+      ],
+      "evidence": "2027-03-27 2:00 PM, free event: Artists at the Center: Naga Lakshmi Bhagavatula",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-northwest-opera-in-schools",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center",
+        "Artists at the Center: Northwest Opera in Schools Etcetera"
+      ],
+      "evidence": "2027-04-03 11:00 AM, free event: Artists at the Center: Northwest Opera in Schools Etcetera",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/featured-events/artists-at-the-center",
+      "category_ids": [
+        3,
+        26,
+        43
+      ],
+      "subjects": [
+        "Seattle Center"
+      ],
+      "evidence": "Official program schedule; eight events cross-verified; two conflicts held.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-lady-mercedes-and-friends",
+      "category_ids": [
+        3
+      ],
+      "subjects": [
+        "Lady Mercedes & Friends"
+      ],
+      "evidence": "April 17 detail page says All Day, program page 5 PM. Hold until clarified.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-mercedes-nicole",
+      "category_ids": [
+        3
+      ],
+      "subjects": [
+        "Mercedes Nicole"
+      ],
+      "evidence": "June 13 detail page performer differs from program page. Hold.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
+    },
+    {
+      "url": "https://www.lumenfield.com/events-tickets/event-calendar",
+      "category_ids": [
+        9
+      ],
+      "subjects": [
+        "Lumen Field"
+      ],
+      "evidence": "Official calendar retrieved, major national touring acts and sports outside this independent-local culture pass.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:43:17Z"
     }
   ]
 }
