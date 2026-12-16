@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "run_date": "2026-12-16",
-  "run_completed_at": "2026-12-16T20:32:45Z",
+  "run_completed_at": "2026-12-16T20:40:34Z",
   "scope": "Original What We Cover index source URLs; existing venue and photographer rosters; specific record-store/PRFM/observance sources; newly checked official announcements. Retrieval is not proof all events or pages were examined.",
   "source_counts": {
-    "total": 130,
-    "attempted": 130,
-    "retrieved": 109,
+    "total": 139,
+    "attempted": 139,
+    "retrieved": 118,
     "unreachable": 21,
     "unconfirmed": 0,
     "queued": 0
@@ -2203,6 +2203,124 @@
       "last_checked": "2026-12-16",
       "evidence": "Checked directly against official public page in this run",
       "last_checked_run_completed_at": "2026-12-16T20:32:45Z"
+    },
+    {
+      "url": "https://easystreetonline.com/InStores",
+      "category_ids": [
+        16
+      ],
+      "subjects": [
+        "Easy Street Records"
+      ],
+      "evidence": "Official Easy Street Records event announcement: Easy Street Records Music Quiz, 2026-12-28 at 6:30 PM",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://www.swingitseattle.com/register/p/jenniesept-crlbg",
+      "category_ids": [
+        26
+      ],
+      "subjects": [
+        "Swing It Seattle"
+      ],
+      "evidence": "Official Swing It Seattle event announcement: Swing It Seattle: Jumpin' Jennies, 2027-01-06 at 8:15 PM",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://www.swingitseattle.com/register/p/3pojan",
+      "category_ids": [
+        26
+      ],
+      "subjects": [
+        "Swing It Seattle"
+      ],
+      "evidence": "Official Swing It Seattle event announcement: Swing It Seattle: Swing 3PO, 2027-01-13 at 8:15 PM",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://www.swingitseattle.com/register/p/twbsep-28lel",
+      "category_ids": [
+        26
+      ],
+      "subjects": [
+        "Swing It Seattle"
+      ],
+      "evidence": "Official Swing It Seattle event announcement: Swing It Seattle: The Weather Birds, 2027-01-20 at 8:15 PM",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://www.swingitseattle.com/register/p/elnahj-eyfcy",
+      "category_ids": [
+        26
+      ],
+      "subjects": [
+        "Swing It Seattle"
+      ],
+      "evidence": "Official Swing It Seattle event announcement: Swing It Seattle: Jumpin' Johnnys, 2027-01-23 at 7:00 PM",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://www.swingitseattle.com/register/p/birchjan",
+      "category_ids": [
+        26
+      ],
+      "subjects": [
+        "Swing It Seattle"
+      ],
+      "evidence": "Official Swing It Seattle event announcement: Swing It Seattle: Birch Pereira & The Gin Joints, 2027-01-27 at 8:15 PM",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://www.swingitseattle.com/register/p/shimshamsept-93ffa",
+      "category_ids": [
+        26
+      ],
+      "subjects": [
+        "Swing It Seattle"
+      ],
+      "evidence": "Official Swing It Seattle event announcement: Beginner Shim Sham workshop, 2027-01-23 at 5:45 PM",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://recordstoreday.com/Store/3571",
+      "category_ids": [
+        16
+      ],
+      "subjects": [
+        "Easy Street Records",
+        "Record Store Day"
+      ],
+      "evidence": "Official Record Store Day participant directory confirms address.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
+    },
+    {
+      "url": "https://easystreetonline.com/TOS",
+      "category_ids": [
+        16
+      ],
+      "subjects": [
+        "Easy Street Records"
+      ],
+      "evidence": "Official site confirms business address.",
+      "status": "retrieved",
+      "last_checked": "2026-12-16",
+      "last_checked_run_completed_at": "2026-12-16T20:40:34Z"
     }
   ]
 }
