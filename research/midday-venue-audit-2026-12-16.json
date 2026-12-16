@@ -8,15 +8,18 @@
   "category_searches": 68,
   "coverage_limitations": "One discovery query per category and venue; not all keyword variants or individual social accounts. Direct primary retrieval does not establish full date-level validation. Recurring schedules applied only to advertised days of the immediate week; holiday/special changes still require rechecking. No paid scraping.",
   "counts": {
-    "primary_retrieved": 79,
+    "primary_retrieved": 94,
     "blocked": 0,
-    "pending": 21,
-    "venues_with_extracted_events": 25,
-    "new_events": 49,
+    "pending": 6,
+    "venues_with_extracted_events": 28,
+    "new_events": 59,
     "updated_existing": 4,
     "duplicate_candidates_merged": 4,
     "confirmed_cancellations": 0,
-    "skipped": []
+    "skipped": [],
+    "concurrent_removals_preserved": 0,
+    "source_linked_news_briefs": 0,
+    "full_articles": 0
   },
   "venues": [
     {
@@ -43,7 +46,8 @@
           "url": "https://www.axs.com/venues/102495/neumos-seattle-tickets/staticDetails"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Tractor Tavern",
@@ -70,15 +74,18 @@
           "url": "https://tractortavern.com/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Slim's Last Chance",
       "locality": "Georgetown",
       "roster_source": "https://www.slimslastchance.com/shows",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.slimslastchance.com/shows"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -94,7 +101,17 @@
           "url": "https://nextupseattle.com/"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Venue calendar loaded; embedded listings unavailable in readable output; dates still require direct verification.",
+      "followup_discovery_leads": [
+        {
+          "title": "Slim's Last Chance — Georgetown, Seattle — events & info | Showout",
+          "url": "https://showout.ai/venues/slim-s-last-chance"
+        },
+        {
+          "title": "Slim's Last Chance | Washington Live Music",
+          "url": "https://www.washingtonlivemusic.com/venues/slims-last-chance"
+        }
+      ]
     },
     {
       "venue": "Sunset Tavern",
@@ -120,7 +137,8 @@
           "url": "https://therealbonvoyagevintage.com/locations/ballard/music-guide"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "El Corazón",
@@ -146,7 +164,8 @@
           "url": "https://www.elcorazonseattle.com/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Triple Door",
@@ -172,7 +191,8 @@
           "url": "https://www.thetripledoor.net/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Real Art Tacoma",
@@ -198,7 +218,8 @@
           "url": "https://www.realarttacoma.com/calendar/12032026"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Central Saloon",
@@ -224,7 +245,8 @@
           "url": "https://pioneersquare.org/events/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "McMenamins Elks Temple, Spanish Ballroom (Tacoma)",
@@ -250,7 +272,8 @@
           "url": "https://www.tacoma-concerts.com/venues/upcoming-events-spanish-ballroom-at-mcmenamins-elks-temple-tacoma-tickets"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Paramount Theatre",
@@ -276,15 +299,18 @@
           "url": "https://www.stgpresents.org/stg-venues/paramount-theatre/events/?campaign=852359"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Funhouse",
       "locality": "Seattle Center",
       "roster_source": "https://www.elcorazonseattle.com/shows/saidan-three-stars-glimmering-between-astral-spacing-tour-31-jan",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.elcorazonseattle.com/"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -300,7 +326,17 @@
           "url": "https://showout.ai/venues/funhouse"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Official combined El Corazón/Funhouse schedule retrieved.",
+      "followup_discovery_leads": [
+        {
+          "title": "Seattle Music Calendar",
+          "url": "https://seattlemusic.app/"
+        },
+        {
+          "title": "The Funhouse events calendar: 21 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-7022855731d6daf61373"
+        }
+      ]
     },
     {
       "venue": "Baba Yaga",
@@ -326,7 +362,8 @@
           "url": "https://indiedatebook.com/seattle/venue/baba-yaga-1s301yl"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Showbox",
@@ -349,7 +386,8 @@
           "url": "https://www.axs.com/venues/101491/the-showbox-seattle-tickets"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Double Bluff Brewing Company",
@@ -375,7 +413,8 @@
           "url": "https://visitlangley.com/places/double-bluff-brewing-co"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Prosecco Restaurant & Pizzeria",
@@ -401,7 +440,8 @@
           "url": "https://seattlelivetonight.com/neighborhood/kirkland/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Headworks Brewing",
@@ -427,7 +467,8 @@
           "url": "https://now.me/events/trivia-night-3629378340686368"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Willows Lodge – Fireside Lounge",
@@ -453,7 +494,8 @@
           "url": "https://seattlelivetonight.com/venues/willows-lodge-fireside-lounge/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "El Gaucho Seattle",
@@ -479,7 +521,8 @@
           "url": "https://visitseattle.org/members/el-gaucho/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Oxford Saloon",
@@ -505,7 +548,8 @@
           "url": "https://oxfordsaloonsnohomish.com/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Tipsy Blackbird Wine Bar",
@@ -531,7 +575,8 @@
           "url": "https://www.tipsyblackbirdwinebar.com/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Collectors Choice Restaurant (Lounge)",
@@ -557,7 +602,8 @@
           "url": "https://seattlelivetonight.com/articles/weeknight-live-music-tuesday-thursday/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Spar",
@@ -583,7 +629,8 @@
           "url": "https://seattlelivetonight.com/venues/the-spar-tacoma/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Locöl Kitchen & Bar",
@@ -609,7 +656,8 @@
           "url": "https://www.thelocolwestseattle.com/_files/ugd/272a47_3484c5f034db4c42a7ac6707f8f1cf65.pdf#page=1"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Ty's Wine & Brew",
@@ -633,7 +681,17 @@
           "url": "https://happeningnext.com/event/acotar-6-release-party-eid3a0e7vtw9u"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "No verified primary calendar retrieval; follow-up needed.",
+      "followup_discovery_leads": [
+        {
+          "title": "Ty's Wine & Brew | Wine Bar & Bottle Shop in Poulsbo, WA",
+          "url": "https://visitpoulsbo.com/directory/tys-wine-brew/"
+        },
+        {
+          "title": "ACOTAR 6 Release Party – Poulsbo - Washington Peninsula Events - Your Peninsula",
+          "url": "https://www.yourpeninsula.com/events/acotar-6-release-party-poulsbo"
+        }
+      ]
     },
     {
       "venue": "The SandBar & Grill",
@@ -659,7 +717,8 @@
           "url": "https://thesandbarandgrill.net/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Pink Door",
@@ -685,7 +744,8 @@
           "url": "https://moves.social/place/anqx/the-pink-door-seattle-wa"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "North City Bistro",
@@ -711,7 +771,8 @@
           "url": "https://northcitybistro.com/pages/contact"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Royal Room",
@@ -737,7 +798,8 @@
           "url": "https://moves.social/place/r5gk/the-royal-room-seattle-wa"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Aurora Borealis",
@@ -763,7 +825,8 @@
           "url": "https://borealisonaurora.com/events/list/?direct=true"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Sea Monster Lounge",
@@ -787,15 +850,27 @@
           "url": "https://indiedatebook.com/seattle/venue/sea-monster-lounge-igdold"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "No verified primary calendar retrieval; follow-up needed.",
+      "followup_discovery_leads": [
+        {
+          "title": "Sea Monster Lounge: events and what's on | The Drizzle List",
+          "url": "https://thedrizzlelist.com/v/sea-monster-lounge/"
+        },
+        {
+          "title": "Sea Monster Lounge — Wallingford, Seattle — events & info | Showout",
+          "url": "https://showout.ai/venues/sea-monster-lounge"
+        }
+      ]
     },
     {
       "venue": "Zig Zag Café",
       "locality": "Pike Place",
       "roster_source": "https://seattlelivetonight.com/",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://zigzagseattle.com/"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -811,7 +886,17 @@
           "url": "https://jazzdatebook.com/seattle/venue/zig-zag-cafe"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Zig Zag Café Upcoming Events & Live Music Schedule, Seattle",
+          "url": "https://seattlelivetonight.com/venues/zig-zag-cafe/"
+        },
+        {
+          "title": "Zig Zag Cafe events calendar: 2 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-fa253e621692f275347d"
+        }
+      ]
     },
     {
       "venue": "Salmon Bay Eagles",
@@ -837,7 +922,8 @@
           "url": "https://salmonbayeagles.com/venue/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Rabbit Box",
@@ -863,15 +949,18 @@
           "url": "https://www.pikeplacemarket.org/vendor/the-rabbit-box/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Conor Byrne Pub",
       "locality": "Ballard",
       "roster_source": "https://seattlelivetonight.com/",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.conorbyrnepub.com/events"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -887,7 +976,17 @@
           "url": "https://www.visitballard.com/ballard-events/"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Conor Byrne Pub – Visit Ballard",
+          "url": "https://www.visitballard.com/venue/conor-byrne-pub/"
+        },
+        {
+          "title": "Events – Visit Ballard",
+          "url": "https://www.visitballard.com/events/"
+        }
+      ]
     },
     {
       "venue": "The Swedish Club",
@@ -913,7 +1012,8 @@
           "url": "https://www.meetdaisy.co/calendars/swedish-club"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Madison Avenue Pub",
@@ -933,16 +1033,28 @@
           "url": "https://seattlelivetonight.com/everett-snohomish-live-music/"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "No verified primary calendar retrieval; follow-up needed.",
+      "followup_discovery_leads": [
+        {
+          "title": "Live Music in Everett & Snohomish This Week (Dec 15–21)",
+          "url": "https://seattlelivetonight.com/everett-snohomish-live-music/"
+        },
+        {
+          "title": "The Madison Avenue Pub, 905 Madison Street, Everett, WA",
+          "url": "https://www.restaurants10.com/US/Everett/101361754672415/The-Madison-Avenue-Pub"
+        }
+      ]
     },
     {
       "venue": "Cockrell Hard Cider",
       "locality": "Puyallup",
       "roster_source": "https://seattlelivetonight.com/",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
-      "primary_event_candidates": 0,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.cockrellbrewing.com/calendar"
+      ],
+      "primary_event_candidates": 3,
       "discovery_leads": [
         {
           "title": "Cockrell Hard Cider, live music in Puyallup, WA | BandSlate",
@@ -957,7 +1069,17 @@
           "url": "https://www.businesses10.com/US/Puyallup/285838668291076/Cockrell-Hard-Cider"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Dated or explicitly recurring events retrieved from venue, organizer, or authorized ticket seller.",
+      "followup_discovery_leads": [
+        {
+          "title": "Cockrell Hard Cider: Upcoming Events in Puyallup, WA · EventBuzza",
+          "url": "https://eventbuzza.com/venues/cockrell-hard-cider-puyallup-wa"
+        },
+        {
+          "title": "Cockrell Hard Cider, 6613 114th Avenue Ct E, Puyallup, WA",
+          "url": "https://www.businesses10.com/US/Puyallup/285838668291076/Cockrell-Hard-Cider"
+        }
+      ]
     },
     {
       "venue": "El Gaucho Bellevue",
@@ -983,7 +1105,8 @@
           "url": "https://seattlelivetonight.com/venues/el-gaucho-bellevue/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "425 Cellars",
@@ -1009,7 +1132,8 @@
           "url": "https://425cellars.com/contact/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Rustic Cork Wine Bar (Lake Stevens)",
@@ -1035,7 +1159,8 @@
           "url": "https://seattlelivetonight.com/artists/aaron-crawford/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Casey's Bar and Grille",
@@ -1059,7 +1184,17 @@
           "url": "https://happeningnext.com/event/afton-prater-at-caseys-bar-and-grille-eid3a0edem1ms"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "No verified primary calendar retrieval; follow-up needed.",
+      "followup_discovery_leads": [
+        {
+          "title": "Sub-Serious Rocks Casey’s Bar and Grill! – Belfair - Washington Peninsula Events - Your Peninsula",
+          "url": "https://www.yourpeninsula.com/events/sub-serious-rocks-caseys-bar-and-grill-belfair"
+        },
+        {
+          "title": "Casey's Bar and Grille Live Music Schedule (Belfair)",
+          "url": "https://seattlelivetonight.com/venues/caseys-bar-and-grille-belfair/"
+        }
+      ]
     },
     {
       "venue": "Whit's End Bar",
@@ -1085,7 +1220,8 @@
           "url": "https://seattlelivetonight.com/no-cover-live-music-seattle/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Darby Winery (Woodinville)",
@@ -1111,7 +1247,8 @@
           "url": "https://darbywinery.com/woodinville-tasting-room/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Tracyton Public House",
@@ -1137,7 +1274,8 @@
           "url": "https://tracytonpublichouse.com/contact/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Shawn O'Donnell's (Everett)",
@@ -1163,7 +1301,8 @@
           "url": "https://49faa53e4df2b2d987bc37bbab77aec1cedf3991.web.ordersave.com/page/events"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "La Loba at 1 Hotel Seattle",
@@ -1189,16 +1328,25 @@
           "url": "https://www.1hotels.com/seattle?trk=public_post_comment-text"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Vino Bella Wine & Espresso Bar",
       "locality": "Issaquah",
       "roster_source": "https://seattlelivetonight.com/",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
-      "primary_event_candidates": 0,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.vinobella.com/",
+        "https://www.vinobella.com/event-list/december-comedy-night",
+        "https://www.vinobella.com/event-list/e9bgkua6j6505qllv5ccfmg4a0x04g-g3ws2-mnxjb",
+        "https://www.vinobella.com/event-list/distant-station-87hdy",
+        "https://www.vinobella.com/event-list/11-12-22-xffld-n5byh-76ex3-stbl5-5pfth",
+        "https://www.vinobella.com/event-list/the-true-romans-xaegs-fxd9s-cnp2p-9scp2",
+        "https://www.vinobella.com/event-list/3qj10uajmxqhfv55clkss1ysktxn6o-b9z96-7skd2"
+      ],
+      "primary_event_candidates": 6,
       "discovery_leads": [
         {
           "title": "Vino Bella Wine & Espresso Bar - Visit Issaquah",
@@ -1213,7 +1361,17 @@
           "url": "https://www.visitissaquahwa.com/calendar/category/wine/"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Dated or explicitly recurring events retrieved from venue, organizer, or authorized ticket seller.",
+      "followup_discovery_leads": [
+        {
+          "title": "Vino Bella Wine & Espresso Bar - Visit Issaquah",
+          "url": "https://www.visitissaquahwa.com/venue/vino-bella-wine-espresso-bar/"
+        },
+        {
+          "title": "Vino Bella Wine & Espresso Bar Events & Live Music, Issaquah",
+          "url": "https://seattlelivetonight.com/venues/vino-bella/"
+        }
+      ]
     },
     {
       "venue": "South Fork North Bend",
@@ -1239,7 +1397,8 @@
           "url": "https://southforknorthbend.com/visit"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "LaShellé Wines",
@@ -1265,7 +1424,8 @@
           "url": "https://www.lashellewines.com/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "16Eleven at APEX Everett",
@@ -1291,7 +1451,8 @@
           "url": "https://www.apexeverett.com/calendar/frank-sinstra-bing-crosby-christmas-classics-at-16eleven"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "El Sid at APEX",
@@ -1317,7 +1478,8 @@
           "url": "https://suumer.com/places/venue-1114c7ae7691501ea88c"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Blue Moon Tavern",
@@ -1343,7 +1505,8 @@
           "url": "https://indiedatebook.com/seattle/venue/blue-moon-tavern-bff967"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "George's Bonney Lake Tavern",
@@ -1369,7 +1532,8 @@
           "url": "https://georgesblt.net/events?destination=events&promotion=nye_party&source=pop_up&spot_id=478869"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Barboza",
@@ -1395,7 +1559,8 @@
           "url": "https://www.axs.com/venues/124813/barboza-seattle-tickets/staticDetails"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Skylark Cafe & Club",
@@ -1421,7 +1586,8 @@
           "url": "https://www.skylarkcafe.com/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Fremont Social",
@@ -1447,15 +1613,18 @@
           "url": "https://suumer.com/places/venue-371509f1972a6d63f6bb"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Cha Cha Lounge",
       "locality": "Capitol Hill",
       "roster_source": "https://seattlelivetonight.com/venues/",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://chachaloungeseattle.com/"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -1471,7 +1640,17 @@
           "url": "https://seattledoings.com/venue/cha-cha-lounge/"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "The Cha Cha Lounge: parties in Seattle | MATO",
+          "url": "https://ma.to/venue/chachalounge"
+        },
+        {
+          "title": "Cha Cha Lounge Karaoke Nights (Capitol Hill)",
+          "url": "https://seattlelivetonight.com/venues/cha-cha-lounge/"
+        }
+      ]
     },
     {
       "venue": "The Hideout",
@@ -1497,7 +1676,8 @@
           "url": "https://www.hideoutseattle.com/contact"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Grappa",
@@ -1523,15 +1703,18 @@
           "url": "https://grappaseattle.com/events-near-grappa/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Kraken Bar & Lounge",
       "locality": "Roosevelt",
       "roster_source": "https://seattlelivetonight.com/venues/",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://linktr.ee/krakenseattle"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -1547,7 +1730,17 @@
           "url": "https://udistrictseattle.com/business/the-kraken-bar-and-lounge"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Open Mic @ The Kraken Bar & Lounge",
+          "url": "https://openjamevents.com/open-mic-kraken-bar-lounge"
+        },
+        {
+          "title": "The Kraken Bar & Lounge events calendar: 1 upcoming date, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-cafc63bd4263e87e7af1"
+        }
+      ]
     },
     {
       "venue": "Fiddler's Inn",
@@ -1573,7 +1766,8 @@
           "url": "https://showout.ai/venues/fiddler-s-inn-pub-pizza-7098"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Sparrow",
@@ -1599,7 +1793,8 @@
           "url": "https://suumer.com/places/venue-553fda71ffe613f05f3a"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Bake's Place Bar & Bistro",
@@ -1625,15 +1820,18 @@
           "url": "https://www.bakesplacebellevue.com/bellevue-bellevue-bake-s-place-bar-and-bistro-live-music"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Chelan Ridge Winery (Woodinville)",
       "locality": "Woodinville",
       "roster_source": "https://seattlelivetonight.com/venues/",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://chelanridgewinery.com/woodinville/"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -1649,7 +1847,17 @@
           "url": "https://woodinvillechamber.org/cal-events/list/page/2/"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Woodinville - Chelan Ridge Winery",
+          "url": "https://chelanridgewinery.com/woodinville/"
+        },
+        {
+          "title": "Chelan Ridge Winery",
+          "url": "https://chelanridgewinery.com/"
+        }
+      ]
     },
     {
       "venue": "Barrels Wine Bar",
@@ -1675,7 +1883,8 @@
           "url": "https://barrelswinebar.com/events/category/public-event/list/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Capri Cellars",
@@ -1701,7 +1910,8 @@
           "url": "https://suumer.com/places/venue-8c109eb845b37678d27a"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Remlinger Farms",
@@ -1727,7 +1937,8 @@
           "url": "https://remlingerfarms.com/open-mic-nights/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "SoulFood CoffeeHouse",
@@ -1753,7 +1964,8 @@
           "url": "https://suumer.com/places/venue-c915c337298f7671c1e4"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Brian Carter Cellars",
@@ -1779,7 +1991,8 @@
           "url": "https://briancartercellars.com/winery/events"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Grape Choice",
@@ -1805,7 +2018,8 @@
           "url": "https://greenroom.live/venues/the-grape-choice"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Twin Dragon",
@@ -1829,7 +2043,17 @@
           "url": "https://www.bandslate.com/venue/twin-dragon-sports-bar-duvall"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "No verified primary calendar retrieval; follow-up needed.",
+      "followup_discovery_leads": [
+        {
+          "title": "Twin Dragon Chinese Restaurant & Sports Bar · Living in Duvall",
+          "url": "https://livinginduvall.com/listing/twin-dragon"
+        },
+        {
+          "title": "Live Music Events in Duvall, WA",
+          "url": "https://happeningnext.com/duvall/live-music"
+        }
+      ]
     },
     {
       "venue": "Añejo Small Plates and Tequila Bar",
@@ -1855,7 +2079,8 @@
           "url": "https://seattlelivetonight.com/neighborhood/snoqualmie/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Copperworks Distilling – Kenmore",
@@ -1881,7 +2106,8 @@
           "url": "https://blog.copperworksdistilling.com/kenmore/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "SLU BRU",
@@ -1907,7 +2133,8 @@
           "url": "https://suumer.com/places/firstparty-owner-venue-f4bb0b4a4189d270fb77"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Sound Bite",
@@ -1931,15 +2158,27 @@
           "url": "https://dailyauburn.com/events/evt_8KiGZ9DTcEwS"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "No verified primary calendar retrieval; follow-up needed.",
+      "followup_discovery_leads": [
+        {
+          "title": "Sound Bite schedule: 6 upcoming shows, Seattle | SideQuest",
+          "url": "https://dosidequests.com/us/wa/seattle/places/sound-bite"
+        },
+        {
+          "title": "Jeopardy! Bar League at Sound Bite · Daily Auburn",
+          "url": "https://dailyauburn.com/events/evt_8KiGZ9DTcEwS"
+        }
+      ]
     },
     {
       "venue": "Flying Bike Cooperative Brewery",
       "locality": "Seattle",
       "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://flyingbike.coop/"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -1955,7 +2194,17 @@
           "url": "https://dosidequests.com/us/wa/seattle/places/flying-bike-cooperative-brewery"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Flying Bike Cooperative Brewery events calendar: 2 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-4955c144c355f81b4542"
+        },
+        {
+          "title": "Upcoming Events at Flying Bike Cooperative Brewery",
+          "url": "https://www.meetdaisy.co/calendars/flying-bike-cooperative-brewery"
+        }
+      ]
     },
     {
       "venue": "The Octopus Bar",
@@ -1981,15 +2230,18 @@
           "url": "https://theoctopusbar.com/christmas"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Chuck's Hop Shop (Greenwood)",
       "locality": "Greenwood",
       "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.chuckshopshop.com/greenwood-events"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -2005,16 +2257,28 @@
           "url": "https://dosidequests.com/us/wa/seattle/places/chuck-s-hop-shop-greenwood"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Greenwood Food Trucks & Events | Chuck's Hop Shop",
+          "url": "https://www.chuckshopshop.com/greenwood-events"
+        },
+        {
+          "title": "News & Events | Chuck's Hop Shop",
+          "url": "https://www.chuckshopshop.com/copy-of-news-events-1"
+        }
+      ]
     },
     {
       "venue": "Elysian Brewing - Capitol Hill",
       "locality": "Capitol Hill",
       "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
-      "primary_event_candidates": 0,
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://wa.stirupthepaint.com/events/"
+      ],
+      "primary_event_candidates": 1,
       "discovery_leads": [
         {
           "title": "Elysian Brewing - Capitol Hill schedule: 5 upcoming shows, Seattle",
@@ -2029,7 +2293,17 @@
           "url": "https://untappd.com/v/elysian-brewing-capitol-hill-pub/6046/events"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Dated or explicitly recurring events retrieved from venue, organizer, or authorized ticket seller.",
+      "followup_discovery_leads": [
+        {
+          "title": "Elysian Brewing - Capitol Hill schedule: 5 upcoming shows, Seattle",
+          "url": "https://dosidequests.com/us/wa/seattle/places/elysian-brewing-capitol-hill"
+        },
+        {
+          "title": "Events from December 16 – January 3, 2027 – Stir Up The Paint",
+          "url": "https://wa.stirupthepaint.com/events/"
+        }
+      ]
     },
     {
       "venue": "Zeeks Pizza - West Seattle",
@@ -2055,7 +2329,8 @@
           "url": "https://karaokeandtrivia.com/venue/zeeks-pizza-west-seattle-seattle"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Ivar's Acres of Clams",
@@ -2081,7 +2356,8 @@
           "url": "https://triviascout.com/bar/ivars-acres-of-clams"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Queen Anne Beerhall",
@@ -2107,7 +2383,8 @@
           "url": "https://thehall.group/queen-anne-beerhall"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Buckley's In Belltown",
@@ -2133,15 +2410,18 @@
           "url": "https://trivianearme.net/seattle/venues/buckley-s-in-belltown"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Jules Maes Saloon",
       "locality": "Seattle",
       "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.julesmaessaloon.com/"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -2157,7 +2437,17 @@
           "url": "https://suumer.com/places/venue-2d39b49dcaab6b92428c"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Jules Maes Saloon Seattle: Upcoming Events Calendar and Tickets (4) | Go See Shows",
+          "url": "https://goseeshows.com/seattle/venues/jules-maes-saloon/"
+        },
+        {
+          "title": "Jules Maes Saloon events calendar: 1 upcoming date, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/venue-2d39b49dcaab6b92428c"
+        }
+      ]
     },
     {
       "venue": "Chuck's Hop Shop (Central District)",
@@ -2183,7 +2473,8 @@
           "url": "https://dosidequests.com/us/wa/seattle/places/chuck-s-hop-shop-central-district"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Chuck's Hop Shop (Seward Park)",
@@ -2209,7 +2500,8 @@
           "url": "https://dosidequests.com/us/wa/seattle/places/chuck-s-hop-shop-seward-park"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Ozzie's Seattle",
@@ -2235,15 +2527,18 @@
           "url": "https://suumer.com/places/firstparty-owner-venue-5a90bb53ee108936109c"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Teku Tavern",
       "locality": "Seattle",
       "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://www.tekutavern.beer/"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -2259,7 +2554,17 @@
           "url": "https://dosidequests.com/us/wa/seattle/places/teku-tavern"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "Teku Tavern events calendar: 34 upcoming dates, Seattle, WA · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-fea2ebaf3c641e3941ce"
+        },
+        {
+          "title": "Teku Tavern schedule: 5 upcoming shows, Seattle | SideQuest",
+          "url": "https://dosidequests.com/us/wa/seattle/places/teku-tavern"
+        }
+      ]
     },
     {
       "venue": "Ivar's Salmon House",
@@ -2285,7 +2590,8 @@
           "url": "https://www.ivars.com/salmon-house"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Rhein Haus Seattle",
@@ -2311,7 +2617,8 @@
           "url": "https://www.rheinhausseattle.com/seattle-seahawks"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Magnolia Village Pub",
@@ -2337,7 +2644,8 @@
           "url": "https://suumer.com/places/firstparty-owner-venue-d62dca1388ca2101d1c9"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Clock-Out Lounge",
@@ -2363,7 +2671,8 @@
           "url": "https://clockoutlounge.com/tm-venue/"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Redd Dog - Bellevue",
@@ -2389,7 +2698,8 @@
           "url": "https://dosidequests.com/us/wa/bellevue/places/redd-dog-bellevue"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Resonate Brewery",
@@ -2415,15 +2725,18 @@
           "url": "https://suumer.com/places/firstparty-owner-venue-863250fa9f1c8e1ba118"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "The Moss Bay Hall",
       "locality": "Kirkland",
       "roster_source": "https://dosidequests.com/us/wa/seattle/trivia",
       "discovery_search_completed": true,
-      "status": "pending",
-      "primary_pages": [],
+      "status": "primary_retrieved",
+      "primary_pages": [
+        "https://thehall.group/moss-bay"
+      ],
       "primary_event_candidates": 0,
       "discovery_leads": [
         {
@@ -2439,7 +2752,17 @@
           "url": "https://suumer.com/places/firstparty-owner-venue-d2a30c6a882caf6dd337"
         }
       ],
-      "notes": "No verified primary calendar retrieval; follow-up needed."
+      "notes": "Primary venue, promoter, or authorized ticket page retrieved on follow-up; full schedule/date verification not necessarily established.",
+      "followup_discovery_leads": [
+        {
+          "title": "The Moss Bay Hall schedule: 5 upcoming shows, Kirkland",
+          "url": "https://dosidequests.com/us/wa/kirkland/places/moss-bay-hall"
+        },
+        {
+          "title": "The Moss Bay Hall, Kirkland, WA: events & schedule · Suumer",
+          "url": "https://suumer.com/places/firstparty-owner-venue-d2a30c6a882caf6dd337"
+        }
+      ]
     },
     {
       "venue": "Trenchers Kitchen and Tap",
@@ -2465,7 +2788,8 @@
           "url": "https://www.trencherskitchenandtap.com/about/"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Joker Pub and Grill",
@@ -2491,7 +2815,8 @@
           "url": "https://dosidequests.com/us/wa/issaquah/places/joker-pub-and-grill"
         }
       ],
-      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established."
+      "notes": "Primary page or organizer material retrieved; complete current schedule verification not established.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Montana",
@@ -2517,7 +2842,8 @@
           "url": "https://seattlebartrivia.com/cap-hill-seattle-trivia/f/montana---thursday-trivia"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Unicorn",
@@ -2544,7 +2870,8 @@
           "url": "https://www.gaymap.live/unicorn?period=upcoming"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     },
     {
       "venue": "Admiral Pub",
@@ -2571,7 +2898,25 @@
           "url": "https://do206.com/venues/admiral-pub"
         }
       ],
-      "notes": "One or more dated or recurring schedule listings extracted."
+      "notes": "One or more dated or recurring schedule listings extracted.",
+      "followup_discovery_leads": []
     }
-  ]
+  ],
+  "discovery_followup": "Second/third pass on pending sources; primary page retrieval counted separately from complete schedule validation. Venue source audit is per candidate, not unique website or number of full official calendars. When an event is confirmed on an organizer page rather than venue page, that organizer URL is identified.",
+  "priority_sources": [
+    {
+      "name": "KISW Events",
+      "url": "https://www.audacy.com/kisw/events",
+      "status": "retrieved; qualifying concert listings extracted"
+    },
+    {
+      "name": "Loud & Local",
+      "url": "https://www.audacy.com/kisw/topic/loud-local",
+      "status": "retrieved; no dated fresh article confirmed"
+    }
+  ],
+  "major_ticket_watch": {
+    "new": 2,
+    "updated": 0
+  }
 }
