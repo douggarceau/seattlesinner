@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-16.4",
+  "version": "2026-12-16.5",
   "canonical_repo": "douggarceau/islandnewsmedia",
   "purpose": "Reusable local editorial source discovery and roster expansion across Seattle, Boston, New York City, Quartzsite and Rhode Island Hurricane. This is a search vocabulary and operating specification, not proof that any search ran or that a subject exists.",
   "geography": {
@@ -250,6 +250,14 @@
         "Jamestown"
       ],
       "source_seeds": [
+        "https://94hjy.iheart.com/",
+        "https://www.iheart.com/live/newsradio-920-whjj-3223/",
+        "https://www.997wpro.com/",
+        "https://www.thewolf1063.com/",
+        "https://wriu.org/",
+        "https://www.wbru.com/about",
+        "https://wnri.com/",
+        "https://www.providencejournal.com/",
         "https://www.visitri.com/state/fairs-and-festivals/",
         "https://arts.ri.gov/artist-directories",
         "https://arts.ri.gov/opportunities",
@@ -261,8 +269,81 @@
         "Rhode Island artists",
         "Rhode Island arts market",
         "Rhode Island tattoo convention",
-        "Rhode Island event photographer"
-      ]
+        "Rhode Island event photographer",
+        "FM radio host",
+        "AM radio host",
+        "rock radio DJ",
+        "classic rock radio DJ",
+        "FM station events",
+        "local radio personality",
+        "college radio DJ",
+        "community radio presenter",
+        "on-air interviews",
+        "radio concert promotion"
+      ],
+      "priority_radio_sources": [
+        {
+          "name": "94 HJY / WHJY",
+          "priority": 1,
+          "format": "rock",
+          "calendar": "https://94hjy.iheart.com/calendar/",
+          "site": "https://94hjy.iheart.com/",
+          "official_live_player": "https://www.iheart.com/live/94-hjy-2049/?embed=true",
+          "official_logo": "https://i.iheart.com/v3/catalog/live/2049?ops=ratio%281%2C1%29%2Cscale%28166%2C0%29&cacheable=true",
+          "watch": "Check first daily: local concerts, station-hosted appearances, community events, interviews, competitions, giveaways and schedule changes. No sports or out-of-state listing unless existing editorial rules permit."
+        },
+        {
+          "name": "WHJJ 920 AM",
+          "priority": 2,
+          "format": "news/talk",
+          "site": "https://www.iheart.com/live/newsradio-920-whjj-3223/",
+          "official_live_player": "https://www.iheart.com/live/newsradio-920-whjj-3223/?embed=true",
+          "watch": "Local reporting, community appearances and broadcast personalities. National syndicated shows do not count as local people."
+        },
+        {
+          "name": "WPRO 630 AM / 99.7 FM",
+          "priority": 3,
+          "format": "news/talk",
+          "site": "https://www.997wpro.com/",
+          "official_live_player": "https://www.997wpro.com/player",
+          "schedule": "https://www.997wpro.com/shows/",
+          "watch": "Local on-air personalities, local interviews and station events."
+        },
+        {
+          "name": "106.3 The Wolf",
+          "priority": 4,
+          "format": "classic rock",
+          "site": "https://www.thewolf1063.com/",
+          "schedule": "https://www.thewolf1063.com/shows/"
+        },
+        {
+          "name": "WRIU 90.3 FM",
+          "priority": 5,
+          "format": "community/college",
+          "site": "https://wriu.org/",
+          "schedule": "https://wriu.org/program-guide/"
+        },
+        {
+          "name": "WBRU",
+          "priority": 6,
+          "format": "student-run radio and multimedia",
+          "site": "https://www.wbru.com/about"
+        },
+        {
+          "name": "WNRI",
+          "priority": 7,
+          "format": "community/news/talk",
+          "site": "https://wnri.com/"
+        },
+        {
+          "name": "The Providence Journal",
+          "priority": 8,
+          "format": "local newspaper",
+          "site": "https://www.providencejournal.com/",
+          "watch": "Use as supplementary local press source; link to the original, no republishing or paywall bypass."
+        }
+      ],
+      "radio_priority_rule": "Always check 94 HJY official event calendar first. Then WHJJ and WPRO; prioritize other rock FM stations and college/community stations. Monitor public hosts and show pages; separate local broadcasters from syndicated national hosts. The Providence Journal is a supplementary source. Preserve the no-sports rule and in-state coverage."
     }
   ],
   "query_templates": [
