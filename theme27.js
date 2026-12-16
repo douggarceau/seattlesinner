@@ -173,7 +173,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
   '<div class="sel27"><label>Where<select data-k="a"><option value="">Everywhere</option>'+AR.map(a=>'<option'+(M27.a===a?' selected':'')+'>'+E(a)+'</option>').join('')+'</select></label>'+
   '<label>'+(MU?'Genre':'Category')+'<select data-k="g"><option value="">'+(MU?'All genres':'All categories')+'</option>'+GL.map(n=>gcount[n]?'<option value="'+E(n)+'"'+(M27.g===n?' selected':'')+'>'+E(n)+' ('+gcount[n]+')</option>':'').join('')+'</select></label>'+
   '<label>Pick a date<input type="date" data-k="dt" min="'+td+'" value="'+E(M27.dt)+'"></label>'+'<label class="q27">Search<input type="search" data-k="q" placeholder="'+(MU?'Search artist, venue, or show':'Search event, venue, or town')+'" value="'+E(M27.q)+'" autocomplete="off"></label></div></div>'+
-  '<div class="pick27"></div><h2 class="lh">'+(MU?'Shows':'Events')+'</h2><p class="cnt m27c" aria-live="polite"></p><div class="res27"></div>'+
+  '<div class="pick27"></div><h2 class="lh">'+(MU?'Shows':'Events')+'</h2><div class="res27"></div>'+
   (MU&&L.length?'<section class="cov27" aria-labelledby="cov27h"><h2 id="cov27h" class="lh">Latest music coverage</h2>'+L.slice(0,6).map(s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"><h3 style="font-size:20px!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+'</a>').join('')+'</section>':'')+
   '<p class="note27">Listings come from organizers’ public pages and are updated daily. Times and prices can change, so check with the venue before you go.</p></section>';
  const ctl=host.querySelector('.ctl27');
@@ -190,7 +190,6 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
   const R2=ALL.filter(e=>e.date>=f&&e.date<=t&&(M27.g?gn(e)===M27.g:(MU||q||gn(e)!=='Volunteer'))&&(!M27.a||ar(e)===M27.a)&&(!q||(e.artists+' '+e.venue+' '+(e.hood||'')).toLowerCase().includes(q))).sort((a,b)=>a.date.localeCompare(b.date)||(window.__tm?(__tm(a.time)??9999)-(__tm(b.time)??9999):0));
   /* address keeps the choices */
   try{const u=new URLSearchParams();u.set('section',K);if(M27.dt)u.set('dt',M27.dt);else if(M27.d!=='week')u.set('d',M27.d);if(M27.g)u.set('g',M27.g);if(M27.a)u.set('a',M27.a);if(M27.q)u.set('q',M27.q);history.replaceState(history.state,'','?'+u.toString())}catch(_){}
-  host.querySelector('.m27c').textContent=R2.length+' '+W1+(R2.length===1?'':'s');
   const pk=host.querySelector('.pick27');const tn=ALL.filter(e=>e.date===td);const p=MU&&(M27.d==='tonight'||M27.d==='week')?(tn.find(e=>big.test(e.venue||''))||tn[0]):null;
   pk.innerHTML=p&&!q&&!M27.g&&!M27.a?'<a class="pk27" href="'+E(p.url||'#')+'"><span class="k">Tonight’s pick</span><span class="t">'+E(p.artists)+'</span><span class="v">'+E([p.time||'Time not listed',p.venue,area27(p.hood)].filter(Boolean).join(' · '))+(p.price?' · '+E(p.price):'')+'</span><span class="go">'+linkLabel(p.url)+' →</span></a>':'';
   const box=host.querySelector('.res27');
@@ -199,11 +198,11 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
    box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const k=b.dataset.x;if(k==='all'||k==='d'){M27.d='all';M27.dt='';di.value=''}if(k==='all'||k==='g')M27.g='';if(k==='all'||k==='a')M27.a='';if(k==='all'||k==='q'){M27.q='';qi.value=''}
     ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.d===M27.d)));ctl.querySelector('select[data-k=g]').value=M27.g;ctl.querySelector('select[data-k=a]').value=M27.a;draw()});return}
   const yr=new Date().getFullYear();let html='',d='';
-  R2.slice(0,M27.n).forEach(e=>{if(e.date!==d){if(d)html+='</ul>';d=e.date;const x=new Date(e.date+'T12:00:00');const n=R2.filter(y=>y.date===d).length;
-    html+='<h3 class="day27">'+x.toLocaleDateString('en-US',Object.assign({weekday:'long',month:'long',day:'numeric'},x.getFullYear()!==yr?{year:'numeric'}:{}))+' <span>'+n+' '+W1+(n===1?'':'s')+'</span></h3><ul class="ul27">'}
+  R2.slice(0,M27.n).forEach(e=>{if(e.date!==d){if(d)html+='</ul>';d=e.date;const x=new Date(e.date+'T12:00:00');
+    html+='<h3 class="day27">'+x.toLocaleDateString('en-US',Object.assign({weekday:'long',month:'long',day:'numeric'},x.getFullYear()!==yr?{year:'numeric'}:{}))+'</h3><ul class="ul27">'}
    const cov=L.find(s=>{const nz=x=>String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();const full=String(e.artists);const key=nz(full.includes(':')?full.split(':').slice(1).join(' '):full.split(/,| w\/ | with /)[0]);if(key.length<6||!(' '+nz(s.title)+' ').includes(' '+key+' '))return false;if(s.until&&s.until<e.date)return false;const vn=nz(String(e.venue||'').split(/[\/,(]/)[0]).replace(/^the /,'');if(vn.length<4)return false;const all=' '+nz(s.title+' '+(s.dek||'')+' '+(Array.isArray(s.body)?s.body.join(' '):s.body||''))+' ';return all.includes(' '+vn+' ')});
    html+='<li class="sh27"><span class="tm">'+E(e.time||'Time not listed')+'</span><span class="ar"><b>'+E(e.artists)+'</b><small>'+E([e.venue,area27(e.hood)].filter((x,i,a)=>x&&a.indexOf(x)===i).join(' · '))+(e.price?' · '+E(e.price):'')+'</small></span><span class="lk"><a href="'+E(e.url||'#')+'">'+linkLabel(e.url)+'</a>'+(cov?'<a href="?story='+encodeURIComponent(cov.slug)+'" data-story="'+E(cov.slug)+'">Read our coverage</a>':'')+'</span></li>'});
-  if(d)html+='</ul>';if(R2.length>M27.n)html+='<p class="more27w"><button type="button" class="mo27">Show more '+W1+'s</button><span>Showing '+M27.n+' of '+R2.length+'</span></p>';box.innerHTML=html;{const mo=box.querySelector('.mo27');if(mo)mo.onclick=()=>{const y=scrollY;M27.n+=150;draw();scrollTo(0,y)}}
+  if(d)html+='</ul>';if(R2.length>M27.n)html+='<p class="more27w"><button type="button" class="mo27">Show more '+W1+'s</button></p>';box.innerHTML=html;{const mo=box.querySelector('.mo27');if(mo)mo.onclick=()=>{const y=scrollY;M27.n+=150;draw();scrollTo(0,y)}}
   box.querySelectorAll('a[data-story]').forEach(a=>a.addEventListener('click',ev=>{if(!(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button)){ev.preventDefault();setTimeout(()=>{try{history.replaceState(history.state,'','?story='+encodeURIComponent(a.dataset.story))}catch(_){}},300)}}))}
  draw()}
 function nohelp(){let v='';try{v=STATE.view}catch(_){}if(v==='help'){try{go('front')}catch(_){}}}
@@ -299,50 +298,3 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 /* "Support local media" line above the masthead, small type (owner's wording, Dec 14, 2026) */
 (()=>{const add=()=>{if(document.querySelector('.sup27'))return true;const m=document.querySelector('.wrap > header.mast');if(!m)return false;const p=document.createElement('p');p.className='sup27';return true};
 if(!add()){const o=new MutationObserver(()=>{if(add())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})}})();
-
-/* Owner: 2026-12-16 — compact front-page count only; preserve all existing layout. */
-(function todayEntertainmentCount(){
-  const tz=(window.T27&&window.T27.tz)||'America/New_York';
-  const dayKey=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const x=Object.fromEntries(p.map(v=>[v.type,v.value]));return x.year+'-'+x.month+'-'+x.day};
-  const norm=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-  function count(rows,day){
-    const seen=new Map();
-    const entertainment=/^(rock|metal|punk|indie|alternative|jazz|blues|folk|country|classical|opera|live|music|comedy|theater|theatre|dance|film|arts|family|hiphop|hip-hop|soul|rnb|r&b|electronic|edm|pop|burlesque|nightlife|festival)$/i;
-    const activity=/\b(trivia|karaoke|bingo|feud time|feud for thought|treevia|community celebration|party|game night|pool tournament|billiards|open mic|concert|live music|performance|show|festival|exhibition|gallery|art|craft|workshop|book club|book group|chess|mahjong|knitting|nature walk|bird walk|dungeons\s*&\s*dragons|storytime|holiday lights?|illuminated trees|tasting|anniversary|comedy|film|movie|screening|tattoo|convention|dance|market|guitar circle|sparkle)\b/i;
-    const nonEntertainment=/\b(basketball|soccer|hockey|football|baseball|softball|volleyball|lacrosse|pickleball|wrestling|AA|Al-Anon|Alcoholics|Narcotics|recovery|support group|grief|worship|bible study|prayer (group|meeting)|yoga|tai chi|mindful stretch|masters swimming|group run|heart wise walking|counseling|counselling|medicaid|medicare|volunteer|afternoon gathering hours|food pantry|friends of the .*library)\b/i;
-    for(const e of rows){
-      if(!e||e.date!==day||!e.artists||!e.venue||!/^(https?:\/\/)/i.test(e.url||e.source_url||'')||/cancelled|canceled/i.test(e.reported_status||e.status||'')||/^(support|worship|sports|volunteer)$/i.test(e.genre||''))continue;
-      if(nonEntertainment.test(e.artists)||/\byoga\b/i.test(e.venue)&&!entertainment.test(e.genre||''))continue;
-      if(!entertainment.test(e.genre||'')&&!entertainment.test(e.event_type||'')&&!activity.test(e.artists))continue;
-      const title=norm(e.artists).replace(/^aliciakeys(?=hellskitchen)/,'').replace(/^(dj)?trivianight$/,'trivia').replace(/^djtrivia$/,'trivia');
-      const key=norm(e.venue)+'|'+norm(e.hood||e.address||'')+'|'+title;
-      const raw=String(e.time||'').trim();let time=raw.toLowerCase();
-      if(window.__tm){const m=window.__tm(raw);if(m!=null)time=String(m);}
-      const times=seen.get(key)||new Set();
-      if(time){times.delete('');times.add(time)}else if(!times.size)times.add('');
-      seen.set(key,times);
-    }
-    return Array.from(seen.values()).reduce((sum,times)=>sum+times.size,0);
-  }
-  function refresh(){
-    if(!/^\/(?:index\.html)?$/.test(location.pathname))return;
-    let rows,front=false;try{rows=up;front=STATE.view==='front'}catch(_){return}
-    if(!Array.isArray(rows))return;
-    const nav=document.getElementById('nav');if(!nav)return;
-    let box=document.getElementById('todayEntertainmentCount');
-    if(!box){
-      box=document.createElement('a');box.id='todayEntertainmentCount';
-      box.href='/?section=calendar&d=tonight';
-      box.style.cssText='display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin:4px 0 4px auto;padding:3px 8px;border:1px solid currentColor;border-radius:3px;font-size:12px;font-weight:600;line-height:1.3;font-family:inherit;color:inherit;text-decoration:none;box-sizing:border-box;background:transparent;';
-      const star=document.createElement('span');star.textContent='★';star.setAttribute('aria-hidden','true');box.appendChild(star);
-      const label=document.createElement('span');label.id='todayEntertainmentLabel';box.appendChild(label);
-      nav.insertAdjacentElement('afterend',box);
-    }
-    box.style.display=front?'flex':'none';
-    const n=count(rows,dayKey());const value='Today’s Entertainment Listings · '+n.toLocaleString('en-US')+(n===1?' event listed':' events listed');
-    const label=box.querySelector('#todayEntertainmentLabel');if(label&&label.textContent!==value)label.textContent=value;
-    box.setAttribute('aria-label',value+' — open today’s calendar');
-  }
-  function start(){refresh();setTimeout(refresh,1000);setTimeout(refresh,4000);setInterval(refresh,10000);document.addEventListener('click',()=>setTimeout(refresh,80),{passive:true})}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-})();

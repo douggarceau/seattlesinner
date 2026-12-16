@@ -19,7 +19,7 @@
   ['quartzsite','Quartzsite, Arizona',base+'/quartzsite/',''],
   ['future','Future Watch',base+'/future-watch/','Technology'],
   ['ghost','Ghost Wealth Systems',base+'/ghost/','Markets'] 
- ].filter(([id])=>!musicCity||['scream','rambler','guitardoug'].includes(id));
+ ].filter(([id])=>!musicCity||(id!==edition&&['scream','rambler','guitardoug'].includes(id))); // the three city papers link to each other, never to themselves (owner, Dec 16, 2026)
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
  function tile([id,title,url,label],compact=false){
@@ -54,7 +54,7 @@
  function phone(){
   const g=group(homes.slice(0,2),'np-phone');
   decorate(g,0);decorate(g,1);
-  const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);
+  if(homes.length>2){const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);}
   return g;
  }
  function stack(side){
