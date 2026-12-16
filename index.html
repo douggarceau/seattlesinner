@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head><style>@layer gdrPrint;</style><link rel="stylesheet" href="/gdr-newsprint.css?v=shared-layout-20261216">
-<script id="seattleEdition">
-/* Both domains share this file. Preserve existing story, search and calendar links. */
-if (/^(www\.)?seattlesinner\.com$/i.test(location.hostname) &&
-    /^\/(index\.html)?$/.test(location.pathname) && !location.hash &&
-    ![...new URLSearchParams(location.search).keys()].some(k=>!/^(utm_.*|fbclid|gclid)$/i.test(k))) {
-  location.replace('/cover/'+location.search);
-}
-</script>
 <link rel="stylesheet" href="/network-type.css?v=20261214a">
 <style>@layer tilefit;</style><script src="fpns.js?v=2"></script><script id="seattleEdmExclusion">/* Dec 16: broader Seattle editorial coverage restored. Retain only the separate no-DJ/EDM-music rule. */
 (()=>{const EDM=/\b(DJs?|EDM|electronic dance|dance music|techno|trance|dubstep|drum (?:and|&|n) bass|house music|Emo Nite|Sorry For Party Rocking|Insomniac|Bassnectar|Nghtmre|Slander|Sippy|Tape B|Will Sparks|Gabss|Flamingosis|BOLO THE DJ|White Rabbit Group)\b/i,
