@@ -111,9 +111,14 @@ let v='';try{v=STATE.view}catch(_){}
  document.querySelectorAll('.cvside .sea-g button[data-story]').forEach(b=>{const a=document.createElement('a');for(const at of b.attributes)if(at.name!=='type')a.setAttribute(at.name,at.value);a.href='?story='+encodeURIComponent(b.dataset.story);a.innerHTML=b.innerHTML;a.addEventListener('click',ev=>{if(!(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button))ev.preventDefault()});b.replaceWith(a)});
  /* 3 side columns start level with the lead */
  const hr=null;const ls=null;if(false){const sp=ls.querySelector('.lspot');if(sp){const d=Math.round(hr.getBoundingClientRect().top-sp.getBoundingClientRect().top);if(Math.abs(d)>4){const cur=parseFloat(ls.dataset.dy||'0');ls.dataset.dy=String(cur+d);ls.style.setProperty('transform','translateY('+(cur+d)+'px)','important')}}}
- /* 4 say how many are shown and link to all of them */
- const d=document.querySelector('#whatsOn details.t27auto');if(d&&!d.querySelector('.t27more')){const rows=d.querySelectorAll('.wo-r').length;if(rows>5){const nm=(d.querySelector('summary')||{}).textContent||'';const cat=nm.replace(/\d+/g,'').trim();const x=document.createElement('div');x.className='t27more';
-  x.innerHTML='<span>Showing 5 of '+rows+'</span><button type="button">View all '+rows+' '+cat.toLowerCase()+' events →</button>';x.querySelector('button').onclick=()=>{cur='Calendar';mark();/music/i.test(cat)?nav('cal','music',30):nav('cal',null,14)};d.appendChild(x)}}
+ /* A link to the full calendar, without an event counter. */
+ const list=document.querySelector('#whatsOn details.t27auto');
+ if(list&&!list.querySelector('.t27more')&&list.querySelectorAll('.wo-r').length>5){
+  const cat=list.querySelector('summary')?.textContent||'',x=document.createElement('div');
+  x.className='t27more';const btn=document.createElement('button');btn.type='button';
+  btn.textContent='Full event calendar →';btn.onclick=()=>{cur='Calendar';mark();nav('cal',null,14)};
+  x.append(btn);list.append(x)
+ }
  /* 7 honest label */
  const wk=document.querySelector('.jtwk .bh>span');if(wk&&wk.textContent!=='Selected events, next 7 days')wk.textContent='Selected events, next 7 days'}
 const N27={shown:12};
@@ -128,7 +133,7 @@ function news27(){let v='';try{v=STATE.view}catch(_){}R.classList.toggle('sec27'
  const isTech=cur==='Tech';const title=isTech?'Tech':'News';
  const nd2=L.reduce((m,s)=>String(s.date||'')>m?String(s.date||''):m,'');const lead=L.find(s=>s.lead&&String(s.date||'')>=nd2)||L.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];const rest=L.filter(s=>s!==lead);
  const row=s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"><h3 style="font-size:20px!important;line-height:1.25!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+'<span class="m">'+day(s.date)+(s.minutes>2?' · '+s.minutes+' min read':'')+'</span></a>';
- let html='<section id="news27" aria-labelledby="n27h"><h1 id="n27h" style="font-size:clamp(34px,4vw,48px)!important">'+title+'</h1><p class="cnt">'+(L.length?L.length+' stories, newest first':'No '+(isTech?'tech ':'')+'stories yet. New ones will appear here.')+'</p>';
+ let html='<section id="news27" aria-labelledby="n27h"><h1 id="n27h" style="font-size:clamp(34px,4vw,48px)!important">'+title+'</h1><p class="cnt">'+(L.length?L.length+' stories, newest first':'No current '+(isTech?'tech ':'')+'stories.')+'</p>';
  if(lead)html+='<a class="lead27" href="?story='+encodeURIComponent(lead.slug)+'" data-story="'+E(lead.slug)+'"><span class="m">'+day(lead.date)+'</span><h2>'+E(lead.title)+'</h2>'+(lead.dek?'<p>'+E(lead.dek)+'</p>':'')+'<span class="go">Read the story →</span></a>';
  html+=(rest.length?'<h2 class="lh">Latest</h2>':'')+'<div class="list27">';let g='';
  rest.forEach((s,i)=>{const k=grp(s.date||'');if(k!==g){g=k;html+='<h3 class="grp27" data-i="'+i+'">'+k+'</h3>'}html+=row(s).replace('class="row27"','class="row27" data-i="'+i+'"')});

@@ -43,7 +43,7 @@ function render(box){const R=ranges(),r=R[tab],L=list(r),multi=r.from!==r.to;
 function mount(){const slot=document.getElementById('coverSlot');if(!slot)return;let box=document.getElementById('whatsOn');
  const front=slot.offsetParent!==null&&slot.childElementCount>0;
  if(!front){if(box)box.style.display='none';return}
- if(!box){box=document.createElement('section');box.id='whatsOn';box.setAttribute('aria-label','All activities');slot.parentNode.insertBefore(box,slot);
+ if(!box){box=document.createElement('section');box.id='whatsOn';box.setAttribute('aria-label','All activities');slot.after(box);
   box.addEventListener('change',e=>{if(e.target.classList.contains('wo-v')){FLAT=e.target.value==='all';render(box)}else if(e.target.classList.contains('wo-s')){tab=+e.target.value;render(box)}});box.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('wo-d'))OPEN[d.dataset.k]=d.open},true);
   box.addEventListener('click',e=>{if(e.target.closest('.wo-c')){FLAT=!FLAT;render(box);return}
    const a=e.target.closest('a[href="#cal"]');if(a){e.preventDefault();try{go('cal')}catch(_){location.hash='cal'}}});render(box)}
