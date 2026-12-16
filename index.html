@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><style>@layer gdrPrint;</style><link rel="stylesheet" href="/gdr-newsprint.css?v=music16b">
+<head><style>@layer gdrPrint;</style><link rel="stylesheet" href="/gdr-newsprint.css?v=shared-layout-20261216">
 <script id="seattleEdition">
 /* Both domains share this file. Preserve existing story, search and calendar links. */
 if (/^(www\.)?seattlesinner\.com$/i.test(location.hostname) &&
@@ -399,7 +399,7 @@ html:not(#z1):not(#z2):not(#z3):not(#z4) body .lsrow .lspot:not(.t-ad):not(.t-ad
 }
 </style>
 <link rel="stylesheet" href="press.css?v=mastonly1">
-<script src="press.js?v=music16a" data-edition="guitardoug" defer></script>
+<script src="press.js?v=46ff95dc" data-edition="guitardoug" defer></script>
 <style id="dg-archive-banner">
 /* Front page archive search banner */
 html body a.dg-archive-link{display:flex!important;position:relative;align-items:center;justify-content:space-between;gap:8px 16px;grid-column:1/-1;width:calc(100% - 24px)!important;max-width:1160px!important;margin:10px auto 14px!important;padding:10px clamp(12px,2vw,22px)!important;box-sizing:border-box!important;border:1px solid #6688ae!important;border-radius:12px;background:#13294a!important;color:#f3e9d2!important;text-decoration:none!important;white-space:normal!important;text-transform:none!important;letter-spacing:normal!important;text-align:left!important;min-width:0;flex-shrink:0}
@@ -3344,60 +3344,7 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 #night-scene .night-tips{margin:0;padding:20px 0;border-block:3px double #6688ae}
 #night-scene summary{padding-block:20px;cursor:pointer;font:700 17px/1.35 "Libre Franklin",system-ui,sans-serif}
 </style>
-<style id="printEditionCSS">
-.gdr-sheet{display:block;position:relative;width:100%;aspect-ratio:3/4;box-shadow:0 8px 22px #0005}
-.gdr-sheet .gdr-main,.gdr-sheet .gdr-main img{display:block;width:100%;height:auto;border:none;border-radius:0}
-.gdr-sheet .gdr-spot{position:absolute;display:block;box-sizing:border-box;z-index:1}
-.gdr-sheet .gdr-domain,.gdr-sheet .gdr-bottom{min-height:24px}
-.gdr-sheet a:is(:hover,:focus-visible){outline:3px solid #315674;outline-offset:-3px;background:#24567820}
-.gdr-sheet .gdr-main:focus-visible{outline:3px solid white;outline-offset:3px}
-#gdr-edition{display:none;min-width:0;box-sizing:border-box}
-html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;align-self:start;margin:0 auto 22px}
-#gdr-edition figcaption{text-align:center;font:700 17px/1.35 "Playfair Display",Georgia,serif;margin:9px 0 0}
-#gdr-edition figcaption a{color:#f3e9d2;text-decoration:underline;text-underline-offset:3px}
-@layer tilefit {
- @media screen and (min-width:901px) {
-  html.vw-front #main27:has(>#gdr-edition):has(>#hero27){display:grid!important;grid-template-columns:minmax(0,37.5%) minmax(0,1fr);column-gap:20px;align-content:start}
-  html.vw-front #main27:has(>#gdr-edition)>*{grid-column:1/-1}
-  html.vw-front #main27:has(>#hero27)>#gdr-edition{grid-area:1/1/2/2}
-  html.vw-front #main27:has(>#gdr-edition)>#hero27{grid-area:1/2/2/3;align-self:stretch!important;min-width:0!important;height:auto!important;justify-content:center!important;box-sizing:border-box!important;padding:clamp(22px,2.2vw,40px)!important}
-  html.vw-front #main27:has(>#gdr-edition)>#hero27 .ht{font-size:clamp(28px,2.5vw,43px)!important;overflow-wrap:break-word}
- }
-}
-</style>
-<template id="gdr-issue-template">
-<figure id="gdr-edition" aria-label="December 2026 issue">
-<div class="gdr-sheet">
-  <a class="gdr-main" href="https://theguitardougreport.com/them/"><img src="/img/cover-them-2026-12.jpg?v=59db7fe7" width="1200" height="1600" alt="Guitar Doug Report, Seattle, December 2026. THEM come home for an all-ages show with Rainbow Jackson at Barboza on January 8." fetchpriority="high"></a>
-  <a class="gdr-spot gdr-name" href="https://theguitardougreport.com/" style="top:0%;left:0%;width:100%;height:15%" aria-label="Open the full Guitar Doug Report" title="Open the full Guitar Doug Report"></a>
-  <a class="gdr-spot gdr-domain" href="https://theguitardougreport.com/" style="top:15%;left:0%;width:35.5%;height:3.8%" aria-label="theguitardougreport.com" title="theguitardougreport.com"></a>
-  <a class="gdr-spot gdr-domain" href="https://theguitardougreport.com/?go=crime" style="top:15%;left:35.5%;width:36%;height:3.8%" aria-label="Night Scene Crime Watch" title="Night Scene Crime Watch"></a>
-  <a class="gdr-spot gdr-domain" href="https://seattlesinner.com/" style="top:15%;left:71.5%;width:28.5%;height:3.8%" aria-label="seattlesinner.com" title="seattlesinner.com"></a>
-  <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/six-bands/" style="top:83.2%;left:0%;width:34.25%;height:10.55%" aria-label="Show guide · Six local bands" title="Show guide · Six local bands"></a>
-  <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/s/ayron-jones-tractor-tavern-2026-12-26/" style="top:83.2%;left:34.25%;width:31.5%;height:10.55%" aria-label="Ayron Jones in Ballard" title="Ayron Jones in Ballard"></a>
-  <a class="gdr-spot gdr-story" href="https://theguitardougreport.com/s/living-with-a-bear-college-radio-ep-2026-12-18/" style="top:83.2%;left:65.75%;width:34.25%;height:10.55%" aria-label="Living With a Bear in Pioneer Square" title="Living With a Bear in Pioneer Square"></a>
-  <a class="gdr-spot gdr-bottom" href="https://theguitardougreport.com/s/sorcia-rain-city-doom-fest-2026-12-19/" style="top:93.75%;left:0%;width:34.25%;height:6.25%" aria-label="Rain City Doom Fest · Sorcia" title="Rain City Doom Fest · Sorcia"></a>
-  <a class="gdr-spot gdr-bottom" href="https://theguitardougreport.com/burlesque/" style="top:93.75%;left:34.25%;width:31.5%;height:6.25%" aria-label="Seattle burlesque shows" title="Seattle burlesque shows"></a>
-  <a class="gdr-spot gdr-bottom" href="https://theguitardougreport.com/?go=cal" style="top:93.75%;left:65.75%;width:34.25%;height:6.25%" aria-label="Seattle club calendar" title="Seattle club calendar"></a>
-</div>
-<figcaption><a href="/cover/">Open issue →</a> &nbsp; · &nbsp; <a href="#music-links">Seattle music links ↓</a></figcaption>
-</figure>
-</template>
-<script id="gdr-issue-install">
-/* Keep the daily lead, current news, weekend listings and navigation independent of the print issue. */
-(() => {
- const insert = () => {
-   const column = document.getElementById('main27');
-   if (!column) return false;
-   if (!document.getElementById('gdr-edition')) column.prepend(document.getElementById('gdr-issue-template').content.cloneNode(true));
-   return true;
- };
- if (!insert()) {
-   const observer = new MutationObserver(() => { if (insert()) observer.disconnect(); });
-   observer.observe(document.querySelector('.wrap'), {childList:true,subtree:true});
- }
-})();
-</script>
+
 <!-- SEATTLE MUSIC LINKS START -->
 <section id="music-links" aria-label="Seattle music links">
 <div class="gl-bar">
@@ -4045,12 +3992,6 @@ html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;alig
    links:[...block.querySelectorAll('a')].map(a=>[a,fold(a.textContent)])
  }));
  const buttons = [...list.querySelectorAll('button[data-pick]')];
- const panels = ['l','r'].map(side => {
-   const panel = document.createElement('div');
-   panel.className = 'gdr-side';
-   groups.forEach(({block})=>{ if(block.dataset.side===side)panel.append(block.cloneNode(true)) });
-   return panel;
- });
  let category='all';
  function filter(){
    const q=fold(field.value);
@@ -4085,14 +4026,11 @@ html.vw-front #main27>#gdr-edition{display:block;width:100%;max-width:520px;alig
  function arrange(){
    const main=by('main27'), target=by('coverSlot'), rails=by('rails27');
    if(!main || target?.parentNode!==main)return;
-   if(list.nextElementSibling!==target || list.parentNode!==main)target.before(list);
-   const slots=['l','r'].map(side=>rails?.querySelector('.c.'+side+' .np-rail'));
-   slots.forEach((slot,i)=>{
-     if(!slot)return;
-     if(panels[i].parentNode!==slot)slot.replaceChildren(panels[i]);
-     slot.setAttribute('aria-label',i?'Seattle music people and studios':'Seattle club bands and regional artists');
-   });
-   list.classList.toggle('gl-split',slots.every(slot=>slot && slot.offsetWidth>0));
+   // The common NYC publication rails remain intact. Local directory data stays in its own section.
+   const weekend=by('thisWknd');
+   const anchor=weekend?.parentNode===main?weekend:target;
+   if(list.previousElementSibling!==anchor || list.parentNode!==main)anchor.after(list);
+   list.classList.remove('gl-split');
    if(jump && list.offsetWidth && document.readyState==='complete' && by('hero27')){
      jump=false;
      requestAnimationFrame(jumpToLinks);
