@@ -28,10 +28,11 @@
       "public_path": "/s/pcnw-female-gaze-wah-lui-exhibition/",
       "deployment_verification": {
         "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
-        "legacy": "HTTP 404 on public article path; deployment not yet verified",
-        "checked_at": "2026-12-16 20:36:20 UTC",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-16 20:48:19 UTC",
         "primary_domain": "theguitardougreport.com",
-        "legacy_domain": "seattlesinner.com"
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d"
       }
     },
     {
@@ -57,10 +58,11 @@
       "public_path": "/s/sera-cahoone-dean-johnson-problem-with-it/",
       "deployment_verification": {
         "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
-        "legacy": "HTTP 404 on public article path; deployment not yet verified",
-        "checked_at": "2026-12-16 20:36:20 UTC",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-16 20:48:19 UTC",
         "primary_domain": "theguitardougreport.com",
-        "legacy_domain": "seattlesinner.com"
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d"
       }
     },
     {
@@ -85,10 +87,11 @@
       "public_path": "/s/tacoma-tattoo-expo-expands-to-dome/",
       "deployment_verification": {
         "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
-        "legacy": "HTTP 404 on public article path; deployment not yet verified",
-        "checked_at": "2026-12-16 20:36:20 UTC",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-16 20:48:19 UTC",
         "primary_domain": "theguitardougreport.com",
-        "legacy_domain": "seattlesinner.com"
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d"
       }
     },
     {
@@ -113,10 +116,11 @@
       "public_path": "/s/steve-fisk-prison-redux-new-mix/",
       "deployment_verification": {
         "primary": "verified_public_article_heading_photo_loaded_credit_license_and_no_time_badge",
-        "legacy": "HTTP 404 on public article path; deployment not yet verified",
-        "checked_at": "2026-12-16 20:36:20 UTC",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-16 20:48:19 UTC",
         "primary_domain": "theguitardougreport.com",
-        "legacy_domain": "seattlesinner.com"
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d"
       }
     }
   ],
@@ -165,19 +169,21 @@
       ],
       "committed": 4,
       "verified_primary": 4,
-      "verified_legacy": 0,
-      "verified_both": 0,
+      "verified_legacy": 4,
+      "verified_both": 4,
       "remaining_categories_by_committed": 64,
-      "remaining_categories_by_both_domains_verified": 68,
-      "live_calendar_note": "Primary public JSON dataset matched the complete committed 177-record array (84 new, 93 retained). Live UI category filters verified for tattoo/body art, markets/fairs, art/film, theater/shows, community (including Easy Street and car meets). Legacy mirror still pending as of 2026-12-16 20:44 UTC.",
+      "remaining_categories_by_both_domains_verified": 64,
+      "live_calendar_note": "Both public domains returned the identical committed 177-record calendar dataset (84 new; 93 preserved), verified against the serialized event array. Both UI category filters selectable: Tattoo & Body Art, Markets & Fairs, Art & Film, Theater & Shows, Community. Spot-checked verified tattoo, markets, record-store, automotive, arts and dance listings. Each of four articles rendered without a date badge, with actual photos loaded and source/credit/license links. Both category indexes link to four stories.",
       "initial_commit": "fd89e815954d400a84f0873e782bc045950dd0e3",
       "share_page_workflow": "success",
       "category_query_retry_no_result": 4,
       "calendar_verified_primary": 84,
-      "calendar_verified_legacy": 0,
-      "calendar_verified_both": 0,
+      "calendar_verified_legacy": 84,
+      "calendar_verified_both": 84,
       "calendar_data_count": 177,
-      "latest_public_cal_commit": "30d844791752a5ae8f025e714a74919973bd53f1"
+      "latest_public_cal_commit": "30d844791752a5ae8f025e714a74919973bd53f1",
+      "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d",
+      "verification_at": "2026-12-16 20:48:19 UTC"
     }
   ]
 }
