@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "hub": "seattle",
+  "timezone": "America/Los_Angeles",
+  "last_verified": "2026-12-16",
+  "events": [
+    {
+      "id": "ecc27",
+      "event_name": "Emerald City Comic Con",
+      "event_type": "Convention",
+      "venue": "Seattle Convention Center",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-03-04",
+      "event_end": "2027-03-07",
+      "official_event_url": "https://www.emeraldcitycomiccon.com/",
+      "primary_ticket_url": null,
+      "ticket_status": "On sale now",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.emeraldcitycomiccon.com/"
+      ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "tacoma-tattoo27",
+      "event_name": "Tacoma Tattoo Expo",
+      "event_type": "Convention",
+      "venue": "Tacoma Dome",
+      "actual_city_state": "Tacoma, WA",
+      "event_start": "2027-03-12",
+      "event_end": "2027-03-14",
+      "official_event_url": "https://www.tacomadome.org/events/detail/tacoma-tattoo-expo-2027",
+      "primary_ticket_url": "https://www.ticketmaster.com/tacoma-dome-tickets-tacoma/venue/122998?endDate=2027-03-14&startDate=2027-03-12",
+      "ticket_status": "On sale now",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.tacomadome.org/events/detail/tacoma-tattoo-expo-2027",
+        "https://www.ticketmaster.com/tacoma-dome-tickets-tacoma/venue/122998?endDate=2027-03-14&startDate=2027-03-12"
+      ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "qotsa27",
+      "event_name": "Queens of the Stone Age",
+      "event_type": "Concert",
+      "venue": "Climate Pledge Arena",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-05-07",
+      "event_end": null,
+      "official_event_url": "https://climatepledgearena.com/events/list/?hide_subsequent_recurrences=1&shortcode=c5c08445&tribe-bar-date=2027-05-01&usheru_archive_term=tribe_events_cat%3A199",
+      "primary_ticket_url": null,
+      "ticket_status": "Announced — check current ticket availability",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://climatepledgearena.com/events/list/?hide_subsequent_recurrences=1&shortcode=c5c08445&tribe-bar-date=2027-05-01&usheru_archive_term=tribe_events_cat%3A199"
+      ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "def27",
+      "event_name": "Def Leppard and Goo Goo Dolls",
+      "event_type": "Concert",
+      "venue": "Climate Pledge Arena",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-05-09T19:00:00",
+      "event_end": null,
+      "official_event_url": "https://climatepledgearena.com/event/def-leppard-goo-goo-dolls-27/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F00654293525E5F",
+      "ticket_status": "Official ticket link available",
+      "general_on_sale_start": "2026-10-16T10:00:00",
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://climatepledgearena.com/event/def-leppard-goo-goo-dolls-27/",
+        "https://www.ticketmaster.com/event/0F00654293525E5F"
+      ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "zach27",
+      "event_name": "Zach Bryan",
+      "event_type": "Concert",
+      "venue": "Lumen Field",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-07-24T19:00:00",
+      "event_end": null,
+      "official_event_url": "https://www.lumenfield.com/events/zach-bryan-2027",
+      "primary_ticket_url": null,
+      "ticket_status": "Sale date passed — check availability",
+      "general_on_sale_start": "2026-10-23T10:00:00",
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.lumenfield.com/events/zach-bryan-2027",
+        "https://www.lumenfield.com/venue-info-news/global-music-star-zach-bryan-announces-2027-young-manhood-and-other-donatable-organs-tour"
+      ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "fob27",
+      "event_name": "Fall Out Boy",
+      "event_type": "Concert",
+      "venue": "T-Mobile Park",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-08-24",
+      "event_end": null,
+      "official_event_url": "https://www.mlb.com/mariners/tickets/concerts/fall-out-boy",
+      "primary_ticket_url": null,
+      "ticket_status": "Official event announced",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.mlb.com/mariners/tickets/concerts/fall-out-boy",
+        "https://www.mlb.com/mariners/tickets/events"
+      ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "bumbershoot27",
+      "event_name": "Bumbershoot",
+      "event_type": "Festival",
+      "venue": "Seattle Center",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-09-04",
+      "event_end": "2027-09-05",
+      "official_event_url": "https://bumbershoot.com/",
+      "primary_ticket_url": null,
+      "ticket_status": "Dates announced; sale date not confirmed",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://bumbershoot.com/"
+      ],
+      "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    }
+  ]
+}
