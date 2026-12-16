@@ -1,26 +1,25 @@
 # The Guitar Doug Report (Seattle): editorial and source rules
 
-These are the owner's own rules (Dec 2, 2026). They override older routine prompts wherever the two differ. Every daily update, routine or helper working in this repo follows them.
+These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad coverage and photo directives supersede all earlier music-only and fixed-priority selection rules. Every daily update, routine or helper working in this repo follows them.
 
 ## What the site covers
-- Seattle club and music venue news only: concerts, club shows, tours with a Seattle date.
-- Music is rock and roll, punk and rockabilly first (garage, psychobilly, post-punk, metal and hard rock fit too). Burlesque shows are covered too.
-- Venue news and venue-owner news are a permanent story beat (see "Venue and owner news" below), for the Seattle venues and the South Sound and North Sound clubs in Club News Sources.
-- No DJ music and no electronic dance music: no DJ nights, EDM, raves, house or techno shows, in stories, headlines or the calendar. Do not use Dance Music NW or other EDM outlets as sources.
-- No tech, business, politics or sports stories. A filter at the top of index.html (script id "musicOnly") hides tech, DJ and EDM content even if it gets into the data files. Never remove or weaken that script.
-- Owner confirmed again Dec 14, 2026: every Seattle story is club and music venue news. No movies, TV, comedy, theater, holiday roundups or national news. Shared-story routines must not add tech-, movie or other non-venue stories here; tools/share_pages.py (run by GitHub on every push) removes any story whose topic is not "music" or "burlesque", any tech- story, and any nat- story without a Seattle-area date, and retires its share page. Never remove or weaken venue_only() in that file.
+- Broad Seattle-area culture, people, independent businesses, entertainment, nightlife, visual art, photographers, models, tattoo shops, burlesque, music, activism, public safety and the complete 68-category Seattle Scene Matrix. Maintain a separate public What We Cover category index. Never restore browser-side or build-time music-only filters; do not destructively delete valid nonmusic stories, archives, headlines or share pages.
+- Each of the 68 original categories gets a target of at least one newly featured local person, organization, artist, venue or business every day, with original concise copy and as many verified public links as possible. Categorize source pools and choose randomly among never-featured verified subjects. Deduplicate across categories and publication history; no repeated artists or venues toward the daily quota. Prioritize previously uncovered subjects rather than biggest shows or repeatedly featuring El Corazón. Log coverage and redrawn or unresolved categories honestly.
+- Fresh reporting or an evergreen spotlight is acceptable. If no news is occurring, use verifiable biography, portfolio, example work or services; never invent events, quotations or current availability. Redraw when there is insufficient verified source material or publishable photography.
+- Local musical and venue-owner news remains a beat alongside the other categories, including the South Sound and North Sound. The separate no DJ music and no electronic dance music rule remains: no DJ nights, EDM, raves, house or techno shows in music stories or calendars. Keep reporting locally relevant.
+- The December 16 photo rule applies to every new feature and every new story, regardless of topic; see Photos below.
 
 ## Club News Sources
 The list of sources for Seattle club news, rock and punk stories and listings. Check them in this order.
 
-Priority venues (featured band stories come from these first):
+Venue source inventory (not a feature-ranking order; use the Dec 16 random draw of never-featured subjects):
 1. Slim's Last Chance. Neighborhood: Georgetown (5606 1st Ave S). Calendar: https://www.slimslastchance.com/shows (loads by script; read it in a browser, or check do206, JamBase, Bandsintown, Songkick). Instagram instagram.com/slcsaloon, Facebook facebook.com/slimslastchance.
 2. El Corazón and The Funhouse. Neighborhood: Eastlake, by South Lake Union (109 Eastlake Ave E). https://www.elcorazonseattle.com/ El Corazón: instagram.com/elcorazonseattle, facebook.com/ElCoSeattle, x.com/ElCorazonSEA. The Funhouse: instagram.com/funhouseseattle, facebook.com/thefunhouseseattle, x.com/FunhouseSeattle.
 3. Sunset Tavern. Neighborhood: Ballard. https://www.sunsettavern.com/ Instagram instagram.com/thesunsettavern.
 4. Tractor Tavern. Neighborhood: Ballard. https://tractortavern.com/calendar/ Instagram instagram.com/tractortavern, Facebook facebook.com/TractorTavernBallard.
 5. Central Saloon. Neighborhood: Pioneer Square (207 1st Ave S). https://centralsaloon.com/music-events/ Instagram instagram.com/centralsaloon, Facebook facebook.com/thecentralsaloon.
 
-More venues with rock and punk shows (listings and stories when the priority venues have nothing new):
+More venues with rock and punk shows (include equally in daily discovery):
 6. Black Lodge. Neighborhood: Sodo (run by The Vera Project, behind Nellis Records). Page: theveraproject.org/blacklodge (stale); use Vera's socials and showlists.
 7. Clock-Out Lounge. Neighborhood: Beacon Hill. https://clockoutlounge.com Instagram instagram.com/clockoutlounge, Facebook facebook.com/ClockOutLounge, X twitter.com/ClockOutLounge.
 8. Substation. Neighborhood: Ballard. https://substationseattle.com Mostly EDM and electronic now (Dec 2026): use only its rock and punk nights.
@@ -113,8 +112,8 @@ Rules for every source:
 - Any band with a confirmed official website gets its name linked to that site, in every story and in This Weekend. Put the links in the story's "links" field ({"Band Name": "https://..."}); the page links the first mention. Only the band's own site (a band's own Bandcamp if it has nothing else); never a fan site, ticket seller or Wikipedia. No site found, no link.
 - Keep each band's and venue's public social feeds (Instagram, Facebook, X, Bandcamp, official site) in the Club News Sources list as you find them.
 
-## Photos (owner's standing rule, Dec 2, 2026)
-- Every band, and every burlesque performer, gets a picture when a legal one exists. Find the coolest one.
+## Photos (owner's standing rule, updated Dec 16, 2026)
+- Every newly published story and every daily category spotlight must have a relevant authentic rights-cleared photograph. Use an official media-use press/EPK photo or properly licensed/public-domain photo; never substitute a masthead or an invented image. Credit the photographer, retain source and license/permission, and write useful alt text. If no legal attributed photo is available, redraw a profile subject or log the news item as awaiting photography; no false completion. Do not use AI-generated photos of real subjects. Existing masthead-only share preview art remains unchanged; article photography is separate.
 - Legal means only: press or EPK photos a band, label, publicist, producer or venue put out for media use, or Creative Commons or public-domain images (Wikimedia Commons is good) used under their license with attribution.
 - Always credit the photographer by name, plus the license where there is one. No photographer name, or a license that doesn't allow it: skip the photo. Never AI images.
 - Story field: "photo": {"src": "img/bands/<file>" or https URL, "alt", "credit", "license", "license_url", "page"}. Save copies under img/bands/ when the license allows.
