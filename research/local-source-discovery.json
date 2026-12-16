@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-16.5",
+  "version": "2026-12-16.6",
   "canonical_repo": "douggarceau/islandnewsmedia",
   "purpose": "Reusable local editorial source discovery and roster expansion across Seattle, Boston, New York City, Quartzsite and Rhode Island Hurricane. This is a search vocabulary and operating specification, not proof that any search ran or that a subject exists.",
   "geography": {
@@ -1449,6 +1449,25 @@
       ],
       "ranking": "Prioritize freshness, novelty, local relevance, credible public evidence and distinct value to readers. Rotate among overlooked sources and undercovered categories. Separate story deduplication from subject deduplication: multiple genuine developments from the same person may be separately covered, while identical/recycled updates are not stories. Avoid favoritism, filler, and quotas that force unsupported coverage. Respect current publication-specific music/nonmusic balance and count repeat-subject followups separately from new roster membership.",
       "monitoring_status": "Track last verified development, last publication, active coverage queue and reason for nonpublication when a candidate has no new material. Continue ordinary monitored source checks even for quiet or inactive subjects; do not publish about a subject simply because they are on the roster."
+    },
+    "venue_calendar_sweep": {
+      "scope": "Mandatory for every active hub (Seattle, Boston, New York City, Quartzsite, Rhode Island Hurricane). Read each edition's current local club, live music venue, theater, bar, performance space, festival organizer and other event-host directory; keep all verified independent venues in scope, not just arena and corporate venues. Use each hub's existing geographic and publication-specific rules; Jamestown Island News is excluded.",
+      "daily": "Every daily editorial run, pull listings directly from official venue event calendars, lineup and show announcement pages, ticket links, and public official social announcements. If a venue has no reachable calendar, check its verified organizer/promoter calendar and official public announcements; use secondary listings for leads only, then verify with primary sources. Check all active directory venues, or rotate and prioritize overdue venues within the existing run budget, documenting exact checked, pending and unreachable counts. Expand the local venue roster continually; do not invent venues or assume a business presents shows.",
+      "publish": "Extract all verified upcoming public events that meet the local editorial criteria, not just major touring acts. Save event title, performers, venue, actual municipality, local date/time and timezone, direct official event and primary ticket links, admission/age restrictions when confirmed, status and last verified date; deduplicate by event/venue/start time, update corrections and cancellations, exclude expired listings from upcoming views. Calendar entries remain distinct from new original news stories. Use a venue's new consequential announcements for separate editorial stories when newsworthy; no filler.",
+      "budget": "Use ordinary web and public sources daily. Apify remains optional supplemental at most once every three days under existing authorized configuration and without added cost. No separate paid scrape or duplicate schedules.",
+      "registry_fields": [
+        "venue_id",
+        "display_name",
+        "actual_municipality",
+        "hub",
+        "official_website",
+        "official_event_calendar",
+        "verified_public_social_urls",
+        "official_ticket_url",
+        "last_checked_at",
+        "last_verified_event",
+        "verification_status"
+      ]
     }
   },
   "major_events_ticket_watch": {
