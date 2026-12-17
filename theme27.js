@@ -1,5 +1,5 @@
 /* 2027 theme, shared by the city sites. Site settings come from window.T27 = {a:accent, k:'kicker', n:'NAME', tz:'America/New_York'} */
-window.WO_CATS=[['Live Music',/^(live|rock|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|punk|experimental|world|goth|country|blues|soul|reggae|funk)$/i],['Comedy',/^comedy$/i],['Shows',/^(theater|dance|classical|opera|stage)$/i],['Film',/^film$/i],['Art',/^(arts|art)$/i],['Nightlife',/^(clubs|club|nightlife)$/i],['Food & Drink',/^(food|drink|dining)$/i],['Outdoors',/^recreation$/i],['Talks & Books',/^talks$/i]];
+window.WO_CATS=[['Live Music',/^(live|rock|rockabilly|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|punk|experimental|world|goth|country|blues|soul|reggae|funk)$/i],['Comedy',/^comedy$/i],['Shows',/^(theater|dance|classical|opera|stage)$/i],['Film',/^film$/i],['Art',/^(arts|art)$/i],['Nightlife',/^(clubs|club|nightlife)$/i],['Food & Drink',/^(food|drink|dining)$/i],['Outdoors',/^recreation$/i],['Talks & Books',/^talks$/i]];
 window.WO_OTHER='More Events';window.WO_SKIP=/^(sports|support|worship|drag)$/i;
 (function(){
 const C=window.T27||{};const SEC0=(location.search.match(/[?&]section=(news|tech|music|calendar|explore)/)||[])[1]||'';const STORY0=/[?&]story=/.test(location.search);const R=document.documentElement;
@@ -7,7 +7,7 @@ const CL=!!C.classic;if(CL&&C.pal)Object.entries(C.pal).forEach(([k,v])=>documen
 R.setAttribute(CL?'data-t27c':'data-t27','');if(C.skin)R.setAttribute('data-skin27',C.skin);if(C.kTop)R.setAttribute('data-ktop27','');if(C.keepArt)R.setAttribute('data-keepart','');R.style.setProperty('--a',C.a||'#E10600');
 const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap';document.head.appendChild(f);
 /* calendar filter hook used by vCal: music only, or the weekend */
-const MUS=/^(live|rock|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|punk|experimental|world|goth|country|music|blues|soul|reggae|funk|classical|clubs)$/i;
+const MUS=/^(live|rock|rockabilly|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|punk|experimental|world|goth|country|music|blues|soul|reggae|funk|classical|clubs)$/i;
 let MODE=null,WK=null,SF=null;window.T27S=s=>SF?SF(s):true;
 window.T27F=e=>{if(/^(support|recovery|worship)$/i.test(e.genre||'')||/\b(support group|recovery|anonymous|al-anon|12[- ]step|grief|bereavement|self[- ]help)\b/i.test(e.artists||''))return false;if(MODE==='music')return MUS.test(e.genre||'');if(MODE==='wk'&&WK)return e.date>=WK[0]&&e.date<=WK[1];return true};
 const TZ=C.tz||'America/New_York';const ymd=d=>d.toLocaleDateString('en-CA',{timeZone:TZ});
@@ -167,7 +167,7 @@ function area27(h){h=String(h||'').trim();if(!h)return '';let a=h.split(/\s+[–
  if(/new york city/i.test(C.k||'')){if(/elmont|long island|nassau/i.test(h))return 'Nearby: Long Island';if(/rutherford|new jersey|newark|hoboken|jersey city|metlife/i.test(h))return 'Nearby: New Jersey';
   if(/^(brooklyn|queens|bronx|the bronx|staten island)/i.test(a))return a.replace(/^the /i,'').replace(/^bronx/i,'The Bronx');if(MAN.test(a)||MAN.test(h))return 'Manhattan'}
  return a}
-const G27=[['Rock & Metal',/^(rock|metal|punk|goth|hard rock|hardcore|industrial)$/i],['Indie',/^(indie|alternative)$/i],['Pop',/^pop$/i],['Hip-Hop & R&B',/^(hip-hop|rap|r&b|soul|funk)$/i],['Electronic',/^(electronic|clubs?|dj|house|techno)$/i],['Jazz & Blues',/^(jazz|blues)$/i],['Classical & Opera',/^(classical|opera|choral|chamber)$/i],['Folk & Country',/^(folk|country|americana|bluegrass|acoustic)$/i],['Latin & World',/^(latin|world|reggae|afrobeats?)$/i],['Genre unlisted',/^(live|music|experimental|concert)$/i]];
+const G27=[['Rock & Metal',/^(rock|rockabilly|metal|punk|goth|hard rock|hardcore|industrial)$/i],['Indie',/^(indie|alternative)$/i],['Pop',/^pop$/i],['Hip-Hop & R&B',/^(hip-hop|rap|r&b|soul|funk)$/i],['Electronic',/^(electronic|clubs?|dj|house|techno)$/i],['Jazz & Blues',/^(jazz|blues)$/i],['Classical & Opera',/^(classical|opera|choral|chamber)$/i],['Folk & Country',/^(folk|country|americana|bluegrass|acoustic)$/i],['Latin & World',/^(latin|world|reggae|afrobeats?)$/i],['Genre unlisted',/^(live|music|experimental|concert)$/i]];
 const gname=g=>{for(const [n,r] of G27)if(r.test(g||''))return n;return null};
 const M27S={music:{d:'week',g:'',a:'',q:'',dt:'',n:150},calendar:{d:'week',g:'',a:'',q:'',dt:'',n:150}};let M27=M27S.music;const M27init={};
 const cname=(g,t)=>{g=String(g||'').toLowerCase();if(/\b(family|kids|children)\b/i.test(t||'')&&!/^(theater|stage)$/.test(g))return 'Family';if(/^(tattoo|piercing|body-art)$/.test(g))return 'Tattoo & Body Art';if(/^(market|flea|fair|vintage)$/.test(g))return 'Markets & Fairs';if(/^(theater|stage|dance|comedy|burlesque|cabaret|circus|sideshow)$/.test(g))return 'Theater & Shows';if(/^(art|arts|film)$/.test(g))return 'Art & Film';if(g==='family')return 'Family';if(g==='festival')return 'Festivals';if(/^(talks|books)$/.test(g))return 'Talks & Books';if(/^(community|civic)$/.test(g))return 'Community';if(/^(recreation|fitness)$/.test(g))return 'Recreation';if(g==='volunteer')return 'Volunteer';if(gname(g)&&g!=='other')return 'Music';return 'More events'};
@@ -178,19 +178,25 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  {const ex=host.querySelector('#music27');if(ex&&ex.dataset.m27===K)return}
  let U=[];try{U=up}catch(_){}const td=ymd(new Date());
  const NO=/^(support|worship|sports|drag)$/i,NOT=/\b(basketball|soccer|hockey|football|baseball|softball|volleyball|lacrosse|pickleball|wrestling|AA|Al-Anon|Alcoholics|Narcotics|recovery|support|grief|worship|worship service|bible study|prayer (group|meeting))\b|\bvs\.? /i;
- const ALL=dedupeEvents(MU?U.filter(e=>e&&e.date>=td&&e.artists&&gname(e.genre)&&!/\b(bingo|trivia|karaoke|yoga|paint|craft|story ?time|workshop|class)\b/i.test(e.artists)&&!/^(support|worship|sports|family|community|recreation|volunteer|civic|drag)$/i.test(e.genre||'')):U.filter(e=>e&&e.date>=td&&e.artists&&!NO.test(e.genre||'')&&!NOT.test(e.artists)));
- ALL.forEach(e=>{if(/^(paid|tba|tbd|varies|see site|n\/a)$/i.test(String(e.price||'').trim()))e.price=''});
  const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- let ar=e=>area27(e.hood||e.venue);if(new Set(ALL.map(ar)).size<3)ar=e=>String(e.venue||'').split(' / ')[0];const areas={};ALL.forEach(e=>{const a=ar(e);if(a)areas[a]=(areas[a]||0)+1});
- const AR=Object.keys(areas).sort((x,y)=>(/^Nearby/.test(x)-/^Nearby/.test(y))||areas[y]-areas[x]);
- const gcount={};ALL.forEach(e=>{const n=gn(e);gcount[n]=(gcount[n]||0)+1});
+ let ALL,ar,AR,gcount;
+ function refreshEvents(){
+   ALL=dedupeEvents(MU?U.filter(e=>e&&e.date>=td&&e.artists&&gname(e.genre)&&!/\b(bingo|trivia|karaoke|yoga|paint|craft|story ?time|workshop|class)\b/i.test(e.artists)&&!/^(support|worship|sports|family|community|recreation|volunteer|civic|drag)$/i.test(e.genre||'')):U.filter(e=>e&&e.date>=td&&e.artists&&!NO.test(e.genre||'')&&!NOT.test(e.artists)));
+   ALL.forEach(e=>{if(/^(paid|tba|tbd|varies|see site|n\/a)$/i.test(String(e.price||'').trim()))e.price=''});
+   ar=e=>area27(e.hood||e.venue);if(new Set(ALL.map(ar)).size<3)ar=e=>String(e.venue||'').split(' / ')[0];const areas={};ALL.forEach(e=>{const a=ar(e);if(a)areas[a]=(areas[a]||0)+1});
+   AR=Object.keys(areas).sort((x,y)=>(/^Nearby/.test(x)-/^Nearby/.test(y))||areas[y]-areas[x]);
+   gcount={};ALL.forEach(e=>{const n=gn(e);gcount[n]=(gcount[n]||0)+1});
+ }
+ refreshEvents();
+ const ARoptions=()=>AR.map(a=>'<option'+(M27.a===a?' selected':'')+'>'+E(a)+'</option>').join('');
+ const GLoptions=()=>GL.map(n=>gcount[n]?'<option value="'+E(n)+'"'+(M27.g===n?' selected':'')+'>'+E(n)+' ('+gcount[n]+')</option>':'').join('');
  let L=[];try{L=STORIES.filter(s=>!MU||s.topic==='music'||/^nat-.*(tour|album|music)/.test(s.slug)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
  const tOpt=[['tonight',MU?'Tonight':'Today'],['tomorrow','Tomorrow'],['weekend','This weekend'],['week','Next 7 days'],['all','All upcoming']];
  host.innerHTML='<section id="music27" data-m27="'+K+'" aria-labelledby="m27h"><h1 id="m27h" style="font-size:clamp(34px,4vw,48px)!important">'+(MU?'Music':'Calendar')+'</h1>'+
   '<div class="ctl27" role="group" aria-label="Filter '+W1+'s">'+
   '<div class="dt27" role="group" aria-label="Date">'+tOpt.map(([k,t])=>'<button type="button" data-d="'+k+'" aria-pressed="'+(M27.d===k)+'">'+t+'</button>').join('')+'</div>'+
-  '<div class="sel27"><label>Where<select data-k="a"><option value="">Everywhere</option>'+AR.map(a=>'<option'+(M27.a===a?' selected':'')+'>'+E(a)+'</option>').join('')+'</select></label>'+
-  '<label>'+(MU?'Genre':'Category')+'<select data-k="g"><option value="">'+(MU?'All genres':'All categories')+'</option>'+GL.map(n=>gcount[n]?'<option value="'+E(n)+'"'+(M27.g===n?' selected':'')+'>'+E(n)+' ('+gcount[n]+')</option>':'').join('')+'</select></label>'+
+  '<div class="sel27"><label>Where<select data-k="a"><option value="">Everywhere</option>'+ARoptions()+'</select></label>'+
+  '<label>'+(MU?'Genre':'Category')+'<select data-k="g"><option value="">'+(MU?'All genres':'All categories')+'</option>'+GLoptions()+'</select></label>'+
   '<label>Pick a date<input type="date" data-k="dt" min="'+td+'" value="'+E(M27.dt)+'"></label>'+'<label class="q27">Search<input type="search" data-k="q" placeholder="'+(MU?'Search artist, venue, or show':'Search event, venue, or town')+'" value="'+E(M27.q)+'" autocomplete="off"></label></div></div>'+
   '<div class="pick27"></div><h2 class="lh">'+(MU?'Shows':'Events')+'</h2><div class="res27"></div>'+
   (MU&&L.length?'<section class="cov27" aria-labelledby="cov27h"><h2 id="cov27h" class="lh">Latest music coverage</h2>'+L.slice(0,6).map(s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"><h3 style="font-size:20px!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+'</a>').join('')+'</section>':'')+
@@ -208,13 +214,24 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  ctl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M27.d=b.dataset.d;M27.dt='';di.value='';M27.n=150;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
  ctl.querySelectorAll('select').forEach(s=>s.onchange=()=>{M27[s.dataset.k]=s.value;M27.n=150;draw()});
  const qi=ctl.querySelector('input[type=search]');let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{M27.q=qi.value;draw()},120)};
+ // A slow calendar download must not replace the user's active search field.
+ host.querySelector('#music27').addEventListener('calendarfeed',()=>{
+   refreshEvents();
+   const area=ctl.querySelector('select[data-k=a]'),genre=ctl.querySelector('select[data-k=g]');
+   area.innerHTML='<option value="">Everywhere</option>'+ARoptions();
+   genre.innerHTML='<option value="">'+(MU?'All genres':'All categories')+'</option>'+GLoptions();
+   area.value=M27.a;genre.value=M27.g;
+   clearTimeout(qt);M27.q=qi.value;draw();
+ });
  host.querySelectorAll('.cov27 a[data-story]').forEach(a=>a.addEventListener('click',ev=>{if(!(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button)){ev.preventDefault();setTimeout(()=>{try{history.replaceState(history.state,'','?story='+encodeURIComponent(a.dataset.story))}catch(_){}},300)}}));
  const linkLabel=u=>'Event details';
  const range=()=>{const n=new Date(),t=ymd(n),a=k=>shiftDay(t,k);const dow=new Date(t+'T12:00:00').getDay();
   if(M27.dt)return [M27.dt,M27.dt];if(M27.d==='tonight')return [t,t];if(M27.d==='tomorrow')return [a(1),a(1)];if(M27.d==='weekend'){const fri=dow===0?a(-2):dow===6?a(-1):a(5-dow),sun=dow===0?t:dow===6?a(1):a(7-dow);return [fri<t?t:fri,sun]}if(M27.d==='week')return [t,a(6)];return [t,'9999']};
  const big=/garden|arena|center|centre|stadium|amphitheat|pavilion|hall|theat|ballroom|paramount|steel|terminal 5|beacon|apollo|town hall|ppac|showbox|moore|paramount|vets/i;
- function draw(){const [f,t]=range();const q=M27.q.trim().toLowerCase();
-  const R2=ALL.filter(e=>e.date>=f&&e.date<=t&&(M27.g?gn(e)===M27.g:(MU||q||gn(e)!=='Volunteer'))&&(!M27.a||ar(e)===M27.a)&&(!q||(e.artists+' '+e.venue+' '+(e.hood||'')).toLowerCase().includes(q))).sort((a,b)=>a.date.localeCompare(b.date)||((eventTime(a.time)??9999)-(eventTime(b.time)??9999)));
+ const foldSearch=s=>String(s||'').normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['‘’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ function draw(){const [f,t]=range();const q=foldSearch(M27.q),terms=q.split(' ');
+  const matches=e=>{const value=foldSearch([e.artists,e.venue,e.hood].filter(Boolean).join(' '));return terms.every(term=>value.includes(term))};
+  const R2=ALL.filter(e=>e.date>=f&&e.date<=t&&(M27.g?gn(e)===M27.g:(MU||q||gn(e)!=='Volunteer'))&&(!M27.a||ar(e)===M27.a)&&(!q||matches(e))).sort((a,b)=>a.date.localeCompare(b.date)||((eventTime(a.time)??9999)-(eventTime(b.time)??9999)));
   /* address keeps the choices */
   try{const u=new URLSearchParams();u.set('section',K);if(M27.dt)u.set('dt',M27.dt);else if(M27.d!=='week')u.set('d',M27.d);if(M27.g)u.set('g',M27.g);if(M27.a)u.set('a',M27.a);if(M27.q)u.set('q',M27.q);history.replaceState(history.state,'','?'+u.toString())}catch(_){}
   const pk=host.querySelector('.pick27');const tn=ALL.filter(e=>e.date===td);const p=MU&&(M27.d==='tonight'||M27.d==='week')?(tn.find(e=>big.test(e.venue||''))||tn[0]):null;
