@@ -129,6 +129,10 @@
   :root[data-edition]{container-type:inline-size}
   :root[data-edition] body>.nd-top{width:100cqw!important;max-width:100cqw!important;margin-inline:calc(50% - 50cqw)!important}
  }
+ /* An open left-hand directory already reserves space on the body. */
+ @media(min-width:900px){
+  :root[data-edition].dock27 body>.nd-top{width:100%!important;max-width:100%!important;margin-inline:0!important}
+ }
  .nd-top .back{position:static!important;inset:auto!important}
  .nd-cap .nd-nav>:is(.nd-help,.nd-ad,.adv27,.don27){margin:0!important;box-shadow:none!important;border:1px solid #fff7!important;background:none!important;display:inline-flex!important}
  .nd-cap .nd-nav :is(.nd-find,.nd-search input,#nbQ){height:34px!important;min-height:34px!important;border:1px solid #fff5!important;border-radius:9px!important}
