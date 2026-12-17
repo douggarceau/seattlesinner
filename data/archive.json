@@ -468,7 +468,13 @@
   "links": {
    "Ruby Haunt": "https://rubyhaunt.com"
   },
-  "minutes": 1
+  "minutes": 1,
+  "photo": {
+   "src": "img/graphics/band-ruby-haunt.svg",
+   "alt": "Graphic with the name Ruby Haunt and the show date",
+   "credit": "The Guitar Doug Report",
+   "graphic": true
+  }
  },
  {
   "slug": "save-ferris-georgetown-orbits-skalidays-2026-12-12",

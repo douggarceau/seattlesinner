@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Crime Watch: police lights, SPD">
+<title>Crime Watch</title>
+<style>
+.r{animation:r 1.4s steps(1,end) infinite}.b{animation:b 1.4s steps(1,end) infinite}
+@keyframes r{0%{opacity:1}50%{opacity:.18}}@keyframes b{0%{opacity:.18}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.r,.b{animation:none;opacity:.8}}
+</style>
+<defs><filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D111A"/><stop offset="1" stop-color="#05070B"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect x="430" y="214" width="340" height="96" rx="48" fill="#141A24" stroke="#2A3242" stroke-width="3"/>
+<g class="r"><circle cx="520" cy="262" r="58" fill="#D7263D" filter="url(#glow)" opacity=".75"/><circle cx="520" cy="262" r="34" fill="#E8414F"/></g>
+<g class="b"><circle cx="680" cy="262" r="58" fill="#1F66D1" filter="url(#glow)" opacity=".75"/><circle cx="680" cy="262" r="34" fill="#3A7FE6"/></g>
+<text x="600" y="455" text-anchor="middle" fill="#F3E9D2" font-family="'Libre Franklin',Helvetica,Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="18">SPD</text>
+<text x="600" y="520" text-anchor="middle" fill="#8E9196" font-family="'Libre Franklin',Helvetica,Arial,sans-serif" font-size="24" letter-spacing="6">CRIME WATCH · SEATTLE</text>
+</svg>

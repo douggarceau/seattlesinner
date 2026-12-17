@@ -37,8 +37,13 @@
      "https://www.fox13seattle.com/news/leadership-blamed-bite-seattle-shooting"
     ]
    ],
-   "photo": null,
-   "photo_status": "Awaiting photo: no police-released or licensed photo found. The news photos with this story are AP and station photos, not licensed for this site."
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
   },
   {
    "id": "cw-2026-12-15-capitol-hill-officer-shooting",
