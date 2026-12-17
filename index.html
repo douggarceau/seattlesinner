@@ -2180,7 +2180,7 @@ function render(){if(typeof STATE!=='undefined'&&['tech','bands','venues','scene
   const v=STATE.view;
   {const cs=document.getElementById('coverSlot');if(cs)cs.innerHTML=v==='front'?vCover(CUR):''}
   {const sb=document.getElementById('seaBanner');if(sb){const CV=new Set(((typeof CUR!=='undefined'&&CUR&&CUR.lines)||[]).map(l=>l[0]));const L=STORIES.find(x=>!CV.has(x.slug)&&!(typeof FEATURES!=='undefined'&&FEATURES.has(x.slug)));sb.innerHTML=false&&L?`<button type="button" class="spr sea-spr${L.breaking?' brk':''}" data-story="${L.slug}"><span class="spr-tag">${L.breaking?'BREAKING NEWS · SEATTLE':'SEATTLE · TOP STORY'}</span><span><b>${esc(L.title)}</b><small>${esc(L.dek)}</small></span><span class="spr-go">Read it →</span></button>`:''}}
-  $('#view').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${v==='front'?vFront():v==='stories'?vStories():v==='bars'?vBars():v==='venues'?vVenues():v==='bands'?vBands():v==='visit'?vVisit():v==='tech'?vTech():v==='politics'?vPolitics():v==='crime'?vCrime():v==='cal'?vCal():v==='scene'?vScene():v==='privacy'?vPrivacy():v==='submit'?vSubmit():v==='inbox'?vInbox():v==='read'?vReader(STATE.story):v==='search'?vSearch(STATE.q):vFront()}</div>`;
+  $('#view').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${v==='front'?vFront():v==='stories'?vStories():v==='bars'?vBars():v==='venues'?vVenues():v==='bands'?vBands():v==='visit'?vVisit():v==='tech'?vTech():v==='politics'?vPolitics():v==='ent'?(window.vEnt?vEnt():''):v==='crime'?vCrime():v==='cal'?vCal():v==='scene'?vScene():v==='privacy'?vPrivacy():v==='submit'?vSubmit():v==='inbox'?vInbox():v==='read'?vReader(STATE.story):v==='search'?vSearch(STATE.q):vFront()}</div>`;
   document.querySelectorAll('#nav .nb').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===(v==='read'?STATE.prev:v))||b.setAttribute('aria-current','page'));
   document.querySelectorAll('#nav .nb').forEach(b=>{if(b.dataset.go===(v==='read'?STATE.prev:v))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='submit') wireSubmit();
@@ -4164,5 +4164,7 @@ dock();var t=0,iv=setInterval(function(){if(addAll()||++t>80)clearInterval(iv)},
 <script id="seaNewsCrime">/* Owner, Dec 17, 2026: News (tab and homepage block) shows Crime Watch stories only, newest first. Tech keeps its own filter; music, tech and every other story stay in their own tabs and All Stories. */
 (function(){function wrap(){if(!window.T27S||window.T27S.__crime)return false;var o=window.T27S;var f=function(s){var tech=document.querySelector('#nav .nb27[data-k="tech"][aria-current]');if(tech)return o(s);return !!s&&s.topic==='crime'&&o(s)};f.__crime=1;window.T27S=f;return true}
 if(!wrap()){var t=0,iv=setInterval(function(){if(wrap()||++t>100)clearInterval(iv)},50)}})();</script>
+<script id="ent27cfg">window.ENT27C={"tz": "America/Los_Angeles"};</script>
+<script src="ent27.js?v=1217a"></script>
 </body>
 </html>
