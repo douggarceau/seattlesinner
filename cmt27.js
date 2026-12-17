@@ -3,7 +3,7 @@
    which opens the site's own log-in box (data-join="comment"). The editor (OWNER) can delete any comment; a reader can delete their own.
    Uses the page's own comment store (DB, CM, OWNER, USER from index.html), so comments land in the same Supabase table as story-page comments.
    Markup: <details class="cmt27" data-cmt27="<key>"><summary>Comments</summary><div class="cmt27-b"></div></details>
-   No counts shown anywhere. */
+   The heading shows the number of comments, "Comments (3)" (owner, Dec 17). reader27.js blocks hate speech, swear words and sexual language before posting. */
 (function(){
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function g(n){try{switch(n){ // the page's top-level let/const from index.html
@@ -28,8 +28,9 @@ function load(key){var d=db();if(!d)return Promise.resolve(null);
   return new Promise(function(res){var C=g('CM'),keep=C&&C.reload,done=false;
     var u=d.collection('stories/'+key+'/comments').onSnapshot(function(sn){if(done)return;done=true;res(sn.docs.map(function(x){var o=x.data();o.id=x.id;return o}))},function(){if(!done){done=true;res([])}});
     try{u&&u()}catch(e){} if(C)C.reload=keep; setTimeout(function(){if(!done){done=true;res(null)}},10000)})}
+function sum(el,L){var s=el.querySelector('summary');if(s&&L!=null){var w='Comments ('+L.length+')';if(s.textContent!==w)s.textContent=w}}
 function paint(el){var key=el.getAttribute('data-cmt27'),b=el.querySelector('.cmt27-b');if(!b)return;
-  var L=cache[key],m=me(),o=owner(),top='';
+  var L=cache[key],m=me(),o=owner(),top='';sum(el,L);
   if(m)top='<form class="cmt27-f" data-cmt27-f="'+E(key)+'"><textarea maxlength="3000" aria-label="Your comment" placeholder="Write a comment"></textarea><div class="cmt27-n">Posting as '+E(who())+'</div><button type="submit" class="cmt27-go">Post comment</button><div class="cmt27-n" aria-live="polite"></div></form>';
   else top='<p class="cmt27-n"><button type="button" class="cmt27-in" data-join="comment">Sign in to comment</button></p>';
   var list=L==null?'<p class="cmt27-e">Loading comments…</p>':(L.length?L.slice().sort(function(a,b){return (b.t||0)-(a.t||0)}).map(function(c){
@@ -40,12 +41,17 @@ function all(key){return Array.prototype.slice.call(document.querySelectorAll('d
 document.addEventListener('toggle',function(e){var el=e.target;if(el&&el.matches&&el.matches('details.cmt27')&&el.open)refresh(el)},true);
 document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.matches||!f.matches('form.cmt27-f'))return;e.preventDefault();
   var key=f.getAttribute('data-cmt27-f'),ta=f.querySelector('textarea'),note=f.querySelectorAll('.cmt27-n')[1],t=(ta.value||'').trim(),d=db();
-  if(t.length<2){note.textContent='Write a comment first.';return}if(!d||!me()){note.textContent='Please sign in again.';return}
+  if(t.length<2){note.textContent='Write a comment first.';return}if(window.BAD27&&BAD27.test(t)){note.textContent=BAD27.message;return}if(!d||!me()){note.textContent='Please sign in again.';return}
   f.querySelector('.cmt27-go').disabled=true;note.textContent='Posting…';
   d.collection('stories/'+key+'/comments').add({text:t,handle:who(),editor:owner(),parent:null}).then(function(){ta.value='';note.textContent='';all(key).forEach(refresh)},function(){note.textContent='That did not post. Please try again.'}).then(function(){var b=f.querySelector('.cmt27-go');if(b)b.disabled=false})});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cmt27-del]');if(!b)return;e.preventDefault();
   if(b.getAttribute('data-sure')!=='1'){b.setAttribute('data-sure','1');b.textContent='Confirm delete';return}
   var d=db();if(!d)return;var key=b.getAttribute('data-key');b.disabled=true;
   d.doc('comments/'+b.getAttribute('data-cmt27-del')).delete().then(function(){all(key).forEach(refresh)},function(){b.textContent='Could not delete';b.disabled=false})});
+/* Count every block on the page once the comment store is ready */
+function counts(){if(!db())return;var L=document.querySelectorAll('details.cmt27');for(var i=0;i<L.length;i++){(function(el){var key=el.getAttribute('data-cmt27');
+  if(cache[key]!=null){sum(el,cache[key]);return}if(el.__c27)return;el.__c27=1;Q=Q.then(function(){return load(key)}).then(function(R){if(R==null){el.__c27=0;return}cache[key]=R;all(key).forEach(function(x){sum(x,R)})})})(L[i])}}
+var Q=Promise.resolve();
+setInterval(counts,1500);
 window.CMT27={block:function(key){return '<details class="cmt27" data-cmt27="'+E(key)+'"><summary>Comments</summary><div class="cmt27-b"></div></details>'}};
 })();
