@@ -25,7 +25,7 @@
  }
  function contact(){
   var bar=document.querySelector('.clsbar.top');
-  if(bar){var w=bar.querySelector('.nav27x');if(!w)return;if(w.querySelector('a[href^="mailto:publisher@"]'))return;
+  if(bar){var w=bar.querySelector('.nav27x');if(!w)return;if(w.querySelector('button.nxc[aria-haspopup="dialog"],a[href^="mailto:publisher@"]'))return;
    var a=document.createElement('a');a.className='nx nxc';a.href=MAIL;a.textContent='Contact the Publisher';w.appendChild(a);return}
   if(document.getElementById('imc27'))return;
   var c=document.createElement('p');c.id='imc27';c.innerHTML='<a href="'+MAIL+'">Contact the Publisher</a>';document.body.appendChild(c);
