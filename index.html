@@ -457,7 +457,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["The Boston Rambler", "https://thebostonrambler.com/"]], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=20261217-topics-seattle-nav"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [["New York City Scream", "https://newyorkcityscream.com/"], ["The Boston Rambler", "https://thebostonrambler.com/"]], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=20261217-seattle-music-first"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4148,7 +4148,7 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 #night-scene .cwx-hood{border-bottom:1px solid rgba(255,255,255,.1)}#night-scene .cwx-hood>summary{cursor:pointer;padding:10px 4px;font:600 15px/1.3 var(--lb,system-ui,sans-serif);color:#fff;list-style:none}#night-scene .cwx-hood>summary::-webkit-details-marker{display:none}#night-scene .cwx-hood>summary::before{content:"\25B8";display:inline-block;margin-right:8px;color:#B9B0A0;transition:transform .15s}#night-scene .cwx-hood[open]>summary::before{transform:rotate(90deg)}
 #night-scene .night-meta{font:600 11px/1.3 var(--lb,system-ui,sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#B9B0A0}
 </style>
-<style id="seaDock27">/* Owner, Dec 17, 2026: Seattle Business Board stays open on the side on screens 900px and wider; All Stories sits in the top row; the first tab reads Front Page instead of Now; Explore reads Visit Seattle. */
+<style id="seaDock27">/* Owner, Dec 17, 2026: Seattle Business Board stays open on the side on screens 900px and wider; the story archive stays in the top row; Now reads Front Page instead of Now; Explore reads Visit Seattle. */
 @media (min-width:900px){
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7).dock27 #dirCol{display:flex!important;flex-direction:column;position:fixed!important;z-index:130!important;left:12px!important;top:150px!important;bottom:12px!important;width:260px!important;box-shadow:none!important}
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7).dock27 #dirCol .dx{display:none!important}
@@ -4156,8 +4156,8 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7).dock27 .lsrow .lspot.l{display:none!important}
 }
 
-/* Owner, Dec 17, 2026: Crime Watch tab at the far left with a small police light. Red is allowed here only. */
-:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .cw27{order:-1!important;display:inline-flex!important;align-items:center;gap:7px}
+/* Seattle keeps Music, Entertainment, Calendar, Other Stories and Crime Watch visible on phones. */
+:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .cw27{display:inline-flex!important;align-items:center;gap:7px}
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .cw27 .cwl{width:8px;height:8px;border-radius:50%;flex:none;background:#1F66D1;animation:cwl27 1.2s steps(1,end) infinite}
 @keyframes cwl27{0%{background:#D7263D;box-shadow:0 0 5px rgba(215,38,61,.7)}50%{background:#1F66D1;box-shadow:0 0 5px rgba(31,102,209,.7)}}
 @media (prefers-reduced-motion:reduce){:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .cw27 .cwl{animation:none;background:linear-gradient(90deg,#D7263D 50%,#1F66D1 50%)}}
@@ -4173,13 +4173,22 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav #nbSearch input::-webkit-search-cancel-button{filter:none!important}
 </style>
 <script id="seaDock27Js">(function(){var R=document.documentElement;function dock(){R.classList.add('dock27');R.classList.remove('dir27')}
-function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('.nb27'))return false;if(!n.querySelector('.cw27')){var c=document.createElement('button');c.type='button';c.className='nb27 cw27';c.dataset.k='crime';c.innerHTML='<span class="cwl" aria-hidden="true"></span>Crime Watch';c.onclick=function(){n.classList.remove('open27');try{go('crime')}catch(e){var o=n.querySelector('[data-go="crime"]');if(o)o.click()}};n.insertBefore(c,n.firstChild)}if(!n.querySelector('.pol27nav')){var q=document.createElement('button');q.type='button';q.className='nb27 pol27nav';q.dataset.k='politics';q.textContent='Politics';q.style.order='1';q.onclick=function(){n.classList.remove('open27');try{go('politics')}catch(e){}};var nw=n.querySelector('.nb27[data-k="news"]');if(nw&&nw.nextSibling)n.insertBefore(q,nw.nextSibling);else n.appendChild(q)}if(!n.querySelector('.all27nav')){var a=document.createElement('a');a.className='nb27 all27nav';a.href='/s/';a.textContent='All Stories';a.dataset.k='all';a.style.order='1';var news=n.querySelector('.nb27[data-k="news"]');if(news&&news.nextSibling)n.insertBefore(a,news.nextSibling);else n.appendChild(a)}return true}
+function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('.nb27'))return false;if(!n.querySelector('.cw27')){var c=document.createElement('button');c.type='button';c.className='nb27 cw27';c.dataset.k='crime';c.innerHTML='<span class="cwl" aria-hidden="true"></span>Crime Watch';c.onclick=function(){n.classList.remove('open27');try{go('crime')}catch(e){var o=n.querySelector('[data-go="crime"]');if(o)o.click()}};n.insertBefore(c,n.firstChild)}if(!n.querySelector('.pol27nav')){var q=document.createElement('button');q.type='button';q.className='nb27 pol27nav';q.dataset.k='politics';q.textContent='Politics';q.style.order='1';q.onclick=function(){n.classList.remove('open27');try{go('politics')}catch(e){}};var nw=n.querySelector('.nb27[data-k="news"]');if(nw&&nw.nextSibling)n.insertBefore(q,nw.nextSibling);else n.appendChild(q)}if(!n.querySelector('.all27nav')){var a=document.createElement('a');a.className='nb27 all27nav';a.href='/s/';a.textContent='Other Stories';a.dataset.k='all';a.style.order='1';var news=n.querySelector('.nb27[data-k="news"]');if(news&&news.nextSibling)n.insertBefore(a,news.nextSibling);else n.appendChild(a)}
+var music=n.querySelector('.nb27[data-k="music"]'),calendar=n.querySelector('.nb27[data-k="calendar"]');
+if(!music||!calendar)return false;
+if(!n.dataset.seaOrder){
+ var first=[music,calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
+ first.forEach(function(el,i){el.style.setProperty('order',String(i-5),'important');el.style.setProperty('display','inline-flex','important')});
+ var ent=n.querySelector('.ent27t');if(ent)first.splice(1,0,ent);
+ n.prepend.apply(n,first);n.dataset.seaOrder='1';
+}
+return true}
 function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Front Page','front'],['explore','Visit Seattle','visit'],['crime','Crime Watch','crime'],['politics','Politics','politics']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});var pq=n.querySelector('.pol27nav');if(pq&&v==='politics')n.querySelectorAll('.nb27[aria-current]:not(.pol27nav)').forEach(function(x){x.removeAttribute('aria-current')})}
 dock();var t=0,iv=setInterval(function(){if(addAll()||++t>80)clearInterval(iv)},100);setInterval(front,300);document.addEventListener('DOMContentLoaded',addAll);addEventListener('load',addAll)})();</script>
 <script id="seaNewsCrime">/* Owner, Dec 17, 2026: News (tab and homepage block) shows Crime Watch stories only, newest first. Tech keeps its own filter; music, tech and every other story stay in their own tabs and All Stories. */
 (function(){function wrap(){if(!window.T27S||window.T27S.__crime)return false;var o=window.T27S;var f=function(s){var tech=document.querySelector('#nav .nb27[data-k="tech"][aria-current]');if(tech)return o(s);return !!s&&s.topic==='crime'&&o(s)};f.__crime=1;window.T27S=f;return true}
 if(!wrap()){var t=0,iv=setInterval(function(){if(wrap()||++t>100)clearInterval(iv)},50)}})();</script>
-<script id="ent27cfg">window.ENT27C={"tz": "America/Los_Angeles"};</script>
-<script src="ent27.js?v=1217a"></script>
+<script id="ent27cfg">window.ENT27C={"tz":"America/Los_Angeles","afterMusic":true,"tabLabel":"Entertainment"};</script>
+<script src="ent27.js?v=1217-seattle-nav"></script>
 </body>
 </html>
