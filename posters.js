@@ -54,7 +54,7 @@ window.evPoster=function(a,s){try{
 window.bigPoster=function(e,region){try{
  const t=clean(e.artists);if(!t)return null;const st=kind(e,t),h=hash(t),w=when(e);
  const L=t.length,sz=L<=10?'x1':L<=18?'x2':L<=30?'x3':L<=48?'x4':'x5';
- const ven=H(e.venue||''),addr=H(String(e.address||'').replace(/,?\s*(Rhode Island|Massachusetts|New York),?\s*(RI|MA|NY)?\s*\d{5}.*$/i,'').replace(e.venue+', ','')),hood=H(e.hood||'');
+ const ven=H(e.venue||''),addr=H(String(e.address||'').replace(/,?\s*(?:Washington,?\s*(?:WA)?|WA)\s*\d{5}.*$/i,'').replace(e.venue+', ','')),hood=H(e.hood||'');
  const title='<span class="bp-t '+sz+'">'+H(t)+'</span>';const reg=H(region||'');
  const go='<span class="bp-go">'+(e.url?'Get in':'See what\'s on')+' →</span>';
  let b,sty='';
@@ -76,10 +76,7 @@ window.worshipPoster=function(region){worshipLoad();if(!WS||WS.length<2)return n
  const cross='<svg class="wcross" viewBox="0 0 40 60" aria-hidden="true"><path d="M16 0h8v16h16v8H24v36h-8V24H0v-8h16z" fill="url(#wg)"/><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DDE1E6"/><stop offset="1" stop-color="#DDE1E6"/></linearGradient></defs></svg>';
  const rows=WS.map(e=>{const d=new Date(e.date+'T12:00:00');return '<span class="wr"><b>'+H(e.venue)+'</b><i>'+H(d.toLocaleDateString('en-US',{weekday:'short'}))+' · '+H(String(e.time||'').split(/[–-]/)[0].trim())+' · '+H(String(e.artists||'').replace(/\s+at\s+.*$/i,''))+'</i></span>'}).join('');
  return '<span class="bp bp-worship art'+(window.EP_COAST&&Math.random()<.5?' alt':'')+'"><span class="warch"></span>'+cross+'<span class="bp-k">Worship · '+H(region||'')+'</span><span class="wt">Services This Week</span><span class="wrows">'+rows+'</span><span class="wf">Times from each church’s own calendar</span></span>'};
-/* This Week lineup poster (bridge photo) for Jamestown and Rhode Island */
-window.weekPoster=function(region,E){if(!/jamestown|rhode island/i.test(region||'')||!E||E.length<3)return null;
- const wk=new Date(Date.now()+7*864e5).toLocaleDateString('en-CA',{timeZone:'America/New_York'});const L=E.filter(e=>e.date<=wk).slice(0,6);if(L.length<3)return null;
- const wv=['','w2','w3'][Math.floor(Math.random()*3)];return '<span class="bp bp-week '+wv+'"><span class="wk-ph"></span><span class="wk-p"><span class="bp-k">This week '+(/jamestown/i.test(region)?'on the island':'in Rhode Island')+'</span>'+L.map(e=>{const d=new Date(e.date+'T12:00:00');return '<span class="wk-r"><b>'+H(d.toLocaleDateString('en-US',{weekday:'short'}))+'<i>'+d.getDate()+'</i></b><span><em>'+H(clean(e.artists))+'</em><small>'+H([e.time,e.venue].filter(Boolean).join(' · '))+'</small></span></span>'}).join('')+'</span></span>'};
+window.weekPoster=function(){return null};
 /* --- story & headline cards: every margin card is artwork --- */
 function vinyl(lab){let s='<svg class="art vin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#0D0D0F"/>';for(let r=46;r>20;r-=2.2)s+='<circle cx="50" cy="50" r="'+r.toFixed(1)+'" fill="none" stroke="#FFFFFF'+(r%4<2?'14':'0a')+'" stroke-width=".6"/>';return s+'<path d="M50 1a49 49 0 0 1 42 24L50 50z" fill="#FFFFFF10"/><circle cx="50" cy="50" r="17" fill="'+lab+'"/><circle cx="50" cy="50" r="2.2" fill="#0D0D0F"/></svg>'}
 function masks(c){return '<svg class="art msk" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="'+c+'" stroke-width="2.2"><path d="M8 10q22-8 44 0v22c0 16-10 28-22 28S8 48 8 32z"/><path d="M68 18q22-8 44 0v22c0 16-10 28-22 28S68 56 68 40z"/></g><g fill="'+c+'"><path d="M18 26q5-4 10 0q-5 3-10 0zM32 26q5-4 10 0q-5 3-10 0zM20 42q10 9 20 0q-10 3-20 0z"/><path d="M78 34q5 4 10 0q-5-3-10 0zM92 34q5 4 10 0q-5-3-10 0zM80 56q10-9 20 0q-10-3-20 0z"/></g></svg>'}
@@ -98,7 +95,7 @@ window.artCard=function(a,s){try{
  const ext=!st&&s.ext;const topic=st?String(st.topic||''):'news';
  let v=ext?'press':/music/.test(topic)?'vinyl':/stage|comedy|theat/.test(topic)?'stage':/family|people|community/.test(topic)||(st&&st.theme==='halloween')?'party':'cover';
  const L=t.length,sz=L<=34?'s1':L<=56?'s2':L<=80?'s3':'s4';
- const kick=H(String(s.tag||'').replace(/^RHODE ISLAND NEWS|^FEATURED STORY/i,m=>m.toLowerCase().includes('news')?'Local news':'Featured story'));
+ const kick=H(String(s.tag||'').replace(/^FEATURED STORY/i,'Featured story'));
  const outlet=H(s.name||'');let b,sty='';
  if(v==='press')b='<span class="ac-mast">'+outlet+'</span><span class="ac-k">'+kick+'</span><span class="ac-t '+sz+'">'+H(t)+'</span><span class="ac-go">Read it at '+outlet+' ↗</span>';
  else if(v==='vinyl'){const P=STPAL[h%STPAL.length];sty='--bg:'+P[0]+';--ac:'+P[1];b=vinyl(P[1])+'<span class="ac-k">'+kick+'</span><span class="ac-t '+sz+'">'+H(t)+'</span><span class="ac-go">Read the story →</span>'}
@@ -124,7 +121,7 @@ const H4=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 const BIG=/madison square|msg|barclays|radio city|beacon|td garden|fenway|gillette|mgm music hall|agganis|wang|citizens|boch|amica|ppac|providence performing|vets|ryan center|bally|stadium theatre|park theatre|carnegie|lincoln center|geffen|metropolitan opera|symphony hall|apollo|kings theatre|united palace|brooklyn paramount|terminal 5|hammerstein|emerson colonial|trinity rep|newport/i;
 const STOP=/^(the|and|with|at|in|on|of|for|a|an|to|its|his|her|their|from|into|brings|returns|night|show|shows|live|new|what|expect|plays|marks|years|tour|nov|oct|dec)$/i;
 let pi=0,step=0;
-function region(){try{const t=(window.jtEvPool()[0]||{}).tag||'';const r=t.split(' · ')[0].replace(/^(IN|ON)\s+(THE\s+)?/i,'').toLowerCase();return r==='island'?'Jamestown':r.replace(/\b\w/g,c=>c.toUpperCase())}catch(_){return ''}}
+function region(){try{const t=(window.jtEvPool()[0]||{}).tag||'';const r=t.split(' · ')[0].replace(/^(IN|ON)\s+(THE\s+)?/i,'').toLowerCase();return r.replace(/\b\w/g,c=>c.toUpperCase())}catch(_){return ''}}
 function evs(){try{return ((window.jtEvPool&&window.jtEvPool())||[]).map(p=>p.ev).filter(Boolean)}catch(_){return[]}}
 function bigList(){const E=evs();const big=E.filter(e=>BIG.test(e.venue||''));return (big.length>=4?big:E).slice(0,24)}
 function fmtD(ds){const d=ds?new Date(ds+'T12:00:00'):null;return d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):''}
@@ -219,7 +216,7 @@ setInterval(rotate,60000);
 (function(){
 const H5=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const BIG=/madison square|msg|barclays|radio city|beacon|td garden|fenway|gillette|mgm music hall|agganis|wang|citizens|boch|amica|ppac|providence performing|vets|ryan center|bally|stadium theatre|park theatre|carnegie|lincoln center|geffen|metropolitan opera|symphony hall|apollo|kings theatre|united palace|brooklyn paramount|terminal 5|hammerstein|emerson colonial|trinity rep|narragansett caf|arts center|recreation center|library/i;
-function region(){try{const t=(window.jtEvPool()[0]||{}).tag||'';const r=t.split(' · ')[0].replace(/^(IN|ON)\s+(THE\s+)?/i,'').toLowerCase();return r==='island'?'Jamestown':r.replace(/\b\w/g,c=>c.toUpperCase())}catch(_){return ''}}
+function region(){try{const t=(window.jtEvPool()[0]||{}).tag||'';const r=t.split(' · ')[0].replace(/^(IN|ON)\s+(THE\s+)?/i,'').toLowerCase();return r.replace(/\b\w/g,c=>c.toUpperCase())}catch(_){return ''}}
 function evs(){try{return ((window.jtEvPool&&window.jtEvPool())||[]).map(p=>p.ev).filter(Boolean)}catch(_){return[]}}
 window.factsCard=function(e){const d=e.date?new Date(e.date+'T12:00:00'):null;
  const DW=d?d.toLocaleDateString('en-US',{weekday:'long'}):'',MON=d?d.toLocaleDateString('en-US',{month:'long'}):'',DY=d?d.getDate():'';
