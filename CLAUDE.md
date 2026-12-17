@@ -283,3 +283,8 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Two news sections: News (this site's existing News rules, unchanged) and Entertainment News. The "Entertainment News" tab sits in the top row right after News, and a small Entertainment News block follows the front-page News block.
 - Entertainment News lists music, shows and theater, film, arts and culture, food and drink, nightlife and family or holiday stories as plain list rows: headlines only until clicked, newest first, grouped in dropdowns by topic (empty groups hidden), no counts. Shared script ent27.js (settings in window.ENT27C); a story's "topic" decides its group, so file entertainment stories with an entertainment topic (music, stage, culture, food, family, nightlife, film). Nothing is deleted: every story stays in All Stories and its own tab.
 - Every entertainment story follows the photo rule: a legal, credited photo or a simple made graphic in the site's colors and fonts.
+
+## Comments — owner directive, Dec 17, 2026
+- Every story page, and every Crime Watch and Politics story, carries a small comment section headed "Comments". Anyone can read; only signed-in registered readers (the network's existing Supabase accounts, email confirmed) can post; everyone else sees "Sign in to comment", which opens the site's own log-in box. Reading never needs an account.
+- The editor (is_editor) can delete any comment; a reader can delete their own. No counts anywhere, no cute or cursing labels, and no wording that invites tips, complaints or suggestions.
+- Story pages use cmtsHTML in index.html. Crime Watch and Politics stories use the shared cmt27.js (CMT27.block(key), keys "cw-<id>" and "pol-<id>"); keep cmt27.js identical in every edition.

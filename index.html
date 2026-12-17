@@ -1935,7 +1935,7 @@ async function cwxLoad(){
   cwxPaint()}
 const CWX_FALLBACK={src:'img/graphics/crime-watch-police-lights.svg',alt:'Crime Watch graphic: a red and a blue police light above the letters SPD',credit:'The Guitar Doug Report',graphic:true};
 function cwxPhoto(p){if(!p||!p.src||!p.credit)p=CWX_FALLBACK;return `<figure class="cwx-ph"><img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy"><figcaption>${p.note?esc(p.note)+' ':''}${p.graphic?'Graphic: ':'Photo: '}${esc(p.credit)}${p.license?' · '+(p.license_url?`<a href="${esc(p.license_url)}" target="_blank" rel="noopener">${esc(p.license)}</a>`:esc(p.license)):''}${p.page?` · <a href="${esc(p.page)}" target="_blank" rel="noopener">source</a>`:''}</figcaption></figure>`}
-function cwxStory(s){const st=s.statement;return `<article class="cwx-story" id="${esc(s.id||'')}"><div class="night-meta">${esc(s.kind||'Crime')} · ${esc(s.hood||'Seattle')} · <time datetime="${esc(s.date)}">${esc(cwxD(s.date))}</time></div><h4>${esc(s.headline)}</h4>${cwxPhoto(s.photo)}${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${st&&st.quote?`<blockquote class="cwx-q">“${esc(st.quote)}”<cite>${esc(st.who)}${st.url?` · <a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.source||'source')}</a>`:''}</cite></blockquote>`:''}<p class="cwx-src">Sources: ${(s.sources||[]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p></article>`}
+function cwxStory(s){const st=s.statement;return `<article class="cwx-story" id="${esc(s.id||'')}"><div class="night-meta">${esc(s.kind||'Crime')} · ${esc(s.hood||'Seattle')} · <time datetime="${esc(s.date)}">${esc(cwxD(s.date))}</time></div><h4>${esc(s.headline)}</h4>${cwxPhoto(s.photo)}${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${st&&st.quote?`<blockquote class="cwx-q">“${esc(st.quote)}”<cite>${esc(st.who)}${st.url?` · <a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.source||'source')}</a>`:''}</cite></blockquote>`:''}<p class="cwx-src">Sources: ${(s.sources||[]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>${window.CMT27?CMT27.block('cw-'+(s.id||'')):''}</article>`}
 function cwxStmt(x){return `<div class="cwx-st"><div class="night-meta">${esc(x.hood||'Seattle')} · <time datetime="${esc(x.date)}">${esc(cwxD(x.date))}</time></div><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.headline)}</b></a>${x.quote?`<blockquote class="cwx-q">“${esc(x.quote)}”<cite>${esc(x.who)} · ${esc(x.source||'')}</cite></blockquote>`:''}${x.summary?`<p>${esc(x.summary)}</p>`:''}${!x.quote?`<p class="cwx-src">${esc(x.who)} · <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source||'source')}</a></p>`:''}</div>`}
 function cwxRow(r){const inner=r.url.charAt(0)==='#';return `<a class="crrow" href="${inner?'#night-scene':esc(r.url)}"${inner?` data-cwx-to="${esc(r.url.slice(1))}"`:' target="_blank" rel="noopener"'}><span class="crtag">${esc(r.tag)}</span><span><b>${esc(r.h)}</b><span class="m">${esc(cwxD(r.date))}${r.src?' · '+esc(r.src):''}</span></span></a>`}
 function cwxPaint(){const q=id=>document.getElementById(id);if(!CWX||!q('cwxStories'))return;
@@ -2124,25 +2124,25 @@ function cmtsHTML(slug){
   const kids=id=>L.filter(c=>c.parent===id).sort((a,b)=>a.t-b.t);
   const one=(c,isReply)=>{const mine=CM.me&&c.uid===CM.me,my=(c.votes||{})[CM.me]||0;
     return `<div class="cm${isReply?' reply':''}${mine?' mine':''}" data-cid="${c.id}">
-      <div class="cmh"><b>${esc(c.handle||'Anonymous reader')}</b>${c.editor?'<span class="ed">EDITOR</span>':''}<span>${ago(c.t)}</span>${heat(c)>=5?'<span class="heat">● Heated</span>':''}</div>
+      <div class="cmh"><b>${esc(c.handle||'Anonymous reader')}</b>${c.editor?'<span class="ed">EDITOR</span>':''}<span>${ago(c.t)}</span></div>
       <p class="cmt">${esc(c.text)}</p>
-      <div class="cma"><button class="yes" data-vote="1" aria-pressed="${my===1}">🤘 Hell yes ${Object.values(c.votes||{}).filter(v=>v>0).length||''}</button>
-        <button class="no" data-vote="-1" aria-pressed="${my===-1}">👎 Bullshit ${Object.values(c.votes||{}).filter(v=>v<0).length||''}</button>
+      <div class="cma"><button class="yes" data-vote="1" aria-pressed="${my===1}">Agree</button>
+        <button class="no" data-vote="-1" aria-pressed="${my===-1}">Disagree</button>
         ${isReply?'':`<button data-reply="${c.id}">↳ Reply</button>`}
         ${(mine||OWNER)?`<button class="del" data-del="${c.id}">Delete</button>`:''}</div>
     </div>${!isReply&&CM.reply===c.id?replyBox(c.id):''}`};
   const canPost=!!(DB&&CM.me);
-  return `<div class="ch2"><b>The argument<i>${L.length}</i></b>
+  return `<div class="ch2"><b>Comments</b>
       <div class="sortc" role="group" aria-label="Sort comments">${[['top','Top'],['hot','Hottest'],['new','Newest'],['old','Oldest']].map(([k,l])=>`<button data-csort="${k}" aria-pressed="${CM.sort===k}">${l}</button>`).join('')}</div></div>
     ${canPost?`<form class="compose" id="cmF" novalidate>
         <div class="row"><label class="sr" for="cmH">Your handle</label><input type="text" id="cmH" maxlength="40" placeholder="Your handle" value="${esc(hk())}" autocomplete="off"></div>
-        <label class="sr" for="cmT">Your comment</label><textarea id="cmT" maxlength="3000" placeholder="Say it. Back it up."></textarea>
+        <label class="sr" for="cmT">Your comment</label><textarea id="cmT" maxlength="3000" placeholder="Write a comment"></textarea>
         <div class="row"><button class="go" type="submit">Post comment</button><span id="cmMsg" class="note" aria-live="polite"></span></div>
-      </form>`:`<div class="cmjoin"><button type="button" class="go" data-join="comment">Post a comment</button>${CM.ready?'':'<span class="note">Loading comments…</span>'}</div>`}
+      </form>`:`<div class="cmjoin"><button type="button" class="go" data-join="comment">Sign in to comment</button>${CM.ready?'':'<span class="note">Loading comments…</span>'}</div>`}
     <p class="cmban">All hate speech, racism, antisemitism, degeneracy, harassment or cruelty of any kind results in an instant permanent ban.</p>
-    <div class="cl">${sorted.map(c=>one(c,false)+kids(c.id).map(k=>one(k,true)).join('')).join('')||'<div class="empty" style="padding:6px 0">No one has said anything yet. Start the fight.</div>'}</div>`;
+    <div class="cl">${sorted.map(c=>one(c,false)+kids(c.id).map(k=>one(k,true)).join('')).join('')||'<div class="empty" style="padding:6px 0">No comments yet.</div>'}</div>`;
 }
-function replyBox(id){return `<form class="rbox" data-rform="${id}" novalidate><label class="sr" for="rT">Your reply</label><textarea id="rT" maxlength="2000" placeholder="Fire back…" style="min-height:70px"></textarea><div class="row" style="display:flex;gap:8px"><button class="go" type="submit" style="padding:9px 14px">Reply</button><button type="button" class="nb" data-reply="">Cancel</button></div></form><p class="cmban">All hate speech, racism, antisemitism, degeneracy, harassment or cruelty of any kind results in an instant permanent ban.</p>`}
+function replyBox(id){return `<form class="rbox" data-rform="${id}" novalidate><label class="sr" for="rT">Your reply</label><textarea id="rT" maxlength="2000" placeholder="Write a reply" style="min-height:70px"></textarea><div class="row" style="display:flex;gap:8px"><button class="go" type="submit" style="padding:9px 14px">Reply</button><button type="button" class="nb" data-reply="">Cancel</button></div></form><p class="cmban">All hate speech, racism, antisemitism, degeneracy, harassment or cruelty of any kind results in an instant permanent ban.</p>`}
 function paintCmts(){const el=document.getElementById('cmts');if(!el)return;const keep=document.activeElement&&document.activeElement.id;const val=keep?document.activeElement.value:null;el.innerHTML=cmtsHTML(el.dataset.slug);if(keep&&val!=null){const n=document.getElementById(keep);if(n){n.value=val;n.focus()}}}
 function watchCmts(slug){
   if(CM.slug===slug&&CM.unsub)return;
@@ -3356,6 +3356,7 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <script>document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){var c=document.getElementById("t27cloak");c&&c.remove()})})</script>
 
 <script src="xmas.js?v=20261216-parity1" data-end="2027-01-02T00:00:00-08:00" data-nored defer></script><script src="/accounts/account.js?v=10" defer></script>
+<script src="/cmt27.js?v=1217" defer></script>
 <script src="/imx.js?v=6036095c" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
 @layer tilefit{
 a.news-promo,a.np-revenue,a.np-book{box-sizing:border-box!important;aspect-ratio:auto!important;height:120px!important;min-height:0!important;max-height:120px!important;overflow:hidden!important}
