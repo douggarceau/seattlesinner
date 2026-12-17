@@ -55,7 +55,7 @@
   function swap() {
     document.querySelectorAll('.np-set.np-rail, .np-set.np-phone').forEach((g, i) => {
       const tiles = g.querySelectorAll(':scope > a.news-promo');
-      if (!tiles.length || g.dataset.seatech) return;
+      if ((!tiles.length && !g.hasAttribute("data-local-rail")) || g.dataset.seatech) return;
       tiles.forEach(t => t.remove());
       g.dataset.seatech = '1';
       g.setAttribute('aria-label', 'Tech');

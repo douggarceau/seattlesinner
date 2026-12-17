@@ -111,7 +111,7 @@
    "n": "Bakery Nouveau (West Seattle)",
    "c": "Food and drink",
    "a": "4737 California Ave SW, West Seattle",
-   "p": "",
+   "p": "206-923-0534",
    "e": "",
    "w": "",
    "wl": "Website",
@@ -121,6 +121,10 @@
     [
      "Secret Seattle: best Seattle bakeries",
      "https://secretseattle.co/best-seattle-bakeries/"
+    ],
+    [
+     "Fodor's: Best Restaurants in Seattle (page 2)",
+     "https://www.fodors.com/world/north-america/usa/washington/seattle/restaurants/page-2"
     ]
    ],
    "cl": false,
@@ -1430,8 +1434,8 @@
   {
    "n": "Left Bank Books Collective",
    "c": "Shops and gifts",
-   "a": "92 Pike St, Pike Place Market",
-   "p": "",
+   "a": "92 Pike St, Seattle, WA 98101 (Pike Place Market)",
+   "p": "(206) 622-0195",
    "e": "",
    "w": "https://www.leftbankbooks.com/",
    "wl": "Website",
@@ -1441,6 +1445,10 @@
     [
      "Secret Seattle: independent bookstores in Seattle",
      "https://secretseattle.co/independent-bookstores-seattle/"
+    ],
+    [
+     "www.pikeplacemarket.org",
+     "https://www.pikeplacemarket.org/vendor/left-bank-books-collective/"
     ]
    ],
    "cl": false,
@@ -1601,10 +1609,10 @@
   {
    "n": "Red Light Vintage & Costume",
    "c": "Shops and gifts",
-   "a": "4560 University Way NE, University District",
+   "a": "4560 University Way NE, Seattle, WA 98105 (University District)",
    "p": "",
    "e": "",
-   "w": "",
+   "w": "https://www.redlightvintage.com/",
    "wl": "Website",
    "b": "Vintage clothing since 1996, plus costumes.",
    "nt": [],
@@ -1612,6 +1620,10 @@
     [
      "U District Seattle: shops directory",
      "https://udistrictseattle.com/business-category/shops"
+    ],
+    [
+     "www.redlightvintage.com",
+     "https://www.redlightvintage.com/"
     ]
    ],
    "cl": false,
@@ -3431,7 +3443,7 @@
    "a": "1303 NE 45th St, University District",
    "p": "206-682-1414",
    "e": "",
-   "w": "",
+   "w": "https://www.stgpresents.org",
    "wl": "Website",
    "b": "A 1921 Renaissance-revival theater near the UW that books music and comedy acts. It is run by STG Presents.",
    "nt": [],
@@ -3439,6 +3451,14 @@
     [
      "Fodor's Seattle performing arts",
      "https://www.fodors.com/world/north-america/usa/washington/seattle/things-to-do/performing-arts"
+    ],
+    [
+     "Secret Seattle: Live music venues in Seattle",
+     "https://secretseattle.co/live-music-venues-in-seattle/"
+    ],
+    [
+     "Ticketmaster blog: Seattle top concert venues",
+     "https://origin-blog.ticketmaster.com/?p=43569"
     ]
    ],
    "cl": false,
@@ -4528,13 +4548,17 @@
    "n": "Neptune Theatre",
    "c": "Entertainment venues",
    "a": "1303 NE 45th St, University District",
-   "p": "",
+   "p": "206-682-1414",
    "e": "",
    "w": "https://www.stgpresents.org",
    "wl": "Website",
    "b": "About 800-seat U District theater for indie and classic acts, comedy, cabaret and podcast tapings.",
    "nt": [],
    "s": [
+    [
+     "Fodor's Seattle performing arts",
+     "https://www.fodors.com/world/north-america/usa/washington/seattle/things-to-do/performing-arts"
+    ],
     [
      "Secret Seattle: Live music venues in Seattle",
      "https://secretseattle.co/live-music-venues-in-seattle/"
@@ -4545,7 +4569,8 @@
     ]
    ],
    "cl": false,
-   "i": "227"
+   "i": "227",
+   "alsoListedAs": "174"
   },
   {
    "n": "Neumos",
@@ -5330,12 +5355,17 @@
    "nt": [],
    "s": [
     [
+     "Secret Seattle: best Seattle bakeries",
+     "https://secretseattle.co/best-seattle-bakeries/"
+    ],
+    [
      "Fodor's: Best Restaurants in Seattle (page 2)",
      "https://www.fodors.com/world/north-america/usa/washington/seattle/restaurants/page-2"
     ]
    ],
    "cl": false,
-   "i": "266"
+   "i": "266",
+   "alsoListedAs": "004"
   },
   {
    "n": "Bar Harbor",
@@ -8013,7 +8043,7 @@
   {
    "n": "West Coast Armory (Bellevue Gun Club)",
    "c": "Gun shops and ranges",
-   "a": "13216 SE 32nd St, Bellevue",
+   "a": "13216 SE 32nd St, Bellevue, WA 98005",
    "p": "",
    "e": "",
    "w": "https://www.westcoastarmory.com/",
@@ -9354,11 +9384,16 @@
    "nt": [],
    "s": [
     [
+     "U District Seattle: shops directory",
+     "https://udistrictseattle.com/business-category/shops"
+    ],
+    [
      "www.redlightvintage.com",
      "https://www.redlightvintage.com/"
     ]
    ],
-   "cl": false
+   "cl": false,
+   "alsoListedAs": "081"
   },
   {
    "i": "472",
@@ -10120,11 +10155,16 @@
    "nt": [],
    "s": [
     [
+     "Secret Seattle: independent bookstores in Seattle",
+     "https://secretseattle.co/independent-bookstores-seattle/"
+    ],
+    [
      "www.pikeplacemarket.org",
      "https://www.pikeplacemarket.org/vendor/left-bank-books-collective/"
     ]
    ],
-   "cl": false
+   "cl": false,
+   "alsoListedAs": "072"
   },
   {
    "i": "512",
@@ -10354,7 +10394,8 @@
      "https://www.westcoastarmory.com/"
     ]
    ],
-   "cl": false
+   "cl": false,
+   "alsoListedAs": "402"
   },
   {
    "i": "524",

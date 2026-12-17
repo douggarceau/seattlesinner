@@ -42,7 +42,7 @@ WORDMARK = {
 SEATTLE = 'The Guitar Doug Report'
 NETWORK_CONTACT = '<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a><a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher</a>'
 LOCAL_CONTACT = '<a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Contact Guitar Doug</a>'
-LOCAL_SCRIPT = '<script src="/imx.js?v=seattle1217p" defer></script>'
+LOCAL_SCRIPT = '<script src="/imx.js?v=275d4ae670a5" defer></script>'
 
 
 def seattle_markup(page):
@@ -77,7 +77,7 @@ def archive_page(name, src='', unavailable=False):
 {head}
 <link{marker} rel="stylesheet" href="/archive-reader.css?v=20261216">
 <link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
-<link rel="stylesheet" href="/theme27.css?v=archive20261216">
+<link rel="stylesheet" href="/theme27.css?v=8c98fb01e704">
 </head><body>
 <a class="skip27" href="#main27">Skip to content</a>
 <div class="clsbar top"><span class="nav27x"><a class="nx" href="/">← Home</a>{LOCAL_CONTACT if name == SEATTLE else NETWORK_CONTACT}</span></div>
@@ -85,7 +85,7 @@ def archive_page(name, src='', unavailable=False):
 <header class="mast"><div><a class="wm27" href="/" aria-label="{E(name)}"><span class="k">{E(top)}</span><span class="n">{E(bottom)}</span><span class="r" aria-hidden="true"></span></a></div></header>
 <nav id="nav" class="open27" aria-label="Sections">{menu}</nav>
 <main id="main27"><article class="reader styled">{body}</article></main></div>
-{LOCAL_SCRIPT if name == SEATTLE else '<script src="/imx.js?v=6036095c" defer></script>'}</body></html>
+{LOCAL_SCRIPT if name == SEATTLE else '<script src="/imx.js?v=275d4ae670a5" defer></script>'}</body></html>
 '''
 
 
@@ -179,13 +179,13 @@ class Links:
     def index(self, share_img, head=''):
         """s/index.html: every listed story, newest first, by month."""
         url, title = f'{self.base}/s/', f'All Stories | {self.name}'
-        desc = f'Every story from {self.name}, newest first.'
+        desc = f'Browse features and dated reports from {self.name}, including Crime Watch.'
         out, month = [], None
-        undated = [x for x in self.order if x.get('rollout_undated')]
+        undated = [x for x in self.order if x.get('rollout_undated') and not x.get('until')]
         if undated:
             out.append('<h2>Category news</h2><ul>' + ''.join(self.item(x) for x in undated) + '</ul>')
         for x in self.order:
-            if x.get('rollout_undated'):
+            if x.get('rollout_undated') and not x.get('until'):
                 continue
             m = x['date'][:7]
             if m != month:
@@ -212,7 +212,7 @@ class Links:
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>
 {head}<link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
 <style>body{{margin:0;padding:24px 16px;box-sizing:border-box}}main{{margin:0 auto;max-width:820px}}main li{{margin:0 0 10px}}</style>
-</head><body><main><p class="byline"><a href="{self.path}">{E(self.name)}</a></p><h1>All Stories</h1>
+<link rel="stylesheet" href="/inside27.css?v=ea65507f3d46"></head><body class="inside27"><header class="mast inside27-head"><a class="wm27" href="/" aria-label="The Guitar Doug Report home"><span class="k">Guitar Doug Report</span><span class="n">SEATTLE</span><span class="r" aria-hidden="true"></span></a></header><nav class="inside27-nav" aria-label="Sections"><a href="/">Front Page</a><a href="/s/" aria-current="page">Stories</a><a href="/?section=calendar">Calendar</a><a href="/?go=crime">Crime Watch</a><a href="/what-we-cover/">What I Cover</a><a href="/major-events/">Major Events &amp; Tickets</a></nav><main><h1>All Stories</h1>
 <p><label for="sq">Search all stories</label><br><input type="search" id="sq" placeholder="Search stories" autocomplete="off" style="width:100%;max-width:420px;padding:8px 10px;font:inherit"></p>
 {chr(10).join(out)}
 <script>(function(){{var q=document.getElementById("sq");if(!q)return;q.addEventListener("input",function(){{var t=q.value.trim().toLowerCase();document.querySelectorAll("main li").forEach(function(li){{li.style.display=(!t||li.textContent.toLowerCase().indexOf(t)>-1)?"":"none"}})}})}})();</script>

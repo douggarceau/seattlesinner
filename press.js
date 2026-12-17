@@ -1,10 +1,41 @@
-/* Seattle masthead, timestamps and event rails. */
+/* Shared news layout. This page supplies its own publication links and update feeds. */
 (() => {
  'use strict';
  const edition=document.currentScript.dataset.edition;
+ const settings=window.EDITION27?.press || {};
+ const homes=settings.tiles || [];
  const root=document.documentElement, $=s=>document.querySelector(s), by=id=>document.getElementById(id);
  const element=(tag,cls,text)=>{const el=document.createElement(tag);el.className=cls;if(text)el.textContent=text;return el};
  root.dataset.edition=edition;
+
+ function tile({id,title,url,label,image,eager},compact=false){
+  const a=element('a','news-promo');
+  a.dataset.pub=id;a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  a.setAttribute('aria-label',title+(label?' — '+label:'')+' (opens in a new tab)');
+  const frame=element('span','np-art');
+  const art=new Image();
+  art.alt=title;art.decoding='async';art.referrerPolicy='no-referrer';
+  if(compact||!eager)art.loading='lazy';
+  art.src=image;
+  frame.appendChild(art);a.appendChild(frame);return a;
+ }
+ function group(rows,kind){
+  const g=element('div','np-set '+kind);
+  g.setAttribute('role','group');
+  g.setAttribute('aria-label',settings.localRail?'Local information':'Other publications');
+  if(settings.localRail)g.dataset.localRail='1';
+  rows.forEach(p=>g.append(tile(p,kind==='np-more')));return g;
+ }
+ function bookTile(){
+  const info=settings.book;
+  const a=element('a','np-book');a.href=info.url;
+  const cover=new Image();cover.src=info.image;cover.alt='';cover.loading='lazy';
+  if(info.placement==='right'){
+   a.target='_blank';a.rel='noopener noreferrer';cover.onerror=()=>cover.remove();
+  }
+  a.append(cover,element('span','',info.title));
+  return a;
+ }
  const holidayBase=new URL('./',document.currentScript.src);
  const holidayEnd=Date.parse(document.currentScript.dataset.end||'2027-01-02T00:00:00-05:00');
  function decorate(group,side){
@@ -16,8 +47,22 @@
   img.style.cssText='display:block;width:100%!important;height:clamp(120px,15vw,192px)!important;max-width:210px!important;object-fit:contain!important;margin:0 auto!important;pointer-events:none;flex:none';
   img.onerror=()=>img.remove();
   img.src=new URL(side?'holiday-rudolph.webp':'holiday-santa.webp',holidayBase).href;
-  group.append(img);
+  const first=group.querySelector('.np-revenue')||group.firstElementChild;
+  if(!first||group.classList.contains('np-phone'))group.append(img);
+  else first.after(img);
   setTimeout(()=>img.remove(),remaining);
+ }
+ function phone(){
+  const g=group(homes.slice(0,2),'np-phone');
+  decorate(g,0);decorate(g,1);
+  if(homes.length>2&&settings.mobileMore){
+   const more=element('details','np-details');
+   more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);
+  }
+  return g;
+ }
+ function stack(side){
+  return group(homes.slice(0,settings.railCount??2).filter((_,i)=>i%2===side),'np-rail');
  }
  function cleanTime(s,zone){
   if(!s||typeof s!=='string'||!/^\d{4}-\d\d-\d\d/.test(s))return null;
@@ -46,28 +91,39 @@
    if(p&&d){const mobile=p.querySelector('time')||element('time','nd-phone-stamp');mobile.textContent=d.textContent;mobile.dateTime=d.dateTime;if(!mobile.isConnected)p.append(mobile)}
   };
   update();
-  const files=['headlines','cal'];
+  const files=settings.updates||['headlines','cal'];
   files.forEach(file=>fetch('data/'+file+'.json',{cache:'no-cache'}).then(res=>res.ok?res.json():null).then(d=>{
     if(d&&Array.isArray(d.items||d.events)&&(d.items||d.events).length){dates.push(d.asof);update()}
   }).catch(()=>{}));
  }
+ function publicationMenu(){
+  if(!homes.length)return;
+  const n=by('nav');if(!n||!n.querySelector('.more27')||by('pubs27'))return;
+  const list=group(homes,'np-more');list.id='pubs27';list.hidden=true;
+  if(settings.book?.placement==='menu')list.append(bookTile());
+  const b=element('button','nb27 pubs27b','Our Other Publications');b.type='button';b.dataset.k='pubs';b.setAttribute('aria-controls','pubs27');
+  function show(yes){list.hidden=!yes;b.setAttribute('aria-expanded',String(yes))}
+  b.onclick=()=>show(list.hidden);show(false);n.append(b);n.after(list);
+  document.addEventListener('click',e=>{if(!list.hidden&&!e.target.closest('#pubs27,.pubs27b'))show(false)});
+  document.addEventListener('keydown',e=>{if(!list.hidden&&e.key==='Escape'){show(false);b.focus()}});
+ }
  function installCity(){
-  const mobile=element('div','np-set np-phone'),panels=[element('div','np-set np-rail'),element('div','np-set np-rail')];
-  decorate(mobile,0);decorate(mobile,1);
+  const mobile=phone(),panels=[stack(0),stack(1)];
   panels.forEach(decorate);
+  const book=settings.book?.placement==='right'?bookTile():null;
   let scheduled=0;
   function arrange(){
-   scheduled=0;
+   scheduled=0;publicationMenu();
    const m=by('main27'),h=by('hero27'),box=by('rails27');
    if(!m)return;
    const front=!!h&&h.parentNode===m;
-   if(front&&mobile.childElementCount){
+   if(front&&(mobile.childElementCount||settings.localRail)){
     if(mobile.previousElementSibling!==h)h.after(mobile);
    }else if(mobile.isConnected)mobile.remove();
    if(!box)return;
    const sides=[box.querySelector('.c.l'),box.querySelector('.c.r')];
    if(sides.some(x=>!x))return;
-   box.setAttribute('aria-label','Local information');
+   box.setAttribute('aria-label',homes.length?'Other publications and local information':'Local information');
    if(!box.offsetWidth){m.style.removeProperty('--rail-min');return}
    let required=0;
    for(const [i,c] of sides.entries()){
@@ -75,6 +131,7 @@
     const decoration=group.querySelector('.np-christmas');
     if(decoration)decoration.style.display=front?'block':'none';
     if(c.firstElementChild!==group)c.prepend(group);
+    if(i===1&&book&&book.previousElementSibling!==group)group.after(book);
     const cards=[...c.querySelectorAll(':scope > a.t27ev')];
     const end=m.getBoundingClientRect().bottom;
     const first=group.getBoundingClientRect();
@@ -117,21 +174,18 @@
   }
   const desk=by('main27');
   if(desk){new MutationObserver(normalize).observe(desk,{childList:true,subtree:true});normalize()}
-
   const strip=$('.clsbar.top');
+  if(!strip)return;
   const box=element('div','nd-cap');
-  if(!strip||!box)return;
-  strip.classList.add('nd-top');
-  strip.after(box);
-  const mark=$('.mast');
-  if(!mark)return;
+  strip.classList.add('nd-top');strip.after(box);
+  const mark=$('.mast');if(!mark)return;
   const sup=$('.sup27');
-  box.classList.add('nd-cap');sup?.classList.add('nd-sup');mark.classList.add('nd-mark');
+  sup?.classList.add('nd-sup');mark.classList.add('nd-mark');
   const nav=by('nav');
   if(!nav||!sup)return;
   box.append(sup,mark,nav);nav.classList.add('nd-nav');
-   // Opening a drawer must not retain a previously expanded directory item.
-   by('dirQ')?.addEventListener('input',()=>{const open=$('#dirList .drow.open .dn');if(open)open.click()});
+  if(by('pubs27'))nav.after(by('pubs27'));
+  by('dirQ')?.addEventListener('input',()=>{const open=$('#dirList .drow.open .dn');if(open)open.click()});
   const measure=()=>{
    const page=document.documentElement, w=Math.min(1760,page.clientWidth-32);
    if(innerWidth<900)return;
@@ -143,7 +197,6 @@
   };
   measure();window.addEventListener('resize',measure);
  }
-
  function start(){installCity();uniform()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

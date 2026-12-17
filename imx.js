@@ -9,7 +9,7 @@
   '@media print{#imx27,#imc27{display:none!important}}';
  function link(t){return '<a href="'+GO+'" target="_blank" rel="noopener">'+t+'</a>'}
  function line(){
-  if(document.getElementById('imx27'))return;
+  if(/^\/(?:support(?:\.html)?|independent-media(?:\/index\.html)?)\/?$/i.test(location.pathname)||document.getElementById('imx27'))return;
   var p=document.createElement('p');p.id='imx27';p.innerHTML='Please support the volunteers behind the scenes and independent media. '+link('Click here');
   var f=document.querySelector('footer.site-footer,body>footer,.wrap>footer,[role="contentinfo"]');
   if(f&&f.parentNode)f.parentNode.insertBefore(p,f.nextSibling);else document.body.appendChild(p);

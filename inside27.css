@@ -1,0 +1,51 @@
+/* The front-page wordmark at article scale. */
+@layer publication {
+ html:root body.inside27{margin:0;padding:0;box-sizing:border-box;background:#0a1428!important;color:#f4f6f9!important}
+ html:root body.inside27 header.inside27-head{
+  box-sizing:border-box;width:100%;max-width:none;margin:0;padding:30px 14px 18px;
+  background:linear-gradient(180deg,#123166,#0c2247)!important
+ }
+ html:root body.inside27 header.inside27-head .wm27{
+  display:flex;align-items:center;flex-direction:column;gap:8px;margin:auto;width:fit-content;
+  max-width:100%;line-height:1;text-decoration:none!important;text-align:center
+ }
+ html:root body.inside27 .inside27-head .wm27 .k{
+  display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.4vw,14px);
+  font:700 clamp(11px,2vw,16px)/1.25 "Playfair Display",Georgia,serif!important;
+  text-transform:uppercase;letter-spacing:clamp(.14em,.55vw,.38em);padding-left:.14em;
+  color:#ffd400!important;-webkit-text-fill-color:#ffd400
+ }
+ .inside27-head .k::before,.inside27-head .k::after{content:"";height:1px;width:clamp(14px,6vw,82px);background:currentColor}
+ html:root body.inside27 .inside27-head .wm27 .n{
+  font:900 clamp(24px,8.6vw,58px)/1 "Playfair Display",Georgia,serif!important;
+  letter-spacing:-.01em;color:#f3e9d2!important;-webkit-text-fill-color:#f3e9d2;
+  text-shadow:0 2px 0 #0005,0 4px 16px #0004;text-wrap:balance
+ }
+ .inside27-head .r{
+  display:block;width:min(240px,70%);height:9px;margin-top:4px;
+  background:linear-gradient(90deg,#e8000b 0 7.5%,transparent 7.5% 10%,#ffd400 10% 17.5%,transparent 17.5% 20%,#fff 20% 27.5%,transparent 27.5% 30%,#03c 30% 37.5%,transparent 37.5% 40%,#e8000b 40% 47.5%,transparent 47.5% 50%,#fff 50% 57.5%,transparent 57.5% 60%,#ffd400 60% 67.5%,transparent 67.5% 70%,#03c 70% 77.5%,transparent 77.5% 80%,#e8000b 80% 87.5%,transparent 87.5% 90%,#fff 90% 97.5%,transparent 97.5%)
+ }
+ html:root body.inside27 nav.inside27-nav{
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  max-width:none;margin:0 auto;padding:4px 8px;gap:0 6px;background:#0f1f36!important;
+  border-block:1px solid #6688ae
+ }
+ html:root body.inside27 nav.inside27-nav a:any-link{
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  min-height:44px;padding:7px 11px;font:700 15px/1.3 "Libre Franklin",system-ui,sans-serif!important;
+  color:#f3e9d2!important;border-radius:4px;text-decoration:none!important;text-align:center;white-space:normal
+ }
+ html:root body.inside27 nav.inside27-nav a:is(:hover,:focus-visible,[aria-current="page"]){background:#1a3965!important}
+ body.inside27 .inside27-nav [aria-current="page"]{box-shadow:inset 0 -3px #f3e9d2}
+ body.inside27 a:focus-visible{outline:3px solid #f3e9d2;outline-offset:2px}
+ html:root body.inside27>main,html:root body.inside27>.w{box-sizing:border-box;padding:clamp(18px,3.5vw,34px) 18px 56px;margin:auto}
+ html:root body.inside27 :is(main,.w)>h1:first-child{margin:0 0 18px;padding:0;border:0}
+ @media (max-width:520px){
+  html:root body.inside27 nav.inside27-nav{gap:0 3px}
+  html:root body.inside27 nav.inside27-nav a:any-link{font-size:14px!important;padding-inline:8px}
+ }
+}
+@media print{
+ .inside27 .inside27-nav,.inside27 .inside27-head .r{display:none!important}
+ .inside27 .inside27-head .wm27 :is(.k,.n){color:black!important;-webkit-text-fill-color:black!important;text-shadow:none}
+}

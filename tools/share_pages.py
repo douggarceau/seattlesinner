@@ -17,7 +17,7 @@ SHARE_ART = 'img/og-share.jpg?v=mast1'
 SITE = 'https://theguitardougreport.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABEL = {'crime': 'Crime Watch', 'streets': 'Seattle News', 'politics': 'City Hall', 'housing': 'Homes',
-         'culture': 'Arts & Culture', 'music': 'Music', 'food': 'Food & Drink', 'people': 'People',
+         'tech': 'Tech', 'culture': 'Arts & Culture', 'music': 'Music', 'food': 'Food & Drink', 'people': 'People',
          'cover': 'Seattle Stories', 'sports': 'Sports', 'stage': 'On Stage', 'business': 'Business',
          'news': 'Seattle News', 'transit': 'Getting Around'}
 LINKS = None  # set in main()
@@ -175,7 +175,7 @@ def article_data(x, img):
                        'logo': {'@type': 'ImageObject', 'url': SITE + '/' + SHARE_ART}}}
     if seo_keywords(x):
         d['keywords'] = seo_keywords(x)
-    if x.get('date') and not x.get('rollout_undated'):
+    if x.get('date') and (not x.get('rollout_undated') or x.get('until')):
         d['datePublished'] = d['dateModified'] = x['date']
     return json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
 
@@ -184,6 +184,8 @@ def article_html(x):
     """The story's own text, readable without scripts."""
     e = lambda v: html.escape(str(v or ''), quote=True)
     out = [f'<h1>{e(x["title"])}</h1>']
+    if x.get('date') and (not x.get('rollout_undated') or x.get('until')):
+        out.append(f'<time datetime="{e(x["date"])}">{e(seo_links.nice(x["date"]))}</time>')
     if x.get('dek'):
         out.append(f'<p><em>{e(x["dek"])}</em></p>')
     if x.get('rollout_undated') and isinstance(x.get('photo'), dict):
@@ -265,16 +267,6 @@ def news_sitemap(L):
     write_if_changed('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + '\n'.join(rows) + ('\n' if rows else '') + '</urlset>\n')
 
 
-def news_sitemap(L):
-    """Google News sitemap: stories from the last two days, newest first."""
-    from datetime import date, timedelta
-    cut = (datetime.now(timezone.utc).date() - timedelta(days=2)).isoformat()
-    S = [x for x in listed(L) if x['date'] >= cut and not x.get('rollout_undated')]
-    e = lambda v: html.escape(str(v or ''), quote=False)
-    rows = [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><news:news><news:publication><news:name>{e(NAME)}</news:name><news:language>en</news:language></news:publication><news:publication_date>{x["date"]}</news:publication_date><news:title>{e(x["title"])}</news:title></news:news></url>' for x in S]
-    write_if_changed('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + '\n'.join(rows) + ('\n' if rows else '') + '</urlset>\n')
-
-
 def page(x, img):
     e = lambda v: html.escape(v or '', quote=True)
     url = f'{SITE}/s/{x["slug"]}/'
@@ -282,7 +274,7 @@ def page(x, img):
     desc = seo_desc(x)
     kw = seo_keywords(x)
     kwtag = f'<meta name="keywords" content="{e(kw)}">\n' if kw else ''
-    pubtag = '' if x.get('rollout_undated') else f'<meta property="article:published_time" content="{e(x.get("date"))}">'
+    pubtag = '' if x.get('rollout_undated') and not x.get('until') else f'<meta property="article:published_time" content="{e(x.get("date"))}">'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -328,6 +320,8 @@ def main():
             open(p, 'w', encoding='utf-8').write(new)
     update_archived_mastheads()
     LINKS.refresh_older(known)
+    # The archive lists all published stories. Keep distribution rules separate.
+    LINKS.arrange(L + older)
     LINKS.index(f'{SITE}/{SHARE_ART}')
     sitemap(L, older)
     feed(L)
