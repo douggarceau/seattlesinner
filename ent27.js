@@ -63,10 +63,10 @@ function goEnt(){var n=document.getElementById('nav');if(n)n.classList.remove('o
   try{history.replaceState(history.state,'','?section=entertainment')}catch(e){}
   try{var t=document.title.split(' | ').pop();document.title='Entertainment News | '+t}catch(e){}}
 window.ent27go=goEnt;
-/* Top-row tab, right after News */
+/* The Seattle menu groups Music and Entertainment. Other editions keep News first. */
 var started=false;
-function tab(){var n=document.getElementById('nav');if(!n)return false;var news=n.querySelector('.nb27[data-k="news"]');if(!news)return false;var c=n.querySelector('.ent27t');
-  if(!c){c=document.createElement('button');c.type='button';c.className=news.className.replace(/\s*\bent27t\b/,'')+' ent27t';c.classList.remove('more27');c.dataset.k='ent';c.textContent='Entertainment News';c.removeAttribute('aria-current');
+function tab(){var n=document.getElementById('nav');if(!n)return false;var news=n.querySelector(C.afterMusic?'.nb27[data-k="music"]':'.nb27[data-k="news"]');if(!news)return false;var c=n.querySelector('.ent27t');
+  if(!c){c=document.createElement('button');c.type='button';c.className=news.className.replace(/\s*\bent27t\b/,'')+' ent27t';c.classList.remove('more27');c.dataset.k='ent';c.textContent=C.tabLabel||'Entertainment News';if(C.afterMusic)c.style.setProperty('display','inline-flex','important');c.removeAttribute('aria-current');
     c.onclick=goEnt}
   var o=getComputedStyle(news).order;if(c.style.order!==o)c.style.order=o;
   if(news.nextElementSibling!==c)news.insertAdjacentElement('afterend',c);
