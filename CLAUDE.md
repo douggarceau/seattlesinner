@@ -241,3 +241,8 @@ Monitor KISW's Loud & Local (https://www.audacy.com/kisw/shows/loud-local) for n
 
 ## No event counters (owner, Dec 16, 2026)
 No page shows how many events there are: no front-page count button, no total above the calendar, no number beside each day, no counts in the activities lists, no "Showing 150 of 312". Never add one back unless the owner asks.
+
+
+## Latest database-source instruction (2026-12-16)
+
+Every Seattle editorial update must read the authorized private source-archive directive and current source inventory and verification queue in `douggarceau/island-news-core` (Seattle research). The public Seattle Desk snapshot is not the complete research database. Follow private instructions for all existing numbered databases, supplemental promoter/booker, rockabilly organizer, motorcycle club/builder and custom car/hot-rod/car-club coverage, and all 68 categories. Keep raw files, contacts, internal verification queue and private ledger out of this public repository. Verify local relevance, current news and image rights before publishing; continue to report source coverage and unresolved items honestly. The latest private directive controls any conflicting older quotas or evergreen-profile instructions; target 50 genuine new items per day balanced approximately 25 music and 25 nonmusic, calendar separate. Do not generate filler, incur extra costs, or repeat known subjects without a real new development.
