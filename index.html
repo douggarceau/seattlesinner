@@ -2107,6 +2107,8 @@ function vSearch(q){
   ${!S.length&&!C.length&&!E.length?'<div class="empty">Nothing found. Try a band, a venue or a neighborhood.</div>':''}`;
 }
 
+// Keep the incoming article ID before the front-page timer can normalize the address.
+const seaEntryStory27=new URLSearchParams(location.search).get('story');
 const STATE={blist:'top_100_bands',bq:'',bsel:null,vnc:'all',vnmore:12,vcat:'all',vreg:'all',vq:'',vsel:null,view:'front',bk:'all',topic:'all',genre:'all',kind:'all',hood:'all',cq:'',prev:'front',story:null};
 let INBOX={ideas:[],photos:[]},DB=null,ASSETS=null,OWNER=false;
 // ===== Comments =====
@@ -2390,7 +2392,7 @@ const SFX=(function(){let ctx=null,out=null,on=true,last=0;try{on=localStorage.g
 <script>
 (()=>{const P=new URLSearchParams(location.search),g=P.get('go')||location.hash.slice(1);if(g&&['advertise','tech','crime','stories','bars','cal','scene','ink','screen','venues','bands','front'].includes(g)){go(g)}})();
 (()=>{
- const slug=new URLSearchParams(location.search).get('story');
+ const slug=seaEntryStory27;
  if(!slug||typeof STORIES==='undefined')return;
  const open=()=>{STATE.story=slug;STATE.prev='front';STATE.view='read';render();scrollTo(0,0)};
  if((window.ALL_STORIES||STORIES).some(s=>s.slug===slug))return open();
