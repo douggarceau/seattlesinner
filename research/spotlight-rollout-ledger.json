@@ -63,7 +63,10 @@
         "primary_domain": "theguitardougreport.com",
         "legacy_domain": "seattlesinner.com",
         "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d"
-      }
+      },
+      "current_story_id": "sera-cahoone-dean-johnson-plains-duet",
+      "current_public_path": "/s/sera-cahoone-dean-johnson-plains-duet/",
+      "reconciliation_note": "Existing active story was editorially revised and re-slugged by another workflow; original historical record and existing route retained. The What We Cover link now points to the active version."
     },
     {
       "category_id": 23,
@@ -121,6 +124,166 @@
         "primary_domain": "theguitardougreport.com",
         "legacy_domain": "seattlesinner.com",
         "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d"
+      }
+    },
+    {
+      "category_id": 30,
+      "category": "Street teams and grassroots fan organizers",
+      "subject": "Sonic Guild Seattle",
+      "story_id": "sonic-guild-seattle-2026-grants",
+      "internal_publication_date": "2026-12-17",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://www.sonicguild.org/post/announcing-sonic-guild-seattle-s-2026-grant-recipients",
+        "https://tickets.thetripledoor.net/eventperformances.asp?evt=2008"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Seattle_-_Mann_Building_and_Washington_Mutual_Center.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Mann_Building_and_Washington_Mutual_Center.jpg",
+        "credit": "Joe Mabel, 2008 (archival, unmodified)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "Seattle's Mann Building, which houses The Triple Door"
+      },
+      "public_path": "/s/sonic-guild-seattle-2026-grants/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 32,
+      "category": "All-ages music collectives",
+      "subject": "The Vera Project and The Home Team",
+      "story_id": "vera-project-home-team-anniversary-nights",
+      "internal_publication_date": "2026-12-17",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://www.thehometeammerch.com/pages/tour-1",
+        "https://theveraproject.org/",
+        "https://do206.com/events/2026/12/18/the-home-team-10-year-anniversary-tickets",
+        "https://do206.com/events/2026/12/19/the-home-team-10-year-anniversary-tickets"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/9/99/Vera_Project_12.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Vera_Project_12.jpg",
+        "credit": "Joe Mabel, 2007 (archival, unmodified)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "The main stage at The Vera Project's Seattle Center venue seen from the balcony"
+      },
+      "public_path": "/s/vera-project-home-team-anniversary-nights/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 7,
+      "category": "Radio personalities and DJs",
+      "subject": "KEXP year-end programming",
+      "story_id": "kexp-listener-album-countdown-2026",
+      "internal_publication_date": "2026-12-17",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://www.kexp.org/countdowns/best-albums-of-2026/",
+        "https://www.kexp.org/read/2026/12/11/kexp-djs-top-albums-of-2026/",
+        "https://www.kexp.org/countdowns/best-of-2026/closed"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/e/e3/KEXP_Gathering_Space_05.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:KEXP_Gathering_Space_05.jpg",
+        "credit": "Joe Mabel, 2016 (archival, unmodified)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "KEXP's Gathering Space at Seattle Center during the first week of the new studios"
+      },
+      "public_path": "/s/kexp-listener-album-countdown-2026/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 4,
+      "category": "Videographers and filmmakers",
+      "subject": "Northwest Film Forum",
+      "story_id": "nwff-artist-led-paid-workshops-2027",
+      "internal_publication_date": "2026-12-17",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://nwfilmforum.org/join-support/nwff-annual-fund/?autoplay=1",
+        "https://nwfilmforum.org/calendar/"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/3/36/Northwest_film_forum_exterior_2.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Northwest_film_forum_exterior_2.JPG",
+        "credit": "Kmarro, 2018 (archival, unmodified)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Northwest Film Forum's exterior on 12th Avenue in Seattle"
+      },
+      "public_path": "/s/nwff-artist-led-paid-workshops-2027/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 17,
+      "category": "Vintage fashion designers and stylists",
+      "subject": "Lalu Lifestyle and RE:Work",
+      "story_id": "rework-pioneer-square-fashion-pop-up",
+      "internal_publication_date": "2026-12-17",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://populusseattle.com/event/rework/2027-01-16/",
+        "https://populusseattle.com/event/rework/2027-01-17/",
+        "https://populusseattle.com/our-story/"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Seattle_-_Westland_Building_02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Westland_Building_02.jpg",
+        "credit": "Joe Mabel, 2008 (archival, unmodified)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "Seattle's Westland Building in Pioneer Square, before its hotel conversion"
+      },
+      "public_path": "/s/rework-pioneer-square-fashion-pop-up/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 18,
+      "category": "Burlesque and cabaret performers",
+      "subject": "Can Can Culinary Cabaret",
+      "story_id": "can-can-french-kiss-original-2027",
+      "internal_publication_date": "2026-12-17",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://www.cancanseattle.com/french-kiss-2027",
+        "https://www.cancanseattle.com/tickets"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Seattle_%28December_14%2C_2022%29_-_70.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle_(December_14,_2022)_-_70.jpg",
+        "credit": "Another Believer, December 2022 (archival, unmodified)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Signs at Can Can's Pike Place Market theater entrance at 95 Pine Street"
+      },
+      "public_path": "/s/can-can-french-kiss-original-2027/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
       }
     }
   ],
@@ -184,6 +347,56 @@
       "latest_public_cal_commit": "30d844791752a5ae8f025e714a74919973bd53f1",
       "legacy_mirror_commit": "c2cb8b2e53b1427c0abb7e7f827af5adb2b1b61d",
       "verification_at": "2026-12-16 20:48:19 UTC"
+    },
+    {
+      "date": "2026-12-17",
+      "prepared": 6,
+      "music": 3,
+      "nonmusic": 3,
+      "unmet": 4,
+      "remaining_categories_after_commit": 58,
+      "prior_active_story_count": 66,
+      "prior_public_story_index_reviewed": true,
+      "calendar_new": 18,
+      "calendar_updated": 0,
+      "calendar_genres": {
+        "live": 8,
+        "rock": 3,
+        "burlesque": 1,
+        "community": 3,
+        "theater": 1,
+        "arts": 1,
+        "jazz": 1
+      },
+      "calendar_data_count": 254,
+      "registry_counts": {
+        "total": 185,
+        "attempted": 185,
+        "retrieved": 154,
+        "unreachable": 31,
+        "queued": 0
+      },
+      "private_registry_counts": {
+        "total": 827,
+        "attempted": 152,
+        "retrieved": 123,
+        "unreachable": 29,
+        "remaining": 675
+      },
+      "category_queries": 68,
+      "source_head": "eab01ad838246f4076a39295024a55b2d7cea0f8",
+      "shortfall_reasons": [
+        "Four story slots held for lack of genuinely new source-verified developments with rights-cleared authentic photos in distinct eligible categories; no filler.",
+        "No additional upcoming PRFM date confirmed; Dec 11–13 is past, CHASM already listed. No new in-store event verified at named record-store sources.",
+        "The Briefs announcement found but direct venue event URL could not be retrieved and photo rights not verified; hold for subsequent run.",
+        "Artemis Coffee event listings show conflicting start times; no inferred time. Can Can exact showtimes not retrievable; season announcement included as news only.",
+        "Private discovery queue and supplemental candidate pool remain unverified in part; rotate overdue sources. Calendar is limited to events confirmed in reviewed sources; not exhaustive."
+      ],
+      "committed": 0,
+      "verified_primary": 0,
+      "verified_legacy": 0,
+      "verified_both": 0,
+      "remaining_categories_by_both_domains_verified": 64
     }
   ]
 }

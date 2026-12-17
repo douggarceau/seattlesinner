@@ -1,7 +1,7 @@
 {
-  "window_start": "2026-12-16",
-  "window_end": "2027-03-16",
-  "as_of": "2026-12-16T20:44:49Z",
+  "window_start": "2026-12-17",
+  "window_end": "2027-03-17",
+  "as_of": "2026-12-17T20:26:30Z",
   "watchlist": [
     {
       "name": "World Radio Day",
@@ -9,7 +9,8 @@
       "classification": "official UN/UNESCO observance",
       "organizer": "UNESCO",
       "source": "https://www.unesco.org/en/days/world-radio",
-      "local_participation": "not confirmed; monitor KEXP, KUOW and community radio calendars"
+      "local_participation": "not confirmed; monitor KEXP, KUOW and community radio calendars",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "Valentine’s Day",
@@ -17,7 +18,8 @@
       "classification": "unofficial cultural tradition",
       "organizer": "none (calendar convention)",
       "source": "https://www.rabidhands.com/events",
-      "local_participation": "Confirmed Rabid Hands Tattoo flash event; calendar entry added."
+      "local_participation": "Confirmed Rabid Hands Tattoo flash event; calendar entry added.",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "World Bartender Day",
@@ -26,7 +28,8 @@
       "organizer": "year-specific organizer confirmation pending",
       "source": "https://www.bartendersassociation.org/on-this-day/02-24",
       "secondary": "https://www.awarenessdays.com/awareness-days-calendar/world-bartender-day/",
-      "local_participation": "not confirmed; date treated as watch-only until organizer verification"
+      "local_participation": "not confirmed; date treated as watch-only until organizer verification",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "Read Across America",
@@ -34,7 +37,8 @@
       "classification": "professional/educational campaign",
       "organizer": "National Education Association",
       "source": "https://www.nea.org/professional-excellence/student-engagement/read-across-america",
-      "local_participation": "local participation and year-specific event confirmation pending"
+      "local_participation": "local participation and year-specific event confirmation pending",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "International Women’s Day",
@@ -42,7 +46,8 @@
       "classification": "official UN observance",
       "organizer": "United Nations",
       "source": "https://www.un.org/en/observances/womens-day",
-      "local_participation": "watch only; official page retrieval failed this run; verify local announcement before publication"
+      "local_participation": "watch only; official page retrieval failed this run; verify local announcement before publication",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "Record Store Day 2027",
@@ -50,7 +55,8 @@
       "classification": "unofficial industry event",
       "organizer": "Record Store Day",
       "source": "https://recordstoreday.com/Venues?state=WA",
-      "local_participation": "No 2027 date or local store event established by official organizer in this run; monitor even if outside 90-day horizon"
+      "local_participation": "No 2027 date or local store event established by official organizer in this run; monitor even if outside 90-day horizon",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "International Clash Day",
@@ -58,7 +64,8 @@
       "classification": "unofficial Seattle-origin music and radio tradition",
       "organizer": "KEXP",
       "source": "https://www.kexp.org/internationalclashday/",
-      "local_participation": "The organizer's page still describes February 6, 2026. 2027 date not confirmed; monitor for a new official announcement."
+      "local_participation": "The organizer's page still describes February 6, 2026. 2027 date not confirmed; monitor for a new official announcement.",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "Martin Luther King Jr. Day",
@@ -66,7 +73,8 @@
       "classification": "U.S. federal and Seattle municipal holiday",
       "organizer": "City of Seattle; local organizers vary",
       "source": "https://www.seattle.gov/documents/departments/retirement/publications/accessible%20publications/holidays2026and2027dec31ac.pdf#page=1",
-      "local_participation": "Visit Seattle describes the annual local culture events; 2027 individual times still need confirmation."
+      "local_participation": "Visit Seattle describes the annual local culture events; 2027 individual times still need confirmation.",
+      "last_checked": "2026-12-17"
     },
     {
       "name": "Black History Month",
@@ -75,7 +83,17 @@
       "classification": "cultural and historical observance month",
       "organizer": "Local participating organizations and venues",
       "source": "https://www.visitseattle.org/things-to-do/arts-culture/cultural-heritage/african-american/",
-      "local_participation": "Visit Seattle describes annual February cultural events; specific 2027 listings and organizer details must be verified before publication."
+      "local_participation": "Visit Seattle describes annual February cultural events; specific 2027 listings and organizer details must be verified before publication.",
+      "last_checked": "2026-12-17"
+    },
+    {
+      "name": "KEXP year-end listener album countdown",
+      "date": "2026-12-18",
+      "classification": "unofficial recurring Seattle music broadcast",
+      "organizer": "KEXP",
+      "source": "https://www.kexp.org/countdowns/best-albums-of-2026/",
+      "local_participation": "Confirmed KEXP broadcast 10 AM–7 PM Pacific; reported as news, not a public venue event.",
+      "last_checked": "2026-12-17"
     }
   ],
   "rule": "Only publish dated, verified local participation; watch-only entries are not calendar events."
