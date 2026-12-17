@@ -392,7 +392,7 @@ html body #coverSlot .itn .itn-r{padding:1.5cqw 0}
 .bp-gala.art{padding-top:40cqw!important}
 .bp-fair.art .bp-v small{display:none}.bp-fair.art .bp-v{margin-bottom:31cqw}
 
-/* ===== Coastal set (Jamestown & Rhode Island), mixed in with the first set ===== */
+/* ===== Coastal set, mixed in with the first set ===== */
 .bp.alt{justify-content:flex-start;gap:2.6cqw}
 .bp.alt .bp-go{margin-top:auto}
 .bp-gala.art.alt{background:url(img/dark/gala2.jpg) center/cover!important;padding:12cqw 10cqw 8cqw!important}
@@ -534,5 +534,5 @@ html body .lsrow .lspot.evp .ep-blue .ep-d{background:rgba(8,9,12,.82)!important
 html body .lsrow .lspot.evp .ep-blue .ep-d *{color:#FFFFFF!important}
 html body .cvr .cimg .blb,html body .cvr .cimg .bcn{display:none!important}
 
-/* Rhode Island Hurricane: dark blocks, no scenery */
+/* Dark blocks, no scenery */
 html body .lsrow .lspot.evp .ep{box-shadow:inset 0 0 0 1px rgba(221,225,230,.14),inset 0 3px 0 #FFFFFF!important}
