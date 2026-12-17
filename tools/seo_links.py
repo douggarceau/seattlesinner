@@ -39,6 +39,20 @@ WORDMARK = {
 }
 
 
+SEATTLE = 'The Guitar Doug Report'
+NETWORK_CONTACT = '<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a><a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher</a>'
+LOCAL_CONTACT = '<a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Contact Guitar Doug</a>'
+LOCAL_SCRIPT = '<script src="/imx.js?v=seattle1217p" defer></script>'
+
+
+def seattle_markup(page):
+    """Refresh the shared navigation on existing static pages, including unlisted ones."""
+    page = page.replace(NETWORK_CONTACT, LOCAL_CONTACT)
+    if '/imx.js' in page:
+        return re.sub(r'(<script src="/imx\.js)(?:\?[^"]*)?"', r'\1?v=seattle1217p"', page)
+    return page.replace('</body>', LOCAL_SCRIPT + '</body>', 1)
+
+
 def archive_page(name, src='', unavailable=False):
     """Keep article markup and metadata intact. Retired URLs expose no story content."""
     top, bottom = WORDMARK[name]
@@ -66,12 +80,12 @@ def archive_page(name, src='', unavailable=False):
 <link rel="stylesheet" href="/theme27.css?v=archive20261216">
 </head><body>
 <a class="skip27" href="#main27">Skip to content</a>
-<div class="clsbar top"><span class="nav27x"><a class="nx" href="/">← Home</a><a class="nx" href="https://islandnewsmedia.com/">Island News Media</a><a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher</a></span></div>
+<div class="clsbar top"><span class="nav27x"><a class="nx" href="/">← Home</a>{LOCAL_CONTACT if name == SEATTLE else NETWORK_CONTACT}</span></div>
 <div class="archive-page">
 <header class="mast"><div><a class="wm27" href="/" aria-label="{E(name)}"><span class="k">{E(top)}</span><span class="n">{E(bottom)}</span><span class="r" aria-hidden="true"></span></a></div></header>
 <nav id="nav" class="open27" aria-label="Sections">{menu}</nav>
 <main id="main27"><article class="reader styled">{body}</article></main></div>
-<script src="/imx.js?v=6036095c" defer></script></body></html>
+{LOCAL_SCRIPT if name == SEATTLE else '<script src="/imx.js?v=6036095c" defer></script>'}</body></html>
 '''
 
 
@@ -143,9 +157,11 @@ class Links:
         for p in glob.glob(os.path.join(self.root, 's', '*', 'index.html')):
             slug = os.path.basename(os.path.dirname(p))
             src = open(p, encoding='utf-8').read()
-            if slug in known or 'id="older-story"' not in src:
-                continue
-            new = BOX.sub(lambda m: self.more(slug), src)
+            new = src
+            if slug not in known and 'id="older-story"' in src:
+                new = BOX.sub(lambda m: self.more(slug), src)
+            if self.name == SEATTLE:
+                new = seattle_markup(new)
             if new != src:
                 open(p, 'w', encoding='utf-8').write(new)
 
@@ -202,7 +218,11 @@ class Links:
 '''
         p = os.path.join(self.root, 's', 'index.html')
         old = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
-        # imx_inject.py adds its script line afterwards; ignore that line when deciding whether anything changed
-        if re.sub(r'<script src="[^"]*imx\.js[^"]*" defer></script>', '', old) != page:
+        if self.name == SEATTLE:
+            page = seattle_markup(page)
+        else:
+            # Other editions get their script from imx_inject.py after this step.
+            old = re.sub(r'<script src="[^"]*imx\.js[^"]*" defer></script>', '', old)
+        if old != page:
             open(p, 'w', encoding='utf-8').write(page)
 
