@@ -11,10 +11,11 @@
    ],
    "status": "open",
    "watch": "Mayor's announcement of the pick among Britt, Greening and Hall; City Council confirmation hearing and vote",
-   "next": "Decision expected in December 2026",
+   "next": "Decision expected in December 2026 or by the beginning of 2027, then City Council confirmation",
    "sources": [
     "https://komonews.com/news/local/search-for-new-seattle-police-chief-narrowed-to-3-candidates-who-are-they-law-enforcement-seattle-mayor-katie-wilson-crime",
-    "https://wilson.seattle.gov/"
+    "https://wilson.seattle.gov/",
+    "https://seattle.gov/mayor/vision-and-values/chief-search"
    ]
   },
   {
@@ -36,13 +37,15 @@
    "title": "Local capital gains tax and B&O change",
    "opened": "2026-12-08",
    "storyIds": [
-    "pol-wilson-year-end-interview-2026-12-08"
+    "pol-wilson-year-end-interview-2026-12-08",
+    "pol-kettle-taxes-olympia-2026-12-16"
    ],
    "status": "open",
    "watch": "Legislation introduced at the City Council; the state request in the 2027 legislative session",
    "next": "Session opens January 2027",
    "sources": [
-    "https://www.kuow.org/governing/2026-12-08/looking-back-at-2026-with-seattle-mayor-katie-wilson"
+    "https://www.kuow.org/governing/2026-12-08/looking-back-at-2026-with-seattle-mayor-katie-wilson",
+    "https://mynorthwest.com/gee-and-ursula/kettle-seattle-leadership/4312529"
    ]
   },
   {
@@ -54,9 +57,10 @@
    ],
    "status": "open",
    "watch": "Camera installation in Capitol Hill and the Central District; safeguards from the NYU audit (four to six months); the University of Pennsylvania and Inspector General audit",
-   "next": "Safeguards update by spring 2027",
+   "next": "NYU presentation to the council Public Safety Committee Jan. 26, 2027; safeguards update by spring 2027",
    "sources": [
-    "https://www.kuow.org/topics/politics/2026-11-17/mayor-wilson-will-expand-seattles-cctv-surveillance-program-heres-how-it-works"
+    "https://www.kuow.org/topics/politics/2026-11-17/mayor-wilson-will-expand-seattles-cctv-surveillance-program-heres-how-it-works",
+    "https://mynorthwest.com/gee-and-ursula/kettle-seattle-leadership/4312529"
    ]
   },
   {
@@ -71,6 +75,21 @@
    "next": "Shelter progress reports",
    "sources": [
     "https://komonews.com/news/local/seattle-council-approves-2027-budget-7-2-rivera-and-alexis-mercedes-rinck-progressive-mayor-katie-wilson-affordable-housing-public-discussion-homelessness-emergency-needs"
+   ]
+  },
+  {
+   "id": "sea-port-seatac-lawsuit",
+   "title": "Port of Seattle v. City of SeaTac over the airport permit moratorium",
+   "opened": "2026-12-15",
+   "storyIds": [
+    "pol-port-sues-seatac-2026-12-15"
+   ],
+   "status": "open",
+   "watch": "Court filings and rulings; changes to or repeal of the moratorium; any settlement",
+   "next": "SeaTac City Council public hearing Jan. 12, 2027; moratorium runs to May 24, 2027",
+   "sources": [
+    "https://www.portseattle.org/node/44026",
+    "https://www.fox13seattle.com/news/port-seattle-sues-seatac-airport-construction"
    ]
   }
  ]
