@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Police camera network expands">
+<title>Police camera network expands</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12284A"/><stop offset="1" stop-color="#0A1428"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/>
+<g fill="none" stroke="#FFFFFF" stroke-opacity=".07" stroke-width="2"><circle cx="1040" cy="338" r="120"/><circle cx="1040" cy="338" r="190"/><circle cx="1040" cy="338" r="260"/><circle cx="1040" cy="338" r="330"/></g>
+<rect x="80" y="96" width="64" height="4" fill="#F3E9D2"/>
+<text x="80" y="140" fill="#B9B0A0" font-family="'Libre Franklin',Helvetica,Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="5">THE GUITAR DOUG REPORT · SEATTLE</text>
+<text x="76" y="247" fill="#F3E9D2" font-family="'Playfair Display',Georgia,'Times New Roman',serif" font-size="96" font-weight="700">Police camera</text>
+<text x="76" y="354" fill="#F3E9D2" font-family="'Playfair Display',Georgia,'Times New Roman',serif" font-size="96" font-weight="700">network expands</text>
+<rect x="80" y="424" width="520" height="2" fill="#FFFFFF" fill-opacity=".35"/>
+<text x="80" y="482" fill="#FFFFFF" font-family="'Libre Franklin',Helvetica,Arial,sans-serif" font-size="34" font-weight="600">Stadium District · Capitol Hill · Central District</text>
+<text x="80" y="530" fill="#B9B0A0" font-family="'Libre Franklin',Helvetica,Arial,sans-serif" font-size="28">Announced Nov. 10, 2026</text>
+</svg>

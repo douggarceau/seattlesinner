@@ -1,0 +1,77 @@
+{
+ "asof": "2026-12-17",
+ "note": "Open political stories for daily follow-up (owner, Dec 17, 2026). Check each daily for genuine new developments: votes, hearings, filings, official statements, rulings. Publish a dated follow-up story (topic politics, slug pol-...) with \"follows\" listing the earlier slugs only when there is a new verified fact. No follow-up without news. Update status and next; close when resolved or after 90 days with no public development.",
+ "open": [
+  {
+   "id": "sea-police-chief-pick",
+   "title": "Seattle police chief selection",
+   "opened": "2026-12-03",
+   "storyIds": [
+    "pol-police-chief-finalists-2026-12-03"
+   ],
+   "status": "open",
+   "watch": "Mayor's announcement of the pick among Britt, Greening and Hall; City Council confirmation hearing and vote",
+   "next": "Decision expected in December 2026",
+   "sources": [
+    "https://komonews.com/news/local/search-for-new-seattle-police-chief-narrowed-to-3-candidates-who-are-they-law-enforcement-seattle-mayor-katie-wilson-crime",
+    "https://wilson.seattle.gov/"
+   ]
+  },
+  {
+   "id": "sea-rv-working-group",
+   "title": "RV veto and the mayor's working group",
+   "opened": "2026-11-12",
+   "storyIds": [
+    "pol-council-upholds-rv-veto-2026-11-12"
+   ],
+   "status": "open",
+   "watch": "Working group membership, recommendations, any new council legislation on RV permits",
+   "next": "Working group report",
+   "sources": [
+    "https://www.kuow.org/governing/2026-11-12/seattle-city-council-upholds-mayors-first-veto-on-rv-homelessness"
+   ]
+  },
+  {
+   "id": "sea-revenue-capital-gains",
+   "title": "Local capital gains tax and B&O change",
+   "opened": "2026-12-08",
+   "storyIds": [
+    "pol-wilson-year-end-interview-2026-12-08"
+   ],
+   "status": "open",
+   "watch": "Legislation introduced at the City Council; the state request in the 2027 legislative session",
+   "next": "Session opens January 2027",
+   "sources": [
+    "https://www.kuow.org/governing/2026-12-08/looking-back-at-2026-with-seattle-mayor-katie-wilson"
+   ]
+  },
+  {
+   "id": "sea-cctv-audits",
+   "title": "Police camera expansion and audits",
+   "opened": "2026-11-17",
+   "storyIds": [
+    "pol-cctv-expansion-2026-11-17"
+   ],
+   "status": "open",
+   "watch": "Camera installation in Capitol Hill and the Central District; safeguards from the NYU audit (four to six months); the University of Pennsylvania and Inspector General audit",
+   "next": "Safeguards update by spring 2027",
+   "sources": [
+    "https://www.kuow.org/topics/politics/2026-11-17/mayor-wilson-will-expand-seattles-cctv-surveillance-program-heres-how-it-works"
+   ]
+  },
+  {
+   "id": "sea-2027-budget-2028-plan",
+   "title": "2027 budget and 2028 plan",
+   "opened": "2026-11-20",
+   "storyIds": [
+    "pol-council-2027-budget-7-2-2026-11-20"
+   ],
+   "status": "open",
+   "watch": "Shelter bed count against the nearly 1,000-bed goal; mid-year budget changes; 2028 plan",
+   "next": "Shelter progress reports",
+   "sources": [
+    "https://komonews.com/news/local/seattle-council-approves-2027-budget-7-2-rivera-and-alexis-mercedes-rinck-progressive-mayor-katie-wilson-affordable-housing-public-discussion-homelessness-emergency-needs"
+   ]
+  }
+ ]
+}
