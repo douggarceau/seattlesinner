@@ -27,7 +27,7 @@ function list(r){const td=ymd(new Date()),nm=nowMins(),late=nm>=17*60;
  return EV.filter(e=>e.date>=r.from&&e.date<=r.to&&(r.from!==td||r.to!==td||stillOn(e,nm,late)))
   .sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:mins(a.time)-mins(b.time))}
 function dayLbl(ds){const d=new Date(ds+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()+' '+d.getDate()}
-const PLACE=(()=>{const t=(location.hostname+' '+document.title).toLowerCase();return /seattle|guitar doug/.test(t)?'Seattle':/jamestown/.test(t)?'Jamestown':/hurricane|rhode/.test(t)?'Rhode Island':/boston|rambler/.test(t)?'Boston':/scream|new york|nyc/.test(t)?'New York City':'the Area'})();
+const PLACE='Seattle';
 const OTH=window.WO_OTHER||'Other Activities';const CATS=window.WO_CATS||[['Live Music',/^(live|rock|indie|jazz|pop|electronic|folk|r&b|latin|metal|hip-hop|punk|experimental|world|goth|country)$/i],['Classical Music & Opera',/^classical$/i],['Theater & Dance',/^(theater|dance)$/i],['Comedy',/^comedy$/i],['Film Screenings',/^film$/i],['Lectures, Talks & Book Events',/^talks$/i],['Art Exhibits & Museums',/^arts$/i],['Children & Family Activities',/^family$/i],['Fitness, Outdoors & Social Groups',/^recreation$/i],['Volunteer Opportunities',/^volunteer$/i],['Community Events',/^community$/i],['Church Services & Worship',/^worship$/i]];
 function cat(g){for(const c of CATS)if(c[1].test(g||''))return c[0];return OTH}
 function row(e,multi){const name=String(e.artists||'').split(/\s+[|@]\s+/)[0];const u=/^https?:/.test(e.url||'')?e.url:'';
