@@ -4160,7 +4160,16 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
   #nav .nb27[data-k="calendar"][aria-current]{background-color:#333f56!important}
   #nav .nb27.ent27t{order:-40!important}
   #nav .nb27:focus-visible{outline:2px solid #fff!important;outline-offset:1px}
-  @media(max-width:760px){#nav{flex-wrap:wrap!important;height:auto!important;overflow:visible!important}}
+  @media(max-width:760px){
+    html,body{min-width:0!important;max-width:100vw!important;box-sizing:border-box!important}
+    body>.wrap,body>.nd-cap{min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important;margin-inline:auto!important;padding-inline:0!important}
+    body>.wrap{grid-template-columns:minmax(0,1fr)!important}
+    .wrap>header.mast,.nd-cap>header.mast,#nav,#main27{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin-inline:auto!important}
+    #nav{flex-wrap:wrap!important;justify-content:center!important;padding-inline:5px!important;column-gap:3px!important;height:auto!important;overflow:visible!important}
+    #nav .nb27{padding-inline:6px!important;white-space:nowrap!important}
+    #nav #nbSearch{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+    .wm27 .k::before,.wm27 .k::after{max-width:6vw!important}
+  }
 }
 /* Owner, Dec 17, 2026: Seattle Business Board stays open on the side on screens 900px and wider; the story archive stays in the top row; Now reads Front Page instead of Now; Explore reads Visit Seattle. */
 @media (min-width:900px){
