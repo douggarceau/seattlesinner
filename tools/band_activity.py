@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build research/band-activity.json from setlist.fm scrapes in research/scrapes/.
 
-One row per band: show nights in the site's rooms, rooms, dates, local flag and
+One row per band from every show in the scrape: show nights, rooms, room type, rooms, dates, local flag and
 why. Past shows are never stories; this index only ranks which bands to check
 first for upcoming dates. Re-run whenever a new setlist scrape is added.
 """
@@ -40,8 +40,6 @@ def main():
     for f in files:
         for r in csv.DictReader(open(f, encoding='utf-8-sig')):
             room = r['venue/name']
-            if room not in ROOMS:
-                continue
             name = r['artist/name'].strip()
             d = datetime.datetime.strptime(r['eventDate'], '%d-%m-%Y').date().isoformat()
             b = bands.setdefault(name, {
@@ -51,7 +49,7 @@ def main():
                 continue
             b['nights'].add((room, d))
             b['rooms'][room] += 1
-            b['shows'].append({'date': d, 'room': room, 'town': ROOMS[room], 'setlist': r['url']})
+            b['shows'].append({'date': d, 'room': room, 'town': ROOMS.get(room) or r['venue/city/name'], 'setlist': r['url']})
 
     out = []
     for name, b in bands.items():
@@ -67,10 +65,13 @@ def main():
         else:
             local, why = None, 'hometown unconfirmed'
         genre_skip = bool(SKIP_RX.search(tag)) and name not in network and name not in kexp
-        small = [r for r in b['rooms'] if r not in BIG]
+        small = [r for r in b['rooms'] if r in ROOMS and r not in BIG]
+        club = [r for r in b['rooms'] if r in ROOMS]
         out.append({
             'band': name, 'local': local, 'local_reason': why, 'off_beat': genre_skip, 'tag': tag,
             'nights': len(b['nights']), 'small_room_nights': sum(b['rooms'][r] for r in small),
+            'club_nights': sum(b['rooms'][r] for r in club),
+            'room_type': 'club' if club else ('arena or theater' if any(x in r for r in b['rooms'] for x in ('Arena','Theatre','Theater','Paramount','Moore','Tacoma Dome','Climate')) else 'other'),
             'rooms': dict(b['rooms'].most_common()),
             'first': min(s['date'] for s in b['shows']), 'last': max(s['date'] for s in b['shows']),
             'in_network': name in network, 'in_kexp_local': name in kexp,
@@ -78,7 +79,7 @@ def main():
             'setlistfm': b['setlistfm'],
             'shows': sorted(b['shows'], key=lambda s: s['date']),
         })
-    out.sort(key=lambda x: (-(x['local'] is True), -x['small_room_nights'], -x['nights'], x['band'].lower()))
+    out.sort(key=lambda x: (-(x['local'] is True), -x['small_room_nights'], -x['club_nights'], -x['nights'], x['band'].lower()))
 
     dates = [s['date'] for x in out for s in x['shows']]
     doc = {
@@ -88,12 +89,13 @@ def main():
         'window': {'first': min(dates), 'last': max(dates)} if dates else None,
         'counts': {
             'bands': len(out),
+            'club_room_bands': sum(1 for x in out if x['room_type'] == 'club'),
             'local_confirmed': sum(1 for x in out if x['local'] is True),
             'local_unconfirmed': sum(1 for x in out if x['local'] is None),
             'not_local': sum(1 for x in out if x['local'] is False),
             'off_beat_tagged': sum(1 for x in out if x['off_beat']),
         },
-        'check_first': [x['band'] for x in out if x['local'] and not x['off_beat']][:40],
+        'check_first': [x['band'] for x in out if x['local'] and not x['off_beat'] and x['club_nights']][:40],
         'bands': out,
     }
     json.dump(doc, open(OUT, 'w'), ensure_ascii=False, indent=1)
