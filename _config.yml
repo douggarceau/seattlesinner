@@ -1,0 +1,19 @@
+# Only the public edition belongs on the Seattle domains.
+# Keep publishing instructions, working sources and generators in source control.
+include:
+  - .well-known
+exclude:
+  - CLAUDE.md
+  - AGENTS.md
+  - README.md
+  - research
+  - tools
+  - tests
+  - node_modules
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - requirements.txt
+  - "*.py"
