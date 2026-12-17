@@ -268,9 +268,24 @@ function fitRails(){const box=document.getElementById('rails27'),w=document.quer
  const W=w.getBoundingClientRect();if(innerWidth<900||W.width<760){c.style.removeProperty('max-width');box.style.setProperty('display','none','important');return}
  const want=Math.round(Math.max(150,Math.min(250,W.width*.17)));c.style.setProperty('max-width',Math.round(W.width-2*(want+30))+'px','important');c.style.setProperty('margin-left','auto','important');c.style.setProperty('margin-right','auto','important');
  const M=c.getBoundingClientRect();const gl=M.left-W.left-16,gr=W.right-M.right-16;const cw=Math.min(250,gl,gr);
- if(cw<140){box.style.setProperty('display','none','important');return}box.style.setProperty('display','block','important');
- const l=box.querySelector('.l'),r=box.querySelector('.r');l.style.width=r.style.width=cw+'px';l.style.left=Math.max(6,gl-cw)+'px';r.style.right=Math.max(6,gr-cw)+'px'}
+ if(cw<140){box.style.setProperty('display','none','important');return}box.style.setProperty('display','block','important');box.style.visibility='visible';
+ const l=box.querySelector('.l'),r=box.querySelector('.r');
+ l.style.setProperty('width',cw+'px','important');r.style.setProperty('width',cw+'px','important');
+ l.style.setProperty('left',Math.max(6,gl-cw)+'px','important');l.style.setProperty('right','auto','important');
+ r.style.setProperty('right',Math.max(6,gr-cw)+'px','important');r.style.setProperty('left','auto','important')}
 addEventListener('resize',()=>{clearTimeout(fitRails.t);fitRails.t=setTimeout(fitRails,120)});
+/* The side rails are measured against the content column. Re-measure when fonts, the page load, or the column's own size settles,
+   so the first paint never leaves the rails over the center (the calendar loads after the first measure). */
+let RO27=null,ROc=null;
+function watchRails(){try{const w=document.querySelector('.wrap'),c=document.getElementById('main27')||document.getElementById('view');
+ if(!w||!c||!('ResizeObserver' in window))return;
+ if(!RO27){RO27=new ResizeObserver(()=>{clearTimeout(fitRails.t);fitRails.t=setTimeout(fitRails,40)})}
+ if(RO27.__w!==w){RO27.observe(w);RO27.__w=w}
+ if(ROc!==c){if(ROc)RO27.unobserve(ROc);RO27.observe(c);ROc=c}}catch(_){}}
+function refitRails(){try{watchRails();const box=document.getElementById('rails27');if(box){R27sig='';rails27()}else fitRails()}catch(_){}}
+addEventListener('load',refitRails);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refitRails);
+[300,1200,2600].forEach(ms=>setTimeout(refitRails,ms));
 function rails27(){const w=document.querySelector('.wrap');if(!w)return;let box=document.getElementById('rails27');
  const P=pool2();
  const anchor=document.getElementById('hero27')||document.getElementById('main27')||document.getElementById('view');if(!anchor)return;
@@ -278,12 +293,13 @@ function rails27(){const w=document.querySelector('.wrap');if(!w)return;let box=
  /* size from the content column, not the whole page: the rails themselves must not make the page taller */
  const col=document.getElementById('main27')||document.getElementById('view');const H=Math.max(600,Math.round((col?col.getBoundingClientRect().bottom:w.getBoundingClientRect().bottom)-w.getBoundingClientRect().top)-top-40);const per=Math.max(1,Math.floor((H+12)/162));const n=Math.min(P.length,per*2);
  const sig=top+'|'+per+'|'+P.length;if(box&&R27sig===sig){fitRails();return}R27sig=sig;
- if(!box){box=document.createElement('div');box.id='rails27';box.setAttribute('aria-label','Events');box.innerHTML='<div class="c l"></div><div class="c r"></div>';w.appendChild(box)}
+ if(!box){box=document.createElement('div');box.id='rails27';box.setAttribute('aria-label','Events');box.style.visibility='hidden';box.innerHTML='<div class="c l"></div><div class="c r"></div>';w.appendChild(box)}
+ watchRails();
  box.style.top=top+'px';fitRails();
  const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const card=e=>{const ev=e.ev||{};const d=ev.date?new Date(ev.date+'T12:00:00'):null;const when=[d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'',ev.time||e.when||''].filter(Boolean).join(' · ');
-  const g='Event details →';
-  return '<a class="t27ev" href="'+E(e.href||'#')+'"><span class="w">'+E(when)+'</span><span class="t">'+E(e.bigText)+'</span><span class="f"><span class="v">'+E([e.name,ev.hood].filter(Boolean).join(' · '))+'</span><span class="g">'+g+'</span></span></a>'};
+  const g='';
+  return '<a class="t27ev" href="'+E(e.href||'#')+'"><span class="w">'+E(when)+'</span><span class="t">'+E(e.bigText)+'</span></a>'};
  const L=[],Rr=[];P.slice(0,n).forEach((e,i)=>(i%2?Rr:L).push(card(e)));
  box.querySelector('.l').innerHTML=L.join('');box.querySelector('.r').innerHTML=Rr.join('')}
 function rails(){let P=pool2();if(!P.length)return;
@@ -298,7 +314,7 @@ function rails(){let P=pool2();if(!P.length)return;
   const when=[d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'',ev.time||e.when||''].filter(Boolean).join(' · ');
   sp.classList.remove('t-st','t-ad','t-adimg');sp.classList.add('t-mu');sp.dataset.frozen='1';
   a.dataset.promoKey=key;a.href=e.href||'#';if(e.ext){a.target='_blank';a.rel='noopener'}a.removeAttribute('data-story');a.setAttribute('aria-label',e.bigText||'');
-  a.innerHTML='<span class="t27ev"><span class="w">'+H(when)+'</span><span class="t">'+H(e.bigText)+'</span><span class="f"><span class="v">'+H([e.name,ev.hood].filter(Boolean).join(' · '))+'</span><span class="g">'+'Event details →'+'</span></span></span>'})}
+  a.innerHTML='<span class="t27ev"><span class="w">'+H(when)+'</span><span class="t">'+H(e.bigText)+'</span></span>'})}
 
 const HBG=['bg42-wireframe-terrain','bg44-particle-field','bg46-lidar-scan','bg50-orbit-lines','bg41-data-mesh','bg45-glass-panels'];
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
