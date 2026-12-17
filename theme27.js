@@ -335,9 +335,15 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 /* Keep the direct publisher email as a fallback when native dialogs are unavailable. */
 function setupSeattleContact(link){
  if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
- link.setAttribute('aria-haspopup','dialog');
- link.addEventListener('click',event=>{
-  if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button>0)return;
+ const address=link.getAttribute('href');
+ const trigger=document.createElement('button');
+ trigger.type='button';
+ trigger.className=link.className;
+ trigger.textContent=link.textContent;
+ trigger.style.cursor='pointer';
+ trigger.setAttribute('aria-haspopup','dialog');
+ link.replaceWith(trigger);
+ trigger.addEventListener('click',()=>{
   let box=document.getElementById('seaContact27');
   if(!box){
    box=document.createElement('dialog');
@@ -358,9 +364,8 @@ function setupSeattleContact(link){
     #seaContact27 :focus-visible{outline:3px solid #eebb62;outline-offset:3px}
     #seaContact27 .seaAddress{margin-top:16px;color:#f6e3ba;font:15px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;user-select:all}
    </style><div class="seaPanel"><div class="seaLine"><div id="seaContactTitle" role="heading" aria-level="2">Contact Guitar Doug</div><button type="button" aria-label="Close">×</button></div>
-   <div id="seaContactHint">Choose a topic to open a draft in your email app.</div>
+   <div id="seaContactHint">Choose a topic to open an email draft. Sign in if prompted.</div>
    <div class="seaTopics"></div><div class="seaAddress"></div></div>`;
-   const address=link.getAttribute('href');
    box.querySelector('.seaAddress').textContent=address.slice(7);
    const topics=box.querySelector('.seaTopics');
    for(const label of ['Advertising inquiry','Correction request','Something else']){
@@ -374,7 +379,6 @@ function setupSeattleContact(link){
    document.body.appendChild(box);
   }
   if(!box.open)box.showModal();
-  event.preventDefault();
  });
 }
 
