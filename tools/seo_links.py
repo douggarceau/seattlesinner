@@ -213,7 +213,9 @@ class Links:
 {head}<link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
 <style>body{{margin:0;padding:24px 16px;box-sizing:border-box}}main{{margin:0 auto;max-width:820px}}main li{{margin:0 0 10px}}</style>
 </head><body><main><p class="byline"><a href="{self.path}">{E(self.name)}</a></p><h1>All Stories</h1>
+<p><label for="sq">Search all stories</label><br><input type="search" id="sq" placeholder="Search stories" autocomplete="off" style="width:100%;max-width:420px;padding:8px 10px;font:inherit"></p>
 {chr(10).join(out)}
+<script>(function(){{var q=document.getElementById("sq");if(!q)return;q.addEventListener("input",function(){{var t=q.value.trim().toLowerCase();document.querySelectorAll("main li").forEach(function(li){{li.style.display=(!t||li.textContent.toLowerCase().indexOf(t)>-1)?"":"none"}})}})}})();</script>
 </main></body></html>
 '''
         p = os.path.join(self.root, 's', 'index.html')
