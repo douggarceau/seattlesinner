@@ -332,10 +332,10 @@ addEventListener('popstate',()=>{const was=inRead,s=lastRead;if(!was||!s)return;
 (()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent='Business Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
-/* Home, Island News Media and Contact the Publisher links at the top of every page (owner's rule) */
+/* Top navigation uses the local contact label on both Seattle domains. */
 (()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
-let h='<a class="nx" href="'+home+'">← Home</a>';h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher<span class="nxl">: Island News Media</span></a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
+let h='<a class="nx" href="'+home+'">← Home</a>';h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">'+(sea?'Contact Guitar Doug':'Contact the Publisher<span class="nxl">: Island News Media</span>')+'</a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
 /* "Support local media" line above the masthead, small type (owner's wording, Dec 14, 2026) */
