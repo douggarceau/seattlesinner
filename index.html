@@ -4074,7 +4074,7 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 </script>
 <!-- SEATTLE MUSIC LINKS END -->
 <script defer src="/sleigh-bell.js?v=20261216a" data-end="2027-01-02T00:00:00-08:00"></script>
-<style id="seaDock27">/* Owner, Dec 17, 2026: Seattle Business Board stays open on the side on screens 900px and wider; All Stories sits in the top row; the first tab reads Front Page instead of Now. */
+<style id="seaDock27">/* Owner, Dec 17, 2026: Seattle Business Board stays open on the side on screens 900px and wider; All Stories sits in the top row; the first tab reads Front Page instead of Now; Explore reads Visit Seattle. */
 @media (min-width:900px){
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7).dock27 #dirCol{display:flex!important;flex-direction:column;position:fixed!important;z-index:130!important;left:12px!important;top:150px!important;bottom:12px!important;width:260px!important;box-shadow:none!important}
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7).dock27 #dirCol .dx{display:none!important}
@@ -4084,7 +4084,7 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 </style>
 <script id="seaDock27Js">(function(){var R=document.documentElement;function dock(){R.classList.add('dock27');R.classList.remove('dir27')}
 function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('.nb27'))return false;if(!n.querySelector('.all27nav')){var a=document.createElement('a');a.className='nb27 all27nav';a.href='/s/';a.textContent='All Stories';a.dataset.k='all';a.style.order='1';var news=n.querySelector('.nb27[data-k="news"]');if(news&&news.nextSibling)n.insertBefore(a,news.nextSibling);else n.appendChild(a)}return true}
-function front(){var n=document.getElementById('nav'),b=n&&n.querySelector('.nb27[data-k="now"]');if(!b)return;if(b.textContent!=='Front Page')b.textContent='Front Page';var on=false;try{on=STATE.view==='front'}catch(e){}if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Front Page','front'],['explore','Visit Seattle','visit']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 dock();var t=0,iv=setInterval(function(){if(addAll()||++t>80)clearInterval(iv)},100);setInterval(front,300);document.addEventListener('DOMContentLoaded',addAll);addEventListener('load',addAll)})();</script>
 </body>
 </html>
