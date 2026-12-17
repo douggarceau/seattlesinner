@@ -4200,8 +4200,8 @@ function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('
 var music=n.querySelector('.nb27[data-k="music"]'),calendar=n.querySelector('.nb27[data-k="calendar"]');
 if(!music||!calendar)return false;
 if(!n.dataset.seaOrder){
- var first=[music,calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
- first.forEach(function(el,i){el.style.setProperty('order',String([-50,-30,-20,-10][i]),'important');el.style.setProperty('display','inline-flex','important');el.style.setProperty('text-decoration','none','important')});
+ var first=[n.querySelector('.nb27[data-k="now"]'),music,calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
+ first.forEach(function(el,i){if(!el)return;el.style.setProperty('order',String([-60,-50,-30,-20,-10][i]),'important');el.style.setProperty('display','inline-flex','important');el.style.setProperty('text-decoration','none','important')});
  var ent=n.querySelector('.ent27t');if(ent)first.splice(1,0,ent);
  n.prepend.apply(n,first);n.dataset.seaOrder='1';
 }
