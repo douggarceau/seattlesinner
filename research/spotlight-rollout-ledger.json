@@ -148,8 +148,14 @@
       },
       "public_path": "/s/sonic-guild-seattle-2026-grants/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-17 20:38:22 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "89e3bd7ebd37286cbf285bcc4a3e9fdeb561973e",
+        "photo_loading_followup": "95b6351d2ab5d23eb89299ca62977daeb3a39516",
+        "note": "Both domains independently rendered all six articles with naturalWidth > 0; credits, alt text, linked license/source and no article publication time. Some images loaded lazily; revisited and confirmed."
       }
     },
     {
@@ -176,8 +182,14 @@
       },
       "public_path": "/s/vera-project-home-team-anniversary-nights/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-17 20:38:22 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "89e3bd7ebd37286cbf285bcc4a3e9fdeb561973e",
+        "photo_loading_followup": "95b6351d2ab5d23eb89299ca62977daeb3a39516",
+        "note": "Both domains independently rendered all six articles with naturalWidth > 0; credits, alt text, linked license/source and no article publication time. Some images loaded lazily; revisited and confirmed."
       }
     },
     {
@@ -203,8 +215,14 @@
       },
       "public_path": "/s/kexp-listener-album-countdown-2026/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-17 20:38:22 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "89e3bd7ebd37286cbf285bcc4a3e9fdeb561973e",
+        "photo_loading_followup": "95b6351d2ab5d23eb89299ca62977daeb3a39516",
+        "note": "Both domains independently rendered all six articles with naturalWidth > 0; credits, alt text, linked license/source and no article publication time. Some images loaded lazily; revisited and confirmed."
       }
     },
     {
@@ -229,8 +247,14 @@
       },
       "public_path": "/s/nwff-artist-led-paid-workshops-2027/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-17 20:38:22 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "89e3bd7ebd37286cbf285bcc4a3e9fdeb561973e",
+        "photo_loading_followup": "95b6351d2ab5d23eb89299ca62977daeb3a39516",
+        "note": "Both domains independently rendered all six articles with naturalWidth > 0; credits, alt text, linked license/source and no article publication time. Some images loaded lazily; revisited and confirmed."
       }
     },
     {
@@ -256,8 +280,14 @@
       },
       "public_path": "/s/rework-pioneer-square-fashion-pop-up/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-17 20:38:22 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "89e3bd7ebd37286cbf285bcc4a3e9fdeb561973e",
+        "photo_loading_followup": "95b6351d2ab5d23eb89299ca62977daeb3a39516",
+        "note": "Both domains independently rendered all six articles with naturalWidth > 0; credits, alt text, linked license/source and no article publication time. Some images loaded lazily; revisited and confirmed."
       }
     },
     {
@@ -282,8 +312,14 @@
       },
       "public_path": "/s/can-can-french-kiss-original-2027/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-17 20:38:22 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "89e3bd7ebd37286cbf285bcc4a3e9fdeb561973e",
+        "photo_loading_followup": "95b6351d2ab5d23eb89299ca62977daeb3a39516",
+        "note": "Both domains independently rendered all six articles with naturalWidth > 0; credits, alt text, linked license/source and no article publication time. Some images loaded lazily; revisited and confirmed."
       }
     }
   ],
@@ -392,11 +428,27 @@
         "Artemis Coffee event listings show conflicting start times; no inferred time. Can Can exact showtimes not retrievable; season announcement included as news only.",
         "Private discovery queue and supplemental candidate pool remain unverified in part; rotate overdue sources. Calendar is limited to events confirmed in reviewed sources; not exhaustive."
       ],
-      "committed": 0,
-      "verified_primary": 0,
-      "verified_legacy": 0,
-      "verified_both": 0,
-      "remaining_categories_by_both_domains_verified": 64
+      "committed": 6,
+      "verified_primary": 6,
+      "verified_legacy": 6,
+      "verified_both": 6,
+      "remaining_categories_by_both_domains_verified": 58,
+      "rollout_completed_categories_total": 10,
+      "unmet_music": 2,
+      "unmet_nonmusic": 2,
+      "article_commit": "89e3bd7ebd37286cbf285bcc4a3e9fdeb561973e",
+      "calendar_verified_both": 18,
+      "calendar_updated_verified_both": 0,
+      "calendar_data_count_primary": 254,
+      "calendar_data_count_legacy": 254,
+      "calendar_dataset_fingerprint_fnv1a": "40a285af",
+      "calendar_ui_verified": "Both public domains show 254 listings; selected Theater & Shows, All upcoming; Magic Monday visible. Tattoo, markets, arts/film, community and family present in category selector.",
+      "verification_at": "2026-12-17 20:38:22 UTC",
+      "private_registry_after": 916,
+      "private_registry_new_urls": 89,
+      "private_registry_commit": "fac50981cd76ce939cde8e129e15f8964ebbd345",
+      "registry_classification_correction": "6f97df840f07a73e77b4bb96d472c1eb4cfe01ad",
+      "selection_note": "News-only override; eligible story selection based on source evidence, category novelty, rights and 50/50 balance rather than random evergreen subject selection."
     }
   ]
 }
