@@ -4081,10 +4081,16 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7).dock27 body{padding-left:272px!important;box-sizing:border-box}
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7).dock27 .lsrow .lspot.l{display:none!important}
 }
+
+/* Owner, Dec 17, 2026: Crime Watch tab at the far left with a small police light. Red is allowed here only. */
+:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .cw27{order:-1!important;display:inline-flex!important;align-items:center;gap:7px}
+:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .cw27 .cwl{width:8px;height:8px;border-radius:50%;flex:none;background:#1F66D1;animation:cwl27 1.2s steps(1,end) infinite}
+@keyframes cwl27{0%{background:#D7263D;box-shadow:0 0 5px rgba(215,38,61,.7)}50%{background:#1F66D1;box-shadow:0 0 5px rgba(31,102,209,.7)}}
+@media (prefers-reduced-motion:reduce){:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #nav .cw27 .cwl{animation:none;background:linear-gradient(90deg,#D7263D 50%,#1F66D1 50%)}}
 </style>
 <script id="seaDock27Js">(function(){var R=document.documentElement;function dock(){R.classList.add('dock27');R.classList.remove('dir27')}
-function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('.nb27'))return false;if(!n.querySelector('.all27nav')){var a=document.createElement('a');a.className='nb27 all27nav';a.href='/s/';a.textContent='All Stories';a.dataset.k='all';a.style.order='1';var news=n.querySelector('.nb27[data-k="news"]');if(news&&news.nextSibling)n.insertBefore(a,news.nextSibling);else n.appendChild(a)}return true}
-function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Front Page','front'],['explore','Visit Seattle','visit']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('.nb27'))return false;if(!n.querySelector('.cw27')){var c=document.createElement('button');c.type='button';c.className='nb27 cw27';c.dataset.k='crime';c.innerHTML='<span class="cwl" aria-hidden="true"></span>Crime Watch';c.onclick=function(){n.classList.remove('open27');try{go('crime')}catch(e){var o=n.querySelector('[data-go="crime"]');if(o)o.click()}};n.insertBefore(c,n.firstChild)}if(!n.querySelector('.all27nav')){var a=document.createElement('a');a.className='nb27 all27nav';a.href='/s/';a.textContent='All Stories';a.dataset.k='all';a.style.order='1';var news=n.querySelector('.nb27[data-k="news"]');if(news&&news.nextSibling)n.insertBefore(a,news.nextSibling);else n.appendChild(a)}return true}
+function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Front Page','front'],['explore','Visit Seattle','visit'],['crime','Crime Watch','crime']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 dock();var t=0,iv=setInterval(function(){if(addAll()||++t>80)clearInterval(iv)},100);setInterval(front,300);document.addEventListener('DOMContentLoaded',addAll);addEventListener('load',addAll)})();</script>
 </body>
 </html>
