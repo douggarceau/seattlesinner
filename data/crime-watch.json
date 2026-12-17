@@ -30,7 +30,14 @@
     "credit": "The Guitar Doug Report",
     "graphic": true
    },
-   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
+   "video": {
+    "id": "q7d0JtHo4Ek",
+    "outlet": "FOX 13 Seattle",
+    "title": "King County corrections officer charged with sexual misconduct",
+    "date": "2026-12-16",
+    "still": "hq720_1"
+   }
   },
   {
    "id": "cw-2026-12-16-tukwila-murder-charge",
@@ -98,7 +105,13 @@
     "credit": "The Guitar Doug Report",
     "graphic": true
    },
-   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
+   "video": {
+    "id": "3UG24f4I93o",
+    "outlet": "FOX 13 Seattle",
+    "title": "Report on Bite of Seattle shooting details communication failures by city leaders",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "cw-2026-12-15-capitol-hill-officer-shooting",
@@ -196,7 +209,13 @@
     "credit": "The Guitar Doug Report",
     "graphic": true
    },
-   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
+   "video": {
+    "id": "M11OE-jR5eA",
+    "outlet": "KIRO 7 News",
+    "title": "Report: Seattle among top 5 worst cities for holiday package theft",
+    "date": "2026-12-14"
+   }
   },
   {
    "id": "cw-sr-509-drive-by-homicide-2026-12-11",
@@ -235,7 +254,13 @@
     "credit": "The Guitar Doug Report",
     "graphic": true
    },
-   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
+   "video": {
+    "id": "Ms2PCS7GGaA",
+    "outlet": "KING 5 Seattle",
+    "title": "Troopers seek purple Challenger in fatal south Seattle drive-by shooting",
+    "date": "2026-12-06"
+   }
   },
   {
    "id": "cw-aurora-avenue-assault-charges-2026-12-10",
@@ -261,7 +286,14 @@
     "credit": "The Guitar Doug Report",
     "graphic": true
    },
-   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
+   "video": {
+    "id": "QAukawEoqpQ",
+    "outlet": "KIRO 7 News",
+    "title": "Seattle man charged with rape, kidnapping after 20-minute attack caught on camera",
+    "date": "2026-12-11",
+    "still": "hq720_2"
+   }
   },
   {
    "id": "cw-teen-kidnappings-charges-2026-12-09",
