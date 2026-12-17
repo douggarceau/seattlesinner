@@ -190,8 +190,8 @@
    "kind": "Sexual assault",
    "headline": "Man charged with rape, kidnapping and assault after Aurora Avenue North attack",
    "body": [
-    "A 42-year-old man has been charged with rape, kidnapping and assault after an attack early on Dec. 3 near a building in the 9500 block of Aurora Avenue North, the Seattle Police Department said on Dec. 10. Officers responded shortly after 5 a.m., arrived within minutes and detained the man as he came out of nearby bushes. A woman who had been injured came out of the same area and was taken to Harborview Medical Center, where Sexual Assault Unit detectives interviewed her.",
-    "Police said surveillance video pulled by the department's Real Time Crime Center showed the assault, which lasted more than 20 minutes, and helped officers identify the suspect's vehicle, which was impounded. The man was booked into the King County Jail, and bail was set at $2 million. The charges are allegations; he has not been convicted."
+    "A 42-year-old man has been charged with rape, kidnapping and assault after an alleged attack early on Dec. 3 near a building in the 9500 block of Aurora Avenue North, the Seattle Police Department said on Dec. 10. Officers responded shortly after 5 a.m., arrived within minutes and detained the man as he came out of nearby bushes. A woman who had been injured came out of the same area and was taken to Harborview Medical Center, where Sexual Assault Unit detectives interviewed her.",
+    "Police said surveillance video pulled by the department's Real Time Crime Center showed the alleged assault, which lasted more than 20 minutes, and helped officers identify the suspect's vehicle, which was impounded. The man was booked into the King County Jail, and bail was set at $2 million. The charges are allegations; he has not been convicted."
    ],
    "statement": null,
    "sources": [
@@ -216,8 +216,8 @@
    "kind": "Kidnapping",
    "headline": "Man charged with kidnapping two Seattle teenagers at gunpoint",
    "body": [
-    "King County prosecutors on Dec. 9 charged a 30-year-old man with kidnapping two Seattle teenage girls at gunpoint in separate attacks, FOX 13 Seattle and KOMO News reported. Prosecutors say the first happened on the morning of Oct. 28 outside a Capitol Hill apartment building and the second on Oct. 30 in South Seattle. They allege the man pistol-whipped the girls, ages 15 and 16, took their phones and assaulted them; charging papers say one girl suffered “substantial bodily harm.”",
-    "Hamza Abdullahi Osman faces seven felony counts in the Seattle case, including two counts of first-degree kidnapping and two counts of first-degree robbery, and separate charges in Bellevue, where prosecutors say he tried to break into an apartment on Oct. 31. Police arrested him on Dec. 4 in Federal Way, where they say they found a loaded, untraceable 9 mm pistol. Bail was set at $2 million in the Seattle case and $100,000 in the Bellevue case. The charges are allegations."
+    "King County prosecutors on Dec. 9 charged a 30-year-old man with kidnapping two Seattle teenage girls at gunpoint in separate attacks, FOX 13 Seattle and KOMO News reported. Prosecutors say the first alleged kidnapping happened on the morning of Oct. 28 outside a Capitol Hill apartment building and the second on Oct. 30 in South Seattle. The man allegedly pistol-whipped the girls, ages 15 and 16, took their phones and assaulted them, prosecutors say; charging papers say one girl suffered “substantial bodily harm.”",
+    "Hamza Abdullahi Osman faces seven felony counts in the Seattle case, including two counts of first-degree kidnapping and two counts of first-degree robbery, and separate charges in Bellevue, where he allegedly tried to break into an apartment on Oct. 31, prosecutors say. Police arrested him on Dec. 4 in Federal Way, where they say they found a loaded, untraceable 9 mm pistol. Bail was set at $2 million in the Seattle case and $100,000 in the Bellevue case. The charges are allegations."
    ],
    "statement": null,
    "sources": [
@@ -350,6 +350,110 @@
    "quote": "Don't let the name fool you, this isn't a place you can go to watch live feeds of city streets.",
    "url": "https://spdblotter.seattle.gov/2026/12/01/real-time-crime-center-dashboard-now-live/",
    "source": "SPD Blotter"
+  }
+ ],
+ "openCases": [
+  {
+   "id": "sea-capitol-hill-officer-shooting",
+   "title": "Officers fatally shoot man during warrant arrest in Capitol Hill apartment building (Dec. 15)",
+   "area": "Capitol Hill",
+   "opened": "2026-12-15",
+   "storyIds": [
+    "cw-2026-12-15-capitol-hill-officer-shooting"
+   ],
+   "status": "open",
+   "watch": [
+    "SPD Force Investigation Team and Office of Police Accountability findings",
+    "King County inquest",
+    "body camera release"
+   ],
+   "next": "",
+   "sources": [
+    "https://spdblotter.seattle.gov/2026/12/15/king-county-independent-force-investigation-team-investigating-officer-involved-shooting-in-capitol-hill/",
+    "https://mynorthwest.com/crime-blotter/suspect-shot-by-officers/4312462",
+    "https://www.fox13seattle.com/news/police-shoot-suspect-seattle-capitol-hill"
+   ]
+  },
+  {
+   "id": "sea-sr-509-drive-by-homicide",
+   "title": "SR 509 drive-by homicide (Dec. 11)",
+   "area": "Citywide and region",
+   "opened": "2026-12-11",
+   "storyIds": [
+    "cw-sr-509-drive-by-homicide-2026-12-11"
+   ],
+   "status": "open: shooter sought",
+   "watch": [
+    "arrest",
+    "charges",
+    "Washington State Patrol statements"
+   ],
+   "next": "",
+   "sources": [
+    "https://whitecenterblog.com/2026/12/11/king-county-medical-examiners-office-identifies-21-year-old-woman-killed-in-dec-6-sr-509-shooting",
+    "https://www.fox13seattle.com/news/car-found-sr-509-shooting",
+    "https://www.foxnews.com/us/deadly-seattle-highway-ambush-purple-dodge-challenger-center-troopers-search"
+   ]
+  },
+  {
+   "id": "sea-aurora-avenue-assault",
+   "title": "Aurora Avenue North rape, kidnapping and assault case (Dec. 10)",
+   "area": "Aurora Avenue North",
+   "opened": "2026-12-10",
+   "storyIds": [
+    "cw-aurora-avenue-assault-charges-2026-12-10"
+   ],
+   "status": "open: charged",
+   "watch": [
+    "arraignment",
+    "trial dates",
+    "prosecutor statements"
+   ],
+   "next": "",
+   "sources": [
+    "https://spdblotter.seattle.gov/2026/12/10/real-time-crime-center-assists-in-north-seattle-sexual-assault-investigation/"
+   ]
+  },
+  {
+   "id": "sea-teen-kidnappings",
+   "title": "Kidnapping of two Seattle teenagers at gunpoint (Dec. 9)",
+   "area": "Citywide and region",
+   "opened": "2026-12-09",
+   "storyIds": [
+    "cw-teen-kidnappings-charges-2026-12-09"
+   ],
+   "status": "open: charged",
+   "watch": [
+    "arraignment",
+    "trial dates",
+    "prosecutor statements"
+   ],
+   "next": "",
+   "sources": [
+    "https://www.fox13seattle.com/news/man-charged-kidnapping-teens-seattle-bellevue-break-in",
+    "https://komonews.com/news/local/man-charged-with-kidnapping-assaulting-teenage-girls-at-gunpoint-in-seattle"
+   ]
+  },
+  {
+   "id": "sea-bite-of-seattle-shooting",
+   "title": "Bite of Seattle shooting and city response review",
+   "area": "Seattle Center",
+   "opened": "2026-12-16",
+   "storyIds": [
+    "cw-2026-12-16-bite-of-seattle-oig-review"
+   ],
+   "status": "open",
+   "watch": [
+    "city responses to the Inspector General report",
+    "court proceedings in the shooting case"
+   ],
+   "next": "",
+   "sources": [
+    "https://www.seattle.gov/documents/Departments/OIG/Policy/Review%20of%20City%20Communication%20and%20Information%20Sharing%20in%20the%20Aftermath%20of%20the%202026%20Bite%20of%20Seattle%20Shooting.pdf",
+    "https://kuow.org/governing/2026-12-16/new-report-says-perfect-storm-of-confusion-inexperience-hindered-bite-of-seattle-shooting-response",
+    "https://seattletimes.com/seattle-news/bite-of-seattle-shooting-report-blames-perfect-storm-for-botched-response",
+    "https://www.fox13seattle.com/news/leadership-blamed-bite-seattle-shooting"
+   ]
   }
  ]
 }
