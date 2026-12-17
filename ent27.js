@@ -66,7 +66,7 @@ window.ent27go=goEnt;
 /* The Seattle menu groups Music and Entertainment. Other editions keep News first. */
 var started=false;
 function tab(){var n=document.getElementById('nav');if(!n)return false;var news=n.querySelector(C.afterMusic?'.nb27[data-k="music"]':'.nb27[data-k="news"]');if(!news)return false;var c=n.querySelector('.ent27t');
-  if(!c){c=document.createElement('button');c.type='button';c.className=news.className.replace(/\s*\bent27t\b/,'')+' ent27t';c.classList.remove('more27');c.dataset.k='ent';c.textContent=C.tabLabel||'Entertainment News';if(C.afterMusic)c.style.setProperty('display','inline-flex','important');c.removeAttribute('aria-current');
+  if(!c){c=document.createElement('button');c.type='button';c.className=news.className.replace(/\s*\bent27t\b/,'')+' ent27t';c.classList.remove('more27');c.dataset.k='ent';c.textContent=C.tabLabel||'Entertainment News';if(C.afterMusic){c.style.setProperty('display','inline-flex','important');c.style.setProperty('text-decoration','none','important')}c.removeAttribute('aria-current');
     c.onclick=goEnt}
   var o=getComputedStyle(news).order;if(c.style.order!==o)c.style.order=o;
   if(news.nextElementSibling!==c)news.insertAdjacentElement('afterend',c);
@@ -86,7 +86,7 @@ function front(){var v='';try{v=STATE.view}catch(e){}if(v!=='front')return;var c
 setInterval(front,400);
 (function(){var o=new MutationObserver(function(){front()});var w=function(){var t=document.getElementById('coverSlot');if(t){o.observe(t,{childList:true,subtree:true});return true}return false};if(!w())document.addEventListener('DOMContentLoaded',w)})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.ent27-all');if(!a)return;e.preventDefault();e.stopPropagation();goEnt()},true);
-/* Sites where News is not Crime Watch (Jamestown): entertainment stories leave the regular News list */
+/* Sites where News is not Crime Watch: entertainment stories leave the regular News list */
 if(C.newsOut){var wrapS=function(){if(!window.T27S||window.T27S.__ent)return !!(window.T27S&&window.T27S.__ent);var o=window.T27S;var f=function(s){var t=document.querySelector('#nav .nb27[data-k="tech"][aria-current]');if(t)return o(s);return o(s)&&!isEnt(s)};f.__ent=1;window.T27S=f;return true};
   if(!wrapS()){var tw=0,iw=setInterval(function(){if(wrapS()||++tw>100)clearInterval(iw)},50)}
   setTimeout(function(){try{if(STATE.view==='front'||STATE.view==='stories')render()}catch(e){}},0)}
