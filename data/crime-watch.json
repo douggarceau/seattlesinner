@@ -86,6 +86,188 @@
     "note": "The photograph shows the Capitol Hill neighborhood, not the scene."
    },
    "photo_status": "Neighborhood photo (Creative Commons); no police-released or licensed scene photo found."
+  },
+  {
+   "id": "cw-central-district-liquor-store-ram-2026-12-14",
+   "date": "2026-12-14",
+   "published": "2026-12-17",
+   "hood": "Central District",
+   "kind": "Burglary",
+   "headline": "Car rams Central District liquor store three times before four suspects get inside",
+   "body": [
+    "A car rammed a liquor store in Seattle's Central District twice before breaking through on the third try just before 4 a.m., FOX 13 Seattle reported on Dec. 14. Surveillance video shows four suspects going into the store near East Union Street and 23rd Avenue and then leaving in a second car that was waiting for them. The video came from a neighboring business's camera monitored by the local company Sandru Monitoring.",
+    "Seattle police officers arrived four minutes after the suspects left and seized the car used in the crash to search it for evidence, according to the report. Police have not said whether anything was taken from the store, and no arrests or suspect descriptions had been released."
+   ],
+   "statement": null,
+   "sources": [
+    [
+     "FOX 13 Seattle · Video shows car ramming into Seattle liquor store before 4 suspects flee",
+     "https://www.fox13seattle.com/news/car-slams-seattle-liquor-store"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-seattle-package-theft-ranking-2026-12-14",
+   "date": "2026-12-14",
+   "published": "2026-12-17",
+   "hood": "Citywide",
+   "kind": "Property crime",
+   "headline": "Study ranks Seattle fifth-worst U.S. city for holiday package theft",
+   "body": [
+    "Seattle ranks fifth among 92 U.S. cities for holiday package theft in a study by Vivint, a Utah-based home security company, FOX 13 Seattle and MyNorthwest reported on Dec. 14. The ranking combines police-reported property crime per 100,000 residents with monthly online searches related to stolen holiday packages.",
+    "Seattle averaged about 880 police-reported property crimes per 100,000 residents in November and December and about 15 package-theft searches per 100,000 residents a month, according to the reports. St. Louis, Atlanta, Minneapolis and Denver ranked worse, and Cleveland ranked sixth."
+   ],
+   "statement": null,
+   "sources": [
+    [
+     "FOX 13 Seattle · Seattle ranks fifth-worst US city for holiday package theft, study finds",
+     "https://www.fox13seattle.com/news/seattle-holiday-package-theft"
+    ],
+    [
+     "MyNorthwest · Seattle in top 5 for package theft",
+     "https://mynorthwest.com/crime-blotter/seattle-top-5-package-theft/4311857"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-sr-509-drive-by-homicide-2026-12-11",
+   "date": "2026-12-11",
+   "published": "2026-12-17",
+   "hood": "South Park",
+   "kind": "Homicide",
+   "headline": "Medical examiner rules SR 509 drive-by death a homicide as troopers search for the shooter",
+   "body": [
+    "The King County Medical Examiner's Office has ruled the death of a 21-year-old woman killed in a Dec. 6 drive-by shooting on State Route 509 a homicide caused by multiple gunshot wounds, the White Center Blog reported on Dec. 11. The shooting happened before 4 a.m. on southbound SR 509 near the First Avenue South Bridge and South Cloverdale Street, near South Park, when someone in a purple Dodge Challenger pulled alongside a car carrying four women in their 20s and fired. Two other women were wounded; the fourth was not hit.",
+    "Washington State Patrol troopers recovered a purple Challenger they believe was used in the shooting. Trooper Rick Johnson told FOX 13 Seattle on Dec. 8, “The vehicle's struck 36 times. I mean, it's horrific.” The patrol said no suspect was in custody, and Crime Stoppers of Puget Sound is offering a reward of up to $1,000 for information."
+   ],
+   "statement": {
+    "who": "Trooper Rick Johnson, Washington State Patrol",
+    "quote": "The vehicle's struck 36 times. I mean, it's horrific.",
+    "source": "FOX 13 Seattle",
+    "url": "https://www.fox13seattle.com/news/car-found-sr-509-shooting"
+   },
+   "sources": [
+    [
+     "White Center Blog · King County Medical Examiner's Office identifies 21-year-old woman killed in Dec. 6 SR 509 shooting",
+     "https://whitecenterblog.com/2026/12/11/king-county-medical-examiners-office-identifies-21-year-old-woman-killed-in-dec-6-sr-509-shooting"
+    ],
+    [
+     "FOX 13 Seattle · Suspect car found in deadly Seattle SR 509 shooting",
+     "https://www.fox13seattle.com/news/car-found-sr-509-shooting"
+    ],
+    [
+     "Fox News · Purple Dodge Challenger sought after gunfire leaves 3 women shot on Seattle highway",
+     "https://www.foxnews.com/us/deadly-seattle-highway-ambush-purple-dodge-challenger-center-troopers-search"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-aurora-avenue-assault-charges-2026-12-10",
+   "date": "2026-12-10",
+   "published": "2026-12-17",
+   "hood": "Aurora Avenue North",
+   "kind": "Sexual assault",
+   "headline": "Man charged with rape, kidnapping and assault after Aurora Avenue North attack",
+   "body": [
+    "A 42-year-old man has been charged with rape, kidnapping and assault after an attack early on Dec. 3 near a building in the 9500 block of Aurora Avenue North, the Seattle Police Department said on Dec. 10. Officers responded shortly after 5 a.m., arrived within minutes and detained the man as he came out of nearby bushes. A woman who had been injured came out of the same area and was taken to Harborview Medical Center, where Sexual Assault Unit detectives interviewed her.",
+    "Police said surveillance video pulled by the department's Real Time Crime Center showed the assault, which lasted more than 20 minutes, and helped officers identify the suspect's vehicle, which was impounded. The man was booked into the King County Jail, and bail was set at $2 million. The charges are allegations; he has not been convicted."
+   ],
+   "statement": null,
+   "sources": [
+    [
+     "Seattle Police Department · Real Time Crime Center Assists in North Seattle Sexual Assault Investigation",
+     "https://spdblotter.seattle.gov/2026/12/10/real-time-crime-center-assists-in-north-seattle-sexual-assault-investigation/"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-teen-kidnappings-charges-2026-12-09",
+   "date": "2026-12-09",
+   "published": "2026-12-17",
+   "hood": "Capitol Hill",
+   "kind": "Kidnapping",
+   "headline": "Man charged with kidnapping two Seattle teenagers at gunpoint",
+   "body": [
+    "King County prosecutors on Dec. 9 charged a 30-year-old man with kidnapping two Seattle teenage girls at gunpoint in separate attacks, FOX 13 Seattle and KOMO News reported. Prosecutors say the first happened on the morning of Oct. 28 outside a Capitol Hill apartment building and the second on Oct. 30 in South Seattle. They allege the man pistol-whipped the girls, ages 15 and 16, took their phones and assaulted them; charging papers say one girl suffered “substantial bodily harm.”",
+    "Hamza Abdullahi Osman faces seven felony counts in the Seattle case, including two counts of first-degree kidnapping and two counts of first-degree robbery, and separate charges in Bellevue, where prosecutors say he tried to break into an apartment on Oct. 31. Police arrested him on Dec. 4 in Federal Way, where they say they found a loaded, untraceable 9 mm pistol. Bail was set at $2 million in the Seattle case and $100,000 in the Bellevue case. The charges are allegations."
+   ],
+   "statement": null,
+   "sources": [
+    [
+     "FOX 13 Seattle · Man charged with kidnapping two teens in Seattle, attempting Bellevue break-in",
+     "https://www.fox13seattle.com/news/man-charged-kidnapping-teens-seattle-bellevue-break-in"
+    ],
+    [
+     "KOMO News · Man charged with kidnapping, assaulting teenage girls at gunpoint in Seattle",
+     "https://komonews.com/news/local/man-charged-with-kidnapping-assaulting-teenage-girls-at-gunpoint-in-seattle"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-highland-park-stolen-property-2026-12-07",
+   "date": "2026-12-07",
+   "published": "2026-12-17",
+   "hood": "Highland Park",
+   "kind": "Organized retail theft",
+   "headline": "Detectives recover more than $22,000 in stolen merchandise from Highland Park home",
+   "body": [
+    "Seattle police detectives recovered more than $22,000 in suspected stolen merchandise from a home in the 9200 block of Olson Place Southwest in Highland Park, the department said on Dec. 7. The haul included cologne, headphones, luggage and men's, women's and children's clothing. Police said reports from Marshalls, Nordstrom and Ulta Beauty helped lead detectives to the house, where they served a search warrant on Nov. 13 in an investigation into a stolen property trafficker.",
+    "A 69-year-old man was arrested on a separate warrant for trafficking in stolen property, police said. Sgt. Gordillo said the case “represents a significant disruption to an organized retail theft operation that operates downtown.”"
+   ],
+   "statement": {
+    "who": "Sgt. Gordillo, Seattle Police Department",
+    "quote": "represents a significant disruption to an organized retail theft operation that operates downtown.",
+    "source": "SPD Blotter",
+    "url": "https://spdblotter.seattle.gov/2026/12/07/detectives-uncover-stolen-property-trafficking-operation-in-highland-park/"
+   },
+   "sources": [
+    [
+     "Seattle Police Department · Detectives Uncover Stolen Property Trafficking Operation in Highland Park",
+     "https://spdblotter.seattle.gov/2026/12/07/detectives-uncover-stolen-property-trafficking-operation-in-highland-park/"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
   }
  ],
  "statements": [
@@ -128,6 +310,16 @@
    "quote": "The Seattle Police Department is reminding drivers to make a plan before heading out during the holiday season",
    "url": "https://spdblotter.seattle.gov/2026/12/08/make-a-plan-before-you-go-out-to-avoid-impaired-driving-and-keep-seattle-roads-safe/",
    "source": "SPD Blotter"
+  },
+  {
+   "date": "2026-12-08",
+   "hood": "South Park",
+   "who": "Trooper Rick Johnson, Washington State Patrol",
+   "headline": "Troopers recover the car believed used in the SR 509 shooting",
+   "summary": "",
+   "quote": "The detectives believe they have the possible vehicle that the suspect was driving. We have that.",
+   "url": "https://www.fox13seattle.com/news/car-found-sr-509-shooting",
+   "source": "FOX 13 Seattle"
   },
   {
    "date": "2026-12-07",
