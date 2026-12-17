@@ -1,0 +1,76 @@
+{
+ "asof": "2026-12-16",
+ "purpose": "Dated hooks only. A story runs when the hook is confirmed on the venue's or band's own page and a credited, rights-cleared photo is in hand. Items leave the queue when published or when the date passes.",
+ "items": [
+  {
+   "date": "2026-12-20",
+   "room": "Central Saloon",
+   "town": "Pioneer Square",
+   "subject": "Reaper Punx with special guests",
+   "status": "awaiting_photo",
+   "confirmed_on": "https://centralsaloon.com/events/reaper-punx-with-special-guests/",
+   "band_site": "https://reaperpunx.com/",
+   "notes": "Doors 6:00 PM, show 7:00 PM, $7 advance, $15 door. Band site fetch was blocked on Dec 16; bio still needed."
+  },
+  {
+   "date": "2026-12-21",
+   "room": "Central Saloon",
+   "town": "Pioneer Square",
+   "subject": "Vera & the Mirrors (rock tribute), No Neighbors Mixtape",
+   "status": "awaiting_photo",
+   "confirmed_on": "https://centralsaloon.com/events/no-neighbors-mixtape-a-night-of-rock-with-vera-the-mirrors-special-guests-tba/",
+   "band_site": "https://verathemirrors.wixsite.com/vera",
+   "notes": "Doors 7:00 PM, show 7:30 PM, $7 advance, $15 door, 21+. Tribute act; confirm it fits the beat before writing."
+  },
+  {
+   "date": "2026-12-26",
+   "room": "El Corazón",
+   "town": "Eastlake",
+   "subject": "Splitshft (Olympia alternative rock) with Boydream and Modern Bird",
+   "status": "check",
+   "confirmed_on": "https://www.elcorazonseattle.com/shows/boydream-26-dec",
+   "band_site": "",
+   "notes": "Show 8:00 PM, 21+. Two bands on the bill describe themselves in terms the site rule excludes; owner decision needed before any story. Calendar listing stands."
+  },
+  {
+   "date": "2026-12-18",
+   "room": "Sunset Tavern",
+   "town": "Ballard",
+   "subject": "King Youngblood",
+   "status": "check",
+   "confirmed_on": "",
+   "band_site": "",
+   "notes": "JamBase lead from the Dec 16 midday audit; Sunset's own page showed no dated shows when read. Unconfirmed."
+  }
+ ],
+ "check_next": {
+  "from": "research/band-activity.json check_first",
+  "bands": [
+   "Zookraught",
+   "Iron Lung",
+   "Monsterwatch",
+   "Fan Club",
+   "Aurora Avenue",
+   "Black Ends",
+   "Caustic Wound",
+   "Cofgod",
+   "Dear, Eleanor",
+   "Endless Joy",
+   "Filth Is Eternal",
+   "Forrest VanTuyl",
+   "MUÑECA",
+   "Nox Novacula",
+   "RUB",
+   "Teenage Jesus",
+   "The Divorce",
+   "The Georgetown Orbits",
+   "Total Power Exchange",
+   "Trash Panda Go Kart",
+   "Zailee Haze",
+   "Great Falls",
+   "Avery Cochrane",
+   "Dead Bars",
+   "Deep Sea Diver"
+  ]
+ }
+}
