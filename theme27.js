@@ -332,10 +332,58 @@ addEventListener('popstate',()=>{const was=inRead,s=lastRead;if(!was||!s)return;
 (()=>{const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.biz27'))return;const a=document.createElement('a');a.className='biz27';a.href='#';a.textContent='Business Directory';a.addEventListener('click',e=>{e.preventDefault();const d=document.querySelector('button[data-dir]')||document.getElementById('dirNb');if(d)d.click()});const u=bar.querySelector('.upd27');bar.insertBefore(a,u||null)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
+/* Keep the direct publisher email as a fallback when native dialogs are unavailable. */
+function setupSeattleContact(link){
+ if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+ link.setAttribute('aria-haspopup','dialog');
+ link.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button>0)return;
+  let box=document.getElementById('seaContact27');
+  if(!box){
+   box=document.createElement('dialog');
+   box.id='seaContact27';
+   box.setAttribute('aria-labelledby','seaContactTitle');
+   box.setAttribute('aria-describedby','seaContactHint');
+   box.innerHTML=`<style>
+    #seaContact27{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(450px,94vw);max-width:none;max-height:88vh;overflow:auto;padding:0;border:1px solid #987e52;border-radius:10px;background:#0b192c;color:#fff8e8;box-shadow:0 12px 56px #0009;font:16px/1.45 system-ui,sans-serif;text-transform:none;letter-spacing:normal;text-align:left}
+    #seaContact27::backdrop{background:rgba(3,9,19,.74)}
+    #seaContact27 .seaPanel{padding:clamp(16px,4vw,24px)}
+    #seaContact27 .seaLine{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    #seaContactTitle{font:700 clamp(22px,5vw,28px)/1.15 Georgia,serif;color:#fff4d9}
+    #seaContact27 button{cursor:pointer;color:#fff4d9;background:none;border:1px solid #ffffff50;border-radius:50%;font:26px/1 system-ui,sans-serif;width:44px;height:44px;flex:none;padding:0}
+    #seaContactHint{margin:10px 0 18px;color:#dee7f0;font:16px/1.45 system-ui,sans-serif}
+    #seaContact27 a{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;min-height:54px;padding:12px 16px;margin:10px 0;border-radius:6px;background:#f8efd9;color:#0b192c!important;text-decoration:none!important;font:700 18px/1.35 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+    #seaContact27 a::after{content:'↗';margin-left:8px}
+    #seaContact27 a:hover{background:#fff}
+    #seaContact27 :focus-visible{outline:3px solid #eebb62;outline-offset:3px}
+    #seaContact27 .seaAddress{margin-top:16px;color:#f6e3ba;font:15px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;user-select:all}
+   </style><div class="seaPanel"><div class="seaLine"><div id="seaContactTitle" role="heading" aria-level="2">Contact Guitar Doug</div><button type="button" aria-label="Close">×</button></div>
+   <div id="seaContactHint">Choose a topic to open a draft in your email app.</div>
+   <div class="seaTopics"></div><div class="seaAddress"></div></div>`;
+   const address=link.getAttribute('href');
+   box.querySelector('.seaAddress').textContent=address.slice(7);
+   const topics=box.querySelector('.seaTopics');
+   for(const label of ['Advertising inquiry','Correction request','Something else']){
+    const option=document.createElement('a');
+    option.textContent=label;
+    option.href=address+'?subject='+encodeURIComponent(label+' — The Guitar Doug Report');
+    topics.appendChild(option);
+   }
+   box.querySelector('button').addEventListener('click',()=>box.close());
+   box.addEventListener('click',e=>{if(e.target===box)box.close()});
+   document.body.appendChild(box);
+  }
+  if(!box.open)box.showModal();
+  event.preventDefault();
+ });
+}
+
 /* Top navigation uses the local contact label on both Seattle domains. */
 (()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
-let h='<a class="nx" href="'+home+'">← Home</a>';h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">'+(sea?'Contact Guitar Doug':'Contact the Publisher<span class="nxl">: Island News Media</span>')+'</a>';w.innerHTML=h;bar.insertBefore(w,bar.firstChild)};
+let h='<a class="nx" href="'+home+'">← Home</a>';h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">'+(sea?'Contact Guitar Doug':'Contact the Publisher<span class="nxl">: Island News Media</span>')+'</a>';w.innerHTML=h;
+if(sea)setupSeattleContact(w.querySelector('.nxc'));
+bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
 
 /* "Support local media" line above the masthead, small type (owner's wording, Dec 14, 2026) */
