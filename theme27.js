@@ -396,7 +396,7 @@ function setupSeattleContact(link){
     #seaContact27 a:hover{background:#fff}
     #seaContact27 :focus-visible{outline:3px solid #eebb62;outline-offset:3px}
     #seaContact27 .seaAddress{margin-top:16px;color:#f6e3ba;font:15px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;user-select:all}
-   </style><div class="seaPanel"><div class="seaLine"><div id="seaContactTitle" role="heading" aria-level="2">Contact Guitar Doug</div><button type="button" aria-label="Close">×</button></div>
+   </style><div class="seaPanel"><div class="seaLine"><div id="seaContactTitle" role="heading" aria-level="2">Contact the Publisher</div><button type="button" aria-label="Close">×</button></div>
    <div id="seaContactHint">Choose a topic to open an email draft. Sign in if prompted.</div>
    <div class="seaTopics"></div><div class="seaAddress"></div></div>`;
    box.querySelector('.seaAddress').textContent=address.slice(7);
@@ -418,7 +418,7 @@ function setupSeattleContact(link){
 /* Top navigation uses the local contact label on both Seattle domains. */
 (()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
-w.innerHTML='<a class="nx" href="'+home+'">← Home</a><a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Contact Guitar Doug</a>';
+w.innerHTML='<a class="nx" href="'+home+'">← Home</a><a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Contact the Publisher</a>';
 if(sea)setupSeattleContact(w.querySelector('.nxc'));
 bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
