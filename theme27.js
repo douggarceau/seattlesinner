@@ -385,7 +385,7 @@ function setupSeattleContact(link){
 /* Top navigation uses the local contact label on both Seattle domains. */
 (()=>{const sea=/seattlesinner|guitardougreport/i.test(location.hostname);const home=location.pathname.indexOf('/ghost/')===0?'/ghost/':'/';
 const add=()=>{const bar=document.querySelector('.clsbar.top');if(!bar||bar.querySelector('.nav27x'))return;const w=document.createElement('span');w.className='nav27x';
-let h='<a class="nx" href="'+home+'">← Home</a>';h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">'+(sea?'Contact Guitar Doug':'Contact the Publisher<span class="nxl">: Island News Media</span>')+'</a>';w.innerHTML=h;
+let h='<a class="nx" href="'+home+'">← Home</a>';if(!sea)h+='<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a>';h+='<a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">'+(sea?'Contact Guitar Doug':'Contact the Publisher<span class="nxl">: Island News Media</span>')+'</a>';w.innerHTML=h;
 if(sea)setupSeattleContact(w.querySelector('.nxc'));
 bar.insertBefore(w,bar.firstChild)};
 new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();
