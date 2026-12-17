@@ -1,0 +1,158 @@
+{
+ "asof": "2026-12-17",
+ "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
+ "stories": [
+  {
+   "id": "cw-2026-12-16-bite-of-seattle-oig-review",
+   "date": "2026-12-16",
+   "published": "2026-12-17",
+   "hood": "Seattle Center",
+   "kind": "Investigation",
+   "headline": "Inspector General finds confusion and delays in city response to Bite of Seattle shooting",
+   "body": [
+    "Seattle's Office of Inspector General for Public Safety released a review on Dec. 16 of how city leaders handled communication after the July 26 mass shooting at the Bite of Seattle festival at Seattle Center, where three people were killed and several others were wounded. The review was requested by Mayor Katie Wilson and led by Inspector General Lisa Judge. It found that a lack of preparation and turnover in leadership produced what it called a \"perfect storm\" of confusion, and that the public went about five hours without an update after the scene was secured.",
+    "According to KUOW's account of the report, the mayor's office and police leaders confused a public safety briefing with a press conference, and the deputy mayor told police to wait before speaking. The review quotes a text from then-Chief Shon Barnes: \"I don't know who is in charge.\" Barnes declined to be interviewed. Its recommendations include letting police release emergency information without going through the mayor's office, limiting access to the command post and joint citywide training."
+   ],
+   "statement": {
+    "who": "Office of Inspector General review, quoting a text from then-Chief Shon Barnes",
+    "quote": "I don't know who is in charge.",
+    "source": "KUOW",
+    "url": "https://kuow.org/governing/2026-12-16/new-report-says-perfect-storm-of-confusion-inexperience-hindered-bite-of-seattle-shooting-response"
+   },
+   "sources": [
+    [
+     "Office of Inspector General for Public Safety: the review (PDF)",
+     "https://www.seattle.gov/documents/Departments/OIG/Policy/Review%20of%20City%20Communication%20and%20Information%20Sharing%20in%20the%20Aftermath%20of%20the%202026%20Bite%20of%20Seattle%20Shooting.pdf"
+    ],
+    [
+     "KUOW, Amy Radil, Dec. 16, 2026",
+     "https://kuow.org/governing/2026-12-16/new-report-says-perfect-storm-of-confusion-inexperience-hindered-bite-of-seattle-shooting-response"
+    ],
+    [
+     "The Seattle Times",
+     "https://seattletimes.com/seattle-news/bite-of-seattle-shooting-report-blames-perfect-storm-for-botched-response"
+    ],
+    [
+     "FOX 13 Seattle",
+     "https://www.fox13seattle.com/news/leadership-blamed-bite-seattle-shooting"
+    ]
+   ],
+   "photo": null,
+   "photo_status": "Awaiting photo: no police-released or licensed photo found. The news photos with this story are AP and station photos, not licensed for this site."
+  },
+  {
+   "id": "cw-2026-12-15-capitol-hill-officer-shooting",
+   "date": "2026-12-15",
+   "published": "2026-12-17",
+   "hood": "Capitol Hill",
+   "kind": "Police shooting",
+   "headline": "Seattle officers fatally shoot man during warrant arrest in Capitol Hill apartment building",
+   "body": [
+    "Two Seattle police officers shot and killed a 50-year-old man on the afternoon of Dec. 15 inside an apartment building in the 1700 block of Belmont Avenue on Capitol Hill, near East Olive Street. East Precinct officers had gone to the building to arrest the man on a felony warrant, according to the Seattle Police Department. Seattle Fire medics pronounced him dead at the scene. Police said no officers or residents were hurt.",
+    "Acting Chief Rob Brown told reporters at the scene, “While they were here, an altercation took place between that subject and the officers.” In an update on Dec. 16, the King County Independent Force Investigation Team, which leads deadly-force investigations involving Seattle officers, said the man fled into an apartment, officers negotiated with him through the door, and he came out holding a weapon before officers fired. Investigators said they recovered a weapon at the scene. The King County Medical Examiner’s Office will identify the man, and the investigation continues."
+   ],
+   "statement": {
+    "who": "Acting Chief Rob Brown, Seattle Police Department",
+    "quote": "While they were here, an altercation took place between that subject and the officers.",
+    "source": "MyNorthwest",
+    "url": "https://mynorthwest.com/crime-blotter/suspect-shot-by-officers/4312462"
+   },
+   "sources": [
+    [
+     "Seattle Police Department, SPD Blotter, Dec. 15, 2026 (updated Dec. 16)",
+     "https://spdblotter.seattle.gov/2026/12/15/king-county-independent-force-investigation-team-investigating-officer-involved-shooting-in-capitol-hill/"
+    ],
+    [
+     "MyNorthwest, Dec. 15, 2026",
+     "https://mynorthwest.com/crime-blotter/suspect-shot-by-officers/4312462"
+    ],
+    [
+     "FOX 13 Seattle, Dec. 15, 2026",
+     "https://www.fox13seattle.com/news/police-shoot-suspect-seattle-capitol-hill"
+    ]
+   ],
+   "photo": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/High_rise_view_of_Capitol_Hill_at_night,_looking_east_from_Pine_and_9th.jpg?width=1280",
+    "alt": "Capitol Hill, Seattle, at night, seen from a high-rise at Pine Street and Ninth Avenue",
+    "credit": "Dllu (Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:High_rise_view_of_Capitol_Hill_at_night,_looking_east_from_Pine_and_9th.jpg",
+    "note": "The photograph shows the Capitol Hill neighborhood, not the scene."
+   },
+   "photo_status": "Neighborhood photo (Creative Commons); no police-released or licensed scene photo found."
+  }
+ ],
+ "statements": [
+  {
+   "date": "2026-12-16",
+   "hood": "Capitol Hill",
+   "who": "King County Independent Force Investigation Team, via SPD Blotter",
+   "headline": "Investigators say a weapon was recovered at the scene of the Capitol Hill police shooting",
+   "summary": "The team said the man fled into an apartment, officers negotiated with him through the door, and he came out holding a weapon before officers fired. Media questions go to the Kirkland Police Department public information officer.",
+   "quote": "",
+   "url": "https://spdblotter.seattle.gov/2026/12/15/king-county-independent-force-investigation-team-investigating-officer-involved-shooting-in-capitol-hill/",
+   "source": "SPD Blotter"
+  },
+  {
+   "date": "2026-12-15",
+   "hood": "Capitol Hill",
+   "who": "Acting Chief Rob Brown, Seattle Police Department",
+   "headline": "Acting chief describes the warrant arrest that ended in a fatal police shooting",
+   "summary": "",
+   "quote": "Fire responded. Medics declared the subject deceased.",
+   "url": "https://mynorthwest.com/crime-blotter/suspect-shot-by-officers/4312462",
+   "source": "MyNorthwest"
+  },
+  {
+   "date": "2026-12-10",
+   "hood": "Aurora Avenue North",
+   "who": "Seattle Police Department",
+   "headline": "Real Time Crime Center footage helps identify suspect in Aurora Avenue North assault",
+   "summary": "Police said a 42-year-old man was booked into King County Jail after a Dec. 3 attack in the 9500 block of Aurora Avenue North and has been charged with rape, kidnapping and assault, with bail set at $2 million.",
+   "quote": "",
+   "url": "https://spdblotter.seattle.gov/2026/12/10/real-time-crime-center-assists-in-north-seattle-sexual-assault-investigation/",
+   "source": "SPD Blotter"
+  },
+  {
+   "date": "2026-12-08",
+   "hood": "Citywide",
+   "who": "Seattle Police Department",
+   "headline": "Holiday impaired-driving enforcement",
+   "summary": "",
+   "quote": "The Seattle Police Department is reminding drivers to make a plan before heading out during the holiday season",
+   "url": "https://spdblotter.seattle.gov/2026/12/08/make-a-plan-before-you-go-out-to-avoid-impaired-driving-and-keep-seattle-roads-safe/",
+   "source": "SPD Blotter"
+  },
+  {
+   "date": "2026-12-07",
+   "hood": "Highland Park",
+   "who": "Seattle Police Department",
+   "headline": "Detectives recover more than $22,000 in stolen merchandise in Highland Park",
+   "summary": "Detectives recovered the merchandise from a home as part of an investigation into a stolen property trafficker.",
+   "quote": "",
+   "url": "https://spdblotter.seattle.gov/2026/12/07/detectives-uncover-stolen-property-trafficking-operation-in-highland-park/",
+   "source": "SPD Blotter"
+  },
+  {
+   "date": "2026-12-03",
+   "hood": "Leschi",
+   "who": "Seattle Police Department",
+   "headline": "Driver killed, two others injured in collision at Martin Luther King Jr. Way South and East Yesler Way",
+   "summary": "Detectives are investigating the multi-vehicle collision.",
+   "quote": "",
+   "url": "https://spdblotter.seattle.gov/2026/12/03/man-killed-two-others-injured-in-deadly-collision/",
+   "source": "SPD Blotter"
+  },
+  {
+   "date": "2026-12-01",
+   "hood": "Citywide",
+   "who": "Seattle Police Department",
+   "headline": "Real Time Crime Center public dashboard goes live",
+   "summary": "",
+   "quote": "Don't let the name fool you, this isn't a place you can go to watch live feeds of city streets.",
+   "url": "https://spdblotter.seattle.gov/2026/12/01/real-time-crime-center-dashboard-now-live/",
+   "source": "SPD Blotter"
+  }
+ ]
+}
