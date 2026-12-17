@@ -595,5 +595,41 @@
    "license_url": "https://creativecommons.org/licenses/by/2.0/",
    "page": "https://commons.wikimedia.org/wiki/File:JD_McPherson_(35419309273).jpg"
   }
+ },
+ {
+  "slug": "sera-cahoone-dean-johnson-problem-with-it",
+  "topic": "music",
+  "title": "Sera Cahoone and Dean Johnson release a new Plains cover",
+  "dek": "Seattle’s Sera Cahoone also has a vinyl edition of her Sub Pop debut available.",
+  "body": [
+   "Seattle singer-songwriter Sera Cahoone and collaborator Dean Johnson have released their recording of “Problem With It,” a song originally performed by Plains, the partnership of Katie Crutchfield and Jess Williamson. Sub Pop confirms that the cover is now available on digital music services.",
+   "The label has also made Cahoone’s 2008 Sub Pop debut, Only as the Day Is Long, available on glacial-blue vinyl. Those releases give listeners two different ways to hear her work alongside her 2026 album, I’ve Missed You All These Years.",
+   "The accompanying photograph captures Cahoone at Ballard’s Tractor Tavern in 2011; it is not a photograph of this recording session."
+  ],
+  "sources": [
+   {
+    "outlet": "Sub Pop",
+    "title": "New recording and vinyl edition",
+    "url": "https://www.subpop.com/news/2026/12/03/sera_cahoone_teams_up_with_dean_johnson_to_deliver_new_cover_of_plains_katie_crutchfield_and_jess_williamson_problem_with_it"
+   },
+   {
+    "outlet": "Sub Pop",
+    "title": "Problem With It release",
+    "url": "https://www.subpop.com/releases/sera_cahoone/problem_with_it_with_dean_johnson"
+   }
+  ],
+  "photo": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/4/40/Sera_Cahoone_01.jpg",
+   "alt": "Sera Cahoone performing at the Tractor Tavern in Seattle in 2011",
+   "credit": "Joe Mabel (2011; archival, unmodified)",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Sera_Cahoone_01.jpg"
+  },
+  "date": "2026-12-16",
+  "minutes": 1,
+  "rollout_undated": true,
+  "rollout_category_id": 3,
+  "editorial_desk": "seven-day-category-news-rollout"
  }
 ]
