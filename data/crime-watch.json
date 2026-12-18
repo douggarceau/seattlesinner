@@ -1,7 +1,61 @@
 {
- "asof": "2026-12-17",
+ "asof": "2026-12-18",
  "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
  "stories": [
+  {
+   "id": "cw-2026-12-17-renton-homicide-arrest",
+   "date": "2026-12-17",
+   "published": "2026-12-18",
+   "hood": "Renton",
+   "kind": "Homicide arrest",
+   "headline": "Renton police arrest man sought in Dec. 11 fatal shooting on South Grady Way",
+   "body": [
+    "Renton police arrested a 37-year-old Renton man early on Dec. 17 in the Dec. 11 fatal shooting of a 54-year-old man on South Grady Way, KIRO Newsradio reported. Detectives said they had probable cause to arrest Joshua Wayne Greening on suspicion of second-degree murder. Officers from Valley SWAT and several Renton police units found him in a tent in a wooded area just outside the Rolling Hills neighborhood after a Crime Stoppers tip, and he surrendered without incident.",
+    "Officers were called to a shooting in the 300 block of South Grady Way at about 4:30 p.m. on Dec. 11 and found the man with a gunshot wound. He was taken to a hospital, where he died. Witnesses told investigators that the two men knew each other, according to police, who had described Greening as armed and dangerous while they searched for him. “Thirty-seven-year-old Joshua Greening is in police custody following an early-morning arrest,” the Renton Police Department said."
+   ],
+   "sources": [
+    [
+     "MyNorthwest (KIRO Newsradio), Dec. 17, 2026",
+     "https://mynorthwest.com/crime-blotter/renton-swat-homicide-arrest/4313326"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-2026-12-17-robbery-crew-sentenced",
+   "date": "2026-12-17",
+   "published": "2026-12-18",
+   "hood": "Citywide and region",
+   "kind": "Sentencing",
+   "headline": "Kent man sentenced to 50 years for leading armed robbery crew that hit a West Seattle dispensary",
+   "body": [
+    "A federal judge on Dec. 17 sentenced Shannon Hartfield, 26, of Kent, to 50 years in prison for leading an armed robbery crew that targeted marijuana dispensaries, banks and credit unions across the Puget Sound region from December 2021 to June 2022, the U.S. Attorney's Office in Seattle announced. A jury convicted him in May of conspiracy to commit robbery, robbery, bank robbery, armed bank robbery, attempted armed bank robbery and six counts of using a firearm in a crime of violence.",
+    "Prosecutors said Hartfield recruited teenagers, some as young as 14, through social media and text messages and supplied them with guns and getaway cars. The crew's targets included West Seattle Dispensary in March 2022, and the spree ended that June when Hartfield was arrested shortly after the robbery of a Chase Bank branch in Kent. “Though 50 years is a long time, that sentence is justified by the scope of his robbery scheme,” Assistant U.S. Attorney Kristine Foerster said at the hearing. “Today, Mr. Hartfield learned there is a steep price to pay for orchestrating violent robberies,” said W. Mike Herrington, special agent in charge of the FBI's Seattle field office."
+   ],
+   "sources": [
+    [
+     "MyNorthwest, Dec. 18, 2026",
+     "https://mynorthwest.com/crime-blotter/bank-robbery-crew/4313417"
+    ],
+    [
+     "U.S. Attorney's Office, Western District of Washington (conviction), May 27, 2026",
+     "https://www.justice.gov/usao-wdwa/pr/kent-washington-man-convicted-17-felonies-related-string-armed-dispensary-and-bank"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
   {
    "id": "cw-2026-12-16-jail-officer-charged",
    "date": "2026-12-16",
@@ -359,6 +413,16 @@
  ],
  "statements": [
   {
+   "date": "2026-12-17",
+   "hood": "Renton",
+   "who": "Renton Police Department",
+   "headline": "Renton police announce arrest in Dec. 11 South Grady Way homicide",
+   "summary": "Police said the 37-year-old was arrested in a tent outside the Rolling Hills neighborhood after a Crime Stoppers tip and surrendered without incident.",
+   "quote": "Thirty-seven-year-old Joshua Greening is in police custody following an early-morning arrest.",
+   "url": "https://mynorthwest.com/crime-blotter/renton-swat-homicide-arrest/4313326",
+   "source": "MyNorthwest"
+  },
+  {
    "date": "2026-12-16",
    "hood": "Chinatown-International District",
    "who": "Sgt. Patrick Michaud, Seattle Police Department",
@@ -600,6 +664,26 @@
    "next": "",
    "sources": [
     "https://komonews.com/news/local/bail-set-at-3-million-as-prosecutors-file-first-degree-murder-charge-in-tukwila-stabbing"
+   ]
+  },
+  {
+   "id": "sea-renton-grady-way-homicide",
+   "title": "South Grady Way fatal shooting in Renton (Dec. 11)",
+   "area": "Renton",
+   "opened": "2026-12-17",
+   "storyIds": [
+    "cw-2026-12-17-renton-homicide-arrest"
+   ],
+   "status": "open: arrested on suspicion of second-degree murder",
+   "watch": [
+    "charging decision by King County prosecutors",
+    "bail",
+    "arraignment",
+    "Renton police statements"
+   ],
+   "next": "",
+   "sources": [
+    "https://mynorthwest.com/crime-blotter/renton-swat-homicide-arrest/4313326"
    ]
   }
  ]
