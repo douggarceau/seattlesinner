@@ -345,8 +345,14 @@
       },
       "public_path": "/s/royal-room-fifteenth-anniversary-columbia-city/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-18 20:40:05 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "e48bd1d3c085f46ffbbe193542f3b7ff5558bb9e",
+        "legacy_mirror_commit": "c939d62698dc990f431fdb219a45b63412a01747",
+        "note": "Both public story routes rendered correct article heading, natural image dimensions, actual photo rights/credit and sources; no article publication date or time badge. What We Cover links in both 68-category indexes."
       }
     },
     {
@@ -373,8 +379,14 @@
       },
       "public_path": "/s/acrobatic-conundrum-infinite-game-seattle-2027/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_natural_dimensions_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-18 20:40:05 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "article_commit": "e48bd1d3c085f46ffbbe193542f3b7ff5558bb9e",
+        "legacy_mirror_commit": "c939d62698dc990f431fdb219a45b63412a01747",
+        "note": "Both public story routes rendered correct article heading, natural image dimensions, actual photo rights/credit and sources; no article publication date or time badge. What We Cover links in both 68-category indexes."
       }
     }
   ],
@@ -545,11 +557,11 @@
       "category_queries": 68,
       "source_head": "0f84be9928a902057da56430e681f553ba8c2254",
       "committed": 2,
-      "verified_primary": 0,
-      "verified_legacy": 0,
-      "verified_both": 0,
-      "remaining_categories_by_both_domains_verified": 58,
-      "rollout_completed_categories_total": 10,
+      "verified_primary": 2,
+      "verified_legacy": 2,
+      "verified_both": 2,
+      "remaining_categories_by_both_domains_verified": 56,
+      "rollout_completed_categories_total": 12,
       "shortfall_reasons": [
         "Only one music/nonmusic pair passed evidence, category distinction and rights review; no profiles or filler.",
         "Royal Room anniversary program independently supported by organizer-supplied KNKX listing; direct old venue event page inaccessible. No claim of attendance; next shows directly verified.",
@@ -559,7 +571,28 @@
         "Third Place In Translation Dec 22 listing redirected to Dec 15; current upcoming list did not confirm Dec 22; removed one stale misdated entry, not valid existing event.",
         "Calendar limited to verified reviewed listings and does not imply complete public events inventory. Remaining private pool and unresolved discovery leads rotate.",
         "Fixed malformed What We Cover category 30 nested duplicate markup caused by prior title containing dollar sign; restored correct title and exactly 68 categories."
-      ]
+      ],
+      "article_commit": "e48bd1d3c085f46ffbbe193542f3b7ff5558bb9e",
+      "share_page_workflow": "success",
+      "primary_public_commit": "76dea38689e022c2a551b96183d8f513ef7e5521",
+      "legacy_mirror_commit": "c939d62698dc990f431fdb219a45b63412a01747",
+      "legacy_mirror_note": "Published exact current source blobs to the mirror using a checked non-forced commit after scheduled mirror ran before source commit; preserved mirror CNAME, workflow and notes.",
+      "calendar_verified_primary": 177,
+      "calendar_verified_legacy": 177,
+      "calendar_verified_both": 177,
+      "calendar_updated_verified_both": 0,
+      "calendar_data_count_primary": 453,
+      "calendar_data_count_legacy": 453,
+      "calendar_dataset_fingerprint_fnv1a": "c48020f9",
+      "calendar_ui_verified": "Both domains independently returned same 453-record dataset and all category selections. Theater & Shows (60) and All upcoming showed 15 Infinite Game sessions with official ticket links; Art & Film, Tattoo & Body Art, Markets & Fairs, Family and Community selectable.",
+      "verification_at": "2026-12-18 20:40:05 UTC",
+      "private_registry_after": 938,
+      "private_registry_new_urls": 8,
+      "private_registry_commit": "0e2431172faf9f314f0f9e4047b64b816a272e76",
+      "direct_unique_registry_urls_attempted": 332,
+      "direct_unique_registry_urls_retrieved": 261,
+      "direct_unique_registry_urls_unreachable": 71,
+      "selection_note": "News-only override, one new eligible category on each side, no generic profiles or filler."
     }
   ]
 }
