@@ -321,6 +321,61 @@
         "photo_loading_followup": "95b6351d2ab5d23eb89299ca62977daeb3a39516",
         "note": "Both domains independently rendered all six articles with naturalWidth > 0; credits, alt text, linked license/source and no article publication time. Some images loaded lazily; revisited and confirmed."
       }
+    },
+    {
+      "category_id": 8,
+      "category": "Club owners and booking agents",
+      "subject": "The Royal Room and Wayne Horvitz",
+      "story_id": "royal-room-fifteenth-anniversary-columbia-city",
+      "internal_publication_date": "2026-12-18",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://www.knkx.org/calendar/event/the-royal-room-a-15th-anniversary-celebration-23-11-2026-19-08-32",
+        "https://theroyalroomseattle.com/event/pigpen-the-royal-we-2/"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Wayne_Horvitz%27s_Electric_Circus_39_-_Horvitz_conducting_%28cropped%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Wayne_Horvitz%27s_Electric_Circus_39_-_Horvitz_conducting_(cropped).jpg",
+        "credit": "Joe Mabel, May 4, 2024 (archival, source crop)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Wayne Horvitz conducting his Electric Circus at the Royal Room in 2024",
+        "eager": true
+      },
+      "public_path": "/s/royal-room-fifteenth-anniversary-columbia-city/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 39,
+      "category": "Circus, sideshow and freak show performers",
+      "subject": "Acrobatic Conundrum",
+      "story_id": "acrobatic-conundrum-infinite-game-seattle-2027",
+      "internal_publication_date": "2026-12-18",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://www.acrobaticconundrum.com/current-shows",
+        "https://ticketstripe.com/events/5317109633463797",
+        "https://ticketstripe.com/organizer/7515242625528663"
+      ],
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Slack-rope_walker_from_Acrobatic_Conundrum_at_Equinox%2C_Seattle_2021-08-14.jpg/1280px-Slack-rope_walker_from_Acrobatic_Conundrum_at_Equinox%2C_Seattle_2021-08-14.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Slack-rope_walker_from_Acrobatic_Conundrum_at_Equinox,_Seattle_2021-08-14.jpg",
+        "credit": "Joe Mabel, August 14, 2021 (archival, scaled)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Acrobatic Conundrum slack-rope performer outside Equinox Studios in Georgetown in 2021",
+        "eager": true
+      },
+      "public_path": "/s/acrobatic-conundrum-infinite-game-seattle-2027/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
     }
   ],
   "runs": [
@@ -449,6 +504,62 @@
       "private_registry_commit": "fac50981cd76ce939cde8e129e15f8964ebbd345",
       "registry_classification_correction": "6f97df840f07a73e77b4bb96d472c1eb4cfe01ad",
       "selection_note": "News-only override; eligible story selection based on source evidence, category novelty, rights and 50/50 balance rather than random evergreen subject selection."
+    },
+    {
+      "date": "2026-12-18",
+      "prepared": 2,
+      "music": 1,
+      "nonmusic": 1,
+      "unmet": 8,
+      "unmet_music": 4,
+      "unmet_nonmusic": 4,
+      "remaining_categories_after_commit": 56,
+      "prior_active_story_count": 85,
+      "prior_archive_count": 15,
+      "prior_public_story_index_reviewed": true,
+      "calendar_new": 177,
+      "calendar_updated": 0,
+      "calendar_removed_invalid": 1,
+      "calendar_genres": {
+        "jazz": 129,
+        "theater": 21,
+        "arts": 16,
+        "community": 6,
+        "live": 5
+      },
+      "calendar_data_count": 453,
+      "registry_counts": {
+        "total": 196,
+        "attempted": 196,
+        "retrieved": 161,
+        "unreachable": 35,
+        "queued": 0
+      },
+      "private_registry_initial_counts": {
+        "total": 930,
+        "attempted": 311,
+        "retrieved": 260,
+        "unreachable": 51,
+        "remaining": 619
+      },
+      "category_queries": 68,
+      "source_head": "0f84be9928a902057da56430e681f553ba8c2254",
+      "committed": 2,
+      "verified_primary": 0,
+      "verified_legacy": 0,
+      "verified_both": 0,
+      "remaining_categories_by_both_domains_verified": 58,
+      "rollout_completed_categories_total": 10,
+      "shortfall_reasons": [
+        "Only one music/nonmusic pair passed evidence, category distinction and rights review; no profiles or filler.",
+        "Royal Room anniversary program independently supported by organizer-supplied KNKX listing; direct old venue event page inaccessible. No claim of attendance; next shows directly verified.",
+        "PRFM Dec 11–13 past; no future date in organizer page. CHASM already listed.",
+        "Named record-store pages checked where reachable; no additional verified upcoming in-store event. Sonic Boom Events page inaccessible; some social accounts unavailable; rotate.",
+        "Big Dark Records signing event: individual new signing subjects and relevant photograph permission not confirmed; hold. Crocodile Bottlerocket announcement from August, no new development confirmed.",
+        "Third Place In Translation Dec 22 listing redirected to Dec 15; current upcoming list did not confirm Dec 22; removed one stale misdated entry, not valid existing event.",
+        "Calendar limited to verified reviewed listings and does not imply complete public events inventory. Remaining private pool and unresolved discovery leads rotate.",
+        "Fixed malformed What We Cover category 30 nested duplicate markup caused by prior title containing dollar sign; restored correct title and exactly 68 categories."
+      ]
     }
   ]
 }
