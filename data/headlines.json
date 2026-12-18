@@ -70,6 +70,26 @@
    "town": "Seattle",
    "date": "2026-12-14",
    "rank": 3
+  },
+  {
+   "h": "Google's Lyria 4 plans a song section by section before making audio",
+   "sum": "Google DeepMind's newest music model drafts a timestamped song plan, then lets users rewrite single sections, swap instruments and translate lyrics.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=tech-google-lyria-4-ai-music-model-2026-12-18",
+   "story": "tech-google-lyria-4-ai-music-model-2026-12-18",
+   "town": "National",
+   "date": "2026-12-18",
+   "rank": 3
+  },
+  {
+   "h": "Greta Van Fleet brings its arena tour to Boston, Brooklyn and Seattle",
+   "sum": "The Michigan rock band's Into The Beginning tour reaches TD Garden on March 5, Barclays Center on March 8 and Climate Pledge Arena on March 24.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=nat-greta-van-fleet-into-the-beginning-tour-boston-brooklyn-seattle-2026-12-18",
+   "story": "nat-greta-van-fleet-into-the-beginning-tour-boston-brooklyn-seattle-2026-12-18",
+   "town": "Seattle",
+   "date": "2026-12-18",
+   "rank": 3
   }
  ]
 }
