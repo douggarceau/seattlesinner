@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-17",
+ "asof": "2026-12-18",
  "note": "Open political stories for daily follow-up (owner, Dec 17, 2026). Check each daily for genuine new developments: votes, hearings, filings, official statements, rulings. Publish a dated follow-up story (topic politics, slug pol-...) with \"follows\" listing the earlier slugs only when there is a new verified fact. No follow-up without news. Update status and next; close when resolved or after 90 days with no public development.",
  "open": [
   {
@@ -90,6 +90,34 @@
    "sources": [
     "https://www.portseattle.org/node/44026",
     "https://www.fox13seattle.com/news/port-seattle-sues-seatac-airport-construction"
+   ]
+  },
+  {
+   "id": "sea-housing-accelerator",
+   "title": "Housing Accelerator (Council Bill 121334) and Resolution 32225",
+   "opened": "2026-12-17",
+   "storyIds": [
+    "pol-housing-accelerator-committee-2026-12-17"
+   ],
+   "status": "open",
+   "watch": "Full council vote; mayor's signature; MHA revenue in 2027",
+   "next": "Full council vote, January 2027",
+   "sources": [
+    "https://council.seattle.gov/2026/12/17/councilmember-foster-advances-housing-accelerator-legislation-out-of-committee-paving-the-way-for-a-major-expansion-of-seattles-housing-supply/"
+   ]
+  },
+  {
+   "id": "sea-oig-seattle-center-review",
+   "title": "Inspector general review of the Seattle Center shooting response",
+   "opened": "2026-12-17",
+   "storyIds": [
+    "pol-kettle-oig-seattle-center-review-2026-12-17"
+   ],
+   "status": "open",
+   "watch": "OIG presentation to the Public Safety Committee; city action on the 37 recommendations",
+   "next": "OIG presentation to the Public Safety Committee in early 2027 (no date set)",
+   "sources": [
+    "https://council.seattle.gov/2026/12/17/must-be-acted-on-chair-kettle-responds-to-oig-report-on-seattle-center-shooting/"
    ]
   }
  ]
