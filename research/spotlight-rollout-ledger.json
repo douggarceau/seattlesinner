@@ -412,8 +412,13 @@
       },
       "public_path": "/s/paul-de-barros-jackson-street-jazz-history-december-event/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-19 21:20:56 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "primary_deployment_commit": "832b38a162b3644ac9bffa43a0901d0cf76bdcf9",
+        "legacy_mirror_commit": "22dbab3b5b4d8c6011a5bf5559a7a447005ec7dc"
       }
     },
     {
@@ -438,8 +443,13 @@
       },
       "public_path": "/s/caridi-fry-stimson-green-swing-night-february-2027/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-19 21:20:56 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "primary_deployment_commit": "832b38a162b3644ac9bffa43a0901d0cf76bdcf9",
+        "legacy_mirror_commit": "22dbab3b5b4d8c6011a5bf5559a7a447005ec7dc"
       }
     }
   ],
@@ -654,11 +664,11 @@
       "nonmusic": 1,
       "unmet": 8,
       "committed": 2,
-      "verified_primary": 0,
-      "verified_legacy": 0,
-      "verified_both": 0,
+      "verified_primary": 2,
+      "verified_legacy": 2,
+      "verified_both": 2,
       "remaining_categories_by_committed": 54,
-      "remaining_categories_by_both_domains_verified": 56,
+      "remaining_categories_by_both_domains_verified": 54,
       "remaining_categories_after_commit": 54,
       "prior_active_story_count": 96,
       "prior_archive_count": 19,
@@ -711,7 +721,7 @@
         "Photo rights unavailable for additional news candidates (including local artist/venue event announcements); held rather than publishing uncredited or generic images.",
         "Post-publication policy review detected an excluded rave announcement; it was withdrawn, as was the otherwise eligible zine article to preserve pair balance. 24 newly added DJ/EDM/rave or Airport Tavern tribute calendar rows withdrawn; original 465 calendar rows untouched. No substitute with cleared photo and fresh news verified."
       ],
-      "deployment_status": "Corrective commit awaiting both-domain confirmation.",
+      "deployment_status": "Verified two retained undated stories and calendar feed on both public domains; 68 category links preserved.",
       "temporarily_deployed_and_withdrawn": [
         {
           "category_id": 9,
@@ -914,7 +924,89 @@
           "venue": "Kremwerk",
           "source": "https://www.kremwerk.com/upcoming"
         }
-      ]
+      ],
+      "publication_commit": "bb4f095c3ca1146c631059bbe8b9e9f7508a5e81",
+      "correction_commit": "fd4d51927ff26ee34af0b8475312aa9b85e01518",
+      "primary_deployed_head": "832b38a162b3644ac9bffa43a0901d0cf76bdcf9",
+      "legacy_mirror_commit": "22dbab3b5b4d8c6011a5bf5559a7a447005ec7dc",
+      "calendar_total": 839,
+      "calendar_data_verified_both": true,
+      "calendar_data_identical_both_hash": "3beb813f",
+      "calendar_ui_category_counts": {
+        "music": 322,
+        "theater_shows": 72,
+        "art_film": 355,
+        "tattoo_body_art": 9,
+        "markets_fairs": 10,
+        "family": 1,
+        "community": 53
+      },
+      "calendar_ui_total": 822,
+      "calendar_new_filter_eligible": 359,
+      "calendar_new_filtered_by_existing_site_rules": [
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2026-12-24"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-01-29"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-02-26"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-03-26"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-04-30"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-05-28"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-06-25"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-07-30"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-08-27"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-09-24"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-10-29"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-11-26"
+        },
+        {
+          "title": "Qu-Art: Queer Artists Meetup",
+          "date": "2027-12-31"
+        },
+        {
+          "title": "The Blue Tide presents “Blue Tide Thang” Record Release Show with DJ Funkscribe",
+          "date": "2027-01-30"
+        },
+        {
+          "title": "Kings ~ A Drag King Show ~ Holidaze",
+          "date": "2026-12-26"
+        }
+      ],
+      "calendar_ui_note": "Both domains confirmed same dataset and calendar category filters. Existing site filters suppress 15 new rows (13 recurring art meetups, one live-band bill with DJ support, one drag-king show); these remain in data but are not claimed individually displayed. 823 total raw rows eligible under source predicates before UI dedup; 822 public UI count. Existing filter behavior not changed.",
+      "verified_at": "2026-12-19 21:20:56 UTC"
     }
   ]
 }
