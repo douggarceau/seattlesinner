@@ -390,33 +390,6 @@
       }
     },
     {
-      "category_id": 9,
-      "category": "Concert and event promoters",
-      "subject": "Impact! Foundation",
-      "story_id": "impact-newcores-seattle-harbor-third-stage-2027",
-      "internal_publication_date": "2026-12-19",
-      "topic": "music",
-      "balance": "music",
-      "sources": [
-        "https://impactraves.org/events/newcores-27",
-        "https://seattleharborrestaurant.com/"
-      ],
-      "photo": {
-        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Seattle_-_China_Harbor_02.jpg/1280px-Seattle_-_China_Harbor_02.jpg",
-        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_China_Harbor_02.jpg",
-        "credit": "Joe Mabel, 2018 (archival venue photograph, scaled; building under its former name)",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "alt": "Exterior of the waterfront building now housing Seattle Harbor, photographed under its former China Harbor name.",
-        "eager": true
-      },
-      "public_path": "/s/impact-newcores-seattle-harbor-third-stage-2027/",
-      "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
-      }
-    },
-    {
       "category_id": 19,
       "category": "Seattle music historians and archivists",
       "subject": "Paul de Barros",
@@ -464,32 +437,6 @@
         "eager": true
       },
       "public_path": "/s/caridi-fry-stimson-green-swing-night-february-2027/",
-      "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
-      }
-    },
-    {
-      "category_id": 33,
-      "category": "Independent zine publishers",
-      "subject": "Cornish visual art student zine makers",
-      "story_id": "cornish-zinetastic-student-zines-december-2026",
-      "internal_publication_date": "2026-12-19",
-      "topic": "culture",
-      "balance": "nonmusic",
-      "sources": [
-        "https://events.seattleu.edu/event/zinetastic"
-      ],
-      "photo": {
-        "src": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Seattle_-_Cornish_-_1000_Lenora_01.jpg",
-        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Cornish_-_1000_Lenora_01.jpg",
-        "credit": "Joe Mabel, September 6, 2007 (archival venue photograph, unmodified)",
-        "license": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "alt": "Cornish Main Campus Center at 1000 Lenora St, photographed in 2007.",
-        "eager": true
-      },
-      "public_path": "/s/cornish-zinetastic-student-zines-december-2026/",
       "deployment_verification": {
         "primary": "pending",
         "legacy": "pending"
@@ -703,32 +650,32 @@
     {
       "date": "2026-12-19",
       "prepared": 4,
-      "music": 2,
-      "nonmusic": 2,
-      "unmet": 6,
-      "committed": 0,
+      "music": 1,
+      "nonmusic": 1,
+      "unmet": 8,
+      "committed": 2,
       "verified_primary": 0,
       "verified_legacy": 0,
       "verified_both": 0,
-      "remaining_categories_by_committed": 56,
+      "remaining_categories_by_committed": 54,
       "remaining_categories_by_both_domains_verified": 56,
-      "remaining_categories_after_commit": 52,
+      "remaining_categories_after_commit": 54,
       "prior_active_story_count": 96,
       "prior_archive_count": 19,
       "prior_public_story_index_reviewed": true,
-      "calendar_new": 398,
+      "calendar_new": 374,
       "calendar_updated": 0,
       "calendar_preserved": 465,
       "calendar_genres": {
         "arts": 318,
         "community": 7,
-        "metal": 3,
-        "dance": 26,
         "live": 32,
         "jazz": 1,
-        "rock": 2,
         "rockabilly": 1,
         "country": 1,
+        "metal": 1,
+        "rock": 1,
+        "dance": 5,
         "market": 1,
         "theater": 5,
         "burlesque": 1
@@ -761,9 +708,213 @@
         "676 private registry records not selected due run budget; retry overdue/unreachable. All 68 category searches attempted, not universal coverage.",
         "Airport Tavern STRANGELOVE date differs within venue grid; ticket endpoints inaccessible. Calendar includes only unambiguous listings with official source, and missing price/age marked.",
         "18 Push/Pull workshop occurrences withheld because their published titles conflict with no-profanity editorial policy; other class sessions without exact accessible dates not extrapolated. Calendar listings are not articles.",
-        "Photo rights unavailable for additional news candidates (including local artist/venue event announcements); held rather than publishing uncredited or generic images."
+        "Photo rights unavailable for additional news candidates (including local artist/venue event announcements); held rather than publishing uncredited or generic images.",
+        "Post-publication policy review detected an excluded rave announcement; it was withdrawn, as was the otherwise eligible zine article to preserve pair balance. 24 newly added DJ/EDM/rave or Airport Tavern tribute calendar rows withdrawn; original 465 calendar rows untouched. No substitute with cleared photo and fresh news verified."
       ],
-      "deployment_status": "pending commit and live verification"
+      "deployment_status": "Corrective commit awaiting both-domain confirmation.",
+      "temporarily_deployed_and_withdrawn": [
+        {
+          "category_id": 9,
+          "category": "Concert and event promoters",
+          "subject": "Impact! Foundation",
+          "story_id": "impact-newcores-seattle-harbor-third-stage-2027",
+          "internal_publication_date": "2026-12-19",
+          "topic": "music",
+          "balance": "music",
+          "sources": [
+            "https://impactraves.org/events/newcores-27",
+            "https://seattleharborrestaurant.com/"
+          ],
+          "photo": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Seattle_-_China_Harbor_02.jpg/1280px-Seattle_-_China_Harbor_02.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_China_Harbor_02.jpg",
+            "credit": "Joe Mabel, 2018 (archival venue photograph, scaled; building under its former name)",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "alt": "Exterior of the waterfront building now housing Seattle Harbor, photographed under its former China Harbor name.",
+            "eager": true
+          },
+          "public_path": "/s/impact-newcores-seattle-harbor-third-stage-2027/",
+          "deployment_verification": {
+            "primary": "verified live before withdrawal",
+            "legacy": "verified live before withdrawal"
+          },
+          "reason": "Existing no DJ, EDM or rave editorial policy; withdrawn."
+        },
+        {
+          "category_id": 33,
+          "category": "Independent zine publishers",
+          "subject": "Cornish visual art student zine makers",
+          "story_id": "cornish-zinetastic-student-zines-december-2026",
+          "internal_publication_date": "2026-12-19",
+          "topic": "culture",
+          "balance": "nonmusic",
+          "sources": [
+            "https://events.seattleu.edu/event/zinetastic"
+          ],
+          "photo": {
+            "src": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Seattle_-_Cornish_-_1000_Lenora_01.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Cornish_-_1000_Lenora_01.jpg",
+            "credit": "Joe Mabel, September 6, 2007 (archival venue photograph, unmodified)",
+            "license": "CC BY-SA 3.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "alt": "Cornish Main Campus Center at 1000 Lenora St, photographed in 2007.",
+            "eager": true
+          },
+          "public_path": "/s/cornish-zinetastic-student-zines-december-2026/",
+          "deployment_verification": {
+            "primary": "verified live before withdrawal",
+            "legacy": "verified live before withdrawal"
+          },
+          "reason": "Withheld to preserve exact music/nonmusic balance after policy correction."
+        }
+      ],
+      "calendar_withdrawn_policy_review": [
+        {
+          "event": "Nightmare After Christmas — Metal Moth3r",
+          "date": "2026-12-26",
+          "venue": "The Church Cantina",
+          "source": "https://thechurchcantina.com/events/"
+        },
+        {
+          "event": "New Years Evil — DJ Avanyxx and Metal Moth3r",
+          "date": "2026-12-31",
+          "venue": "The Church Cantina",
+          "source": "https://thechurchcantina.com/events/"
+        },
+        {
+          "event": "Dark Days — Carkeys, Ssikrats, Yegus and Eric Raven",
+          "date": "2027-01-09",
+          "venue": "The Church Cantina",
+          "source": "https://thechurchcantina.com/events/"
+        },
+        {
+          "event": "Revival: Special Edition — Deacon Deadwax, Donald Glaude and Serpentskirt",
+          "date": "2027-01-29",
+          "venue": "The Church Cantina",
+          "source": "https://thechurchcantina.com/events/"
+        },
+        {
+          "event": "FAC51: Madchester — DJ Libertine and DJ dAb",
+          "date": "2027-03-19",
+          "venue": "The Church Cantina",
+          "source": "https://thechurchcantina.com/events/"
+        },
+        {
+          "event": "Electric Taco Tuesday",
+          "date": "2026-12-22",
+          "venue": "Airport Tavern",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "Electric Taco Tuesday",
+          "date": "2026-12-29",
+          "venue": "Airport Tavern",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "NYE 2027 — 2000s Era Dance Party",
+          "date": "2026-12-31",
+          "venue": "Airport Tavern Music Hall",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "Lewd and Crued, 502 A Mega-Deth Experiment, Judas Rising",
+          "date": "2027-01-02",
+          "venue": "Airport Tavern Music Hall",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "Skratch Port — A Monthly DJ Cypher",
+          "date": "2027-01-06",
+          "venue": "Airport Tavern complex",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "Fooz Fighters",
+          "date": "2027-01-28",
+          "venue": "Airport Tavern complex",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "2010s Rave",
+          "date": "2027-01-29",
+          "venue": "Airport Tavern complex",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "Skratch Port — A Monthly DJ Cypher",
+          "date": "2027-02-03",
+          "venue": "Airport Tavern complex",
+          "source": "https://airporttavern.com/calendar/"
+        },
+        {
+          "event": "NEWCORES ’27 — Impact! Foundation",
+          "date": "2026-12-31",
+          "venue": "Seattle Harbor",
+          "source": "https://impactraves.org/events/newcores-27"
+        },
+        {
+          "event": "Sazón Seattle 3 Year Anniversary",
+          "date": "2026-12-19",
+          "venue": "Cherry",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "Flow State w/ Auria",
+          "date": "2026-12-19",
+          "venue": "Timbre Room",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "HIPNOTIC",
+          "date": "2026-12-19",
+          "venue": "Kremwerk",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "body high",
+          "date": "2026-12-26",
+          "venue": "Kremwerk",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "Club V XMAS AFTERS",
+          "date": "2026-12-26",
+          "venue": "Timbre Room",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "SHINE New Year's Eve 2027",
+          "date": "2026-12-31",
+          "venue": "Kremwerk Complex",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "Ephemerality: Angel's Symphony",
+          "date": "2027-01-01",
+          "venue": "Kremwerk",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "Pachanga",
+          "date": "2027-01-02",
+          "venue": "Timbre Room",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "SIN",
+          "date": "2027-01-02",
+          "venue": "Kremwerk",
+          "source": "https://www.kremwerk.com/upcoming"
+        },
+        {
+          "event": "Dual Frequency - 1st Anniversary",
+          "date": "2027-01-08",
+          "venue": "Kremwerk",
+          "source": "https://www.kremwerk.com/upcoming"
+        }
+      ]
     }
   ]
 }
