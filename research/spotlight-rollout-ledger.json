@@ -3,7 +3,7 @@
   "rollout_start": "2026-12-16",
   "rollout_end": "2026-12-22",
   "policy": "News only, 5 music + 5 nonmusic daily target; final 4+4 target. Reduce proportionally for verification shortfall. One completed story per original category, distinct subjects, internal dates only. Not a profile rollout.",
-  "source_head": "c1b17eaed8949268969f0248a3943fb6c89fb2c8",
+  "source_head": "857007535b4f51b41543bfbb1bbd0745c457a4de",
   "records": [
     {
       "category_id": 1,
@@ -388,6 +388,112 @@
         "legacy_mirror_commit": "c939d62698dc990f431fdb219a45b63412a01747",
         "note": "Both public story routes rendered correct article heading, natural image dimensions, actual photo rights/credit and sources; no article publication date or time badge. What We Cover links in both 68-category indexes."
       }
+    },
+    {
+      "category_id": 9,
+      "category": "Concert and event promoters",
+      "subject": "Impact! Foundation",
+      "story_id": "impact-newcores-seattle-harbor-third-stage-2027",
+      "internal_publication_date": "2026-12-19",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://impactraves.org/events/newcores-27",
+        "https://seattleharborrestaurant.com/"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Seattle_-_China_Harbor_02.jpg/1280px-Seattle_-_China_Harbor_02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_China_Harbor_02.jpg",
+        "credit": "Joe Mabel, 2018 (archival venue photograph, scaled; building under its former name)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Exterior of the waterfront building now housing Seattle Harbor, photographed under its former China Harbor name.",
+        "eager": true
+      },
+      "public_path": "/s/impact-newcores-seattle-harbor-third-stage-2027/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 19,
+      "category": "Seattle music historians and archivists",
+      "subject": "Paul de Barros",
+      "story_id": "paul-de-barros-jackson-street-jazz-history-december-event",
+      "internal_publication_date": "2026-12-19",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://www.eventbrite.com/e/jackson-street-after-hours-second-edition-tickets-2005489056755",
+        "https://uwapress.uw.edu/book/9780295755243/jackson-street-after-hours/"
+      ],
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Paul_de_Barros_01.jpg/1280px-Paul_de_Barros_01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Paul_de_Barros_01.jpg",
+        "credit": "Joe Mabel (archival photograph, scaled)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Music historian Paul de Barros at an earlier Seattle Jazz Fellowship event.",
+        "eager": true
+      },
+      "public_path": "/s/paul-de-barros-jackson-street-jazz-history-december-event/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 26,
+      "category": "Swing and rockabilly dance instructors",
+      "subject": "Guy Caridi and Nancy Fry",
+      "story_id": "caridi-fry-stimson-green-swing-night-february-2027",
+      "internal_publication_date": "2026-12-19",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://preservewa.org/events/stimson-green-dances-swing-night-2027/"
+      ],
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Stimson-Green_14.jpg/1280px-Stimson-Green_14.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Stimson-Green_14.jpg",
+        "credit": "Joe Mabel (archival venue photograph, scaled)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "The historic Stimson-Green Mansion in Seattle.",
+        "eager": true
+      },
+      "public_path": "/s/caridi-fry-stimson-green-swing-night-february-2027/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 33,
+      "category": "Independent zine publishers",
+      "subject": "Cornish visual art student zine makers",
+      "story_id": "cornish-zinetastic-student-zines-december-2026",
+      "internal_publication_date": "2026-12-19",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://events.seattleu.edu/event/zinetastic"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Seattle_-_Cornish_-_1000_Lenora_01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Cornish_-_1000_Lenora_01.jpg",
+        "credit": "Joe Mabel, September 6, 2007 (archival venue photograph, unmodified)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "Cornish Main Campus Center at 1000 Lenora St, photographed in 2007.",
+        "eager": true
+      },
+      "public_path": "/s/cornish-zinetastic-student-zines-december-2026/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
     }
   ],
   "runs": [
@@ -593,6 +699,71 @@
       "direct_unique_registry_urls_retrieved": 261,
       "direct_unique_registry_urls_unreachable": 71,
       "selection_note": "News-only override, one new eligible category on each side, no generic profiles or filler."
+    },
+    {
+      "date": "2026-12-19",
+      "prepared": 4,
+      "music": 2,
+      "nonmusic": 2,
+      "unmet": 6,
+      "committed": 0,
+      "verified_primary": 0,
+      "verified_legacy": 0,
+      "verified_both": 0,
+      "remaining_categories_by_committed": 56,
+      "remaining_categories_by_both_domains_verified": 56,
+      "remaining_categories_after_commit": 52,
+      "prior_active_story_count": 96,
+      "prior_archive_count": 19,
+      "prior_public_story_index_reviewed": true,
+      "calendar_new": 398,
+      "calendar_updated": 0,
+      "calendar_preserved": 465,
+      "calendar_genres": {
+        "arts": 318,
+        "community": 7,
+        "metal": 3,
+        "dance": 26,
+        "live": 32,
+        "jazz": 1,
+        "rock": 2,
+        "rockabilly": 1,
+        "country": 1,
+        "market": 1,
+        "theater": 5,
+        "burlesque": 1
+      },
+      "registry_counts": {
+        "initial_unique_urls": 516,
+        "attempted": 516,
+        "retrieved": 411,
+        "unreachable": 105,
+        "public_attempted": 196,
+        "public_retrieved": 161,
+        "public_unreachable": 35,
+        "private_attempted": 320,
+        "private_retrieved": 250,
+        "private_unreachable": 70,
+        "private_prior_records": 996,
+        "private_not_selected": 676,
+        "supplemental_verified_distinct_urls": 76,
+        "new_public_source_urls": 76,
+        "new_private_source_urls": 76,
+        "private_result_total": 1072,
+        "category_queries": 68,
+        "note": "Initial source sweep counts exclude supplemental direct event/photo/observance checks. 23 authorized Airport Tavern ticket endpoints were inaccessible; official calendar reviewed, disputed STRANGELOVE date withheld. Retrieved does not imply every subpage was reviewed. Rotate 676 not-selected private records, and retry inaccessible pages."
+      },
+      "category_queries": 68,
+      "shortfall_reasons": [
+        "Only four verified distinct category developments with rights-cleared relevant photographs selected, two each music/nonmusic; six target slots unfilled. No evergreen profiles or filler.",
+        "Unable to establish new PRFM future dates from organizer; past Dec 11–13 excluded. CHASM Dec19 already listed; future recurring dates withheld due conflicting address/absence of explicit individual dates.",
+        "Official record-store event pages checked; active Easy Street subject already covered by separate desk; other in-store announcements not sufficiently clear or accessible for news. Sonic Boom events, Silver Platters and several public social endpoints unreachable.",
+        "676 private registry records not selected due run budget; retry overdue/unreachable. All 68 category searches attempted, not universal coverage.",
+        "Airport Tavern STRANGELOVE date differs within venue grid; ticket endpoints inaccessible. Calendar includes only unambiguous listings with official source, and missing price/age marked.",
+        "18 Push/Pull workshop occurrences withheld because their published titles conflict with no-profanity editorial policy; other class sessions without exact accessible dates not extrapolated. Calendar listings are not articles.",
+        "Photo rights unavailable for additional news candidates (including local artist/venue event announcements); held rather than publishing uncredited or generic images."
+      ],
+      "deployment_status": "pending commit and live verification"
     }
   ]
 }
