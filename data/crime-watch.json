@@ -1,7 +1,75 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-19",
  "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
  "stories": [
+  {
+   "id": "cw-2026-12-18-renton-murder-charge",
+   "date": "2026-12-18",
+   "published": "2026-12-19",
+   "hood": "Renton",
+   "kind": "Murder charge",
+   "headline": "Renton man charged with second-degree murder in Dec. 11 South Grady Way shooting",
+   "body": [
+    "King County prosecutors on Dec. 18 charged Joshua Wayne Greening, 37, with second-degree murder in the Dec. 11 fatal shooting of a 54-year-old man in a parking lot along South Grady Way in Renton, according to charging papers reported by Seattle Weekly and KIRO 7. Prosecutors asked for bail of $2 million, and Greening is scheduled to be arraigned at 9 a.m. Dec. 23 at the Maleng Regional Justice Center in Kent, Seattle Weekly reported. Renton police arrested him Dec. 17 at an encampment after a Crime Stoppers tip.",
+    "According to the charging papers, the man, who walked with a cane, was shot at about 4:30 p.m. after he tried to get Greening out of a car in the lot. In the bail request, Senior Deputy Prosecuting Attorney Lorna Sylvester wrote, “The facts of the present case are highly concerning,” and described the alleged conduct as “inexplicable and unwarranted behavior, shooting a disabled, unarmed man in a public parking lot.” Greening has not yet entered a plea and is presumed innocent."
+   ],
+   "sources": [
+    [
+     "Seattle Weekly, Dec. 18, 2026",
+     "https://www.seattleweekly.com/2026/12/18/man-charged-with-renton-murder-at-mcdonalds-parking-lot/"
+    ],
+    [
+     "KIRO 7, Dec. 18, 2026",
+     "https://www.kiro7.com/news/local/renton-man-charged-with-second-degree-murder-fatal-shooting/3OBWENVJCNHQPP3NWL7UT2SNGQ/"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
+   "follows": [
+    "cw-2026-12-17-renton-homicide-arrest"
+   ]
+  },
+  {
+   "id": "cw-2026-12-18-capitol-hill-bodycam",
+   "date": "2026-12-18",
+   "published": "2026-12-19",
+   "hood": "Capitol Hill",
+   "kind": "Police shooting",
+   "headline": "Seattle police release body-camera video of fatal Capitol Hill shooting",
+   "body": [
+    "The Seattle Police Department on Dec. 18 released body-camera video of the Dec. 15 fatal police shooting of a 50-year-old man in a Capitol Hill apartment building near Belmont Avenue and East Olive Street, FOX 13 and KOMO News reported. The release, about one minute and 46 seconds long, combines the views of the two officers. It shows the man inside an apartment saying he was not going to jail, then stepping out holding what appeared to be a handgun before both officers fired, according to the reports. KOMO reported that six shots can be heard.",
+    "Officers had gone to the 1700 block of Belmont Avenue to arrest the man on felony warrants. In the video, one officer tells him, “It's not worth it,” and another says, “I heard him cock something,” the outlets reported. The Independent Force Investigation Team of King County is investigating; its preliminary report said a weapon was recovered at the scene, and the officers involved were placed on paid administrative leave, the Capitol Hill Seattle Blog reported. SPD said it “will release additional details as soon as possible.”"
+   ],
+   "sources": [
+    [
+     "FOX 13 Seattle, Dec. 18, 2026",
+     "https://www.fox13seattle.com/news/seattle-police-capitol-hill-shooting"
+    ],
+    [
+     "KOMO News, Dec. 18, 2026",
+     "https://komonews.com/news/local/man-killed-by-police-in-capitol-hill-shooting-was-carrying-what-appeared-to-be-a-gun-ois-bodycamera-suspect"
+    ],
+    [
+     "Capitol Hill Seattle Blog, Dec. 16, 2026",
+     "https://www.capitolhillseattle.com/2026/12/investigators-weapon-recovered-from-scene-of-fatal-police-shooting-in-capitol-hill-apartment-building/"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
+   "follows": [
+    "cw-2026-12-15-capitol-hill-officer-shooting"
+   ]
+  },
   {
    "id": "cw-2026-12-17-renton-homicide-arrest",
    "date": "2026-12-17",
@@ -413,6 +481,16 @@
  ],
  "statements": [
   {
+   "date": "2026-12-18",
+   "hood": "Renton",
+   "who": "King County Prosecuting Attorney's Office",
+   "headline": "Prosecutors seek $2 million bail in Renton parking lot homicide",
+   "summary": "Senior Deputy Prosecuting Attorney Lorna Sylvester filed a second-degree murder charge and asked for $2 million bail.",
+   "quote": "The facts of the present case are highly concerning.",
+   "url": "https://www.seattleweekly.com/2026/12/18/man-charged-with-renton-murder-at-mcdonalds-parking-lot/",
+   "source": "Seattle Weekly"
+  },
+  {
    "date": "2026-12-17",
    "hood": "Renton",
    "who": "Renton Police Department",
@@ -530,19 +608,23 @@
    "area": "Capitol Hill",
    "opened": "2026-12-15",
    "storyIds": [
-    "cw-2026-12-15-capitol-hill-officer-shooting"
+    "cw-2026-12-15-capitol-hill-officer-shooting",
+    "cw-2026-12-18-capitol-hill-bodycam"
    ],
-   "status": "open",
+   "status": "open: body-camera video released Dec. 18; King County Independent Force Investigation Team investigating",
    "watch": [
     "SPD Force Investigation Team and Office of Police Accountability findings",
     "King County inquest",
     "body camera release"
    ],
-   "next": "",
+   "next": "Investigation team findings; King County inquest",
    "sources": [
     "https://spdblotter.seattle.gov/2026/12/15/king-county-independent-force-investigation-team-investigating-officer-involved-shooting-in-capitol-hill/",
     "https://mynorthwest.com/crime-blotter/suspect-shot-by-officers/4312462",
-    "https://www.fox13seattle.com/news/police-shoot-suspect-seattle-capitol-hill"
+    "https://www.fox13seattle.com/news/police-shoot-suspect-seattle-capitol-hill",
+    "https://www.fox13seattle.com/news/seattle-police-capitol-hill-shooting",
+    "https://komonews.com/news/local/man-killed-by-police-in-capitol-hill-shooting-was-carrying-what-appeared-to-be-a-gun-ois-bodycamera-suspect",
+    "https://www.capitolhillseattle.com/2026/12/investigators-weapon-recovered-from-scene-of-fatal-police-shooting-in-capitol-hill-apartment-building/"
    ]
   },
   {
@@ -672,18 +754,21 @@
    "area": "Renton",
    "opened": "2026-12-17",
    "storyIds": [
-    "cw-2026-12-17-renton-homicide-arrest"
+    "cw-2026-12-17-renton-homicide-arrest",
+    "cw-2026-12-18-renton-murder-charge"
    ],
-   "status": "open: arrested on suspicion of second-degree murder",
+   "status": "open: charged with second-degree murder; prosecutors requested $2 million bail",
    "watch": [
     "charging decision by King County prosecutors",
     "bail",
     "arraignment",
     "Renton police statements"
    ],
-   "next": "",
+   "next": "2026-12-23 arraignment, Maleng Regional Justice Center, Kent",
    "sources": [
-    "https://mynorthwest.com/crime-blotter/renton-swat-homicide-arrest/4313326"
+    "https://mynorthwest.com/crime-blotter/renton-swat-homicide-arrest/4313326",
+    "https://www.seattleweekly.com/2026/12/18/man-charged-with-renton-murder-at-mcdonalds-parking-lot/",
+    "https://www.kiro7.com/news/local/renton-man-charged-with-second-degree-murder-fatal-shooting/3OBWENVJCNHQPP3NWL7UT2SNGQ/"
    ]
   }
  ]
