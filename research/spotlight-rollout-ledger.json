@@ -476,8 +476,13 @@
       },
       "public_path": "/s/jazz-alley-temptations-four-night-farewell-booking/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-20 21:00:35 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "510c7285889bfeaeacf7d0c9cb9bd3870c9a19d5",
+        "primary_deployed_head": "29d44fe9517420af4a4cbd81bb1d160c348cbe56"
       }
     },
     {
@@ -503,8 +508,13 @@
       },
       "public_path": "/s/hugo-house-long-story-short-second-issue/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-20 21:00:35 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "510c7285889bfeaeacf7d0c9cb9bd3870c9a19d5",
+        "primary_deployed_head": "29d44fe9517420af4a4cbd81bb1d160c348cbe56"
       }
     }
   ],
@@ -1069,11 +1079,11 @@
       "music": 1,
       "nonmusic": 1,
       "unmet": 8,
-      "committed": 0,
-      "verified_primary": 0,
-      "verified_legacy": 0,
-      "verified_both": 0,
-      "remaining_categories_by_both_domains_verified": 54,
+      "committed": 2,
+      "verified_primary": 2,
+      "verified_legacy": 2,
+      "verified_both": 2,
+      "remaining_categories_by_both_domains_verified": 52,
       "remaining_categories_after_commit": 52,
       "prior_active_story_count": 103,
       "prior_archive_count": 23,
@@ -1125,12 +1135,12 @@
         "Category 56 ferry-route logistics advisory qualified as a possible music-service development, but no additional photo-cleared nonmusic subject passed the publication gate; held for balance. Model casting and hot-rod vendor opportunities had no sufficiently recent dated announcement established; retain in source watch.",
         "Hugo House issue launch announcement dates to December 11; reported the issue, not a stale upcoming event, and next write-in month only. Photograph is an authentic archival photo of the current location, explicitly labeled. No invented attendance or claims that the write-in date is confirmed.",
         "PRFM source shows December 11–13, already past. Quality Flea Center's calendar and several record-store/public social sources inaccessible; no new PRFM future date inferred. Easy Street confirmed new March 13 in-store performance; Bowie80 and December quiz were already in calendar.",
-        "The Crocodile official show pages expanded the calendar from an uncovered venue. Some ambiguous or DJ-only bills withheld; the mixed Punjabi live music festival retained as live performances. Existing site filters may hide certain bona fide cultural events. Data and public visibility will be verified separately.",
+        "The Crocodile official show pages expanded the calendar from an uncovered venue. Some ambiguous or DJ-only bills withheld; the mixed Punjabi live music festival retained as live performances. Existing site filters may hide certain bona fide cultural events. Data verified on both domains; public UI shows 879 total listings, with existing filters and deduplication noted.",
         "No outreach or expenditure; distinct daily desk not modified; 68 queries attempted, not all links/subpages or raw discovery leads reviewed. Unselected sources scheduled for rotation.",
         "GeekCraft Expo 2027 vendor page describes tentative dates; no event published until firm. Ebb & Bone vendor dates limited to overlapping organizer/market schedule days. Metropolitan Fashion Week’s April 17 casting details insufficient to list the casting separately; April 24 runway show verified."
       ],
-      "deployment_status": "Prepared; pending atomic publication and both-domain verification",
-      "calendar_data_verified_both": false,
+      "deployment_status": "Both stories and photos, article links, all 68 category index anchors and calendar feed verified on both domains",
+      "calendar_data_verified_both": true,
       "calendar_corrections": [
         {
           "before": {
@@ -1170,7 +1180,30 @@
             "last_verified_at": "2026-12-16"
           }
         }
-      ]
+      ],
+      "publication_commit": "25d1fefffb35a2b21cf89c4f00b584b1493afbb6",
+      "primary_deployed_head": "29d44fe9517420af4a4cbd81bb1d160c348cbe56",
+      "legacy_mirror_commit": "510c7285889bfeaeacf7d0c9cb9bd3870c9a19d5",
+      "calendar_data_identical_both_hash": "FNV1a-32 codepoint 1767599230",
+      "calendar_ui_category_counts": {
+        "music": 366,
+        "theater_shows": 75,
+        "art_film": 363,
+        "tattoo_body_art": 8,
+        "markets_fairs": 16,
+        "family": 1,
+        "community": 49,
+        "more_events": 1
+      },
+      "calendar_ui_total": 879,
+      "calendar_ui_note": "Both domains rendered matching category controls and counts; raw feed 898 rows, public UI 879 listings across all category counts. DUNE Mini-Comics Night, Carissa's Wierd in-store, and corrected Naga Lakshmi date confirmed visible by search on both domains. Existing runtime filters suppress at least one this-run listing (DUNGEONS & DRAG QUEENS) and prior listings. 19 feed-to-UI count discrepancy; no claim all 80 individual new rows visible, existing filters and deduplication unchanged.",
+      "calendar_new_filtered_by_existing_site_rules_confirmed_from_source": [
+        {
+          "title": "DUNGEONS & DRAG QUEENS featuring Heidi N Closet, Kylie Mooncakes and Midori Monet",
+          "date": "2027-01-22"
+        }
+      ],
+      "verified_at": "2026-12-20 21:00:35 UTC"
     }
   ]
 }
