@@ -1,7 +1,7 @@
 {
-  "window_start": "2026-12-19",
-  "window_end": "2027-03-19",
-  "as_of": "2026-12-19T21:07:30Z",
+  "window_start": "2026-12-20",
+  "window_end": "2027-03-20",
+  "as_of": "2026-12-20T20:53:10Z",
   "watchlist": [
     {
       "name": "World Radio Day",
@@ -9,8 +9,9 @@
       "classification": "official UN/UNESCO observance",
       "organizer": "UNESCO",
       "source": "https://www.unesco.org/en/days/world-radio",
-      "local_participation": "not confirmed; monitor KEXP, KUOW and community radio calendars",
-      "last_checked": "2026-12-19"
+      "local_participation": "Monitor KEXP, KUOW and community radio calendars; no verified event yet.",
+      "last_checked": "2026-12-20",
+      "latest_check": "UNESCO's year-specific page confirms February 13, 2027; no new Seattle station event confirmed"
     },
     {
       "name": "Valentine’s Day",
@@ -18,8 +19,9 @@
       "classification": "unofficial cultural tradition",
       "organizer": "none (calendar convention)",
       "source": "https://www.rabidhands.com/events",
-      "local_participation": "Confirmed Rabid Hands Tattoo flash event already listed; Jazz Alley Herb Alpert & The Tijuana Brass Valentine's Day concert verified and added.",
-      "last_checked": "2026-12-19"
+      "local_participation": "Rabid Hands Tattoo flash event and Jazz Alley Valentine's concert already listed. Hugo House's February 12 Unlucky in Love local-playwright program confirmed at $20, 7 PM; added to calendar.",
+      "last_checked": "2026-12-20",
+      "latest_check": "Hugo House official calendar and event page confirmed."
     },
     {
       "name": "World Bartender Day",
@@ -29,7 +31,8 @@
       "source": "https://www.bartendersassociation.org/on-this-day/02-24",
       "secondary": "https://www.awarenessdays.com/awareness-days-calendar/world-bartender-day/",
       "local_participation": "Industry calendar confirms Feb 24 designation for 2027; no official Seattle bar participation found. Watch only, no event.",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-20",
+      "latest_check": "Public source retrieved; no participation inferred"
     },
     {
       "name": "Read Across America",
@@ -38,7 +41,8 @@
       "organizer": "National Education Association",
       "source": "https://www.nea.org/professional-excellence/student-engagement/read-across-america",
       "local_participation": "local participation and year-specific event confirmation pending",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-20",
+      "latest_check": "Public source retrieved; no participation inferred"
     },
     {
       "name": "International Women’s Day",
@@ -47,8 +51,8 @@
       "organizer": "United Nations",
       "source": "https://www.un.org/en/observances/womens-day",
       "local_participation": "watch only; official page retrieval failed this run; verify local announcement before publication",
-      "last_checked": "2026-12-19",
-      "latest_check": "Unreachable in this run; retain previously documented date but verify local participation separately."
+      "last_checked": "2026-12-20",
+      "latest_check": "Unable to retrieve public source; prior verified details retained"
     },
     {
       "name": "Record Store Day 2027",
@@ -56,8 +60,9 @@
       "classification": "unofficial industry event",
       "organizer": "Record Store Day",
       "source": "https://recordstoreday.com/Venues?state=WA",
-      "local_participation": "No 2027 date or local store event established by official organizer in this run; monitor even if outside 90-day horizon",
-      "last_checked": "2026-12-19"
+      "local_participation": "No Record Store Day participation confirmed. Easy Street official events list separately confirms Carissa’s Wierd in-store performance March 13 and Music Quiz December 28.",
+      "last_checked": "2026-12-20",
+      "latest_check": "No reliable year-specific date established; watch only"
     },
     {
       "name": "International Clash Day",
@@ -66,7 +71,8 @@
       "organizer": "KEXP",
       "source": "https://www.kexp.org/internationalclashday/",
       "local_participation": "The organizer's page still describes February 6, 2026. 2027 date not confirmed; monitor for a new official announcement.",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-20",
+      "latest_check": "Public source retrieved; no participation inferred"
     },
     {
       "name": "Martin Luther King Jr. Day",
@@ -75,8 +81,8 @@
       "organizer": "City of Seattle; local organizers vary",
       "source": "https://www.seattlemlkcoalition.org/mlk-day",
       "local_participation": "2027 organizer confirms January 18 celebration. MLK Opportunity Fair announced at Garfield High School 8:30–11:30 AM; calendar added. Exact march/rally times not confirmed.",
-      "last_checked": "2026-12-19",
-      "latest_check": "Unreachable in this run; retain previously documented date but verify local participation separately."
+      "last_checked": "2026-12-20",
+      "latest_check": "Public source retrieved; no participation inferred"
     },
     {
       "name": "Black History Month",
@@ -86,7 +92,8 @@
       "organizer": "Local participating organizations and venues",
       "source": "https://www.visitseattle.org/things-to-do/arts-culture/cultural-heritage/african-american/",
       "local_participation": "Tacoma Washington State History Museum event listing on Yodel announces a Feb 18 book talk by Paul de Barros, 5:30–8 PM; direct museum ticket link did not load.",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-20",
+      "latest_check": "Public source retrieved; no participation inferred"
     },
     {
       "name": "KEXP year-end listener album countdown",
@@ -95,8 +102,9 @@
       "organizer": "KEXP",
       "source": "https://www.kexp.org/countdowns/best-albums-of-2026/",
       "local_participation": "Confirmed KEXP broadcast 10 AM–7 PM Pacific; reported as news, not a public venue event.",
-      "last_checked": "2026-12-19",
-      "status": "concluded"
+      "last_checked": "2026-12-20",
+      "status": "concluded",
+      "latest_check": "Public source retrieved; no participation inferred"
     },
     {
       "name": "Las Posadas",
@@ -105,7 +113,8 @@
       "organizer": "Orquesta Northwest and Town Hall Seattle (local event)",
       "source": "https://townhallseattle.org/event/las-posadas-2026/",
       "local_participation": "Confirmed free public concert at Town Hall Seattle, December 19 at 5 p.m.; calendar entry added.",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-20",
+      "latest_check": "Public source retrieved; no participation inferred"
     },
     {
       "name": "New Year's Eve",
@@ -114,7 +123,27 @@
       "organizer": "Various local organizers",
       "source": "https://www.jazzalley.com/www-home/artist.jsp?shownum=8841",
       "local_participation": "Jazz Alley’s two shows reconfirmed; Lucky Dime official listings verified. DJ/EDM listings observed but excluded by standing policy.",
-      "last_checked": "2026-12-19"
+      "last_checked": "2026-12-20",
+      "latest_check": "Public source retrieved; no participation inferred"
+    },
+    {
+      "name": "St. Patrick's Day",
+      "date": "2027-03-17",
+      "classification": "cultural/religious tradition; not a U.S. federal holiday",
+      "organizer": "Various local organizers",
+      "source": "https://stonewaycafe.com/events",
+      "secondary": "https://kellsseattle.com/pages/st-patricks-fest",
+      "local_participation": "Stone Way Cafe advertises a March 17 observance, 11 AM–3 PM. No separate performance or special specified; not promoted as a distinct calendar event. Kells page still references the 2026 festival.",
+      "last_checked": "2026-12-20"
+    },
+    {
+      "name": "David Bowie 80th birthday commemoration",
+      "date": "2027-01-08",
+      "classification": "unofficial music industry observance",
+      "organizer": "Bowie80 campaign",
+      "source": "https://www.bowie80th.com/events/easy-street-records-seattle-jan-8",
+      "local_participation": "Local Easy Street Records event already listed at 5 PM Pacific. Organizer body text specifies local 5 PM; calendar header displays 8 PM, apparently Eastern; reconfirm with store.",
+      "last_checked": "2026-12-20"
     }
   ],
   "rule": "Only publish dated, verified local participation; watch-only entries are not calendar events."

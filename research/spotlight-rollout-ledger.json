@@ -3,7 +3,7 @@
   "rollout_start": "2026-12-16",
   "rollout_end": "2026-12-22",
   "policy": "News only, 5 music + 5 nonmusic daily target; final 4+4 target. Reduce proportionally for verification shortfall. One completed story per original category, distinct subjects, internal dates only. Not a profile rollout.",
-  "source_head": "857007535b4f51b41543bfbb1bbd0745c457a4de",
+  "source_head": "b8a4658a31816d96588e4de42a6d5c18aa6591b8",
   "records": [
     {
       "category_id": 1,
@@ -450,6 +450,61 @@
         "legacy_domain": "seattlesinner.com",
         "primary_deployment_commit": "832b38a162b3644ac9bffa43a0901d0cf76bdcf9",
         "legacy_mirror_commit": "22dbab3b5b4d8c6011a5bf5559a7a447005ec7dc"
+      }
+    },
+    {
+      "category_id": 67,
+      "category": "Your Local Gig · venue directory",
+      "subject": "Dimitriou's Jazz Alley",
+      "story_id": "jazz-alley-temptations-four-night-farewell-booking",
+      "internal_publication_date": "2026-12-20",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://jazzalley.com/www-home/",
+        "https://jazzalley.com/www-home/artist.jsp?shownum=8865",
+        "https://www.temptationsofficial.com/tour/"
+      ],
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Seattle_-_Dimitriou%27s_Jazz_Alley%2C_Sixth_Street_side.jpg/1280px-Seattle_-_Dimitriou%27s_Jazz_Alley%2C_Sixth_Street_side.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Dimitriou%27s_Jazz_Alley,_Sixth_Street_side.jpg",
+        "credit": "Joe Mabel, October 21, 2018 (archival venue photograph, scaled)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "The Sixth Avenue exterior of Dimitriou's Jazz Alley in Seattle, photographed in 2018.",
+        "eager": true
+      },
+      "public_path": "/s/jazz-alley-temptations-four-night-farewell-booking/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 33,
+      "category": "Independent zine publishers",
+      "subject": "Hugo House Long Story Short (Lauren Wainwright)",
+      "story_id": "hugo-house-long-story-short-second-issue",
+      "internal_publication_date": "2026-12-20",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://hugohouse.org/event/long-story-short-issue-2-reading-release_2026-12-11/",
+        "https://hugohouse.org/event/long-story-short_2026-11-06/"
+      ],
+      "photo": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Seattle_-_Richard_Hugo_House.jpg/1280px-Seattle_-_Richard_Hugo_House.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Seattle_-_Richard_Hugo_House.jpg",
+        "credit": "Carl Hiltbrunner (Subzidion), December 20, 2020 (archival venue photograph, scaled)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Richard Hugo House in Seattle's Capitol Hill neighborhood, photographed in 2020.",
+        "eager": true
+      },
+      "public_path": "/s/hugo-house-long-story-short-second-issue/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
       }
     }
   ],
@@ -1007,6 +1062,115 @@
       ],
       "calendar_ui_note": "Both domains confirmed same dataset and calendar category filters. Existing site filters suppress 15 new rows (13 recurring art meetups, one live-band bill with DJ support, one drag-king show); these remain in data but are not claimed individually displayed. 823 total raw rows eligible under source predicates before UI dedup; 822 public UI count. Existing filter behavior not changed.",
       "verified_at": "2026-12-19 21:20:56 UTC"
+    },
+    {
+      "date": "2026-12-20",
+      "prepared": 2,
+      "music": 1,
+      "nonmusic": 1,
+      "unmet": 8,
+      "committed": 0,
+      "verified_primary": 0,
+      "verified_legacy": 0,
+      "verified_both": 0,
+      "remaining_categories_by_both_domains_verified": 54,
+      "remaining_categories_after_commit": 52,
+      "prior_active_story_count": 103,
+      "prior_archive_count": 23,
+      "prior_public_story_index_reviewed": true,
+      "calendar_new": 80,
+      "calendar_updated": 1,
+      "calendar_preserved": 817,
+      "calendar_total": 898,
+      "calendar_genres": {
+        "rock": 16,
+        "hip-hop": 1,
+        "theater": 2,
+        "live": 37,
+        "comedy": 8,
+        "country": 1,
+        "jazz": 1,
+        "arts": 8,
+        "fashion": 1,
+        "market": 5
+      },
+      "registry_counts": {
+        "date": "2026-12-20",
+        "initial_unique_urls": 492,
+        "attempted": 492,
+        "retrieved": 367,
+        "unreachable": 125,
+        "public_attempted": 272,
+        "public_retrieved": 238,
+        "public_unreachable": 34,
+        "private_attempted": 432,
+        "private_retrieved": 332,
+        "private_unreachable": 100,
+        "private_prior_records": 1103,
+        "private_not_selected": 666,
+        "supplemental_verified_distinct_urls": 86,
+        "supplemental_urls_outside_initial_sweep": 79,
+        "new_public_source_urls": 79,
+        "new_private_source_urls": 80,
+        "private_result_total": 1183,
+        "category_queries": 68,
+        "note": "Counts refer to initial preselected URL sweep; supplemental source discoveries listed separately. Retrieved page does not imply each linked social page or subpage reviewed. Retry inaccessible pages and rotate remaining private records. Both overlapping registry memberships counted separately, unique sweep deduplicated.",
+        "private_initial_unique_urls": 1098,
+        "private_unselected_registry_rows": 668,
+        "private_checked_registry_rows": 435
+      },
+      "category_queries": 68,
+      "shortfall_reasons": [
+        "Two eligible, previously unfeatured category subjects selected, one music and one nonmusic; eight daily slots unmet. Other newly discovered candidates lacked sufficiently fresh material, confirmed rights for relevant photos, or clear category fit.",
+        "Category 56 ferry-route logistics advisory qualified as a possible music-service development, but no additional photo-cleared nonmusic subject passed the publication gate; held for balance. Model casting and hot-rod vendor opportunities had no sufficiently recent dated announcement established; retain in source watch.",
+        "Hugo House issue launch announcement dates to December 11; reported the issue, not a stale upcoming event, and next write-in month only. Photograph is an authentic archival photo of the current location, explicitly labeled. No invented attendance or claims that the write-in date is confirmed.",
+        "PRFM source shows December 11–13, already past. Quality Flea Center's calendar and several record-store/public social sources inaccessible; no new PRFM future date inferred. Easy Street confirmed new March 13 in-store performance; Bowie80 and December quiz were already in calendar.",
+        "The Crocodile official show pages expanded the calendar from an uncovered venue. Some ambiguous or DJ-only bills withheld; the mixed Punjabi live music festival retained as live performances. Existing site filters may hide certain bona fide cultural events. Data and public visibility will be verified separately.",
+        "No outreach or expenditure; distinct daily desk not modified; 68 queries attempted, not all links/subpages or raw discovery leads reviewed. Unselected sources scheduled for rotation.",
+        "GeekCraft Expo 2027 vendor page describes tentative dates; no event published until firm. Ebb & Bone vendor dates limited to overlapping organizer/market schedule days. Metropolitan Fashion Week’s April 17 casting details insufficient to list the casting separately; April 24 runway show verified."
+      ],
+      "deployment_status": "Prepared; pending atomic publication and both-domain verification",
+      "calendar_data_verified_both": false,
+      "calendar_corrections": [
+        {
+          "before": {
+            "date": "2027-03-27",
+            "time": "2:00 PM",
+            "artists": "Artists at the Center: Naga Lakshmi Bhagavatula",
+            "venue": "Seattle Center Armory",
+            "hood": "Seattle Center",
+            "genre": "arts",
+            "price": "No charge",
+            "ages": "Not stated",
+            "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-naga-lakshmi-bhagavatula",
+            "src": "Seattle Center",
+            "address": "305 Harrison St, Seattle",
+            "hours": "",
+            "blurb": "Artists at the Center program; further details pending.",
+            "source_url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-naga-lakshmi-bhagavatula",
+            "verification_status": "primary_source_checked",
+            "last_verified_at": "2026-12-16"
+          },
+          "after": {
+            "date": "2027-03-28",
+            "time": "2:00 PM",
+            "artists": "Artists at the Center: Naga Lakshmi Bhagavatula",
+            "venue": "Seattle Center Armory",
+            "hood": "Seattle Center",
+            "genre": "arts",
+            "price": "No charge",
+            "ages": "Not stated",
+            "url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-naga-lakshmi-bhagavatula",
+            "src": "Seattle Center",
+            "address": "305 Harrison St, Seattle",
+            "hours": "",
+            "blurb": "Artists at the Center program; further details pending.",
+            "source_url": "https://www.seattlecenter.com/events/event-calendar/artists-at-the-center-naga-lakshmi-bhagavatula",
+            "verification_status": "primary_source_checked",
+            "last_verified_at": "2026-12-16"
+          }
+        }
+      ]
     }
   ]
 }
