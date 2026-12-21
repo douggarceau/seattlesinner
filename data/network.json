@@ -1,182 +1,156 @@
 {
  "asof": "2026-12-16",
- "note": "Core coverage network: Seattle-area bands at the level of 38 Coffin, the heavy rock circle and Tony Reed's circle, built from shared bills. Priority in listings and stories. Add a band only when a verified bill shows it playing with a network band. Survey bands added Dec 2, 2026 from data/venue_survey.json.",
+ "note": "Research list of Seattle-area bands built from shared bills. No order, no priority: every band is treated the same (owner, Dec 21, 2026). Add a band only when a verified bill shows it.",
  "bands": [
   {
    "name": "38 Coffin",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Surf-garage punk, fronted by Lauren Goffin",
-   "url": "https://38coffin.bandcamp.com/",
-   "priority": true
+   "url": "https://38coffin.bandcamp.com/"
   },
   {
    "name": "Clean Lines",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "70s-style rock and roll and power pop",
-   "url": "https://www.facebook.com/CleanLinesBand/",
-   "priority": true
+   "url": "https://www.facebook.com/CleanLinesBand/"
   },
   {
    "name": "The Briefs",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Punk",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "The Desolate Coast",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Surf",
-   "url": "https://thedesolatecoast.bandcamp.com",
-   "priority": true
+   "url": "https://thedesolatecoast.bandcamp.com"
   },
   {
    "name": "Hillside '77",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Rock",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "Small Yards",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Rock",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "The Heels",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Punk",
-   "url": "https://the-heels.bandcamp.com/",
-   "priority": true
+   "url": "https://the-heels.bandcamp.com/"
   },
   {
    "name": "The Delstroyers",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Instrumental horror surf",
-   "url": "https://thedelstroyers.bandcamp.com",
-   "priority": true
+   "url": "https://thedelstroyers.bandcamp.com"
   },
   {
    "name": "The Sinister Six",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Hard garage rock",
-   "url": "https://thesinistersix.bandcamp.com",
-   "priority": true
+   "url": "https://thesinistersix.bandcamp.com"
   },
   {
    "name": "Thee Deception",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Punk",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "Zeke",
-   "circle": "Garage, surf and punk (38 Coffin's circle)",
+   "circle": "Garage, surf and punk",
    "genre": "Punk",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "Sun Crow",
    "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
    "genre": "Heavy rock, doom and stoner",
-   "url": "https://suncrow.bandcamp.com/",
-   "priority": true
+   "url": "https://suncrow.bandcamp.com/"
   },
   {
    "name": "Sorcia",
    "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
    "genre": "Stoner sludge",
-   "url": "https://sorcia.bandcamp.com/",
-   "priority": true
+   "url": "https://sorcia.bandcamp.com/"
   },
   {
    "name": "Mother Root",
    "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
    "genre": "Heavy fuzz duo",
-   "url": "https://www.instagram.com/mother_root/",
-   "priority": true
+   "url": "https://www.instagram.com/mother_root/"
   },
   {
    "name": "Bathypelagic",
    "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
    "genre": "Heavy duo",
-   "url": "https://bathypelagic.bandcamp.com/",
-   "priority": true
+   "url": "https://bathypelagic.bandcamp.com/"
   },
   {
    "name": "Serial Hawk",
    "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
    "genre": "Sludge and doom",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "Into the Storm",
    "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
    "genre": "Sludge and doom",
-   "url": "https://www.facebook.com/rideintothestorm",
-   "priority": true
+   "url": "https://www.facebook.com/rideintothestorm"
   },
   {
    "name": "Heldscalla",
    "circle": "Heavy rock (Sun Crow, Sorcia and friends)",
    "genre": "Heavy",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "Mos Generator",
    "circle": "Tony Reed and Mos Generator's circle",
    "genre": "Heavy rock, Port Orchard (Tony Reed)",
-   "url": "https://mosgenerator.bandcamp.com",
-   "priority": true
+   "url": "https://mosgenerator.bandcamp.com"
   },
   {
    "name": "Big Scenic Nowhere",
    "circle": "Tony Reed and Mos Generator's circle",
    "genre": "Desert rock, Tony Reed on bass and vocals",
-   "url": "",
-   "priority": true
+   "url": ""
   },
   {
    "name": "Helms Alee",
    "circle": "Tony Reed and Mos Generator's circle",
    "genre": "Heavy sludge and riffs",
-   "url": "http://helmsalee.net",
-   "priority": true
+   "url": "http://helmsalee.net"
   },
   {
    "name": "Chrome Lakes",
    "circle": "Tony Reed and Mos Generator's circle",
    "genre": "Grunge with garage and punk",
-   "url": "https://chromelakes.bandcamp.com",
-   "priority": true
+   "url": "https://chromelakes.bandcamp.com"
   },
   {
    "name": "Witch Ripper",
    "circle": "Tony Reed and Mos Generator's circle",
    "genre": "Heavy prog",
-   "url": "https://witchripper.bandcamp.com",
-   "priority": true
+   "url": "https://witchripper.bandcamp.com"
   },
   {
    "name": "Ancient Warlocks",
    "circle": "Tony Reed and Mos Generator's circle",
    "genre": "Heavy rock",
-   "url": "https://ancientwarlocks.bandcamp.com/",
-   "priority": true
+   "url": "https://ancientwarlocks.bandcamp.com/"
   },
   {
    "name": "The Scoffs",
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "7 shows in 6 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 1,
    "survey_count": 7
   },
   {
@@ -184,8 +158,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "7 shows in 5 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 2,
    "survey_count": 7
   },
   {
@@ -193,8 +165,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "7 shows in 5 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 3,
    "survey_count": 7
   },
   {
@@ -202,8 +172,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "7 shows in 4 rooms",
    "url": "https://sunbatherdie.bandcamp.com/",
-   "priority": true,
-   "survey_rank": 4,
    "survey_count": 7
   },
   {
@@ -211,8 +179,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 6 rooms",
    "url": "https://livingwithabear.bandcamp.com/music",
-   "priority": true,
-   "survey_rank": 5,
    "survey_count": 6
   },
   {
@@ -220,8 +186,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 6 rooms",
    "url": "https://music.apple.com/us/artist/zailee-haze/1831591094",
-   "priority": true,
-   "survey_rank": 6,
    "survey_count": 6
   },
   {
@@ -229,8 +193,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 7,
    "survey_count": 6
   },
   {
@@ -238,8 +200,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 8,
    "survey_count": 6
   },
   {
@@ -247,8 +207,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 9,
    "survey_count": 6
   },
   {
@@ -256,8 +214,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 10,
    "survey_count": 6
   },
   {
@@ -265,8 +221,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 3 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 11,
    "survey_count": 6
   },
   {
@@ -274,8 +228,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 3 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 12,
    "survey_count": 6
   },
   {
@@ -283,8 +235,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "6 shows in 2 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 13,
    "survey_count": 6
   },
   {
@@ -292,8 +242,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "5 shows in 5 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 14,
    "survey_count": 5
   },
   {
@@ -301,8 +249,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "5 shows in 5 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 15,
    "survey_count": 5
   },
   {
@@ -310,8 +256,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "5 shows in 5 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 16,
    "survey_count": 5
   },
   {
@@ -319,8 +263,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "5 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 17,
    "survey_count": 5
   },
   {
@@ -328,8 +270,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "5 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 18,
    "survey_count": 5
   },
   {
@@ -337,8 +277,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "5 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 19,
    "survey_count": 5
   },
   {
@@ -346,8 +284,6 @@
    "circle": "Most-booked in Seattle rooms (venue survey, Dec 2026)",
    "genre": "5 shows in 4 rooms",
    "url": "",
-   "priority": true,
-   "survey_rank": 20,
    "survey_count": 5
   },
   {
@@ -355,7 +291,6 @@
    "circle": "Seattle club bills",
    "genre": "Alternative rock",
    "url": "https://www.visitorcoachofficial.com/",
-   "priority": true,
    "shared_bill": {
     "with": "Sunbather Die",
     "date": "2026-10-08",
@@ -368,7 +303,6 @@
    "circle": "Seattle club bills",
    "genre": "Punk",
    "url": "https://suxmusic.bandcamp.com/",
-   "priority": true,
    "shared_bill": {
     "with": "Zailee Haze",
     "date": "2026-11-07",
@@ -381,7 +315,6 @@
    "circle": "Seattle club bills",
    "genre": "Pop punk",
    "url": "https://collegeradioband.bandcamp.com/music",
-   "priority": true,
    "shared_bill": {
     "with": "Living with a Bear",
     "date": "2026-12-18",
@@ -394,7 +327,6 @@
    "circle": "Seattle club bills",
    "genre": "Emo",
    "url": "https://digitaldarlings.bandcamp.com/",
-   "priority": true,
    "shared_bill": {
     "with": "Living with a Bear",
     "date": "2026-12-18",
