@@ -369,3 +369,8 @@ Every Seattle editorial update must read the authorized private source-archive d
 
 ## Top row order: owner, Dec 21, 2026 ("actually seattle music calender should be 2nd")
 - Music, Seattle Music Calendar, Seattle Music News, Bands, Music Directory, Other Events, Crime Watch.
+
+## At least five music stories a day: owner, Dec 21, 2026 ("i need way more music news. at least 5 per day")
+- Every day at least five new Seattle Music News stories go up that readers can see. A story counts only when it has "topic": "music", "band": true and a "photo" with "pro": true; without all three the page hides it.
+- News first: records, singles, signings, tours, new members, recording sessions, concerts just announced, bands from the Seattle Bands list. Rotate the bands: no band twice in seven days unless it has new news. Never pad or invent to reach five.
+- Pictures: data/photo-bank.json holds licensed pictures already looked at and approved, by band. Use it first. For any other picture, check the camera on its Wikimedia Commons page: a phone (iPhone, Pixel, Galaxy, Xiaomi, Huawei) is out. Write the band's story only if there is a picture.
