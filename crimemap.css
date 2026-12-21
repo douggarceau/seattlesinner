@@ -58,7 +58,10 @@
 #livecalls .cs{padding:0 14px 12px}
 #livecalls .cs p{margin:0 0 10px;padding:0;font:400 14px/1.5 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
 #livecalls .cs .cs-in{max-width:78ch;font-size:15px}
-#livecalls .cs .cs-kinds{margin-top:12px}
+#livecalls .cs .cs-years{margin-top:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+#livecalls .cs .cs-years button{font-size:16px;font-weight:600}
+#livecalls .cs .cs-mon{flex-basis:100%;margin:4px 0 0}
+#livecalls .cs .cs-mon button{font-size:14px;font-weight:500}
 #livecalls .cs :is(input,select){box-sizing:border-box;width:100%;max-width:none;height:42px;margin:0;padding:0 10px;background:#0A1628;color:#fff;color-scheme:dark;border:1px solid #6688AE;border-radius:6px;font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none}
 #livecalls .cs input::placeholder{color:#B9C9DE;opacity:1}
 #livecalls .cs-sel,#livecalls .cs-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin:10px 0 12px}
@@ -67,7 +70,7 @@
 #livecalls .cs-cats{margin:0;border-top:1px solid rgba(255,255,255,.12)}
 #livecalls .cs-cats:last-of-type{margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12)}
 #livecalls .cs-cats summary{padding:9px 0;font:600 15px/1.3 "Libre Franklin",system-ui,sans-serif;color:#A9CBF2;cursor:pointer}
-#livecalls .cs :is(.cs-cats,.cs-facets) p,#livecalls .cs :is(.cs-quick,.cs-on,.cs-kinds){display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;margin:0 0 9px}
+#livecalls .cs :is(.cs-cats,.cs-facets) p,#livecalls .cs :is(.cs-quick,.cs-on,.cs-kinds,.cs-years,.cs-mon){display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;margin:0 0 9px}
 #livecalls .cs :is(p,.lc-links) button{height:auto;min-height:0;margin:0;padding:2px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff;font:500 14px/1.45 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px;cursor:pointer}
 #livecalls .cs p button:hover{text-decoration-color:#fff}
 #livecalls .cs p button.g{flex-basis:100%;font-weight:700;font-size:15px}

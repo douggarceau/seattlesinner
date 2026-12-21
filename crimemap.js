@@ -213,6 +213,7 @@ const VER=(()=>{try{return (document.currentScript.src.match(/\?.*$/)||[''])[0]}
 function finder(){const d=$('.lc-find');if(!d.open||finding)return;const box=$('.cs');box.innerHTML='<p class="empty">Loading the search.</p>';finding=(async()=>{for(let i=0;i<40&&!hoodsDone;i++)await new Promise(r=>setTimeout(r,150));if(!window.CRSEARCH)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/crimesearch.js'+VER;s.onload=ok;s.onerror=no;document.head.appendChild(s)});CRSEARCH.mount(box)})().catch(()=>{finding=null;box.innerHTML='<p class="empty">The search did not load. Close this and open it again.</p>'})}
 const hoodNames=()=>[...new Set((hoods?hoods.features.map(f=>nameOf(f.properties.neighborhood)):Object.values(BEAT)).filter(Boolean))].sort();
 const rawHoods=h=>hoods?[...new Set(hoods.features.map(f=>f.properties.neighborhood).filter(n=>nameOf(n)===h))]:[];
+const rings=h=>hoods?hoods.features.filter(f=>f.geometry&&nameOf(f.properties.neighborhood)===h).flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).map(p=>p[0]):[];
 const outline=h=>{if(!hoods)return'';const P=hoods.features.filter(f=>f.geometry&&nameOf(f.properties.neighborhood)===h).flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates);if(!P.length)return'';
  /* every few points is enough for a neighborhood, and keeps the request short */
  const thin=R=>{const k=Math.max(1,Math.ceil(R.length/60)),o=R.filter((c,i)=>i%k===0||i===R.length-1);return o};return 'MULTIPOLYGON ('+P.map(p=>'('+[p[0]].map(R=>'('+thin(R).map(c=>c[0].toFixed(4)+' '+c[1].toFixed(4)).join(',')+')').join(',')+')').join(',')+')'};
@@ -241,7 +242,7 @@ function shell(){const d=document.createElement('section');d.id='livecalls';d.se
  <select data-f="type" aria-label="Type of call"><option value="crime">All crime</option><option value="v">Violent crime</option><option value="t">Theft and burglary</option><option value="f">Fires, crashes and rescues</option><option value="all">Every police and fire call</option></select>
  <input type="search" data-f="q" placeholder="Search street or crime" aria-label="Search street, neighborhood, precinct or type of crime" autocomplete="off"></div>
  <div class="lc-tools"><button type="button" data-a="me" aria-pressed="false">Near Me</button><button type="button" data-a="alert" aria-pressed="false">Alert Me</button><button type="button" data-a="read" aria-pressed="false">Read Aloud</button><button type="button" data-a="d3" aria-pressed="false">3D View</button><button type="button" data-a="replay">Replay 24 Hours</button><button type="button" data-a="full" aria-pressed="false">Full Page</button></div><p class="lc-busy"></p><p class="lc-msg" role="status" hidden></p>
- <details class="lc-find"><summary>Seattle Crime Database: Search by Category</summary><div class="cs"></div></details>
+ <details class="lc-find"><summary>Seattle Crime Database, 2008 to Now: Search by Category</summary><div class="cs"></div></details>
  <div class="lc-main"><output class="lc-clock" hidden></output><div class="lc-map" aria-label="Map of police and fire 911 calls in Seattle in the past 24 hours"><p class="empty">Loading the map.</p></div><div class="lc-list" tabindex="0" aria-label="Police and fire 911 calls, newest first"></div></div>
  <p class="lc-key"><span><i class="kv"></i>Violent crime</span><span><i class="kt"></i>Other crime</span><span class="lc-kf" hidden><i class="kf"></i>Fire, crash or rescue</span><span>Glowing: past hour. Small: earlier today.</span></p>
  <details class="lc-rep"><summary>Crime in Seattle: up or down</summary><div class="lc-repb"></div></details>
@@ -266,6 +267,6 @@ function mount(){const h=document.getElementById('crmapHost');if(!h)return;if(!r
  build().catch(()=>{$('.lc-map').innerHTML='<p class="empty">The map cannot be drawn in this browser. The list has every call.</p>'});
  setInterval(()=>{if((!document.hidden||S.alert||S.read)&&root.isConnected)load()},6e4);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&title){document.title=title;title='';missed=0}if(!document.hidden&&root.isConnected&&Date.now()-checked>5e4)load()})}
-window.CRMAP={mount,api:{E,get,pac,where,plain,note,span,BEAT,block,nameOf,hoodAt,fireKind,hoodNames,rawHoods,outline,openCall,came,calls:()=>calls},_t:{plain,note,where,S,get calls(){return calls},get shown(){return shown},get map(){return map},readFire,block,span,aloud,twin}};
+window.CRMAP={mount,api:{E,get,pac,where,plain,note,span,BEAT,block,nameOf,hoodAt,fireKind,hoodNames,rawHoods,outline,rings,openCall,came,calls:()=>calls},_t:{plain,note,where,S,get calls(){return calls},get shown(){return shown},get map(){return map},readFire,block,span,aloud,twin}};
 mount();
 })();
