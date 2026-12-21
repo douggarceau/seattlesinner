@@ -1,7 +1,32 @@
 {
- "asof": "2026-12-19",
+ "asof": "2026-12-21",
  "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
  "stories": [
+  {
+   "id": "cw-2026-12-18-cid-gun-arrest",
+   "date": "2026-12-18",
+   "published": "2026-12-21",
+   "hood": "Chinatown-International District",
+   "kind": "Gun arrest",
+   "headline": "Man reported being shot by a stranger in the Chinatown-International District; police say he shot himself",
+   "body": [
+    "Seattle police arrested a man on suspicion of unlawful possession of a firearm and making false statements after an early morning shooting Dec. 18 in the Chinatown-International District left him with a gunshot wound to the forearm, FOX 13 Seattle reported, citing the department. Officers were called to Eighth Avenue South and South Jackson Street at about 6:15 a.m. by a caller who said the man had been shot while the two were on the phone. He first told officers that an unknown person had shot him at random somewhere along South King Street, according to police.",
+    "Officers followed a blood trail along the 800 block of South Jackson Street and found a bag nearby that held a gun and a single casing, police said. According to the department, the man later acknowledged that he had accidentally shot himself and then tried to abandon the gun. A records check showed a previous felony conviction that barred him from having a firearm, police said. The department did not release details of that conviction, and the report did not say whether prosecutors had filed charges."
+   ],
+   "sources": [
+    [
+     "FOX 13 Seattle, Dec. 18, 2026",
+     "https://www.fox13seattle.com/news/seattle-police-cid-shooting"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
   {
    "id": "cw-2026-12-18-renton-murder-charge",
    "date": "2026-12-18",
@@ -480,6 +505,15 @@
   }
  ],
  "statements": [
+  {
+   "date": "2026-12-18",
+   "hood": "Chinatown-International District",
+   "who": "Seattle Police Department",
+   "headline": "Police say man who reported a random shooting had shot himself",
+   "summary": "The department said a man found with a forearm wound near Eighth Avenue South and South Jackson Street was arrested for unlawful possession of a firearm and making false statements.",
+   "url": "https://www.fox13seattle.com/news/seattle-police-cid-shooting",
+   "source": "FOX 13 Seattle"
+  },
   {
    "date": "2026-12-18",
    "hood": "Renton",
