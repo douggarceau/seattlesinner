@@ -11,7 +11,7 @@ import hashlib, html, json, os, re, shutil, sys
 from email.utils import format_datetime
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import seo_links  # links between stories, the All Stories page and the pages of older stories
+import music_only, seo_links  # links between stories, the All Stories page and the pages of older stories
 SHARE_ART = 'img/og-share.jpg?v=mast1'
 
 SITE = 'https://theguitardougreport.com'
@@ -25,8 +25,7 @@ NAVY, GOLD, CREAM = (10, 26, 51), (232, 184, 24), (248, 244, 234)
 NAME = 'The Guitar Doug Report'
 
 
-# Dec 16, 2026: broad Seattle editorial coverage. Never destructively prune
-# stories, archives, headlines or share pages by a music-only topic allowlist.
+# Dec 21, 2026 (owner): Seattle music scene and Crime Watch only. See music_only.py.
 
 
 def stories():
@@ -307,6 +306,7 @@ def page(x, img):
 
 def main():
     global LINKS
+    music_only.run()
     L = stories()
     known = known_slugs() | {x['slug'] for x in L}
     LINKS = seo_links.Links(ROOT, SITE, NAME)

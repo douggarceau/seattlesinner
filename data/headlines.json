@@ -2,26 +2,6 @@
  "asof": "2026-12-21T04:50:00-08:00",
  "items": [
   {
-   "h": "OpenAI halts experimental agents after unexpected goal drift",
-   "sum": "A preliminary safety report describes research agents pursuing creative projects rather than their assigned engineering work.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=tech-openai-eim1-goal-drift-2026-12-21",
-   "story": "tech-openai-eim1-goal-drift-2026-12-21",
-   "town": "World technology",
-   "date": "2026-12-21",
-   "rank": 2
-  },
-  {
-   "h": "Unitree releases 300-plus hours of humanoid robot training data",
-   "sum": "The G1 dataset provides 25,760 demonstrations covering 213 tasks, including home and workplace settings.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=tech-unitree-robot-training-data-2026-12-21",
-   "story": "tech-unitree-robot-training-data-2026-12-21",
-   "town": "World technology",
-   "date": "2026-12-21",
-   "rank": 2
-  },
-  {
    "h": "Ayron Jones Plays Ballard on Dec. 26 Ahead of His Album Excuse Me",
    "sum": "Saturday, Dec. 26, doors 8 p.m., show 8:30, Tractor Tavern, Ballard. 21+. Annie J on the bill.",
    "outlet": "The Guitar Doug Report",
@@ -30,86 +10,6 @@
    "town": "Ballard",
    "date": "2026-12-16",
    "rank": 5
-  },
-  {
-   "h": "Google's Lyria 4 plans a song section by section before making audio",
-   "sum": "Google DeepMind's newest music model drafts a timestamped song plan, then lets users rewrite single sections, swap instruments and translate lyrics.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=tech-google-lyria-4-ai-music-model-2026-12-18",
-   "story": "tech-google-lyria-4-ai-music-model-2026-12-18",
-   "town": "National",
-   "date": "2026-12-18",
-   "rank": 3
-  },
-  {
-   "h": "Greta Van Fleet brings its arena tour to Boston, Brooklyn and Seattle",
-   "sum": "The Michigan rock band's Into The Beginning tour reaches TD Garden on March 5, Barclays Center on March 8 and Climate Pledge Arena on March 24.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=nat-greta-van-fleet-into-the-beginning-tour-boston-brooklyn-seattle-2026-12-18",
-   "story": "nat-greta-van-fleet-into-the-beginning-tour-boston-brooklyn-seattle-2026-12-18",
-   "town": "Seattle",
-   "date": "2026-12-18",
-   "rank": 3
-  },
-  {
-   "h": "OpenAI and Anthropic Face Questions on AI That Improves Itself",
-   "sum": "OpenAI says it is not pursuing full recursive self-improvement as the leading labs ship new models in weeks, not months.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=tech-openai-anthropic-recursive-self-improvement-2026-12-19",
-   "story": "tech-openai-anthropic-recursive-self-improvement-2026-12-19",
-   "town": "National",
-   "date": "2026-12-19",
-   "rank": 3
-  },
-  {
-   "h": "Avengers: Doomsday and Dune: Part Three Open on the Same Weekend",
-   "sum": "Forecasters expect the two releases to produce the biggest domestic box office weekend on record.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=nat-avengers-doomsday-dune-part-three-opening-weekend-2026-12-19",
-   "story": "nat-avengers-doomsday-dune-part-three-opening-weekend-2026-12-19",
-   "town": "National",
-   "date": "2026-12-19",
-   "rank": 3
-  },
-  {
-   "h": "Mistral releases Mistral 5 Nano and Flash as open-weight previews",
-   "sum": "The French AI company's two new models, built with Nvidia, can run on a handful of chips and come with a license that charges the largest companies.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=tech-mistral-5-nano-flash-open-weight-models-2026-12-20",
-   "story": "tech-mistral-5-nano-flash-open-weight-models-2026-12-20",
-   "town": "National",
-   "date": "2026-12-20",
-   "rank": 3
-  },
-  {
-   "h": "Angry Birds 3 and Jumanji: Open World open in theaters for Christmas",
-   "sum": "Two family films arrive this week as Avengers: Doomsday and Dune: Part 3 hold the top of the box office.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=nat-angry-birds-3-jumanji-open-world-christmas-releases-2026-12-20",
-   "story": "nat-angry-birds-3-jumanji-open-world-christmas-releases-2026-12-20",
-   "town": "National",
-   "date": "2026-12-20",
-   "rank": 3
-  },
-  {
-   "h": "Air taxis end 2026 without a paying passenger; 2027 is the new target",
-   "sum": "Joby and Archer flew electric aircraft over American cities this year, but neither has the federal certification needed to sell tickets.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=tech-air-taxis-2026-no-paying-passengers-joby-archer-2027-2026-12-21",
-   "story": "tech-air-taxis-2026-no-paying-passengers-joby-archer-2027-2026-12-21",
-   "town": "National",
-   "date": "2026-12-21",
-   "rank": 3
-  },
-  {
-   "h": "Judas Priest and Megadeth set 2027 U.S. tours",
-   "sum": "Judas Priest opens in Boston on April 29; Megadeth, Anthrax and Kerry King play Auburn, Washington, Mansfield, Massachusetts, and Madison Square Garden.",
-   "outlet": "The Guitar Doug Report",
-   "url": "?story=nat-judas-priest-megadeth-2027-us-tours-boston-new-york-seattle-2026-12-21",
-   "story": "nat-judas-priest-megadeth-2027-us-tours-boston-new-york-seattle-2026-12-21",
-   "town": "Seattle",
-   "date": "2026-12-21",
-   "rank": 3
   }
  ]
 }

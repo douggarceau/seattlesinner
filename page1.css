@@ -31,5 +31,5 @@ html:not([data-p1]) #page1{display:none!important}
 @media(max-width:560px){#page1 .p1-news li{grid-template-columns:70px minmax(0,1fr)}#page1 .p1-list li{grid-template-columns:70px minmax(0,1fr)}#page1 .p1-list a{grid-column:2}}
 /* all news is Seattle music news (owner, Dec 21, 2026): no other news tabs, no general headlines */
 :is(#hlBox,.ln27):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7){display:none!important}
-#nav .nb27:is([data-k="tech"],[data-k="ent"],.pol27nav,.all27nav):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7){display:none!important}
+#nav .nb27:is(.more27,[data-k="tech"],[data-k="explore"],[data-k="ent"],.pol27nav,.all27nav):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7){display:none!important}
 }

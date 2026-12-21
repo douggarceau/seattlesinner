@@ -5,28 +5,6 @@
   "last_verified": "2026-12-21",
   "events": [
     {
-      "id": "ecc27",
-      "event_name": "Emerald City Comic Con",
-      "event_type": "Convention",
-      "venue": "Seattle Convention Center",
-      "actual_city_state": "Seattle, WA",
-      "event_start": "2027-03-04",
-      "event_end": "2027-03-07",
-      "official_event_url": "https://www.emeraldcitycomiccon.com/",
-      "primary_ticket_url": "https://www.emeraldcitycomiccon.com/en-us/tickets-and-extras/tickets.html",
-      "ticket_status": "On sale now",
-      "general_on_sale_start": null,
-      "presale_start": null,
-      "presale_end": null,
-      "source_urls": [
-        "https://www.emeraldcitycomiccon.com/",
-        "https://www.emeraldcitycomiccon.com/en-us/tickets-and-extras/tickets.html"
-      ],
-      "verified_at": "2026-12-21",
-      "timezone": "America/Los_Angeles",
-      "notes": "Organizer lists next price tier beginning December 28, 2026 at 12:00 AM PT. General initial on-sale date not newly verified."
-    },
-    {
       "id": "tacoma-tattoo27",
       "event_name": "Tacoma Tattoo Expo",
       "event_type": "Convention",
@@ -191,27 +169,6 @@
         "https://bumbershoot.com/"
       ],
       "verified_at": "2026-12-16",
-      "timezone": "America/Los_Angeles"
-    },
-    {
-      "id": "wa-summer-con-2027",
-      "event_name": "Washington State Summer Con",
-      "event_type": "Convention",
-      "venue": "Washington State Fair Events Center",
-      "actual_city_state": "Puyallup, WA",
-      "event_start": "2027-06-17",
-      "event_end": "2027-06-20",
-      "official_event_url": "https://www.wasummercon.com/",
-      "primary_ticket_url": null,
-      "ticket_status": "Dates announced; ticket sale date not confirmed",
-      "general_on_sale_start": null,
-      "presale_start": null,
-      "presale_end": null,
-      "notes": "Tenth year; official organizer says admission tickets are coming soon. No sale date or time announced.",
-      "source_urls": [
-        "https://www.wasummercon.com/"
-      ],
-      "verified_at": "2026-12-21",
       "timezone": "America/Los_Angeles"
     }
   ]

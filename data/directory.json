@@ -1,9 +1,11 @@
 {
  "asof": "2026-11-16T11:30:00-08:00",
  "cats": [
+  "Bars",
   "Instrument shops",
   "Music organizations and museums",
   "Music venues",
+  "Nightclubs",
   "Record stores",
   "Recording studios"
  ],
@@ -2154,6 +2156,669 @@
     [
      "www.georgetownrecords.net",
      "https://www.georgetownrecords.net/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "n": "Mike's Chili Parlor",
+   "c": "Bars",
+   "a": "1447 NW Ballard Way, Ballard",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Family-run Ballard dive at the north end of the Ballard Bridge, dating to the 1920s. Chili-topped plates, cheap beer, cash bar and a good jukebox.",
+   "nt": [],
+   "s": [
+    [
+     "Mike's Chili Parlor celebrates 100 years (My Ballard)",
+     "https://www.myballard.com/?p=132820"
+    ],
+    [
+     "Mike's Chili Parlor (Seattle Met)",
+     "https://www.seattlemet.com/bars/mikes-chili-parlor"
+    ]
+   ],
+   "cl": false,
+   "i": "364"
+  },
+  {
+   "n": "Sloop Tavern",
+   "c": "Bars",
+   "a": "2830 NW Market St, Ballard",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Nautical tavern from the early 1950s with its own sailing club. Big cheap pints and a burger-and-fish galley.",
+   "nt": [],
+   "s": [
+    [
+     "Sloop Tavern (Seattle Met)",
+     "https://seattlemet.com/bars/sloop-tavern"
+    ]
+   ],
+   "cl": false,
+   "i": "365"
+  },
+  {
+   "n": "Ballard Smoke Shop",
+   "c": "Bars",
+   "a": "5439 Ballard Ave NW, Ballard",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "One of Ballard's oldest bars, with a diner side and a 1970s-style lounge side, plus a big pinball lineup.",
+   "nt": [],
+   "s": [
+    [
+     "Ballard Smoke Shop (Seattle Met)",
+     "https://www.seattlemet.com/bars/ballard-smoke-shop"
+    ],
+    [
+     "Ballard Smoke Shop (The Infatuation)",
+     "https://theinfatuation.com/seattle/reviews/ballard-smoke-shop"
+    ]
+   ],
+   "cl": false,
+   "i": "366"
+  },
+  {
+   "n": "Twilight Exit",
+   "c": "Bars",
+   "a": "2514 E Cherry St, Central District",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Dim Central District dive with 1970s decor, scratch burgers and tots, pinball, karaoke and a heated patio.",
+   "nt": [],
+   "s": [
+    [
+     "Best neighborhood bars (Seattle Met, 2024)",
+     "https://www.seattlemet.com/eat-and-drink/2024/08/best-neighborhood-bars-seattle"
+    ]
+   ],
+   "cl": false,
+   "i": "368"
+  },
+  {
+   "n": "Poggie Tavern",
+   "c": "Bars",
+   "a": "4717 California Ave SW, West Seattle",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Old-school tavern in the Junction with a 1930s feel: pull tabs, pool, a jukebox and Tuesday karaoke.",
+   "nt": [],
+   "s": [
+    [
+     "Best neighborhood bars (Seattle Met, 2024)",
+     "https://www.seattlemet.com/eat-and-drink/2024/08/best-neighborhood-bars-seattle"
+    ]
+   ],
+   "cl": false,
+   "i": "369"
+  },
+  {
+   "n": "Admiral Pub",
+   "c": "Bars",
+   "a": "2306 California Ave SW, West Seattle",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Laid-back Admiral District pub with pinball, singalong brunches and a yearly Friendsgiving.",
+   "nt": [],
+   "s": [
+    [
+     "Weekend singalong brunch at Admiral Pub (West Seattle Blog)",
+     "https://westseattleblog.com/event/weekend-singalong-brunch-at-admiral-pub/"
+    ]
+   ],
+   "cl": false,
+   "i": "370"
+  },
+  {
+   "n": "Larry's Tavern",
+   "c": "Bars",
+   "a": "3405 California Ave SW, West Seattle",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Small, dog-friendly neighborhood tavern with quirky decor, Skee-Ball, pinball and outdoor seating.",
+   "nt": [],
+   "s": [
+    [
+     "Larry's Tavern opens (West Seattle Blog, 2019)",
+     "https://westseattleblog.com/2019/09/followup-larrys-tavern-opens-today/"
+    ]
+   ],
+   "cl": false,
+   "i": "371"
+  },
+  {
+   "n": "Shorty's",
+   "c": "Bars",
+   "a": "2316 2nd Ave, Belltown",
+   "p": "",
+   "e": "",
+   "w": "https://www.shortydog.com",
+   "wl": "Website",
+   "b": "Coney Island-themed Belltown dive serving hot dogs, with a back room full of pinball machines.",
+   "nt": [],
+   "s": [
+    [
+     "Shorty's pinball bar (FOX 13)",
+     "https://www.fox13seattle.com/news/iconic-shortys-pinball-bar-hosts-last-tournament-at-original-location"
+    ]
+   ],
+   "cl": false,
+   "i": "372"
+  },
+  {
+   "n": "The 5 Point Cafe",
+   "c": "Bars",
+   "a": "415 Cedar St, Belltown",
+   "p": "",
+   "e": "",
+   "w": "https://www.the5pointcafe.com",
+   "wl": "Website",
+   "b": "Bar and diner at Tilikum Place since 1929, known for strong cheap drinks and comfort food.",
+   "nt": [],
+   "s": [
+    [
+     "The 5 Point Cafe (official site)",
+     "https://www.the5pointcafe.com"
+    ]
+   ],
+   "cl": false,
+   "i": "373"
+  },
+  {
+   "n": "Comet Tavern",
+   "c": "Bars",
+   "a": "922 E Pike St, Capitol Hill",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Long-running Capitol Hill tavern on Pike with comedy nights, DJ dance parties and watch parties.",
+   "nt": [],
+   "s": [
+    [
+     "Comet Tavern (Seattle Met)",
+     "https://www.seattlemet.com/bars/comet-tavern"
+    ]
+   ],
+   "cl": false,
+   "i": "375"
+  },
+  {
+   "n": "Jules Maes Saloon",
+   "c": "Bars",
+   "a": "5919 Airport Way S, Georgetown",
+   "p": "",
+   "e": "",
+   "w": "https://www.julesmaessaloon.com",
+   "wl": "Website",
+   "b": "Often called Seattle's oldest bar, dating to 1888, reopened in 2021 with its historic interior kept.",
+   "nt": [],
+   "s": [
+    [
+     "Jules Maes' new owner preserves legacy (South Seattle Emerald, 2021)",
+     "https://southseattleemerald.org/2021/02/02/jules-maes-new-owner-preserves-legacy-of-one-of-seattles-oldest-bars"
+    ]
+   ],
+   "cl": false,
+   "i": "376"
+  },
+  {
+   "n": "9lb Hammer",
+   "c": "Bars",
+   "a": "6009 Airport Way S, Georgetown",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Working-class Georgetown dive with no-charge pool and peanuts and a few pinball machines.",
+   "nt": [],
+   "s": [
+    [
+     "9lb Hammer (Seattle Met)",
+     "https://www.seattlemet.com/bars/9lb-hammer"
+    ]
+   ],
+   "cl": false,
+   "i": "377"
+  },
+  {
+   "n": "Mecca Cafe",
+   "c": "Bars",
+   "a": "526 Queen Anne Ave N, Lower Queen Anne",
+   "p": "",
+   "e": "",
+   "w": "https://mecca-cafe.com",
+   "wl": "Website",
+   "b": "Diner and narrow bar since 1930, known for cheap drinks and comfort food until 2am.",
+   "nt": [],
+   "s": [
+    [
+     "Mecca Cafe (official site)",
+     "https://mecca-cafe.com"
+    ]
+   ],
+   "cl": false,
+   "i": "378"
+  },
+  {
+   "n": "Lottie's Lounge",
+   "c": "Bars",
+   "a": "4900 Rainier Ave S, Columbia City",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Snug bar in a 1905 hotel building on Rainier Ave with slushies, a cream-cheese Seattle dog, brunch and karaoke.",
+   "nt": [],
+   "s": [
+    [
+     "Lottie's Lounge (The Infatuation, 2026)",
+     "https://www.theinfatuation.com/seattle/reviews/lotties-lounge"
+    ]
+   ],
+   "cl": false,
+   "i": "379"
+  },
+  {
+   "n": "Mac's Triangle Pub",
+   "c": "Bars",
+   "a": "9454 Delridge Way SW, White Center",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "White Center neighborhood pub with classic pub food, pull tabs and karaoke several nights a week.",
+   "nt": [],
+   "s": [
+    [
+     "Mac's Triangle Pub (Seattle Met)",
+     "https://www.seattlemet.com/bars/macs-triangle-pub"
+    ]
+   ],
+   "cl": false,
+   "i": "380"
+  },
+  {
+   "n": "Eastlake Zoo Tavern",
+   "c": "Bars",
+   "a": "2301 Eastlake Ave E, Eastlake",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Co-op-owned, cash-only tavern since 1974 with pool, darts, shuffleboard and rotating pinball.",
+   "nt": [],
+   "s": [
+    [
+     "Eastlake Zoo Tavern (Seattle Met)",
+     "https://www.seattlemet.com/bars/eastlake-zoo-tavern"
+    ],
+    [
+     "Eastlake Zoo Tavern (Atlas Obscura)",
+     "https://atlasobscura.com/places/eastlake-zoo-tavern"
+    ]
+   ],
+   "cl": false,
+   "i": "381"
+  },
+  {
+   "n": "Baranof",
+   "c": "Bars",
+   "a": "8549 Greenwood Ave N, Greenwood",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Greenwood dive known for stiff drinks, pool and karaoke most nights.",
+   "nt": [],
+   "s": [
+    [
+     "The Baranof (Seattle Met)",
+     "https://www.seattlemet.com/bars/the-baranof"
+    ]
+   ],
+   "cl": false,
+   "i": "382"
+  },
+  {
+   "n": "Sully's Snowgoose Saloon",
+   "c": "Bars",
+   "a": "6119 Phinney Ave N, Phinney Ridge",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Cozy, dog-friendly tavern in a 1924 building with a ski-lodge feel and a fireplace.",
+   "nt": [],
+   "s": [
+    [
+     "Sully's Snowgoose Saloon (Seattle Met)",
+     "https://www.seattlemet.com/bars/sullys-snowgoose-saloon"
+    ]
+   ],
+   "cl": false,
+   "i": "383"
+  },
+  {
+   "n": "Teddy's Tavern",
+   "c": "Bars",
+   "a": "1012 NE 65th St, Roosevelt",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Old-school neighborhood tavern with two pool tables, darts, arcade games and outdoor ping-pong.",
+   "nt": [],
+   "s": [
+    [
+     "Teddy's Tavern (Kineticist)",
+     "https://md.kineticist.com/locations/teddys-tavern-seattle-wa"
+    ]
+   ],
+   "cl": false,
+   "i": "384"
+  },
+  {
+   "n": "Chelan Cafe and Ebb Tide Room",
+   "c": "Bars",
+   "a": "3527 Chelan Ave SW, West Seattle",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Greasy-spoon diner from 1938 with a nautical back bar, the Ebb Tide Room, popular with dockworkers.",
+   "nt": [],
+   "s": [
+    [
+     "The Chelan Cafe's Ebb Tide Room (Punch)",
+     "https://punchdrink.com/venues/the-chelan-cafes-ebb-tide-room/"
+    ]
+   ],
+   "cl": false,
+   "i": "385"
+  },
+  {
+   "n": "College Inn Pub",
+   "c": "Bars",
+   "a": "4006 University Way NE, U District",
+   "p": "",
+   "e": "",
+   "w": "",
+   "wl": "Website",
+   "b": "Basement pub under the historic College Inn, a UW hangout since 1973, reopened in 2025 with pool and trivia.",
+   "nt": [],
+   "s": [
+    [
+     "50-year-old U District pub reopens (KIRO 7)",
+     "https://www.kiro7.com/news/local/50-year-old-u-district-pub-reopens-under-uw-grads-ownership/OMKGTXHNPVB3ZFJGQRDIUCPDQE"
+    ]
+   ],
+   "cl": false,
+   "i": "386"
+  },
+  {
+   "i": "463",
+   "n": "Bathtub Gin & Co.",
+   "c": "Bars",
+   "a": "2205 2nd Ave, Seattle, WA 98121",
+   "p": "",
+   "e": "",
+   "w": "https://www.bathtubginseattle.com/",
+   "wl": "Website",
+   "b": "Belltown gin bar opened in 2009 in a former boiler room, entered from the alley between First and Second avenues. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "www.bathtubginseattle.com",
+     "https://www.bathtubginseattle.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "464",
+   "n": "Needle & Thread",
+   "c": "Bars",
+   "a": "1406 12th Ave, Seattle, WA 98122",
+   "p": "(206) 322-9734",
+   "e": "",
+   "w": "https://tavernlaw.com/needle-thread",
+   "wl": "Website",
+   "b": "Small speakeasy upstairs at Tavern Law on Capitol Hill, entered through a vault door, with cocktails made to order and no printed menu. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "tavernlaw.com",
+     "https://tavernlaw.com/needle-thread"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "525",
+   "n": "Level 1",
+   "c": "Nightclubs",
+   "a": "1930 3rd Ave, Lower Level, Seattle, WA 98101",
+   "p": "",
+   "e": "",
+   "w": "https://level1seattle.com/",
+   "wl": "Website",
+   "b": "Electronic music club booking house, techno and other electronic DJs. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "level1seattle.com",
+     "https://level1seattle.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "526",
+   "n": "Amber",
+   "c": "Nightclubs",
+   "a": "2214 1st Ave, Seattle, WA 98121",
+   "p": "",
+   "e": "",
+   "w": "https://amberseattle.com/",
+   "wl": "Website",
+   "b": "Cocktail lounge with late-night food and live DJs on weekends. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "amberseattle.com",
+     "https://amberseattle.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "527",
+   "n": "Sarajevo Nightclub",
+   "c": "Nightclubs",
+   "a": "2218 Western Ave #100, Seattle, WA 98121",
+   "p": "206-671-6524",
+   "e": "",
+   "w": "https://www.sarajevonightclub.com/",
+   "wl": "Website",
+   "b": "Club open Thursday through Saturday, with Latin Fridays and hip-hop, R&B and Top 40 Saturdays. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "www.sarajevonightclub.com",
+     "https://www.sarajevonightclub.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "528",
+   "n": "Ora Nightclub",
+   "c": "Nightclubs",
+   "a": "2330 1st Ave, Seattle, WA 98121",
+   "p": "",
+   "e": "",
+   "w": "https://www.oraseattle.com/",
+   "wl": "Website",
+   "b": "Club with two dance floors that books touring trance, house and electronic DJs. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "tickets.oraseattle.com",
+     "https://tickets.oraseattle.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "529",
+   "n": "Unicorn",
+   "c": "Nightclubs",
+   "a": "1118 E Pike St, Seattle, WA 98122",
+   "p": "206-325-6492",
+   "e": "",
+   "w": "https://www.unicornseattle.com/",
+   "wl": "Website",
+   "b": "Carnival-themed bar with a basement arcade that holds Club Unicorn DJ dance nights on Fridays and Saturdays. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "www.unicornseattle.com",
+     "https://www.unicornseattle.com/events"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "530",
+   "n": "Cultura Seattle",
+   "c": "Nightclubs",
+   "a": "916 E Pike St, Seattle, WA 98122",
+   "p": "",
+   "e": "",
+   "w": "https://culturaseattle.com/",
+   "wl": "Website",
+   "b": "Dance club focused on Latin and international DJ nights. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "ma.to",
+     "https://ma.to/venue/culturaseattle"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "531",
+   "n": "VICE Seattle",
+   "c": "Nightclubs",
+   "a": "1532 Minor Ave, Seattle, WA 98101",
+   "p": "",
+   "e": "",
+   "w": "https://www.viceseattle.com/",
+   "wl": "Website",
+   "b": "Basement club beneath Melrose Market with DJ nights spanning house, UK garage, R&B and reggaeton. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "www.viceseattle.com",
+     "https://www.viceseattle.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "532",
+   "n": "Kremwerk + Timbre Room + Cherry Complex",
+   "c": "Nightclubs",
+   "a": "1809 Minor Ave #10, Seattle, WA 98101",
+   "p": "206-682-2935",
+   "e": "",
+   "w": "https://www.kremwerk.com/",
+   "wl": "Website",
+   "b": "Three-room club complex hosting underground electronic DJ nights and the monthly SIN industrial and darkwave night. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "kremwerk.com",
+     "https://kremwerk.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "533",
+   "n": "Trinity Nightclub",
+   "c": "Nightclubs",
+   "a": "107 Occidental Ave S, Seattle, WA 98104",
+   "p": "206-697-7702",
+   "e": "",
+   "w": "https://www.trinitynightclub.com/",
+   "wl": "Website",
+   "b": "Multi-room dance club with resident and touring DJs playing EDM, house and themed throwback nights. 18+ (21+ to drink).",
+   "nt": [
+    "Age: 18+ (21+ to drink)"
+   ],
+   "s": [
+    [
+     "www.trinitynightclub.com",
+     "https://www.trinitynightclub.com/"
+    ]
+   ],
+   "cl": false
+  },
+  {
+   "i": "534",
+   "n": "Q Nightclub",
+   "c": "Nightclubs",
+   "a": "1426 Broadway, Seattle, WA 98122",
+   "p": "",
+   "e": "",
+   "w": "https://www.qnightclub.com/",
+   "wl": "Website",
+   "b": "Multi-level dance club that books touring and local DJs for house, techno, trance and other electronic music. 21+.",
+   "nt": [
+    "Age: 21+"
+   ],
+   "s": [
+    [
+     "www.technoairlines.com",
+     "https://www.technoairlines.com/club/q-nightclub-seattle"
     ]
    ],
    "cl": false

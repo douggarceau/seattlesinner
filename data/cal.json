@@ -11615,25 +11615,6 @@
       "last_verified_at": "2026-12-20"
     },
     {
-      "date": "2027-03-04",
-      "time": "",
-      "artists": "Emerald City Comic Con (March 4–7)",
-      "venue": "Seattle Convention Center",
-      "hood": "Downtown",
-      "genre": "community",
-      "price": "Ticketed; various options",
-      "ages": "All ages",
-      "address": "Seattle, WA",
-      "url": "https://www.emeraldcitycomiccon.com/en-us/tickets-and-extras/tickets.html",
-      "src": "Emerald City Comic Con",
-      "blurb": "Tickets on sale; check organizer for individual dates and hours.",
-      "hours": "March 4–7; hours not confirmed in this source",
-      "doors_time": "",
-      "source_url": "https://www.emeraldcitycomiccon.com/en-us/tickets-and-extras/tickets.html",
-      "verification_status": "primary_source_checked",
-      "last_verified_at": "2026-12-21"
-    },
-    {
       "date": "2027-03-05",
       "time": "7:30 PM",
       "artists": "Ben Thomas",
@@ -15213,25 +15194,6 @@
       "source_url": "https://www.simpletix.com/e/part-time-poets-club-tickets-174846",
       "verification_status": "primary_source_checked",
       "last_verified_at": "2026-12-19"
-    },
-    {
-      "date": "2027-06-17",
-      "time": "",
-      "artists": "Washington State Summer Con (June 17–20)",
-      "venue": "Washington State Fair Events Center",
-      "hood": "Puyallup",
-      "genre": "community",
-      "price": "Tickets coming soon",
-      "ages": "Not stated",
-      "address": "Puyallup, WA",
-      "url": "https://www.wasummercon.com/",
-      "src": "Washington State Summer Con",
-      "blurb": "Tenth year; admission ticket sale date not yet announced.",
-      "hours": "June 17–20; hours not announced",
-      "doors_time": "",
-      "source_url": "https://www.wasummercon.com/",
-      "verification_status": "primary_source_checked",
-      "last_verified_at": "2026-12-21"
     },
     {
       "date": "2027-06-18",
