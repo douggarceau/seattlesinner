@@ -1899,8 +1899,8 @@ function cwFill(){const q=id=>document.getElementById(id);
   if(q('cwFront'))q('cwFront').innerHTML=CW.news.slice(0,6).map(n=>{const k=CRK[n.kind]||CRK.other;return `<a class="crrow" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="crtag" style="--k:${k[0]}">${k[1]}</span><span><b>${esc(n.headline)}</b><span class="m">${esc(n.hood||'Seattle')} · ${shortDay(n.date)}</span></span></a>`}).join('')||'<div class="empty">Loading…</div>';
   if(q('cwUp'))q('cwUp').textContent='Updated '+new Date(CW.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 setInterval(()=>{if(document.getElementById('cwSpd')||document.getElementById('cwFront'))cwLoad(true)},300000);
-const SCAN=[["40168","Seattle Police, Downtown","West and East precinct dispatch","#FFFFFF","https://www.broadcastify.com/listen/feed/40168"],["ALL","Seattle Police, every precinct","North, South, East and West dispatch feeds","#DDE1E6","https://broadcastify.com/listen/ctid/2974/publicsafety"],["20365","Seattle Fire","Fire, rescue and medic dispatch","#FFFFFF","https://www.broadcastify.com/listen/feed/20365"]];
-const scanBox=()=>`<div class="lbl"><b>Seattle Police Radio</b><span>Public police, fire and medic scanner feeds</span></div><div class="scn">${SCAN.map(c=>`<div class="scu" style="--k:${c[3]}"><div class="lcd"><small>${c[0]==='ALL'?'ALL PRECINCTS':'FEED '+c[0]} · LIVE</small>${esc(c[1])}<br><span style="color:#FFFFFF;font-size:12px">${esc(c[2])}</span></div><div class="row"><span class="rx"><i></i>RX</span><span class="bars"><b></b><b></b><b></b><b></b><b></b></span><a class="scbtn" href="${c[4]}" target="_blank" rel="noopener">▶ ${c[0]==='ALL'?'Choose a precinct':'Listen live'}</a></div><div class="scfine">Opens the public Broadcastify feed in a new tab.</div></div>`).join('')}</div>`;
+const SCAN=[["40168","Seattle Police, Downtown","West and East precinct dispatch","#FFFFFF","https://www.broadcastify.com/listen/feed/40168"],["ALL","King County police and fire","Sheriff, city police and fire feeds around the county","#DDE1E6","https://broadcastify.com/listen/ctid/2974/publicsafety"],["20365","Seattle Fire dispatch","Most other fire channels are encrypted since August 2026","#FFFFFF","https://www.broadcastify.com/listen/feed/20365"]];
+const scanBox=()=>`<div class="lbl"><b>Seattle Police Radio</b><span>Public police, fire and medic scanner feeds</span></div><div class="scn">${SCAN.map(c=>`<div class="scu" style="--k:${c[3]}"><div class="lcd"><small>${c[0]==='ALL'?'KING COUNTY':'FEED '+c[0]} · LIVE</small>${esc(c[1])}<br><span style="color:#FFFFFF;font-size:12px">${esc(c[2])}</span></div><div class="row"><span class="rx"><i></i>RX</span><span class="bars"><b></b><b></b><b></b><b></b><b></b></span><a class="scbtn" href="${c[4]}" target="_blank" rel="noopener">▶ ${c[0]==='ALL'?'Choose a precinct':'Listen live'}</a></div><div class="scfine">Opens the public Broadcastify feed in a new tab.</div></div>`).join('')}</div>`;
 function cwSiren(){}
 // Night Scene Crime Watch has its own verified list. Keep the general feed separate.
 async function fillNightScene(){
@@ -3408,8 +3408,8 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 
 <script src="xmas.js?v=20261216-parity1" data-end="2027-01-02T00:00:00-08:00" data-nored defer></script><script src="/accounts/account.js?v=10" defer></script>
 <script src="/cmt27.js?v=1217b" defer></script>
-<link rel="stylesheet" href="/crimemap.css?v=1221m">
-<script src="/crimemap.js?v=1221m" defer></script>
+<link rel="stylesheet" href="/crimemap.css?v=1221n">
+<script src="/crimemap.js?v=1221n" defer></script>
 <script src="/reader27.js?v=1217" defer></script>
 <script src="/imx.js?v=275d4ae670a5" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
 @layer tilefit{

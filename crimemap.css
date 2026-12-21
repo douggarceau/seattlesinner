@@ -58,7 +58,7 @@
 #livecalls .cs{padding:0 14px 12px}
 #livecalls .cs p{margin:0 0 10px;padding:0;font:400 14px/1.5 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
 #livecalls .cs .cs-in{max-width:78ch;font-size:15px}
-#livecalls .cs .cs-years{margin-top:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+#livecalls .cs p.cs-years{margin-top:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
 #livecalls .cs .cs-years button{font-size:16px;font-weight:600}
 #livecalls .cs .cs-mon{flex-basis:100%;margin:4px 0 0}
 #livecalls .cs .cs-mon button{font-size:14px;font-weight:500}
@@ -115,6 +115,10 @@
 #livecalls .lc-rec a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 #livecalls .lc-rec p>a{font-weight:600;font-size:15px}
 #livecalls .lc-rec .lc-recn{display:block;border:0;font-size:13px;color:#C9D6E6}
+#livecalls .lc-tape{display:grid;grid-template-columns:220px minmax(0,1fr);gap:2px 16px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font:400 14px/1.45 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
+#livecalls .lc-tape time{font:500 14px/1.5 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;letter-spacing:0;text-transform:none}
+#livecalls .lc-tape b{display:block;font:600 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:#fff}
+#livecalls .lc-tape audio{display:block;width:100%;max-width:460px;height:40px;margin:8px 0 2px;color-scheme:dark}
 #livecalls .lc-src{margin:0;font:400 12px/1.5 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
 #livecalls .lc-src a{color:#fff}
 #livecalls .maplibregl-ctrl-group{background:#0F1F36;border:1px solid #6688AE;box-shadow:none}
@@ -130,7 +134,7 @@
 #livecalls .lc-pop b{font-weight:700;font-size:15px;color:#fff}
 @media(max-width:900px){#livecalls .lc-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){
- #livecalls .lc-rec p{grid-template-columns:minmax(0,1fr)}
+ #livecalls .lc-rec p,#livecalls .lc-tape{grid-template-columns:minmax(0,1fr)}
  #livecalls .lc-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  #livecalls .lc-bar input{grid-column:1/-1}
  #livecalls .lc-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
