@@ -123,7 +123,7 @@ const STOP=/^(the|and|with|at|in|on|of|for|a|an|to|its|his|her|their|from|into|b
 let pi=0,step=0;
 function region(){try{const t=(window.jtEvPool()[0]||{}).tag||'';const r=t.split(' · ')[0].replace(/^(IN|ON)\s+(THE\s+)?/i,'').toLowerCase();return r.replace(/\b\w/g,c=>c.toUpperCase())}catch(_){return ''}}
 function evs(){try{return ((window.jtEvPool&&window.jtEvPool())||[]).map(p=>p.ev).filter(Boolean)}catch(_){return[]}}
-function bigList(){const E=evs();const big=E.filter(e=>BIG.test(e.venue||''));return (big.length>=4?big:E).slice(0,24)}
+function bigList(){return evs().slice(0,24)}
 function fmtD(ds){const d=ds?new Date(ds+'T12:00:00'):null;return d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):''}
 function details(slug){const s=(typeof STORIES!=='undefined'&&STORIES.find(x=>x.slug===slug))||null;if(!s)return null;
  /* 1. a table written in the story */
@@ -240,16 +240,17 @@ function rotator(getHost,pick,ms,start,opts){let i=start||0,face=0,cur=null;
 /* the box under the cover: every show, poster then facts */
 rotator(()=>{const b=document.querySelector('.cvr .pbx');if(b)b._busy=true;return b},()=>evs(),8000,window.EP_COVER_POSTERS?7:0,{worship:1,noweek:!!window.EP_COVER_POSTERS});
 /* the cover itself becomes a poster rotator when the page opts in */
-if(window.EP_COVER_POSTERS)rotator(()=>document.querySelector('.cvr .cimg'),()=>{const E=evs();const big=E.filter(e=>BIG.test(e.venue||''));return big.length>=3?big:E},9000);
+if(window.EP_COVER_POSTERS)rotator(()=>document.querySelector('.cvr .cimg'),()=>{return evs()},9000);
 })();
 /* Variety: shuffle the event pool each visit, spread across venues and kinds, so the same few shows don't loop */
 window.epMix=function(L){try{
- if(window.EP_GOTHAM){const BIGV=/climate pledge|wamu|paramount|moore|5th avenue|mccaw|benaroya|neptune|showbox|el corazon|funhouse|substation|chop suey|clock-out|barboza|neumos|sunset tavern|tractor|crocodile|central saloon|blue moon|conor byrne|nectar|q nightclub|vera project|madame lou|belltown yacht|orient express|darrell|monkey pub|lo-fi|high dive|skylark|kremwerk|re-bar|baba yaga|corson|cannonball|triple door|royal room|egan|jazz alley|town hall/i,T1=/climate pledge|wamu|paramount|moore|showbox sodo|lumen field|t-mobile park|tacoma dome/i,HARD=/^(metal|punk|goth|rock|hip-hop|electronic|indie|r&b|jazz|latin)$/i,SOFT=/family|kids|magic hour|student|storytime|sing-?along|santa|godspell|children|toddler|school/i;
+ if(window.EP_GOTHAM){const BIGV=/climate pledge|wamu|paramount|moore|5th avenue|mccaw|benaroya|neptune|showbox|el corazon|funhouse|substation|chop suey|clock-out|barboza|neumos|sunset tavern|tractor|crocodile|central saloon|blue moon|conor byrne|nectar|q nightclub|vera project|madame lou|belltown yacht|orient express|darrell|monkey pub|lo-fi|high dive|skylark|kremwerk|re-bar|baba yaga|corson|cannonball|triple door|royal room|egan|jazz alley|town hall/i,T1=/climate pledge|wamu|paramount|moore|showbox sodo|lumen field|t-mobile park|tacoma dome/i,HARD=/^(live|metal|punk|goth|rock|hip-hop|electronic|indie|r&b|jazz|latin|rockabilly|country|folk|blues)$/i,SOFT=/family|kids|magic hour|student|storytime|sing-?along|santa|godspell|children|toddler|school/i;
   const seed=window.__epSeed||(window.__epSeed=Math.floor(Math.random()*1e9));const h=s=>{let v=seed>>>0;for(const c of s)v=Math.imul(v^c.charCodeAt(0),2654435761)>>>0;return v};
   const nm=x=>String((x.ev&&x.ev.artists)||x.bigText||'').toLowerCase().split(/\s+[-–—:|@]\s+|\s+w\/\s+|\s*\(/)[0].replace(/[^a-z0-9 ]/g,'').trim();
   const seen=new Set(),hot=[],top=[],rest=[];
   L.slice().sort((a,b)=>String(a.ev.date).localeCompare(String(b.ev.date))).forEach(x=>{const e=x.ev;if(!e)return;const t=String(e.artists||''),v=String(e.venue||'');if(SOFT.test(t+' '+v)||/^(family|festival|other|community|worship|support|sports)$/i.test(e.genre||''))return;if(!BIGV.test(v)&&!HARD.test(e.genre||''))return;const k=nm(x),k2=String(e.venue||'').toLowerCase()+'|'+e.date;if(!k||seen.has(k)||seen.has(k2))return;seen.add(k);seen.add(k2);x.tag='SEATTLE AFTER DARK · '+String(x.tag||'').split(' · ').pop();(e.hot?hot:T1.test(v)?top:rest).push(x)});
-  const LOUD=x=>/^(rock|metal|punk|goth|hardcore|industrial|electronic|indie|live|hip-hop)$/i.test((x.ev&&x.ev.genre)||'')?1:0;rest.sort((a,b)=>LOUD(b)-LOUD(a)||h(nm(a))-h(nm(b)));top.sort((a,b)=>LOUD(b)-LOUD(a));const out=hot.slice();let i=0,j=0;while(i<top.length||j<rest.length){if(i<top.length)out.push(top[i++]);for(let n=0;n<2&&j<rest.length;n++)out.push(rest[j++])}
+  /* every show has the same chance: no big rooms, loud genres or marked shows first (owner, Dec 21, 2026: no favorites) */
+  const out=hot.concat(top,rest).sort((a,b)=>h(nm(a))-h(nm(b)));
   if(out.length>=4)return out}
  const seed=window.__epSeed||(window.__epSeed=Math.floor(Math.random()*1e9));
  const nm=x=>String((x.ev&&x.ev.artists)||x.bigText||x.name||'').toLowerCase().split(/\s+[-–—:|@]\s+|\s*\(/)[0].replace(/[^a-z0-9 ]/g,'').trim();

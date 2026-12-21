@@ -2,6 +2,13 @@
 
 These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad coverage and photo directives supersede all earlier music-only and fixed-priority selection rules. Every daily update, routine or helper working in this repo follows them.
 
+## No rankings, no favorites (owner hard rule, Dec 21, 2026: "dont show any top 5 or other favoritism")
+- Nothing on the site ranks, picks or favors anyone or anything. No top 5, top 10, best of, picks, favorites, featured, must-see, hottest, most popular, fan polls, countdowns or "worst city" lists, and no story about somebody else's ranking.
+- Lists run A to Z, or by date and time. No band, venue, business or genre goes first because of who it is, how big the room is or how often it plays. Event cards give every show the same chance.
+- Write what a place or band is, not how good it is: no "beloved", "favorite", "acclaimed", "top", "best-known", "award-winning".
+- Comments sort by Newest or Oldest only.
+- This overrides anything below that puts chosen venues or bands first in what readers see. The venue and band lists below are research sources, not a display order. The owner's own story orders for Crime Watch, Politics and Tech still stand.
+
 ## What the site covers
 - Broad Seattle-area culture, people, independent businesses, entertainment, nightlife, visual art, photographers, models, tattoo shops, burlesque, music, activism, public safety and the complete 68-category Seattle Scene Matrix. Maintain a separate public What We Cover category index. Never restore browser-side or build-time music-only filters; do not destructively delete valid nonmusic stories, archives, headlines or share pages.
 - Each of the 68 original categories gets a target of at least one newly featured local person, organization, artist, venue or business every day, with original concise copy and as many verified public links as possible. Categorize source pools and choose randomly among never-featured verified subjects. Deduplicate across categories and publication history; no repeated artists or venues toward the daily quota. Prioritize previously uncovered subjects rather than biggest shows or repeatedly featuring El Corazón. Log coverage and redrawn or unresolved categories honestly.
@@ -104,7 +111,7 @@ Rules for every source:
 - Facts come from the venue listing and the band's own pages (Bandcamp, official site). Never invent members, records, quotes or history. If a fact can't be found, leave it out.
 
 ## This Weekend (section near the top of the page)
-- Shows the coming Friday and Saturday: up to three venues each night, picked from Club News Sources in priority order, with who's playing. It fills itself from data/cal.json every week, so keep those venues' Friday and Saturday rock, punk and burlesque shows in the calendar, verified on the venue's own calendar.
+- Shows the coming Friday and Saturday: every rock, punk, live and burlesque show in data/cal.json, in time order, all venues treated the same (owner, Dec 21, 2026). It fills itself every week, so keep Friday and Saturday shows in the calendar, verified on the venue's own calendar.
 - Under each headliner, a short note lives in data/weekend.json (one entry per date and venue): what the band is, what kind of music, and real news from the band's or label's own posts, press releases, PR and interviews. Quote only words actually found, and link the source. If nothing newsworthy turns up, write no note rather than filler.
 - Label it only "This Weekend". Never call anything a pick or a recommendation.
 
@@ -190,7 +197,7 @@ Bookers (talent buyers):
 
 ## Band network (owner's standing rule, Dec 2, 2026)
 - The core coverage is local Seattle bands at the level of 38 Coffin (surf-garage punk, fronted by Lauren Goffin) and Space Cretins, plus the bands they share bills with at Seattle bars, and those bands' bill-mates. Local Seattle-area bands only.
-- The network list lives in data/network.json (name, circle, genre, official link, priority). The calendar and Music pages show it as a small collapsed "Seattle band network" list and put network bands' shows first on each day. Put these bands first in stories too, and add a band when a verified bill shows it playing with a network band. Official links only; no photo without a credited, legal source.
+- The network list lives in data/network.json (name, circle, genre, official link, priority). It is a research list only: the calendar and Music pages no longer show it or put its shows first (owner, Dec 21, 2026: no favorites). Add a band when a verified bill shows it playing with a network band. Official links only; no photo without a credited, legal source.
 - Priority bands from the venue survey (Dec 2, 2026): data/venue_survey.json counts who played the site's listed rooms most, Dec 2025 to booked 2027 dates (1,612 shows). The top 20 are in data/network.json with survey_rank, priority true: The Scoffs, Black Ends, Mister Blank, Sunbather Die, Living with a Bear, Zailee Haze, Star Matriarch, The Beautiful Freaks, The Dining Dead, Zookraught, then The Georgetown Orbits, Where's Beth, Storm Boy, GRRRizzly, Henry Mansfield, Licorice Chamber, Carson Daniel, Dead Bars, Glass Cannons, Royal Blunder. Their official links still need finding; add one only when verified. Rerun the survey every few months.
 - KEXP Sonic Reducer list (Dec 2, 2026): data/kexp_sonic_reducer.json has every artist the show played Jan 2025 to Nov 2026 with play counts, local and Pacific Northwest bands first (407 of them, each with its source). Use it to find punk bands for the network; a band joins data/network.json only after a verified current Seattle-area bill.
 
@@ -317,7 +324,7 @@ Every Seattle editorial update must read the authorized private source-archive d
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)
 - Every search box must work and must show its answer right under the box, never below other content. Test every box by typing in it before publishing any change near it.
 - The box in the menu searches the whole site (search27.js, search27.css): site pages, bands, music links, stories, shows and events, major events, businesses, places to visit, crime news and police statements. Best answers show as you type; Enter opens the full results page (/#search=words). It handles accents, word endings, close spellings ("Did you mean"), dates (tonight, tomorrow, this weekend) and falls back to partial matches.
-- Bands page: the box sits below the style and town dropdowns with the answers directly under it. Eight bands or fewer open with everything the site knows (link, shows, stories, rooms played, KEXP plays, bands in the same circle).
+- Bands page: the box sits below the style and town dropdowns with the answers directly under it. Eight bands or fewer open with what the site knows, the same kind of facts for every band: link, shows, stories and rooms played (A to Z, no counts). No play counts, no "related" or "circle" lists.
 - Business Board: event cards never cover or move the list while someone is searching or has picked a type (busy() in posters.js).
 - Music and Calendar: typing searches every upcoming date, not only the next 7 days.
 - All of it runs in the reader's browser from the site's own files: no scheduled task.

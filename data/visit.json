@@ -16,7 +16,7 @@
     },
     {
      "name": "Golden Gardens Park",
-     "blurb": "This Ballard park faces west over Puget Sound and the Olympic Mountains, making it a favorite for sunsets. Beach fire pits are available, and the tide pools and loop trails give visitors plenty to explore. An off-leash dog area sits at the northern end. The Burke-Gilman Trail ends here, so it is also an easy bike destination.",
+     "blurb": "This Ballard park faces west over Puget Sound and the Olympic Mountains, with a view of the sunset. Beach fire pits are available, and the tide pools and loop trails give visitors plenty to explore. An off-leash dog area sits at the northern end. The Burke-Gilman Trail ends here, so it is also an easy bike destination.",
      "address": "8498 Seaview Pl NW, Seattle",
      "phone": "",
      "hours": "",
@@ -52,7 +52,7 @@
     },
     {
      "name": "Constellation Park",
-     "blurb": "Just south of Alki, this small West Seattle shoreline is one of the city's most popular tide-pooling spots. Visitors come at low tide to look at sea life in the rocks, and the park is also listed as a place for evening bonfires.",
+     "blurb": "Just south of Alki, this small West Seattle shoreline has tide pools. Visitors come at low tide to look at sea life in the rocks, and the park is also listed as a place for evening bonfires.",
      "address": "3521 Beach Dr SW, Seattle",
      "phone": "",
      "hours": "",
@@ -121,7 +121,7 @@
     },
     {
      "name": "Gas Works Park",
-     "blurb": "Gas Works sits on the site of a former coal gasification plant, and rusted towers and machinery were left in place as industrial sculpture. The hill above offers views of Lake Union and the downtown skyline and is a favorite spot for kite flying.",
+     "blurb": "Gas Works sits on the site of a former coal gasification plant, and rusted towers and machinery were left in place as industrial sculpture. The hill above offers views of Lake Union and the downtown skyline and is used for kite flying.",
      "address": "2101 N Northlake Way, Seattle",
      "phone": "",
      "hours": "",
@@ -409,7 +409,7 @@
     },
     {
      "name": "Gas Works Park Hill",
-     "blurb": "The hillside at Gas Works is a favorite for views of Lake Union and the downtown skyline, and for kite flying.",
+     "blurb": "The hillside at Gas Works has views of Lake Union and the downtown skyline and is used for kite flying.",
      "address": "2101 N Northlake Way, Seattle",
      "phone": "",
      "hours": "",
@@ -1009,7 +1009,7 @@
     },
     {
      "name": "Beecher's Handmade Cheese",
-     "blurb": "A Pike Place Market cheese maker listed among the market's best-known businesses.",
+     "blurb": "A Pike Place Market cheese maker.",
      "address": "Pike Place Market, Seattle",
      "phone": "",
      "hours": "",

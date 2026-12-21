@@ -329,42 +329,6 @@
    "photo_status": "Owner-approved crime graphic (no specific legal photo)."
   },
   {
-   "id": "cw-seattle-package-theft-ranking-2026-12-14",
-   "date": "2026-12-14",
-   "published": "2026-12-17",
-   "hood": "Citywide",
-   "kind": "Property crime",
-   "headline": "Study ranks Seattle fifth-worst U.S. city for holiday package theft",
-   "body": [
-    "Seattle ranks fifth among 92 U.S. cities for holiday package theft in a study by Vivint, a Utah-based home security company, FOX 13 Seattle and MyNorthwest reported on Dec. 14. The ranking combines police-reported property crime per 100,000 residents with monthly online searches related to stolen holiday packages.",
-    "Seattle averaged about 880 police-reported property crimes per 100,000 residents in November and December and about 15 package-theft searches per 100,000 residents a month, according to the reports. St. Louis, Atlanta, Minneapolis and Denver ranked worse, and Cleveland ranked sixth."
-   ],
-   "statement": null,
-   "sources": [
-    [
-     "FOX 13 Seattle · Seattle ranks fifth-worst US city for holiday package theft, study finds",
-     "https://www.fox13seattle.com/news/seattle-holiday-package-theft"
-    ],
-    [
-     "MyNorthwest · Seattle in top 5 for package theft",
-     "https://mynorthwest.com/crime-blotter/seattle-top-5-package-theft/4311857"
-    ]
-   ],
-   "photo": {
-    "src": "img/graphics/crime-watch-police-lights.svg",
-    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
-    "credit": "The Guitar Doug Report",
-    "graphic": true
-   },
-   "photo_status": "Owner-approved crime graphic (no specific legal photo).",
-   "video": {
-    "id": "M11OE-jR5eA",
-    "outlet": "KIRO 7 News",
-    "title": "Report: Seattle among top 5 worst cities for holiday package theft",
-    "date": "2026-12-14"
-   }
-  },
-  {
    "id": "cw-sr-509-drive-by-homicide-2026-12-11",
    "date": "2026-12-11",
    "published": "2026-12-17",

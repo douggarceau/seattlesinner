@@ -31,7 +31,7 @@ function details(){
  if(extra)return extra;
  const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
  return extra=Promise.allSettled([
-  get('/data/bands.json').then(d=>{const M=d.bands||{};bands.forEach(b=>{const x=M[b.dk];if(!x)return;b.style=x.style||NONE;b.genre=x.genre||'';b.also=(x.also||[]).join(' ');if(x.area)b.area=x.area;b.about=x.about||'';b.rooms=x.rooms||null;b.kexp=x.kexp||null;b.circle=x.circle||'';
+  get('/data/bands.json').then(d=>{const M=d.bands||{};bands.forEach(b=>{const x=M[b.dk];if(!x)return;b.style=x.style||NONE;b.genre=x.genre||'';b.also=(x.also||[]).join(' ');if(x.area)b.area=x.area;b.about=x.about||'';b.rooms=x.rooms||null;
    b.note=x.status==='disbanded'?'Broken up':x.status==='reunion-only'?'Reunion shows only':x.type==='cover_band'?'Cover band':x.type==='tribute_act'?'Tribute act':''})}),
   get('/data/cal.json').then(d=>{const t=pacific(),by=new Map(bands.filter(b=>b.k.length>3).map(b=>[b.k,b]));
    (d.events||[]).filter(e=>e.date>=t&&e.artists&&e.reported_status!=='EventCancelled'&&!/\b(drag|queer\w*|lgbt\w*|pride)\b/i.test(e.artists)&&/^(live|jazz|rock|metal|indie|punk|rockabilly|country|hip-hop|blues|folk|pop|soul)$/.test(e.genre||'')).sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
@@ -46,15 +46,13 @@ function near(t,names,n=4){const k=key(t);if(k.length<4)return[];const max=k.len
 /* everything the site knows about one band */
 function stories(b){let L=[];try{L=window.ALL_STORIES||STORIES}catch(_){return[]}const n=b.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/^The /,'[Tt]he '),r=RegExp('(^|[^\\w])'+n+'(?![\\w])');if(b.k.length<4&&!/^[A-Z0-9]+$/.test(b.name))return[];
  const s=L.filter(x=>x&&x.slug&&r.test([x.title,x.dek].concat(x.body||[]).join(' '))),seen=new Set();return s.filter(x=>!seen.has(x.slug)&&seen.add(x.slug)).sort((a,c)=>String(c.date).localeCompare(String(a.date))).slice(0,4)}
-const card=b=>{const S5=b.shows.slice(0,5),R=b.rooms?Object.entries(b.rooms).sort((a,c)=>c[1]-a[1]):[],T=stories(b),C=b.circle?bands.filter(x=>x!==b&&x.circle===b.circle):[];
+const card=b=>{const S5=b.shows.slice(0,5),R=b.rooms?Object.keys(b.rooms).sort((a,c)=>key(a).localeCompare(key(c))):[],T=stories(b);
  const line=(t,h)=>h?'<p><b>'+t+':</b> '+h+'</p>':'';
  return'<article class="bn-card"><h3><a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.name)+'</a></h3><p class="bn-m">'+E([b.genre||(b.style!==NONE?b.style:''),b.area,b.note].filter(Boolean).join(' · '))+'</p>'+(b.about?'<p>'+E(b.about)+'.</p>':'')+
  line('Listen or read more','<a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').split('?')[0].slice(0,60))+'</a>')+
  line('Upcoming shows',S5.map(s=>/^https?:\/\//.test(s.url||'')?'<a href="'+E(s.url)+'" target="_blank" rel="noopener">'+E([day(s.date),s.time,s.venue].filter(Boolean).join(', '))+'</a>':E(day(s.date)+', '+s.venue)).join('; '))+
  line('Stories',T.map(s=>'<a href="?story='+encodeURIComponent(s.slug)+'" data-sr-story="'+E(s.slug)+'">'+E(s.title)+'</a>').join('; '))+
- line('Rooms played or booked since Dec 2025',R.map(([v,n])=>E(v)+(n>1?' ('+n+')':'')).join(', '))+
- line('Radio',b.kexp?'KEXP’s Sonic Reducer has played them '+(b.kexp[0]===1?'once':b.kexp[0]===2?'twice':b.kexp[0]+' times')+' since January 2025, most recently '+E(new Date(b.kexp[1]+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))+'.':'')+
- line('Bands in the same circle',C.map(x=>'<button type="button" data-band27="'+E(x.name)+'">'+E(x.name)+'</button>').join(', '))+'</article>'};
+ line('Rooms played or booked since Dec 2025',R.map(E).join(', '))+'</article>'};
 const words=()=>flat(S.q).split(' ').filter(w=>w&&!/^(the|and|bands?)$/.test(w));
 function match(b,w){
  if(S.style){const [s,g]=S.style.split('~');if(b.style!==s||(g&&b.genre!==g))return false}
