@@ -313,3 +313,10 @@ html:has(#night-scene):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(
 #livecalls .lc-rt b{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.12em;color:#fff}
 #livecalls .lc-rt .lc-ck{margin-left:auto;font-variant-numeric:tabular-nums;color:#A9CBF2}
 #livecalls .lc-rt.off{display:none}
+
+/* police scanner bar (owner, Dec 21, 2026) */
+#livecalls .lc-scan{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px}
+#livecalls .lc-scan b{font:800 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:#fff;letter-spacing:.04em;margin-right:4px}
+#livecalls .lc-scan a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #6688AE;border-radius:6px;background:#0A1628;font:600 15px/1.2 "Libre Franklin",system-ui,sans-serif;color:#fff;text-decoration:none}
+#livecalls .lc-scan a:hover{border-color:#fff}
+#livecalls .lc-scan span{flex:1 1 100%;font:400 13px/1.4 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
