@@ -362,5 +362,5 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Prefer live pictures (owner, Dec 21, 2026: "maybe we should post live pics"): look first for a credited, licensed live shot of the band on stage.
 - The owner had the THEM story (/them/) removed on Dec 21, 2026. Do not restore it or write about that band.
 
-## Seattle Music News is the second tab: owner, Dec 21, 2026 ("second tab i mean")
-- The tab reads "Seattle Music News" and is second in the top row, right after Music, ahead of Bands, Seattle Music Calendar, Music Directory, Other Events and Crime Watch.
+## Top row order: owner, Dec 21, 2026 ("actually seattle music calender should be 2nd")
+- Music, Seattle Music Calendar, Seattle Music News, Bands, Music Directory, Other Events, Crime Watch.
