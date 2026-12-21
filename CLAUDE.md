@@ -357,3 +357,5 @@ Every Seattle editorial update must read the authorized private source-archive d
 ## Professional photos only — owner hard rule, Dec 21, 2026 ("all stories must have a pro shot promo, studio or live pic. no cell phone pics")
 - Every music story needs a professionally shot promo, studio or live picture of the band or musician it is about, legal and credited. No cell phone or snapshot pictures, no building, street or venue exterior pictures, no graphics, no archival stand-ins.
 - Set "pro": true inside the story's "photo" only after looking at the picture and checking it meets this rule. A story without it does not show in News or in search. Publish no music story without one. Crime Watch keeps its own picture rules.
+- Prefer live pictures (owner, Dec 21, 2026: "maybe we should post live pics"): look first for a credited, licensed live shot of the band on stage.
+- The owner had the THEM story (/them/) removed on Dec 21, 2026. Do not restore it or write about that band.
