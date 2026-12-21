@@ -4,7 +4,8 @@
    Sources on data.seattle.gov:
      tazs-3rd5  SPD Crime Data    block-level location, released daily after police approve the report
      33kz-ixgy  SPD Call Data     police beat only (the city withholds the address), released days later
-     kzjm-xkqj  Fire 911 Calls    live, within minutes: scenes of violence, fires and crashes only
+     kzjm-xkqj  Fire 911 Calls    live, within minutes: scenes of violence for the dates picked, fires and crashes
+                                  for the past 24 hours
    Privacy (owner hard rule, no victim information): sexual assault, kidnapping and domestic violence never
    get a pin or a block; fire addresses are cut to the hundred block and the pin is rounded; calls about
    children, crisis, suicide, overdose, medical and missing people are left out; so are animal calls.
@@ -75,7 +76,7 @@ async function loadCalls(days){const a=iso(now()-days*DAY);
  return rows.map(r=>({id:'p'+r.n,src:'call',k:/UNFOUNDED|DUPLICATE|CANCELLED/i.test(r.c||'')?'':callKind(r.d),also:[],t:P(r.q),beat:r.beat,h:'',pin:false,where:'',note:/ARREST MADE/i.test(r.c||'')?'Arrest made':/^REPORT WRITTEN|OTHER REPORT/i.test(r.c||'')?'Report written':''})).filter(r=>r.k&&BH[r.beat])}
 async function loadFire(days){const a=iso(now()-days*DAY);
  const rows=await soda('kzjm-xkqj',{select:'incident_number as n,address as b,type as d,datetime as o,latitude as y,longitude as x',where:`datetime>'${a}' AND (type like '%Fire%' OR type like '%MVI%' OR type like '%iolence%')`,order:'datetime DESC',limit:10000});
- return rows.map(r=>{const cross=/\//.test(r.b||''),q=v=>cross?+v:Math.round(+v*1e3)/1e3;return {id:'f'+r.n,src:'fire',k:fireKind(r.d),also:[],t:P(r.o),where:fireBlock(r.b),x:q(r.x),y:q(r.y),pin:+r.y>47&&+r.y<48,h:'',beat:'',dt:r.d}}).filter(r=>r.k)}
+ return rows.map(r=>{const cross=/\//.test(r.b||''),q=v=>cross?+v:Math.round(+v*1e3)/1e3;return {id:'f'+r.n,src:'fire',k:fireKind(r.d),also:[],t:P(r.o),where:fireBlock(r.b),x:q(r.x),y:q(r.y),pin:+r.y>47&&+r.y<48,h:'',beat:'',dt:r.d}}).filter(r=>r.k==='violence'||r.k&&r.t>now()-DAY)}
 const newest=L=>L.reduce((m,r)=>r.t>m?r.t:m,0);
 async function load(which){const id=++loadId,days=S.days;
  const F={crime:loadCrime,call:loadCalls,fire:loadFire};
@@ -160,8 +161,8 @@ function style(tj){const F=['Noto Sans Regular'],B=['Noto Sans Bold'],z=(...a)=>
   {id:'hglow',type:'line',source:'hoods',filter:['==',['get','neighborhood'],''],paint:{'line-color':'#fff','line-width':9,'line-blur':8,'line-opacity':.55}},
   {id:'hline',type:'line',source:'hoods',filter:['==',['get','neighborhood'],''],paint:{'line-color':'#fff','line-width':1.5}});
  if(tj)L.push(
-  {id:'rname',type:'symbol',source:'base','source-layer':'transportation_name',minzoom:13,layout:{'text-field':['get','name'],'text-font':F,'text-size':z(13,10,17,14),'symbol-placement':'line'},paint:{'text-color':'#B9C9DE','text-halo-color':'#0A1628','text-halo-width':1.4}},
-  {id:'pname',type:'symbol',source:'base','source-layer':'place',maxzoom:15,filter:['in',['get','class'],['literal',['suburb','quarter','neighbourhood']]],layout:{'text-field':['get','name'],'text-font':B,'text-size':z(10,10,14,14),'text-max-width':8,'symbol-sort-key':['coalesce',['get','rank'],99]},paint:{'text-color':'#F3E9D2','text-opacity':.85,'text-halo-color':'#0A1628','text-halo-width':1.5}});
+  {id:'rname',type:'symbol',source:'base','source-layer':'transportation_name',minzoom:13,layout:{'text-field':['get','name'],'text-font':F,'text-size':z(13,10,17,14),'symbol-placement':'line'},paint:{'text-color':'#B9C9DE','text-halo-color':'#0A1628','text-halo-width':1.4}});
+ L.push({id:'pname',type:'symbol',source:'names',maxzoom:15.5,layout:{'text-field':['get','name'],'text-font':B,'text-size':z(10,10,14,15),'text-max-width':7,'text-padding':3,'symbol-sort-key':['get','o']},paint:{'text-color':'#F3E9D2','text-opacity':.9,'text-halo-color':'#0A1628','text-halo-width':1.6}});
  const R=(a,b,c)=>['match',['get','g'],'people',a,'property',b,c];
  L.push(
   {id:'halo',type:'circle',source:'pts',filter:['==',['get','g'],'people'],paint:{'circle-color':'#fff','circle-blur':1,'circle-opacity':.38,'circle-radius':['interpolate',['linear'],['zoom'],10,['case',['<=',['get','sev'],2],15,8],15,['case',['<=',['get','sev'],2],38,22]]}},
@@ -170,9 +171,11 @@ function style(tj){const F=['Noto Sans Regular'],B=['Noto Sans Bold'],z=(...a)=>
   {id:'fdot',type:'symbol',source:'fire',layout:{'icon-image':'dia','icon-size':['interpolate',['linear'],['zoom'],10,.5,15,1],'icon-allow-overlap':true,'icon-ignore-placement':true}},
   {id:'sel',type:'circle',source:'sel',paint:{'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#fff','circle-stroke-width':2,'circle-radius':16}},
   {id:'me',type:'circle',source:'me',paint:{'circle-color':'#fff','circle-stroke-color':'#3F7BD0','circle-stroke-width':4,'circle-radius':6}});
- const e={type:'geojson',data:FC([])},src={beats:{type:'geojson',data:D.beats||FC([]),promoteId:'beat'},hoods:{type:'geojson',data:D.hoods||FC([])},pts:e,fire:e,sel:e,me:e};
+ const e={type:'geojson',data:FC([])},src={beats:{type:'geojson',data:D.beats||FC([]),promoteId:'beat'},hoods:{type:'geojson',data:D.hoods||FC([])},pts:e,fire:e,sel:e,me:e,names:{type:'geojson',data:names()}};
  if(tj)src.base={type:'vector',tiles:tj.tiles,maxzoom:tj.maxzoom||14,attribution:'<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>'};
  return {version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:src,layers:L}}
+/* neighborhood names sit in the middle of each area, largest areas first */
+function names(){return FC(!D.hoods?[]:D.hoods.features.filter(f=>f.geometry).map(f=>{const b=box(f.geometry.coordinates),n=f.properties.neighborhood;return pt([(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2],{name:hood(n),o:-(b[1][0]-b[0][0])*(b[1][1]-b[0][1])})}))}
 function diamond(){const c=document.createElement('canvas');c.width=c.height=44;const g=c.getContext('2d');g.translate(22,22);g.rotate(Math.PI/4);g.shadowColor='#F3E9D2';g.shadowBlur=8;g.fillStyle='#F3E9D2';g.fillRect(-9,-9,18,18);g.shadowBlur=0;g.fillStyle='#0E1D34';g.fillRect(-4,-4,8,8);return g.getImageData(0,0,44,44)}
 const CITY=[[-122.437,47.495],[-122.236,47.736]];
 async function build(){
