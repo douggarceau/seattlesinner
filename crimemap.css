@@ -28,7 +28,9 @@
 #crmap .cm-stamp{display:grid;gap:2px;margin:0 0 6px;font:400 13px/1.45 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
 #crmap .cm-stamp b{color:#fff;font-weight:600}
 #crmap .cm-list{border-top:1px solid rgba(255,255,255,.1)}
-#crmap .cm-row{width:100%;background:none;border-left:0;border-right:0;border-top:0;border-radius:0;text-align:left;cursor:pointer;color:#fff}
+#crmap .cm-row{display:grid;grid-template-columns:178px minmax(0,1fr);gap:10px;width:100%;min-height:0;height:auto;margin:0;padding:9px 6px!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.1)!important;border-radius:0!important;box-shadow:none;text-align:left;cursor:pointer;color:#fff}
+#crmap .cm-row:hover{background:rgba(255,255,255,.06)!important}
+#crmap .cm-row .crtag{justify-self:start}
 #crmap .cm-more{margin:12px 0 0}
 #crmap .cm-src{margin:12px 0 0}
 #crmap .cm-src a{color:#fff}
@@ -55,6 +57,7 @@
  #crmap .cm-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
  #crmap .cm-q{grid-column:1/2}
  #crmap .cm-bar select,#crmap .cm-bar input{font-size:16px}
+ #crmap .cm-row{grid-template-columns:minmax(0,1fr);gap:5px}
  #crmap .cm-map{height:66vh}
  #crmap .cm-play{flex-wrap:wrap}
  #crmap .cm-play output{order:5;flex-basis:100%;text-align:left}

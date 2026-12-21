@@ -20,7 +20,7 @@ const T={homicide:['Homicide','people',1],shooting:['Shooting or shots fired','p
  violence:['Scene of violence','fire',1],fire:['Fire','fire',2],crash:['Crash','fire',3]};
 const NOPIN={sexual:1,kidnap:1,dv:1};
 const SRC={crime:'Police report',call:'Police call',fire:'Fire and medic call'};
-const HN={'DOWNTOWN COMMERCIAL':'Downtown','UNIVERSITY':'University District','SLU/CASCADE':'South Lake Union','CENTRAL AREA/SQUIRE PARK':'Central District','CHINATOWN/INTERNATIONAL DISTRICT':'Chinatown-International District','LAKECITY':'Lake City','SANDPOINT':'Sand Point','BITTERLAKE':'Bitter Lake','EASTLAKE - EAST':'Eastlake (east)','EASTLAKE - WEST':'Eastlake (west)','ROXHILL/WESTWOOD/ARBOR HEIGHTS':'Roxhill, Westwood and Arbor Heights','JUDKINS PARK/NORTH BEACON HILL':'Judkins Park','MONTLAKE/PORTAGE BAY':'Montlake and Portage Bay','MADRONA/LESCHI':'Madrona and Leschi','ROOSEVELT/RAVENNA':'Roosevelt and Ravenna','BRIGHTON/DUNLAP':'Brighton and Dunlap','LAKEWOOD/SEWARD PARK':'Lakewood and Seward Park','CLAREMONT/RAINIER VISTA':'Claremont and Rainier Vista','FAUNTLEROY SW':'Fauntleroy','COMMERCIAL DUWAMISH':'Duwamish industrial area','COMMERCIAL HARBOR ISLAND':'Harbor Island','SODO':'Sodo'};
+const HN={'DOWNTOWN COMMERCIAL':'Downtown','UNIVERSITY':'University District','SLU/CASCADE':'South Lake Union','CENTRAL AREA/SQUIRE PARK':'Central District','CHINATOWN/INTERNATIONAL DISTRICT':'Chinatown-International District','LAKECITY':'Lake City','SANDPOINT':'Sand Point','BITTERLAKE':'Bitter Lake','EASTLAKE - EAST':'Eastlake (east)','EASTLAKE - WEST':'Eastlake (west)','ROXHILL/WESTWOOD/ARBOR HEIGHTS':'Roxhill, Westwood and Arbor Heights','JUDKINS PARK/NORTH BEACON HILL':'Judkins Park','MONTLAKE/PORTAGE BAY':'Montlake and Portage Bay','MADRONA/LESCHI':'Madrona and Leschi','ROOSEVELT/RAVENNA':'Roosevelt and Ravenna','BRIGHTON/DUNLAP':'Brighton and Dunlap','LAKEWOOD/SEWARD PARK':'Lakewood and Seward Park','CLAREMONT/RAINIER VISTA':'Claremont and Rainier Vista','FAUNTLEROY SW':'Fauntleroy','COMMERCIAL DUWAMISH':'Duwamish industrial area','COMMERCIAL HARBOR ISLAND':'Harbor Island','SODO':'Sodo','BALLARD SOUTH':'Ballard (south)','BALLARD NORTH':'Ballard (north)'};
 /* Neighborhoods inside each police beat, most reports first (SPD Crime Data, Dec 2025 to Dec 2026). */
 const BH={B1:['BALLARD SOUTH'],B2:['FREMONT','BALLARD SOUTH','PHINNEY RIDGE'],B3:['WALLINGFORD','FREMONT'],C1:['CAPITOL HILL','MILLER PARK','EASTLAKE - EAST'],C2:['MILLER PARK','MONTLAKE/PORTAGE BAY','CENTRAL AREA/SQUIRE PARK'],C3:['CENTRAL AREA/SQUIRE PARK','MADRONA/LESCHI','MADISON PARK'],D1:['BELLTOWN','SLU/CASCADE'],D2:['SLU/CASCADE','QUEEN ANNE'],D3:['SLU/CASCADE','EASTLAKE - WEST'],E1:['CAPITOL HILL'],E2:['CAPITOL HILL','FIRST HILL'],E3:['FIRST HILL','CAPITOL HILL'],F1:['HIGH POINT','NORTH DELRIDGE','HIGHLAND PARK'],F2:['ROXHILL/WESTWOOD/ARBOR HEIGHTS','SOUTH DELRIDGE','HIGHLAND PARK'],F3:['HIGHLAND PARK','SOUTH PARK'],G1:['FIRST HILL'],G2:['CENTRAL AREA/SQUIRE PARK','JUDKINS PARK/NORTH BEACON HILL','MADRONA/LESCHI'],G3:['JUDKINS PARK/NORTH BEACON HILL','MADRONA/LESCHI'],J1:['GREENWOOD','BALLARD NORTH'],J2:['BALLARD NORTH','GREENWOOD','PHINNEY RIDGE'],J3:['ROOSEVELT/RAVENNA','GREENWOOD','PHINNEY RIDGE'],K1:['DOWNTOWN COMMERCIAL'],K2:['PIONEER SQUARE','DOWNTOWN COMMERCIAL','CHINATOWN/INTERNATIONAL DISTRICT'],K3:['CHINATOWN/INTERNATIONAL DISTRICT','PIONEER SQUARE'],L1:['LAKECITY','NORTHGATE'],L2:['NORTHGATE'],L3:['LAKECITY','SANDPOINT'],M1:['DOWNTOWN COMMERCIAL','BELLTOWN'],M2:['DOWNTOWN COMMERCIAL','SLU/CASCADE'],M3:['DOWNTOWN COMMERCIAL'],N1:['BITTERLAKE','GREENWOOD'],N2:['BITTERLAKE','NORTHGATE'],N3:['NORTHGATE','GREENWOOD'],O1:['SODO'],O2:['SODO','GEORGETOWN'],O3:['GEORGETOWN','MID BEACON HILL'],Q1:['MAGNOLIA'],Q2:['QUEEN ANNE'],Q3:['QUEEN ANNE','SLU/CASCADE'],R1:['NORTH BEACON HILL','MID BEACON HILL'],R2:['MOUNT BAKER','CLAREMONT/RAINIER VISTA','NORTH BEACON HILL'],R3:['COLUMBIA CITY','LAKEWOOD/SEWARD PARK','HILLMAN CITY'],S1:['NEW HOLLY','SOUTH BEACON HILL','MID BEACON HILL'],S2:['BRIGHTON/DUNLAP','RAINIER BEACH'],S3:['RAINIER BEACH','RAINIER VIEW'],U1:['UNIVERSITY','ROOSEVELT/RAVENNA'],U2:['UNIVERSITY'],U3:['SANDPOINT','ROOSEVELT/RAVENNA'],W1:['NORTH ADMIRAL','ALKI','NORTH DELRIDGE'],W2:['ALASKA JUNCTION','MORGAN'],W3:['MORGAN','FAUNTLEROY SW','ROXHILL/WESTWOOD/ARBOR HEIGHTS']};
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -56,7 +56,7 @@ function callKind(t){t=String(t||'').replace(/\(NO SHOOTINGS?\)/g,'').replace(/\
  if(/TRESPASS|PROWLER/.test(t))return'trespass';if(/D\.U\.I|DUI/.test(t))return'dui';if(/FIGHT|^DISTURBANCE( - OTHER)?$/.test(t))return'fight';return''}
 function fireKind(t){t=String(t||'');if(/violence/i.test(t))return'violence';if(/alarm|illegal|food|watch|response/i.test(t))return'';if(/^MVI/i.test(t))return'crash';if(/\bfire\b/i.test(t))return'fire';return''}
 
-const S={show:'all',kind:'',hood:'',days:7,q:'',more:30,play:0,at:null};
+const S={show:'all',kind:'',hood:'',days:7,q:'',more:12,play:0,at:null};
 const D={crime:[],call:[],fire:[],stamp:{},err:{},hoods:null,beats:null};
 let root=null,map=null,ready=false,pop=null,timer=0,raf=0,loadId=0,me=null,still=false;
 try{still=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(_){}
@@ -111,14 +111,14 @@ function shell(){const d=document.createElement('details');d.className='cwx-hood
  <div class="cm-list" aria-live="off"></div>
  <p class="cwx-src cm-src">Source: City of Seattle Open Data. <a href="https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5" target="_blank" rel="noopener">Police reports</a> · <a href="https://data.seattle.gov/Public-Safety/Call-Data/33kz-ixgy" target="_blank" rel="noopener">Police calls</a> · <a href="https://data.seattle.gov/d/kzjm-xkqj" target="_blank" rel="noopener">Fire and medic calls</a></p></div>`;
  d.addEventListener('toggle',()=>{if(d.open)open();else halt()});
- d.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f||f==='q')return;S[f]=f==='days'?+e.target.value:e.target.value;S.more=30;if(pop)pop.remove();
+ d.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f||f==='q')return;S[f]=f==='days'?+e.target.value:e.target.value;S.more=12;if(pop)pop.remove();
   if(f==='days'){reset();['crime','call','fire'].forEach(k=>D[k]=[]);D.stamp={};paint();load();return}
   paint();if(f==='hood')zoomHood()});
- let qt=0;d.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.f==='q'){clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();S.more=30;paint();fitResults()},250)}
+ let qt=0;d.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.f==='q'){clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();S.more=12;paint();fitResults()},250)}
   if(e.target.type==='range'){S.play=0;label();seek(+e.target.value/1000)}});
  d.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-id]');if(!b)return;const a=b.dataset.a;
   if(b.dataset.id){e.preventDefault();go(b.dataset.id);return}
-  if(a==='play'){S.play?stop():play()}else if(a==='all')reset();else if(a==='more'){S.more+=60;list()}else if(a==='me')near()});
+  if(a==='play'){S.play?stop():play()}else if(a==='all')reset();else if(a==='more'){S.more+=40;list()}else if(a==='me')near()});
  return d}
 
 let shown=[];
@@ -135,7 +135,7 @@ function paint(){if(!root)return;shown=pick();
  $('.cm-stamp').innerHTML=L.join('');
  list();draw()}
 function list(){const L=shown.slice(0,S.more);
- $('.cm-list').innerHTML=L.map(r=>`<button type="button" class="crrow cm-row" data-id="${E(r.id)}"><span class="crtag">${E(T[r.k][0])}</span><span><b>${E(r.where||place(r))}</b><span class="m">${E([r.where?place(r):'',r.src==='call'?'Beat '+r.beat:(!r.where?'block withheld':''),when(r.t),SRC[r.src],r.note].filter(Boolean).join(' · '))}</span></span></button>`).join('')+
+ $('.cm-list').innerHTML=L.map(r=>`<button type="button" class="crrow cm-row" data-id="${E(r.id)}"><span class="crtag">${E(T[r.k][0])}</span><span><b>${E(r.where||place(r))}</b><span class="m">${E([r.where?place(r):'',r.src==='call'?'Beat '+r.beat:(!r.where?'Block withheld':''),when(r.t),SRC[r.src],r.note].filter(Boolean).join(' · '))}</span></span></button>`).join('')+
   (shown.length>S.more?'<button type="button" class="cm-btn cm-more" data-a="more">Show More</button>':'')||
   `<p class="empty">${D.checked||D.stamp.crime!=null?'No records match.':'Loading…'}</p>`}
 function msg(t){const m=$('.cm-msg');m.textContent=t||'';m.hidden=!t}
@@ -233,7 +233,7 @@ function go(id){const r=find(id);if(!r)return;if(S.at!=null)reset();$('.cm-map')
  if(f){const b=box(f.geometry.coordinates);fit(b);card([r],[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2]);map.getSource('sel').setData(FC([]))}}
 function near(){msg('');if(!navigator.geolocation){msg('This browser does not share its location.');return}
  navigator.geolocation.getCurrentPosition(p=>{const x=p.coords.longitude,y=p.coords.latitude,h=hoodAt(x,y);if(!h){msg('Your location is outside the Seattle neighborhoods on this map.');return}
-  me=[x,y];S.hood=h;S.more=30;$('[data-f=hood]').value=h;paint();if(ready){map.getSource('me').setData(FC([pt(me)]));map.flyTo({center:me,zoom:14.5,duration:still?0:900})}},
+  me=[x,y];S.hood=h;S.more=12;$('[data-f=hood]').value=h;paint();if(ready){map.getSource('me').setData(FC([pt(me)]));map.flyTo({center:me,zoom:14.5,duration:still?0:900})}},
   ()=>msg('Location is turned off for this site in your browser.'),{maximumAge:6e4,timeout:1e4})}
 
 let built=false,lastPolice=0;
