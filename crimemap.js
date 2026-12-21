@@ -183,7 +183,7 @@ async function build(){
  if(b&&b.features)D.beats=FC(b.features.filter(f=>BH[f.properties.beat]));
  if(h&&h.features){D.hoods=h;D.fire.forEach(r=>{if(r.pin){r.h=hoodAt(r.x,r.y);r._s=''}});$('[data-f=hood]').innerHTML='';paint()}
  const el=$('.cm-map');el.innerHTML='';
- map=new maplibregl.Map({container:el,style:style(tj),bounds:CITY,fitBoundsOptions:{padding:14},maxBounds:[[-122.75,47.35],[-121.95,47.88]],minZoom:9,maxZoom:17.5,cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
+ map=new maplibregl.Map({container:el,style:style(tj),bounds:CITY,fitBoundsOptions:{padding:14},maxBounds:[[-122.75,47.35],[-121.95,47.88]],minZoom:9,maxZoom:17.5,cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:false}});
  map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');map.addControl(new maplibregl.FullscreenControl(),'top-right');
  map.on('load',()=>{map.addImage('dia',diamond(),{pixelRatio:2});ready=true;draw();if(S.hood)zoomHood();pulse()});
  map.on('click',e=>{const q=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]];const f=map.queryRenderedFeatures(q,{layers:['fdot','dot']});
