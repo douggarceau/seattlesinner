@@ -339,7 +339,8 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Seattle bands show by name alone: no style, genre, town, status, description or next-show line, anywhere (Bands list, page one, site search, Seattle Desk). No style or town filters and no style picker in the Seattle Ten Song Player. This replaces the earlier style and town rules. Never add labels back from data/bands.json unless the owner asks.
 
 ## Seattle Music Directory — owner, Dec 21, 2026
-- On page one, in closed dropdowns, A to Z: bars, club owners and bookers, instrument shops, music venues, music writers and press, nightclubs, producers and historians, radio and podcasts, record stores, recording studios. Files: dir27.js, data/directory.json, the SEATTLE MUSIC LINKS block and the public venue-people.json from the Seattle Desk.
+- On page one, in closed dropdowns, A to Z: bars, club owners and bookers, instrument shops, music venues, music writers and press, nightclubs, radio and podcasts, record stores, recording studios. Files: dir27.js, data/directory.json, the SEATTLE MUSIC LINKS block and the public venue-people.json from the Seattle Desk.
+- No producers or music historians in the directory or the music links (owner, Dec 21, 2026: "get producers and music historians off there").
 - Never add photographers or videographers (owner: "that's just going to create drama"), Seattle Opera, MoPOP, bakeries, restaurants, comedy or theater rooms, or any other business. Blurbs say what a place is: no ratings or rankings.
 
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)

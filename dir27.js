@@ -9,7 +9,7 @@ const key=s=>flat(s).replace(/^the /,'').replace(/ (tavern|saloon|seattle|studio
 const web=u=>/^https?:\/\//.test(u||'')?u:'';
 let data=null,q='';const open=new Set();
 function links(){const out=[];document.querySelectorAll('#music-links .gl-block').forEach(b=>{const k=b.dataset.kind,t=b.querySelector('h3').textContent.trim();
- const g=k==='venues'?'Music Venues':k==='studios'?'Recording Studios':/writer|press/i.test(t)?'Music Writers and Press':/radio|dj|podcast/i.test(t)?'Radio and Podcasts':k==='people'?'Producers and Historians':'';if(!g)return;
+ const g=k==='venues'?'Music Venues':k==='studios'?'Recording Studios':/writer|press/i.test(t)?'Music Writers and Press':/radio|dj|podcast/i.test(t)?'Radio and Podcasts':'';if(!g)return;
  b.querySelectorAll('.gl-grid a').forEach(a=>out.push({g,n:a.textContent.trim(),w:a.href,m:''}))});return out}
 const TITLE={'Music venues':'Music Venues','Recording studios':'Recording Studios','Record stores':'Record Stores','Instrument shops':'Instrument Shops'};
 function load(){if(data)return data;const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
