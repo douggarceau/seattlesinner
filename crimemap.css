@@ -64,10 +64,12 @@
 #livecalls .lc-rep td:last-child{width:132px;padding-right:0;padding-left:12px;color:#C9D6E6}
 #livecalls :is(.lc-foot,.lc-repb) :is(a,button){height:auto;min-height:0;margin:0;padding:3px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff;font:600 14px/1.4 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #livecalls .lc-foot{margin:10px 0 4px}
-#livecalls .lc-jail{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:0 0 8px;font:400 14px/1.45 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
-#livecalls .lc-jail b{font-weight:600;color:#A9CBF2}
-#livecalls .lc-jail a{padding:3px 0;color:#fff;font:600 14px/1.4 "Libre Franklin",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
-#livecalls .lc-jail span{flex-basis:100%}
+#livecalls .lc-rec{margin:12px 0 10px}
+#livecalls .lc-rec h4{margin:0 0 2px;font:600 16px/1.4 "Libre Franklin",system-ui,sans-serif;color:#A9CBF2;letter-spacing:0;text-transform:none}
+#livecalls .lc-rec p{display:grid;grid-template-columns:220px minmax(0,1fr);gap:2px 16px;align-items:baseline;margin:0;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font:400 14px/1.45 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
+#livecalls .lc-rec a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#livecalls .lc-rec p>a{font-weight:600;font-size:15px}
+#livecalls .lc-rec .lc-recn{display:block;border:0;font-size:13px;color:#C9D6E6}
 #livecalls .lc-src{margin:0;font:400 12px/1.5 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
 #livecalls .lc-src a{color:#fff}
 #livecalls .maplibregl-ctrl-group{background:#0F1F36;border:1px solid #6688AE;box-shadow:none}
@@ -83,6 +85,7 @@
 #livecalls .lc-pop b{font-weight:700;font-size:15px;color:#fff}
 @media(max-width:900px){#livecalls .lc-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){
+ #livecalls .lc-rec p{grid-template-columns:minmax(0,1fr)}
  #livecalls .lc-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  #livecalls .lc-bar input{grid-column:1/-1}
  #livecalls .lc-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -94,7 +97,7 @@
 html.lc-lock,html.lc-lock body{overflow:hidden!important}
 #livecalls.full{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;box-sizing:border-box;width:auto;max-width:none;margin:0;padding:12px 16px;background:#0B172A}
 #livecalls.full .lc-main{flex:1;height:auto;min-height:0;grid-template-columns:minmax(0,1fr) minmax(340px,430px)}
-#livecalls.full :is(.lc-src,.lc-rep,.lc-foot,.lc-jail){display:none}
+#livecalls.full :is(.lc-src,.lc-rep,.lc-foot,.lc-rec){display:none}
 #livecalls.full .lc-key{margin:8px 0 0}
 #livecalls.full .lc-bar,#livecalls.full .lc-tools{max-width:900px}
 #livecalls.full .lc-busy{margin:0 0 8px}
