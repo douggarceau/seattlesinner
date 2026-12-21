@@ -11,6 +11,7 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c));}return res;})));
     return;
   }
-  e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c));}return res;})
+  /* pages always ask the site for the newest copy, so a saved copy never hides new stories */
+  e.respondWith(fetch(r,r.mode==='navigate'?{cache:'no-cache'}:undefined).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c));}return res;})
     .catch(()=>caches.match(r).then(hit=>hit||(r.mode==='navigate'?caches.match('/'):undefined))));
 });
