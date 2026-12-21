@@ -2672,7 +2672,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  done=true;try{sessionStorage.setItem(KEY,"1")}catch(_){}
  setTimeout(()=>{const CI=document.querySelector(".cvr .cimg img");if(CI){const q=CI.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)CI.scrollIntoView({block:"center",behavior:"smooth"})}setTimeout(play,CI?650:0)},350)},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)stop()})})();</script>
-<!-- Site search: search27.js -->
+<!-- Site search: search27.js?v=1221n -->
 <style>
 .lspot a.eadv{position:absolute;inset:0;z-index:5;display:block;width:auto;height:auto;padding:0;gap:0;background:#0D0D0F url(img/ad-eric-maluk.jpg) center/cover no-repeat;border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .6s ease}
 .lspot a.eadv.on{opacity:1;pointer-events:auto}
@@ -3363,15 +3363,15 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <link rel="stylesheet" href="/crimemap.css?v=1221t">
 <script src="/crimemap.js?v=1221t" defer></script>
 <link rel="stylesheet" href="/bands27.css?v=1221f">
-<script src="/bands27.js?v=1221g" defer></script>
+<script src="/bands27.js?v=1221n" defer></script>
 <link rel="stylesheet" href="/desk27.css?v=1221a">
-<script src="/desk27.js?v=1221b" defer></script>
+<script src="/desk27.js?v=1221n" defer></script>
 <link rel="stylesheet" href="/player27.css?v=1221b">
-<script src="/player27.js?v=1221c" defer></script>
+<script src="/player27.js?v=1221n" defer></script>
 <link rel="stylesheet" href="/page1.css?v=1221b">
 <script src="/page1.js?v=1221a" defer></script>
 <link rel="stylesheet" href="/search27.css?v=1221a">
-<script src="/search27.js?v=1221a" defer></script>
+<script src="/search27.js?v=1221n" defer></script>
 <script src="/reader27.js?v=1217" defer></script>
 <script src="/imx.js?v=275d4ae670a5" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
 @layer tilefit{
@@ -4108,7 +4108,7 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
  function arrange(){
    const main=by('main27'), feed=by('view');
    if(!main || !feed || feed.parentNode!==main)return;
-   const directory=location.hash==='#music-links' && !!by('hero27') && !window.BANDS27; /* bands27.js shows the list on the Bands page */
+   const directory=location.hash==='#music-links' && !!by('hero27') && !window.BANDS27; /* bands27.js?v=1221n shows the list on the Bands page */
    if(list.parentNode!==main || list.previousElementSibling!==feed)feed.after(list);
    list.toggleAttribute('data-open',directory);
    list.classList.remove('gl-split');

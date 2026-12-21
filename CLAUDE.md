@@ -345,6 +345,9 @@ Every Seattle editorial update must read the authorized private source-archive d
 - A story shows when its topic is "music" (or it carries "music": true) and its slug does not start "nat-". Write Seattle music news only; do not write new politics, tech, culture or entertainment stories.
 - Crime Watch is its own tab and is unchanged. Washington Tech Companies stays as a side box on inner pages; the Tech News box is gone. Old stories and share pages are not deleted.
 
+## Band names only — owner, Dec 21, 2026 ("remove all the label describing my seattle bands", "they are wrong", "just the band")
+- Seattle bands show by name alone: no style, genre, town, status, description or next-show line, anywhere (Bands list, page one, site search, Seattle Desk). No style or town filters and no style picker in the Seattle Ten Song Player. This replaces the earlier style and town rules. Never add labels back from data/bands.json unless the owner asks.
+
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)
 - Every search box must work and must show its answer right under the box, never below other content. Test every box by typing in it before publishing any change near it.
 - The box in the menu searches the whole site (search27.js, search27.css): site pages, bands, music links, stories, shows and events, major events, businesses, places to visit, crime news and police statements. Best answers show as you type; Enter opens the full results page (/#search=words). It handles accents, word endings, close spellings ("Did you mean"), dates (tonight, tomorrow, this weekend) and falls back to partial matches.

@@ -23,7 +23,7 @@ function load(){
   const band=b=>{const S=(b.shows||[]).slice().sort((x,y)=>y.date.localeCompare(x.date)),ln=((L.bands||{})[key(b.band)]||{}).links||[],
      k=window.BANDS27?BANDS27.key(b.band):'',clip=k&&BANDS27.clip(k),
      mates=[...new Set(S.flatMap(s=>bill.get(s.date+'|'+s.room)||[]))].filter(n=>n!==b.band).sort((x,y)=>key(x).localeCompare(key(y)));
-   return{name:b.band,sub:S[0]?S[0].room:'',t:norm([b.band,S.map(s=>s.room+' '+s.town).join(' ')].join(' ')),
+   return{name:b.band,sub:'',t:norm([b.band,S.map(s=>s.room+' '+s.town).join(' ')].join(' ')),
     body:()=>line('Songs',clip?'<a href="#" data-play="'+E(k)+'" data-name="'+E(b.band)+'" data-url="'+E((ln[0]||{}).url||'')+'">▶ Play songs</a>':'')+
      line('Shows',S.map(s=>E([day(s.date),s.room,s.town].filter(Boolean).join(', '))).join('; '))+
      line('On the same bills',mates.map(E).join(', '))+
