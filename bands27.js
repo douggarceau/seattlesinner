@@ -8,6 +8,9 @@ const key=s=>deb(s).replace(/^\s*the /,'').replace(/[^a-z0-9]/g,'');
 const flat=s=>deb(s).replace(/[^a-z0-9]+/g,' ').trim();
 /* the keys in data/bands.json keep accented letters out, the way the file was built */
 const dkey=s=>s.toLowerCase().replace(/&/g,'and').replace(/^the /,'').replace(/[^a-z0-9]/g,'');
+/* names that start with a number sit among the other bands, where they are said: 38 Coffin under T (owner, Dec 21, 2026: no band gets a special spot) */
+const SAY={'4ust':'fourust','44go':'forty four go','38':'thirty eight','200':'two hundred'},ONE=['zero','one','two','three','four','five','six','seven','eight','nine'];
+const spell=t=>t.replace(/^\d\S*/,w=>SAY[w]||ONE[+w[0]]+' '+w);
 const NONE='Style not listed';
 const S={q:'',style:'',area:'',soon:false};let clips={},P=null,pk='';let bands=null,rest=[],root=null,extra=false;
 const pacific=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
@@ -20,7 +23,7 @@ function read(){
   b.querySelectorAll('.gl-grid a').forEach(a=>{
    const name=a.textContent.trim(),url=a.href;if(!name)return;
    if(kind==='artists'){const k=key(name);if(seen.has(k))return;seen.add(k);
-    bands.push({name,url,k,dk:dkey(name),sort:flat(name).replace(/^the /,''),group:title,style:NONE,genre:'',area:/puget/i.test(title)?'Puget Sound':'Seattle',shows:[]});return}
+    bands.push({name,url,k,dk:dkey(name),sort:spell(flat(name).replace(/^the /,'')),group:title,style:NONE,genre:'',area:/puget/i.test(title)?'Puget Sound':'Seattle',shows:[]});return}
    const box=REST.find(r=>r[1].test(kind)||r[1].test(title))[0];boxes.get(box).push({name,url,t:title});
   });
  });
@@ -94,7 +97,6 @@ function paint(full){
  const w=words(),L=bands.filter(b=>match(b,w)),out=root.querySelector('.bn-list'),az=root.querySelector('.bn-az'),any=S.q.trim()||S.soon;
  root.querySelector('.bn-count').textContent=any?num(L.length)+(L.length===1?' band':' bands')+' found':num(L.length)+' bands and artists, A to Z';
  root.querySelector('[data-a=clear]').hidden=!any;
- root.querySelector('[data-a=soon]').setAttribute('aria-pressed',String(S.soon));
  if(S.soon){az.hidden=true;let d='';const G=[];L.flatMap(b=>b.shows.map(s=>({b,s}))).sort((a,b)=>a.s.date.localeCompare(b.s.date)||a.b.sort.localeCompare(b.b.sort)).forEach(x=>{if(x.s.date!==d){d=x.s.date;G.push([d,[]])}G[G.length-1][1].push(x)});
   out.innerHTML=G.map(([d,R])=>'<section class="bn-g"><h3>'+E(day(d))+'</h3><ul>'+R.map(({b,s})=>'<li>'+name(b)+'<span class="bn-m">'+E(s.time||'')+'</span><span class="bn-show"><a href="'+E(/^https:\/\//.test(s.url||'')?s.url:b.url)+'" target="_blank" rel="noopener">'+E(s.venue)+'</a></span></li>').join('')+'</ul></section>').join('')}
  else if(L.length&&L.length<=8&&any)out.innerHTML=L.map(card).join(''),az.hidden=true;
@@ -103,21 +105,16 @@ function paint(full){
   out.innerHTML=K.map(k=>'<section class="bn-g" id="bn-'+k+'"><h3>'+k+'</h3><ul>'+G[k].map(row).join('')+'</ul></section>').join('')}
  const alt=!L.length&&S.q.trim()?near(S.q,bands.map(b=>b.name)):[];
  if(!L.length)out.innerHTML='<p class="bn-none">'+(alt.length?'No exact match. Did you mean '+alt.map(n=>'<button type="button" data-band27="'+E(n)+'">'+E(n)+'</button>').join(' or ')+'?':S.soon&&!S.q?'No shows listed right now.':'No bands match. Try a shorter name or press Clear.')+'</p>';
- const M=root.querySelector('.bn-rest');let more=0;
- M.innerHTML=rest.map(r=>{const R=w.length?r.L.filter(x=>hit(' '+flat(x.name+' '+x.t+' '+r.t),w)||(key(S.q).length>2&&key(x.name).includes(key(S.q)))):r.L;if(!R.length)return'';more+=R.length;
-  return'<details'+(w.length?' open':'')+'><summary>'+E(r.t)+' ('+R.length+')</summary><ul>'+R.map(x=>'<li><a class="bn-n" href="'+E(x.url)+'" target="_blank" rel="noopener">'+E(x.name)+'</a>'+(x.t!==r.t&&!/^seattle venues$/i.test(x.t)?'<span class="bn-m">'+E(x.t)+'</span>':'')+'</li>').join('')+'</ul></details>'}).join('');
- root.querySelector('.bn-resth').hidden=!M.innerHTML;
  const W=root.querySelector('.bn-all');W.hidden=!S.q.trim()||!window.SEARCH27;if(!W.hidden)W.querySelector('button').textContent='Search the whole site for “'+S.q.trim()+'”';
  keep();
- if(!L.length&&w.length&&more&&!alt.length)out.innerHTML='<p class="bn-none">No bands match, but '+more+(more===1?' other Seattle music link does':' other Seattle music links do')+'. See below.</p>';
 }
 function mount(){
  const host=document.getElementById('bandsHost');if(!host||host.firstChild)return;read();
  host.innerHTML='<section id="bands27" aria-labelledby="bnH"><h2 class="room" id="bnH">Seattle Bands</h2>'+
-  '<p class="bn-in">Bands and artists from Seattle and around Puget Sound. Click a name with ▶ to hear songs. Other names open the band’s own page. Search also finds venues, studios, radio, photographers and writers.</p>'+
-  '<div class="bn-bar"><button type="button" data-a="soon" aria-pressed="false">Playing Soon</button><input type="search" data-f="q" placeholder="Search a band or venue" aria-label="Search Seattle bands" autocomplete="off"></div>'+
+  '<p class="bn-in">Bands and artists from Seattle and around Puget Sound. Click a name with ▶ to hear songs. Other names open the band’s own page.</p>'+
+  '<div class="bn-bar"><input type="search" data-f="q" placeholder="Search a band" aria-label="Search Seattle bands" autocomplete="off"></div>'+
   '<div class="bn-top"><output class="bn-count" aria-live="polite"></output><button type="button" data-a="clear" hidden>Clear</button></div>'+
-  '<div class="bn-az" role="group" aria-label="Jump to a letter"></div><div class="bn-list"></div><p class="bn-all" hidden><button type="button" data-a="all"></button></p><h3 class="bn-resth">More Seattle Music</h3><div class="bn-rest"></div></section>';
+  '<div class="bn-az" role="group" aria-label="Jump to a letter"></div><div class="bn-list"></div><p class="bn-all" hidden><button type="button" data-a="all"></button></p><p class="bn-send">If your band is not on this list, please <a href="mailto:webmaster@seattlesinner.com?subject=Link%20to%20my%20band">send us the link to your band</a>.</p></section>';
  root=host.firstChild;const q=root.querySelector('[data-f=q]');q.value=S.q;let t=0;
  q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{S.q=q.value;paint();const y=q.getBoundingClientRect().top;if(innerWidth<=760&&y>innerHeight*.3)scrollBy({top:y-14,behavior:'instant'})},90)});
  /* Enter puts the box at the top of the screen with the answers under it */

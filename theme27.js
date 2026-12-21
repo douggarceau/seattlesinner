@@ -434,7 +434,7 @@ function refitRails(){try{watchRails();const box=document.getElementById('rails2
 addEventListener('load',refitRails);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refitRails);
 [300,1200,2600].forEach(ms=>setTimeout(refitRails,ms));
-function rails27(){const w=document.querySelector('.wrap');if(!w)return;let box=document.getElementById('rails27');
+function rails27(){/* music site: no event cards beside the page */if(window.MUSIC27)return;const w=document.querySelector('.wrap');if(!w)return;let box=document.getElementById('rails27');
  const P=pool2();
  const anchor=(!ED.town&&document.getElementById('hero27'))||document.getElementById('main27')||document.getElementById('view');if(!anchor)return;
  const top=Math.max(0,Math.round(anchor.getBoundingClientRect().top-w.getBoundingClientRect().top));

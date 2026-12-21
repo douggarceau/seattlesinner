@@ -6,7 +6,8 @@ Everything taken out stays in the git history."""
 import json, os, re, shutil
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OFF = re.compile(r'^(tech|nat|pol)-')
-BLOCK = {'washington-ferries-holiday-king-tides-band-load-ins'}  # travel news the owner had removed
+# stories the owner had removed: travel, photographers, MoPOP
+BLOCK = {'washington-ferries-holiday-king-tides-band-load-ins', 'mopop-janette-beckman-london-new-york', 'charles-peterson-nirvana-stage-diver'}
 
 
 def keep(x):

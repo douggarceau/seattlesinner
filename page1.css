@@ -2,6 +2,10 @@
 @layer gdrPrint{
 html[data-p1]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) :is(#hero27,.np-set,#coverSlot,#whatsOn,#view,#music-links,#thisWknd,#rails27){display:none!important}
 html[data-p1]:not(.dir27):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #dirCol{display:none!important}
+/* no side columns anywhere: everything they held is on page one, once */
+html:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) :is(#dirCol,.np-set,#rails27,.more27){display:none!important}
+:root:root:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8) body:not(:has(#night-scene)){padding-left:0!important}
+html:not([data-p1]):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) body:not(:has(#night-scene)) .wrap>#main27{grid-column:1/-1!important;width:100%!important;max-width:1000px!important;margin-left:auto!important;margin-right:auto!important;min-width:0!important}
 /* the business board is not on page one, so the page does not leave room for it */
 :root[data-p1][data-p1]:not(.dir27):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8) body{padding-left:0!important}
 html[data-p1]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) #main27{grid-column:1/-1!important;width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;min-width:0!important}
@@ -32,4 +36,21 @@ html:not([data-p1]) #page1{display:none!important}
 /* all news is Seattle music news (owner, Dec 21, 2026): no other news tabs, no general headlines */
 :is(#hlBox,.ln27):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7){display:none!important}
 #nav .nb27:is(.more27,[data-k="tech"],[data-k="explore"],[data-k="ent"],.pol27nav,.all27nav):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7){display:none!important}
+#page1 .p1-today{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 4px;padding:8px 0;border-bottom:1px solid rgba(143,184,234,.4);font:600 16px/1.4 "Libre Franklin",system-ui,sans-serif;color:#F3E9D2}
+#page1 .p1-today a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
+#page1 .p1-today audio{height:32px;width:min(300px,100%);color-scheme:dark}
+#page1 .p1-today small{font:500 12px/1.4 "Libre Franklin",system-ui,sans-serif;color:#B9C9DE}
+#dir27s{margin:22px 0 10px;border-top:1px solid rgba(143,184,234,.4);padding-top:14px}
+#dir27s h2{margin:0 0 10px!important;padding:0!important;background:none!important;font:700 30px/1.2 "Playfair Display",Georgia,serif!important;color:#F3E9D2!important;text-transform:none!important;letter-spacing:0!important}
+#dir27s input{box-sizing:border-box!important;width:100%!important;max-width:none!important;height:44px!important;margin:0 0 8px!important;padding:0 12px!important;background:#0F1F36!important;color:#fff!important;border:1px solid #6688AE!important;border-radius:6px!important;font:500 16px/1.2 "Libre Franklin",system-ui,sans-serif!important}
+#dir27s summary{cursor:pointer;padding:10px 0;font:700 17px/1.4 "Libre Franklin",system-ui,sans-serif;color:#fff}
+#dir27s details{border-bottom:1px solid rgba(143,184,234,.4)}
+#dir27s ul{columns:2;column-gap:28px;padding:0 0 12px!important}
+#dir27s li{break-inside:avoid;padding:6px 0!important;margin:0!important}
+#dir27s li :is(a,b){font:700 17px/1.35 "PT Serif",Georgia,serif!important;color:#fff!important;text-decoration:none!important}
+#dir27s li a:is(:hover,:focus-visible){text-decoration:underline!important}
+#dir27s li span{display:block;font:500 14px/1.4 "Libre Franklin",system-ui,sans-serif;color:#B9C9DE}
+@media(max-width:700px){#dir27s ul{columns:1}}
+/* no red on this site */
+html:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7) .clsbar.top{border-bottom-color:#6688AE!important}
 }

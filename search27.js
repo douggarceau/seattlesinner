@@ -13,7 +13,7 @@ const words=t=>{const w=flat(t).split(' ').filter(Boolean),k=w.filter(x=>!STOP.t
 const pacific=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
 const day=(d,y)=>{const x=new Date(String(d).slice(0,10)+'T12:00');return isNaN(x)?'':x.toLocaleDateString('en-US',y?{month:'short',day:'numeric',year:'numeric'}:{weekday:'short',month:'short',day:'numeric'})};
 const D={cal:[],crime:[],police:[],arch:[],places:[],biz:[],big:[]};let started=null,done=false;
-const PAGES=[['Front Page','front'],['Seattle Music Calendar and News','front','','shows concerts live music tonight gigs calendar'],['Seattle Bands','bands','','band list artists musicians directory'],['Other Events','','/?section=calendar','calendar events today tonight weekend things to do activities'],['Crime Watch','crime','','police 911 calls map scanner shootings robberies'],['Seattle Crime Database','','/?go=crime&find=all','crime records reports arrests search 2008'],['Major Events and Tickets','','/major-events/','concert tickets conventions on sale festivals'],['All Stories','','/s/','archive news'],['Music Directory','dir','','business directory venues recording studios record stores guitar drum instrument shops'],['Privacy and Contact','privacy','','contact publisher standards']];
+const PAGES=[['Front Page','front'],['Seattle Music Calendar and News','front','','shows concerts live music tonight gigs calendar'],['Seattle Bands','bands','','band list artists musicians directory'],['Other Events','','/?section=calendar','calendar events today tonight weekend things to do activities'],['Crime Watch','crime','','police 911 calls map scanner shootings robberies'],['Seattle Crime Database','','/?go=crime&find=all','crime records reports arrests search 2008'],['All Stories','','/s/','archive news'],['Music Directory','dir','','business directory venues recording studios record stores guitar drum instrument shops'],['Privacy and Contact','privacy','','contact publisher standards']];
 function load(){
  if(started)return started;
  const get=(n,f)=>fetch('/data/'+n+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{f(d);changed()});
@@ -67,7 +67,7 @@ function look(t,part){
  const have=new Set(S.map(s=>s&&s.slug));
  add('Stories',rank(S.concat(D.arch.filter(s=>s&&s.slug&&!have.has(s.slug))),s=>s&&s.slug&&s.title?{t:s.title,m:s.rollout_undated?'Story':'Story · '+day(s.date,1),story:s.slug,live:have.has(s.slug),x:s.dek,d:s.date||'',n:score(q,s.title,[s.dek,s.beat,s.topic].concat(s.body||[]).join(' '))}:null).sort((a,b)=>String(b.d).localeCompare(String(a.d))));
  add('Shows and Events',rank(D.cal,e=>event(e,q)));
- add('Major Events and Tickets',rank(D.big,e=>({t:e.event_name,m:[day(e.event_start,1),e.venue,e.actual_city_state].filter(Boolean).join(' · '),u:web(e.official_event_url)?e.official_event_url:'/major-events/',n:score(q,e.event_name,[e.event_type,e.venue,e.actual_city_state].join(' '))})));
+ add('Major Concerts',rank(D.big,e=>({t:e.event_name,m:[day(e.event_start,1),e.venue,e.actual_city_state].filter(Boolean).join(' · '),u:web(e.official_event_url)?e.official_event_url:'/major-events/',n:score(q,e.event_name,[e.event_type,e.venue,e.actual_city_state].join(' '))})));
  add('Businesses',rank(D.biz,x=>({t:x.n,m:[x.c,x.a].filter(Boolean).join(' · '),biz:x.n,x:x.b,n:score(q,x.n,[x.c,x.a,x.b].join(' '))})).sort(best));
  add('Places to Visit',rank(D.places,v=>({t:v.name,m:[v.sec,v.address].filter(Boolean).join(' · '),x:v.blurb,u:web(v.url)?v.url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.name+', '+(v.address||'Seattle, WA')),n:score(q,v.name,[v.sec,v.address,v.blurb].join(' '))})).sort(best));
  add('Crime News and Police Statements',rank(D.crime.map(c=>({h:c.headline,o:c.outlet,hood:c.hood,d:c.date,u:c.url,b:[c.blurb,c.kind].join(' ')})).concat(D.police.map(c=>({h:c.headline,o:c.who,hood:c.hood,d:c.date,u:c.url||c.source_url||(c.source&&c.source.url)||'',b:c.summary}))),c=>({t:c.h,m:[day(c.d,1),c.hood,c.o].filter(Boolean).join(' · '),u:web(c.u)?c.u:'/?go=crime',d:c.d,n:score(q,c.h,[c.hood,c.o,c.b].join(' '))})).sort((a,b)=>String(b.d).localeCompare(String(a.d))));
@@ -85,10 +85,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  else if(d.srTry)open(d.srTry);
  else if(d.srBiz!=null||d.srGo==='dir')shop(d.srBiz||'');
  else go(d.srGo)},true);
-function shop(n){const q=document.getElementById('dirQ'),b=document.getElementById('dirNb'),c=document.getElementById('dirCol'),s=document.getElementById('dirCat');if(!q)return;if(s)s.value='all';
- if(!c.offsetWidth||c.getBoundingClientRect().right<=0){if(b)b.click();else c.classList.add('show')}
- if(!c.offsetWidth)document.documentElement.classList.add('dir27');
- q.value=n;q.dispatchEvent(new Event('input',{bubbles:true}));if(n){const r=[...document.querySelectorAll('#dirList .drow')].find(r=>r.querySelector('.nm').textContent===n)||document.querySelector('#dirList .drow');if(r&&!r.classList.contains('open'))r.querySelector('.dn').click()}}
+function shop(n){DIR27.show(n)}
 /* ---- the box in the menu ---- */
 let box=null,pop=null;
 function shut(){if(pop)pop.hidden=true}

@@ -3,7 +3,6 @@
  "cats": [
   "Bars",
   "Instrument shops",
-  "Music organizations and museums",
   "Music venues",
   "Nightclubs",
   "Record stores",
@@ -446,63 +445,6 @@
    ],
    "cl": false,
    "i": "145"
-  },
-  {
-   "n": "Marion Oliver McCaw Hall",
-   "c": "Music venues",
-   "a": "321 Mercer St, Seattle Center (Lower Queen Anne)",
-   "p": "206-684-7200",
-   "e": "",
-   "w": "",
-   "wl": "Website",
-   "b": "This glass-fronted hall is home to Seattle Opera and Pacific Northwest Ballet. It has two auditoriums and a lobby with public art.",
-   "nt": [],
-   "s": [
-    [
-     "Fodor's Seattle performing arts",
-     "https://www.fodors.com/world/north-america/usa/washington/seattle/things-to-do/performing-arts"
-    ]
-   ],
-   "cl": false,
-   "i": "153"
-  },
-  {
-   "n": "Museum of Pop Culture (MoPOP)",
-   "c": "Music organizations and museums",
-   "a": "325 Fifth Ave N, Seattle Center (Lower Queen Anne)",
-   "p": "206-770-2700",
-   "e": "",
-   "w": "https://www.mopop.org",
-   "wl": "Website",
-   "b": "MoPOP celebrates music, film, science fiction and popular culture from rock legends to movie props. Its Seattle Center home puts it beside the Space Needle.",
-   "nt": [],
-   "s": [
-    [
-     "Visit Seattle museums directory",
-     "https://visitseattle.org/partners-categories/museums/page/2"
-    ]
-   ],
-   "cl": false,
-   "i": "155"
-  },
-  {
-   "n": "Seattle Opera",
-   "c": "Music organizations and museums",
-   "a": "321 Mercer St, Seattle Center (McCaw Hall)",
-   "p": "206-389-7676",
-   "e": "",
-   "w": "",
-   "wl": "Website",
-   "b": "Seattle Opera presents grand opera with national and international singers at McCaw Hall. It also offers community and education events.",
-   "nt": [],
-   "s": [
-    [
-     "Fodor's Seattle performing arts",
-     "https://www.fodors.com/world/north-america/usa/washington/seattle/things-to-do/performing-arts"
-    ]
-   ],
-   "cl": false,
-   "i": "167"
   },
   {
    "n": "Angel of the Winds Arena",

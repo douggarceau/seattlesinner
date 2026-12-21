@@ -1,4 +1,4 @@
-/* Page one is the Music page (owner, Dec 21, 2026): the 10-song player, Seattle Bands, the Seattle Desk, Seattle Music News, then the Seattle Music Calendar (music only).
+/* Page one is the Music page (owner, Dec 21, 2026): the 10-song player, Today's Featured Band, Seattle Bands, the Seattle Music Directory, Seattle Music News, then the Seattle Music Calendar (music only).
    News, business listings and tech companies live on their own pages. Everything runs in the reader's browser: no scheduled task. */
 (()=>{'use strict';
 const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -33,7 +33,7 @@ function list(){
  }).catch(()=>{out.innerHTML='<p>The show list did not load. Reload the page to try again.</p>'});
 }
 /* Seattle Music News: the site's own Seattle-area music stories, newest first, headlines in plain rows */
-const PAGES=[{date:'2026-12-16',title:'THEM Return to Seattle on January 8 With New Songs',url:'/them/',until:'2027-01-08'},{date:'2026-12-16',title:'Six Seattle-Area Bands: Shows, Videos, Music and Links',url:'/six-bands/',until:'2027-04-22'}];
+const PAGES=[{date:'2026-12-16',title:'THEM Return to Seattle on January 8 With New Songs',url:'/them/',until:'2027-01-08'}];
 function news(){
  const P=document.getElementById('page1');if(!P)return;let A=[];try{A=STORIES.slice()}catch(_){}
  const t=today(),L=A.filter(s=>s&&s.title&&s.slug&&(s.topic==='music'||s.music===true)&&!/^nat-/.test(s.slug)&&s.photo&&s.photo.src).concat(PAGES).filter(s=>!s.until||s.until>=t).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
@@ -41,9 +41,25 @@ function news(){
  box.querySelector('ul').innerHTML=L.slice(0,S.m).map(s=>'<li><span class="p1-t">'+E(s.date?new Date(s.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+'</span><a '+(s.url?'href="'+E(s.url)+'"':'href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"')+'>'+E(s.title)+'</a></li>').join('');
  box.querySelector('[data-a=news]').hidden=L.length<=S.m;
 }
+/* Today's Featured Band: one line with a small player (owner, Dec 21, 2026). Each band with songs gets one day, in a shuffled order that goes
+   through the whole list before anyone comes up again. Nothing is kept: the next day it is the next band. */
+function featured(P){
+ const box=P.querySelector('.p1-today');if(!box||!window.BANDS27)return;
+ BANDS27.ready().then(()=>{
+  const L=BANDS27.list().filter(b=>BANDS27.clip(b.k)),n=L.length;if(!n)return;const day=Math.floor(Date.parse(today()+'T00:00Z')/864e5),r=Math.floor(day/n);
+  const h=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619);x^=x>>>15;return Math.imul(x,2246822519)>>>0};
+  const b=L.map(b=>[h(r+b.k),b]).sort((a,c)=>a[0]-c[0]||a[1].k.localeCompare(c[1].k))[day%n][1],id=BANDS27.clip(b.k);
+  return fetch('https://itunes.apple.com/lookup?country=US&entity=song&limit=20&id='+id).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+   const T=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.artistId===id&&/^https:\/\/[^/]+\.apple\.com\//.test(x.previewUrl||''));if(!T.length||!box.isConnected)return;
+   box.innerHTML='<span>Today’s Featured Band: <a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.name)+'</a></span><audio controls preload="none" aria-label="Songs by '+E(b.name)+'"></audio><small>Clips from Apple Music</small>';
+   const a=box.querySelector('audio');let i=0;a.src=T[0].previewUrl;a.addEventListener('ended',()=>{if(++i<T.length){a.src=T[i].previewUrl;a.play().catch(()=>{})}else{i=0;a.src=T[0].previewUrl}});box.hidden=false;
+  })}).catch(()=>{});
+}
+/* the Bands, News and Directory buttons go to their place on this page: nothing is on two pages */
+function jump(){const s=window.P1JUMP,x=s&&document.querySelector(s);if(!x)return;window.P1JUMP='';const at=()=>{const n=document.getElementById('nav'),y=x.getBoundingClientRect().top+scrollY,f=n&&/fixed|sticky/.test(getComputedStyle(n).position)?n.offsetHeight:0;scrollTo({top:y-f-12,behavior:'instant'})};at();setTimeout(at,350)}
 function build(){
  const P=document.createElement('div');P.id='page1';
- P.innerHTML='<div class="p1-player"></div><div id="bandsHost"></div><section class="p1-news" aria-labelledby="p1n"><h2 id="p1n">Seattle Music News</h2><ul></ul><button type="button" data-a="news" hidden>Show More News</button></section><section class="p1-gigs" aria-labelledby="p1h"><h2 id="p1h">Seattle Music Calendar</h2>'+
+ P.innerHTML='<div class="p1-player"></div><div class="p1-today" hidden></div><div id="bandsHost"></div><div id="dirHost"></div><section class="p1-news" aria-labelledby="p1n"><h2 id="p1n">Seattle Music News</h2><ul></ul><button type="button" data-a="news" hidden>Show More News</button></section><section class="p1-gigs" aria-labelledby="p1h"><h2 id="p1h">Seattle Music Calendar</h2>'+
   '<div class="p1-bar" role="group" aria-label="Date">'+[['tonight','Tonight'],['tomorrow','Tomorrow'],['weekend','This Weekend'],['week','Next 7 Days'],['all','All Upcoming']].map(([k,t])=>'<button type="button" data-d="'+k+'" aria-pressed="'+(!S.dt&&S.d===k)+'">'+t+'</button>').join('')+'</div>'+
   '<div class="p1-bar p1-f"><label>Pick a date<input type="date" min="'+today()+'" value="'+E(S.dt)+'"></label><label>Neighborhood or town<select><option value="">All</option></select></label><label>Search<input type="search" placeholder="Band, venue or neighborhood" value="'+E(S.q)+'" autocomplete="off"></label></div>'+
   '<div class="p1-list"><p>Loading shows…</p></div><button type="button" data-a="more" hidden>Show More Days</button> <button type="button" data-a="cal">Other Events</button></section>';
@@ -64,10 +80,10 @@ function build(){
 function sync(){
  const on=view()==='front';let P=document.getElementById('page1');
  if(on){R.setAttribute('data-p1','');const v=document.getElementById('view');if(!v)return;
-  if(!P){P=build();v.parentNode.insertBefore(P,v);if(window.BANDS27)BANDS27.mount();news();list()}
+  if(!P){P=build();v.parentNode.insertBefore(P,v);if(window.BANDS27)BANDS27.mount();if(window.DIR27)DIR27.mount(document.getElementById('dirHost'));news();list();featured(P)}
   else if(P.parentNode!==v.parentNode||P.nextElementSibling!==v){/* keep it first in the column */if(P.parentNode!==v.parentNode)v.parentNode.insertBefore(P,v)}
-  const host=P.querySelector('.p1-player');if(window.PLAYER27&&!host.firstChild)PLAYER27.place(host);
- }else if(R.hasAttribute('data-p1')){R.removeAttribute('data-p1');if(window.PLAYER27)PLAYER27.place(null);if(P)P.remove()}
+  const host=P.querySelector('.p1-player');if(window.PLAYER27&&!host.firstChild)PLAYER27.place(host);jump();
+ }else if(R.hasAttribute('data-p1')){R.removeAttribute('data-p1');if(window.PLAYER27)PLAYER27.place(null);if(P)P.remove();/* the next page opens at its top */scrollTo(0,0)}
 }
 /* the player is moved out before the router redraws, and everything follows the page on screen */
 const v=document.getElementById('view');if(v)new MutationObserver(sync).observe(v,{childList:true});

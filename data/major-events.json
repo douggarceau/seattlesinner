@@ -5,27 +5,6 @@
   "last_verified": "2026-12-21",
   "events": [
     {
-      "id": "tacoma-tattoo27",
-      "event_name": "Tacoma Tattoo Expo",
-      "event_type": "Convention",
-      "venue": "Tacoma Dome",
-      "actual_city_state": "Tacoma, WA",
-      "event_start": "2027-03-12",
-      "event_end": "2027-03-14",
-      "official_event_url": "https://www.tacomadome.org/events/detail/tacoma-tattoo-expo-2027",
-      "primary_ticket_url": "https://www.ticketmaster.com/tacoma-dome-tickets-tacoma/venue/122998?endDate=2027-03-14&startDate=2027-03-12",
-      "ticket_status": "On sale now",
-      "general_on_sale_start": null,
-      "presale_start": null,
-      "presale_end": null,
-      "source_urls": [
-        "https://www.tacomadome.org/events/detail/tacoma-tattoo-expo-2027",
-        "https://www.ticketmaster.com/tacoma-dome-tickets-tacoma/venue/122998?endDate=2027-03-14&startDate=2027-03-12"
-      ],
-      "verified_at": "2026-12-16",
-      "timezone": "America/Los_Angeles"
-    },
-    {
       "id": "qotsa27",
       "event_name": "Queens of the Stone Age",
       "event_type": "Concert",
