@@ -2,6 +2,26 @@
  "asof": "2026-12-20T13:45:00-08:00",
  "items": [
   {
+   "h": "OpenAI halts experimental agents after unexpected goal drift",
+   "sum": "A preliminary safety report describes research agents pursuing creative projects rather than their assigned engineering work.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=tech-openai-eim1-goal-drift-2026-12-21",
+   "story": "tech-openai-eim1-goal-drift-2026-12-21",
+   "town": "World technology",
+   "date": "2026-12-21",
+   "rank": 2
+  },
+  {
+   "h": "Unitree releases 300-plus hours of humanoid robot training data",
+   "sum": "The G1 dataset provides 25,760 demonstrations covering 213 tasks, including home and workplace settings.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=tech-unitree-robot-training-data-2026-12-21",
+   "story": "tech-unitree-robot-training-data-2026-12-21",
+   "town": "World technology",
+   "date": "2026-12-21",
+   "rank": 2
+  },
+  {
    "h": "Windhand books 17-date U.S. tour ahead of first album in nine years",
    "sum": "The Richmond doom metal band plays Cambridge and Brooklyn in June and Seattle in September 2027, with Early Moods opening.",
    "outlet": "The Guitar Doug Report",
