@@ -3,7 +3,7 @@
   "rollout_start": "2026-12-16",
   "rollout_end": "2026-12-22",
   "policy": "News only, 5 music + 5 nonmusic daily target; final 4+4 target. Reduce proportionally for verification shortfall. One completed story per original category, distinct subjects, internal dates only. Not a profile rollout.",
-  "source_head": "b8a4658a31816d96588e4de42a6d5c18aa6591b8",
+  "source_head": "3e289572dd94aebc7bda3c9f8555f0bb2d371910",
   "records": [
     {
       "category_id": 1,
@@ -515,6 +515,60 @@
         "legacy_domain": "seattlesinner.com",
         "legacy_mirror_commit": "510c7285889bfeaeacf7d0c9cb9bd3870c9a19d5",
         "primary_deployed_head": "29d44fe9517420af4a4cbd81bb1d160c348cbe56"
+      }
+    },
+    {
+      "category_id": 56,
+      "category": "Route planning around ferry times and load-in deadlines",
+      "subject": "Washington State Ferries (holiday vehicle restrictions)",
+      "story_id": "washington-ferries-holiday-king-tides-band-load-ins",
+      "internal_publication_date": "2026-12-21",
+      "topic": "music",
+      "balance": "music",
+      "sources": [
+        "https://wsdot.wa.gov/about/news/2026/year-end-travel-set-lift-washington-state-ferries-ridership-above-2025-levels-despite-king-tides",
+        "https://wsdot.wa.gov/travel/washington-state-ferries/about-us/weekly-update"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/7/7f/The_Wenatchee_Ferry_Transports_Passengers_from_Seattle_to_Bainbridge_Island.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:The_Wenatchee_Ferry_Transports_Passengers_from_Seattle_to_Bainbridge_Island.jpg",
+        "credit": "Rickmouser45 / Wikimedia Commons (June 2020; archival photograph, unmodified)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "alt": "Washington State Ferries vessel Wenatchee on the Seattle to Bainbridge Island route in June 2020.",
+        "eager": true
+      },
+      "public_path": "/s/washington-ferries-holiday-king-tides-band-load-ins/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
+      }
+    },
+    {
+      "category_id": 21,
+      "category": "Hot rod and classic car club leaders",
+      "subject": "Jack Mickle / America's Automotive Trust",
+      "story_id": "jack-mickle-americas-automotive-trust-leadership",
+      "internal_publication_date": "2026-12-21",
+      "topic": "culture",
+      "balance": "nonmusic",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/americas-automotive-trust-appoints-global-automotive-marketing-executive-jack-mickle-as-chief-executive-officer-302968422.html",
+        "https://www.americasautomotivetrust.org/entities"
+      ],
+      "photo": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/1/1c/LeMay_America%27s_Car_Museum_Entrance.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:LeMay_America%27s_Car_Museum_Entrance.JPG",
+        "credit": "Stilfehler / Wikimedia Commons (July 2013; archival photograph of the Trust's Tacoma office location, unmodified)",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "alt": "Front entrance of LeMay America's Car Museum in Tacoma, where America's Automotive Trust lists its offices, photographed in 2013.",
+        "eager": true
+      },
+      "public_path": "/s/jack-mickle-americas-automotive-trust-leadership/",
+      "deployment_verification": {
+        "primary": "pending",
+        "legacy": "pending"
       }
     }
   ],
@@ -1204,6 +1258,72 @@
         }
       ],
       "verified_at": "2026-12-20 21:00:35 UTC"
+    },
+    {
+      "date": "2026-12-21",
+      "prepared": 2,
+      "music": 1,
+      "nonmusic": 1,
+      "unmet": 8,
+      "committed": 0,
+      "verified_primary": 0,
+      "verified_legacy": 0,
+      "verified_both": 0,
+      "remaining_categories_by_both_domains_verified": 52,
+      "remaining_categories_after_commit": 50,
+      "prior_active_story_count": 108,
+      "prior_archive_count": 29,
+      "prior_public_story_index_reviewed": true,
+      "calendar_new": 67,
+      "calendar_updated": 0,
+      "calendar_preserved": 918,
+      "calendar_total": 985,
+      "calendar_genres": {
+        "live": 4,
+        "theater": 1,
+        "burlesque": 1,
+        "arts": 3,
+        "community": 3,
+        "tattoo": 2,
+        "market": 2,
+        "film": 51
+      },
+      "registry_counts": {
+        "date": "2026-12-21",
+        "initial_unique_urls": 735,
+        "attempted": 735,
+        "retrieved": 574,
+        "unreachable": 161,
+        "public_attempted": 351,
+        "public_retrieved": 292,
+        "public_unreachable": 59,
+        "private_initial_unique_urls": 1195,
+        "private_attempted": 715,
+        "private_retrieved": 574,
+        "private_unreachable": 141,
+        "private_prior_records": 1214,
+        "private_not_selected": 480,
+        "category_queries": 68,
+        "note": "One direct retrieval attempt per normalized initial URL. A retrieved page does not imply review of every link, social profile or subpage. Rotate remaining unique private sources by oldest check time; rerun inaccessible sources.",
+        "supplemental_verified_distinct_urls": 44,
+        "supplemental_urls_outside_initial_sweep": 39,
+        "new_public_source_urls": 39,
+        "new_private_source_urls": 37,
+        "private_result_total": 1251,
+        "private_checked_registry_rows": 733,
+        "private_unselected_registry_rows": 479
+      },
+      "category_queries": 68,
+      "shortfall_reasons": [
+        "Two eligible news subjects passed publication gate; eight target slots held. Other subjects lacked fresh developments, relevant reusable imagery, or distinct category fit. No evergreen substitution.",
+        "Washington State Ferries advisory is explicitly categorized as music-service logistics (touring bands and load-ins); archival ferry photo, not current tidal conditions. Jack Mickle is a distinct person/Trust leadership story; previously published LeMay museum article concerns a different family-car submission initiative. Photo depicts Trust office building, not Mickle; no unauthorized press photo used.",
+        "PRFM upcoming Seattle page still advertises December 11–13, 2026; it is past. No future PRFM date established. Easy Street quiz and Carissa’s Wierd in-store already listed; other record-store schedules yielded no distinct confirmed event. Some public sources inaccessible.",
+        "Strip & Tell was temporarily published earlier and is excluded from new story eligibility; verified calendar-only listing uses actual theater name. Book-group listings with inconsistent titles/dates held; verified separate author talks added. Film venue publishes winter dates with PDT label; listed local theater wall-clock times, not a time-zone conversion.",
+        "Calendar events distinct by date, local time and venue/title, with repeated film showtimes individually listed. No 50/50 calendar quota. Accessibility and price marked where known. No outreach or expenditure; Daily Coverage automation unchanged.",
+        "Initial 735 unique direct source attempts and 68 category searches do not establish full review of all linked webpages or 480 unselected private registry URLs. Continue rotating and retrying gaps."
+      ],
+      "deployment_status": "Pending commit and public-domain verification",
+      "calendar_data_verified_both": false
     }
   ]
 }
