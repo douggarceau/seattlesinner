@@ -353,3 +353,7 @@ Every Seattle editorial update must read the authorized private source-archive d
 ## Music Directory has its own tab; news is bands and musicians only — owner, Dec 21, 2026 ("move seattle music directory off page one", "i want only news about bands or musicians not else")
 - The Seattle Music Directory is not on page one. It is its own page: the "Music Directory" tab and /?go=directory. Page one is the player, Today's Featured Band, Seattle Bands, Seattle Music News, then the Seattle Music Calendar.
 - Seattle Music News shows a story only when it has "band": true. Set it only for a story about a Seattle-area band or musician (release, show, record, lineup, their own news). Never for venue, owner, business, festival, record shop, camp, exhibit, photographer or writer stories, or a touring act's booking. Write no other News stories.
+
+## Professional photos only — owner hard rule, Dec 21, 2026 ("all stories must have a pro shot promo, studio or live pic. no cell phone pics")
+- Every music story needs a professionally shot promo, studio or live picture of the band or musician it is about, legal and credited. No cell phone or snapshot pictures, no building, street or venue exterior pictures, no graphics, no archival stand-ins.
+- Set "pro": true inside the story's "photo" only after looking at the picture and checking it meets this rule. A story without it does not show in News or in search. Publish no music story without one. Crime Watch keeps its own picture rules.

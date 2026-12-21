@@ -213,7 +213,7 @@ def article_html(x):
 
 def listed(L):
     """Stories for the sitemap and feed: never crime, newest first."""
-    keep = [x for x in L if x.get('topic') != 'crime' and re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(x.get('date') or ''))]
+    keep = [x for x in L if x.get('topic') != 'crime' and (x.get('photo') or {}).get('pro') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(x.get('date') or ''))]
     return sorted(keep, key=lambda x: x['date'], reverse=True)
 
 

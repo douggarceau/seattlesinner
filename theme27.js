@@ -201,7 +201,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  refreshEvents();
  const ARoptions=()=>AR.map(a=>'<option'+(M27.a===a?' selected':'')+'>'+E(a)+'</option>').join('');
  const GLoptions=()=>GL.map(n=>gcount[n]?'<option value="'+E(n)+'"'+(M27.g===n?' selected':'')+'>'+E(n)+' ('+gcount[n]+')</option>':'').join('');
- let L=[];try{L=STORIES.filter(s=>!MU||s.topic==='music'||/^nat-.*(tour|album|music)/.test(s.slug)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
+ let L=[];try{L=STORIES.filter(s=>!MU||s.photo&&s.photo.pro).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
  const tOpt=[['tonight',MU?'Tonight':'Today'],['tomorrow','Tomorrow'],['weekend','This weekend'],['week','Next 7 days'],['all','All upcoming']];
  host.innerHTML='<section id="music27" data-m27="'+K+'" aria-labelledby="m27h"><h1 id="m27h" style="font-size:clamp(34px,4vw,48px)!important">'+(MU?'Music':window.MUSIC27?'Other Events':'Calendar')+'</h1>'+
   '<div class="ctl27" role="group" aria-label="Filter '+W1+'s">'+
@@ -282,7 +282,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  let ar=e=>area27(e.hood||e.venue);if(new Set(ALL.map(ar)).size<3)ar=e=>String(e.venue||'').split(' / ')[0];const areas={};ALL.forEach(e=>{const a=ar(e);if(a)areas[a]=(areas[a]||0)+1});
  const AR=Object.keys(areas).sort((x,y)=>(/^Nearby/.test(x)-/^Nearby/.test(y))||areas[y]-areas[x]);
  const gcount={};ALL.forEach(e=>{const n=gn(e);gcount[n]=(gcount[n]||0)+1});
- let L=[];try{L=STORIES.filter(s=>!MU||s.topic==='music'||/^nat-.*(tour|album|music)/.test(s.slug)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
+ let L=[];try{L=STORIES.filter(s=>!MU||s.photo&&s.photo.pro).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
  const tOpt=[['tonight',MU?'Tonight':'Today'],['tomorrow','Tomorrow'],['weekend','This weekend'],['week','Next 7 days'],['all','All upcoming']];
  host.innerHTML='<section id="music27" data-m27="'+K+'" aria-labelledby="m27h"><h1 id="m27h" style="font-size:clamp(34px,4vw,48px)!important">'+(MU?'Music':'Calendar')+'</h1>'+
   '<div class="ctl27" role="group" aria-label="Filter '+W1+'s">'+
@@ -343,7 +343,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  let ar=e=>area27(e.hood||e.venue);if(new Set(ALL.map(ar)).size<3)ar=e=>String(e.venue||'').split(' / ')[0];const areas={};ALL.forEach(e=>{const a=ar(e);if(a)areas[a]=(areas[a]||0)+1});
  const AR=Object.keys(areas).sort((x,y)=>(/^Nearby/.test(x)-/^Nearby/.test(y))||areas[y]-areas[x]);
  const gcount={};ALL.forEach(e=>{const n=gn(e);gcount[n]=(gcount[n]||0)+1});
- let L=[];try{L=STORIES.filter(s=>!MU||s.topic==='music'||/^nat-.*(tour|album|music)/.test(s.slug)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
+ let L=[];try{L=STORIES.filter(s=>!MU||s.photo&&s.photo.pro).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))}catch(_){}
  const tOpt=[['tonight',MU?'Tonight':'Today'],['tomorrow','Tomorrow'],['weekend','This weekend'],['week','Next 7 days'],['all','All upcoming']];
  host.innerHTML='<section id="music27" data-m27="'+K+'" aria-labelledby="m27h"><h1 id="m27h" style="font-size:clamp(34px,4vw,48px)!important">'+(MU?'Music':'Calendar')+'</h1>'+
   '<div class="ctl27" role="group" aria-label="Filter '+W1+'s">'+

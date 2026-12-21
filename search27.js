@@ -63,7 +63,7 @@ function look(t,part){
   add('Bands and Artists',rank(B.list(),b=>({t:b.name,m:'',u:b.url,band:b,n:score(q,b.name,[b.style,b.genre,b.also,b.area==='Seattle'?'':b.area,b.about,b.shows.map(s=>s.venue).join(' ')].join(' '))})).sort(best));
   add('Seattle Music Links',B._t.rest.flatMap(r=>rank(r.L,x=>({t:x.name,m:x.t,u:x.url,n:score(q,x.name,x.t+' '+r.t)}))).sort(best));
  }
- let S=[];try{S=(window.ALL_STORIES||STORIES).slice()}catch(_){}
+ let S=[];try{S=(window.ALL_STORIES||STORIES).filter(s=>s.topic==='crime'||(s.photo&&s.photo.pro))}catch(_){}
  const have=new Set(S.map(s=>s&&s.slug));
  add('Stories',rank(S.concat(D.arch.filter(s=>s&&s.slug&&!have.has(s.slug))),s=>s&&s.slug&&s.title?{t:s.title,m:s.rollout_undated?'Story':'Story · '+day(s.date,1),story:s.slug,live:have.has(s.slug),x:s.dek,d:s.date||'',n:score(q,s.title,[s.dek,s.beat,s.topic].concat(s.body||[]).join(' '))}:null).sort((a,b)=>String(b.d).localeCompare(String(a.d))));
  add('Shows and Events',rank(D.cal,e=>event(e,q)));

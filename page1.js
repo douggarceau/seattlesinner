@@ -33,10 +33,10 @@ function list(){
  }).catch(()=>{out.innerHTML='<p>The show list did not load. Reload the page to try again.</p>'});
 }
 /* Seattle Music News: the site's own Seattle-area music stories, newest first, headlines in plain rows */
-const PAGES=[{date:'2026-12-16',title:'THEM Return to Seattle on January 8 With New Songs',url:'/them/',until:'2027-01-08'}];
+const PAGES=[];
 function news(){
  const P=document.getElementById('page1');if(!P)return;let A=[];try{A=STORIES.slice()}catch(_){}
- const t=today(),L=A.filter(s=>s&&s.title&&s.slug&&s.band===true&&!/^nat-/.test(s.slug)&&s.photo&&s.photo.src).concat(PAGES).filter(s=>!s.until||s.until>=t).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ const t=today(),L=A.filter(s=>s&&s.title&&s.slug&&s.band===true&&!/^nat-/.test(s.slug)&&s.photo&&s.photo.src&&s.photo.pro).concat(PAGES).filter(s=>!s.until||s.until>=t).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  const box=P.querySelector('.p1-news');box.hidden=!L.length;
  box.querySelector('ul').innerHTML=L.slice(0,S.m).map(s=>'<li><span class="p1-t">'+E(s.date?new Date(s.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+'</span><a '+(s.url?'href="'+E(s.url)+'"':'href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"')+'>'+E(s.title)+'</a></li>').join('');
  box.querySelector('[data-a=news]').hidden=L.length<=S.m;
