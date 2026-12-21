@@ -54,19 +54,19 @@ const spot=(a)=>a.closest('li,article');
 function play(a){
  const k=a.dataset.play;if(pk===k&&P&&P.isConnected){shut();return}
  shut();pk=k;a.setAttribute('aria-expanded','true');
- const b=bands.find(x=>x.k===k),box=P=document.createElement('div');box.className='bn-play';box.setAttribute('role','region');box.setAttribute('aria-label','Songs by '+b.name);
- const own='<a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.name)+'’s own page</a>';
+ const b=(bands&&bands.find(x=>x.k===k))||{name:a.dataset.name,url:a.dataset.url||''},box=P=document.createElement('div');box.className='bn-play';box.setAttribute('role','region');box.setAttribute('aria-label','Songs by '+b.name);
+ const own=b.url?'<a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.name)+'’s own page</a>':'';
  box.innerHTML='<p>Loading songs…</p>';spot(a).appendChild(box);
  fetch('https://itunes.apple.com/lookup?country=US&entity=song&limit=40&id='+clips[k]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   if(P!==box)return;const seen=new Set(),L=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.artistId===clips[k]&&/^https:/.test(x.previewUrl||'')&&!seen.has(flat(x.trackName))&&seen.add(flat(x.trackName))).slice(0,8),who=(j.results||[]).find(x=>x.wrapperType==='artist');
   if(!L.length)throw 0;
-  box.innerHTML='<audio controls preload="none"></audio><ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button></li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>. Full songs: '+own+'.</p><button type="button" class="bn-x">Close</button>';
+  box.innerHTML='<audio controls preload="none"></audio><ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button></li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>.'+(own?' Full songs: '+own+'.':'')+'</p><button type="button" class="bn-x">Close</button>';
   const au=box.querySelector('audio'),B=[...box.querySelectorAll('[data-i]')];let at=0;
   const go1=i=>{at=i;au.src=L[i].previewUrl;B.forEach((x,n)=>x.setAttribute('aria-current',String(n===i)));const q=au.play();if(q)q.catch(()=>{})};
   au.addEventListener('ended',()=>{if(at+1<L.length)go1(at+1)});
   box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if(t.classList.contains('bn-x'))shut();else go1(+t.dataset.i)});
   go1(0);
- }).catch(()=>{if(P===box)box.innerHTML='<p>The songs did not load. Hear them on '+own+'.</p>'});
+ }).catch(()=>{if(P===box)box.innerHTML='<p>The songs did not load.'+(own?' Hear them on '+own+'.':'')+'</p>'});
 }
 /* put the open player back after the list is redrawn */
 function keep(){if(!P)return;const a=document.querySelector('a[data-play="'+pk+'"]');if(!a){shut();return}a.setAttribute('aria-expanded','true');spot(a).appendChild(P)}
@@ -150,7 +150,7 @@ function hash(){if(location.hash!=='#music-links')return;try{history.replaceStat
 /* names and links for the site search box */
 function find(t){read();const w=flat(t).split(' ').filter(Boolean),k=key(t);if(!w.length)return[];
  return bands.map(b=>({name:b.name,url:b.url,t:b.group==='Jazz players'?'Jazz artist':'Band or artist',s:b.k===k?3:b.k.startsWith(k)?2:hit(' '+flat(b.name),w)?1:0})).concat(rest.flatMap(r=>r.L.map(x=>({name:x.name,url:x.url,t:r.t==='More Seattle Music Links'?'Seattle music':r.t,s:key(x.name)===k?3:hit(' '+flat(x.name),w)?1:0})))).filter(x=>x.s).sort((a,b)=>b.s-a.s).slice(0,6)}
-window.BANDS27={mount,find,near,far,key,flat,hit,card,list(){read();return bands},ready(){read();return details()},_t:{S,get bands(){read();return bands},get rest(){return rest}}};
+window.BANDS27={mount,clip(k){return clips[k]},find,near,far,key,flat,hit,card,list(){read();return bands},ready(){read();return details()},_t:{S,get bands(){read();return bands},get rest(){return rest}}};
 /* any link to the old address opens the page itself, before the front-page router sees the click */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href$="#music-links"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.closest('#music-links'))return;e.preventDefault();e.stopPropagation();go('bands')},true);
 addEventListener('hashchange',hash);
