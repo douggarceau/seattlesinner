@@ -264,7 +264,7 @@ function mount(host){if(el)return;el=host;
  const m=/[?&]find=([^&\s#]{1,600})/.exec(A.came);if(m)try{decodeURIComponent(m[1]).split('~').forEach(x=>{const i=x.indexOf(':'),k=x.slice(0,i),v=x.slice(i+1);if(!(k in S)||!v||v.length>120)return;const f=el.querySelector(`[data-cs-f=${k}]`);if(k==='q'||(k==='from'||k==='to')&&/^\d{4}-\d\d-\d\d$/.test(v)||f&&[...f.options||[]].some(o=>o.value===v)||k==='type'&&NAME(v)||k==='hood'&&/^[A-Za-z .,'-]{2,40}$/.test(v)||k==='when'&&/^m20[0-2]\d-(0[1-9]|1[0-2])$/.test(v))S[k]=v})}catch(_){}
  if(S.src||!inReports(S.type))easy=false;sync();run();return true}
 /* results sit right under the button; bring them into view when they are off the screen */
-function toRes(){const n=$('.cs-res').getBoundingClientRect();if(n.top>innerHeight-220||n.top<110)scrollBy({top:n.top-130,behavior:'smooth'})}
+function toRes(){const n=$('.cs-res').getBoundingClientRect();if(n.top>innerHeight-220||n.top<10)scrollBy({top:n.top-24,behavior:'smooth'})}
 /* words from the page's search box fill in the three steps, so the reader sees what was understood */
 function search(q){easy=true;Object.assign(S,EMPTY,{q});const p=parse();if(p.easy)Object.assign(S,{type:p.type,hood:p.hood,when:p.when,day:p.day,pct:p.pct,q:p.words.join(' ')});else easy=false;sync();run()}
 window.CRSEARCH={mount,search,_t:{S,FILES,get local(){return local},get waiting(){return waiting},parse:q=>{const k=S.q;S.q=q;const p=parse();S.q=k;return p},ready,get rem(){return rem},get facets(){return facets},SUB,DESC}};

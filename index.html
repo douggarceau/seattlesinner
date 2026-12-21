@@ -1927,7 +1927,7 @@ function cwPri(s){const r={school:4,scandal:3,official:2,brutality:1}[s&&s.top]|
 window.cwPri=cwPri;
 function vCrime(){setTimeout(()=>{cwFill();cwLoad();fillNightScene();cwxLoad();if(window.CRMAP)CRMAP.mount()},0);cwSiren();
   return `<div class="crw" id="night-scene">
-  <h2 class="room">Crime Watch</h2>
+  <div class="cwx-top"><h2 class="room">Crime Watch</h2><a class="cwx-home" href="/">Front Page</a></div>
   <p class="cwx-presume">All arrested people are innocent until proven guilty in a court of law.</p>
   <div id="crmapHost"></div>
   <section class="cwx-sec cwx-first" aria-labelledby="cwxS"><h3 id="cwxS">Crime Stories</h3><div id="cwxStories"><p class="empty">Loading…</p></div></section>
@@ -3360,8 +3360,8 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 
 <script src="xmas.js?v=20261216-parity1" data-end="2027-01-02T00:00:00-08:00" data-nored defer></script><script src="/accounts/account.js?v=10" defer></script>
 <script src="/cmt27.js?v=1217b" defer></script>
-<link rel="stylesheet" href="/crimemap.css?v=1221s">
-<script src="/crimemap.js?v=1221s" defer></script>
+<link rel="stylesheet" href="/crimemap.css?v=1221t">
+<script src="/crimemap.js?v=1221t" defer></script>
 <link rel="stylesheet" href="/bands27.css?v=1221c">
 <script src="/bands27.js?v=1221d" defer></script>
 <link rel="stylesheet" href="/search27.css?v=1221a">
