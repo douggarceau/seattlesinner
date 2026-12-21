@@ -1,6 +1,26 @@
 {
- "asof": "2026-12-13T06:15:05-08:00",
+ "asof": "2026-12-21T06:15:41-08:00",
  "items": [
+  {
+   "kind": "crash",
+   "headline": "Southbound I-5 in Arlington fully reopens after semi-truck crash",
+   "blurb": "",
+   "hood": "Arlington (Snohomish County)",
+   "spd": [],
+   "date": "2026-12-21",
+   "url": "https://mynorthwest.com/chokepoints/arlington-sb-i-5-crash/4314599",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "arrest",
+   "headline": "Driver arrested on suspicion of DUI after northbound I-5 rollover near Puyallup River Bridge",
+   "blurb": "",
+   "hood": "Puyallup (Pierce County)",
+   "spd": [],
+   "date": "2026-12-18",
+   "url": "https://mynorthwest.com/chokepoints/puyallup-bridge-crash-nb-i-5/4313626",
+   "outlet": "MyNorthwest"
+  },
   {
    "kind": "crash",
    "headline": "Crashes block I-5 lanes in Seattle, slowing traffic both directions",
