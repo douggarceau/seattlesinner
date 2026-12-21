@@ -321,7 +321,7 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Nothing is on two pages or in two lists. The Bands, News and Music Directory buttons go to that place on page one. No side columns, no event cards, no Playing Soon, no This Weekend box, no Major Events page: one Seattle Music Calendar holds every show, including data/major-events.json. Other Events carries everything that is not music.
 - Today's Featured Band ("today's featured band audio", "don't archive it", "don't make it a huge thing. It's just a player and the words"): one line, one band a day, through the whole list in a shuffled order. No archive. This is the one allowed use of "featured". Runs in the reader's browser, no scheduled task.
 - No band gets a special spot. 38 Coffin and other number names sit in the A to Z where they are spoken. The Six Bands page and its video and record lists were removed; do not bring them back.
-- Under the bands: "If your band is not on this list, please send us the link to your band." This is the one place that invites readers to send anything.
+- Under the bands: "Contact the Publisher to be added to the band list." (owner, Dec 21, 2026). This is the one place that invites readers to send anything.
 - No comments under bands.
 
 ## All news is Seattle music news — owner, Dec 21, 2026 ("change all news to seattle music news only")

@@ -3359,7 +3359,7 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <link rel="stylesheet" href="/crimemap.css?v=1221t">
 <script src="/crimemap.js?v=1221t" defer></script>
 <link rel="stylesheet" href="/bands27.css?v=1221r">
-<script src="/bands27.js?v=1221s" defer></script>
+<script src="/bands27.js?v=1221t" defer></script>
 <script src="/dir27.js?v=1221r" defer></script>
 <link rel="stylesheet" href="/player27.css?v=1221c">
 <script src="/player27.js?v=1221o" defer></script>
@@ -4015,7 +4015,7 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
  function arrange(){
    const main=by('main27'), feed=by('view');
    if(!main || !feed || feed.parentNode!==main)return;
-   const directory=location.hash==='#music-links' && !!by('hero27') && !window.BANDS27; /* bands27.js?v=1221s shows the list on the Bands page */
+   const directory=location.hash==='#music-links' && !!by('hero27') && !window.BANDS27; /* bands27.js?v=1221t shows the list on the Bands page */
    if(list.parentNode!==main || list.previousElementSibling!==feed)feed.after(list);
    list.toggleAttribute('data-open',directory);
    list.classList.remove('gl-split');

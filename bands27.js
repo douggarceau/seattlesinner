@@ -114,7 +114,7 @@ function mount(){
   '<p class="bn-in">Bands and artists from Seattle and around Puget Sound. Click a name with ▶ to hear songs. Other names open the band’s own page.</p>'+
   '<div class="bn-bar"><input type="search" data-f="q" placeholder="Search a band" aria-label="Search Seattle bands" autocomplete="off"></div>'+
   '<div class="bn-top"><output class="bn-count" aria-live="polite"></output><button type="button" data-a="clear" hidden>Clear</button></div>'+
-  '<div class="bn-az" role="group" aria-label="Jump to a letter"></div><div class="bn-list"></div><p class="bn-all" hidden><button type="button" data-a="all"></button></p><p class="bn-send">If your band is not on this list, please <a href="mailto:webmaster@seattlesinner.com?subject=Link%20to%20my%20band">send us the link to your band</a>.</p></section>';
+  '<div class="bn-az" role="group" aria-label="Jump to a letter"></div><div class="bn-list"></div><p class="bn-all" hidden><button type="button" data-a="all"></button></p><p class="bn-send"><a href="mailto:webmaster@seattlesinner.com?subject=Add%20my%20band%20to%20the%20list">Contact the Publisher</a> to be added to the band list.</p></section>';
  root=host.firstChild;const q=root.querySelector('[data-f=q]');q.value=S.q;let t=0;
  q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{S.q=q.value;paint();const y=q.getBoundingClientRect().top;if(innerWidth<=760&&y>innerHeight*.3)scrollBy({top:y-14,behavior:'instant'})},90)});
  /* Enter puts the box at the top of the screen with the answers under it */
