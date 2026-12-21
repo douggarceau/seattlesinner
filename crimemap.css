@@ -1,17 +1,17 @@
 /* Live Police and Fire 911 Calls at the top of Crime Watch (owner, Dec 21, 2026). Navy, white, steel blue. No red. */
-#livecalls{margin:0 0 24px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif}
+#livecalls{scroll-margin-top:130px;margin:0 0 24px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif}
 #livecalls .lc-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 0 10px}
 #livecalls h3{margin:0;font:700 22px/1.25 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:#fff;letter-spacing:0;text-transform:none}
 #livecalls .lc-stat{display:flex;align-items:center;gap:8px;margin:0;font:600 14px/1.3 "Libre Franklin",system-ui,sans-serif;color:#fff}
 #livecalls .lc-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:lcBlink 1.6s ease-in-out infinite}
 @keyframes lcBlink{50%{opacity:.35;box-shadow:0 0 2px #fff}}
-#livecalls .lc-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+#livecalls .lc-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
 #livecalls .lc-tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 10px}
-#livecalls .lc-bar select,#livecalls .lc-bar input,#livecalls .lc-tools button{box-sizing:border-box;width:100%;max-width:none;height:42px;margin:0;padding:0 10px;background:#0F1F36;color:#fff;border:1px solid #6688AE;border-radius:6px;font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none}
-#livecalls .lc-bar input::placeholder{color:#B9C9DE;opacity:1}
-#livecalls .lc-tools button{padding:0 8px;cursor:pointer;font-size:15px;white-space:nowrap}
-#livecalls .lc-tools button:hover{border-color:#fff}
-#livecalls .lc-tools button[aria-pressed=true]{background:#fff;color:#0A1628;border-color:#fff}
+#livecalls :is(.lc-bar,.cm-form) :is(select,input,button),#livecalls .lc-ask :is(input,button),#livecalls .lc-tools button{box-sizing:border-box;width:100%;max-width:none;height:42px;margin:0;padding:0 10px;background:#0F1F36;color:#fff;border:1px solid #6688AE;border-radius:6px;font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#livecalls :is(.lc-ask,.cm-form) input::placeholder{color:#B9C9DE;opacity:1}
+#livecalls :is(.lc-tools,.lc-bar,.lc-ask,.cm-form) button{padding:0 8px;cursor:pointer;font-size:15px;white-space:nowrap}
+#livecalls :is(.lc-tools,.lc-bar,.lc-ask,.cm-form) button:hover{border-color:#fff}
+#livecalls :is(.lc-tools,.lc-bar,.lc-ask,.cm-form) button[aria-pressed=true]{background:#fff;color:#0A1628;border-color:#fff}
 #livecalls .lc-busy{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px;font:500 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
 #livecalls .lc-busy:empty{display:none}
 #livecalls .lc-busy b{font-weight:600;color:#C9D6E6}
@@ -132,23 +132,124 @@
 #livecalls .lc-pop .maplibregl-popup-tip{display:none}
 #livecalls .lc-pop b,#livecalls .lc-pop span{display:block;font:500 13px/1.35 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
 #livecalls .lc-pop b{font-weight:700;font-size:15px;color:#fff}
-@media(max-width:900px){#livecalls .lc-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#livecalls .lc-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){
  #livecalls .lc-rec p,#livecalls .lc-tape{grid-template-columns:minmax(0,1fr)}
  #livecalls .lc-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- #livecalls .lc-bar input{grid-column:1/-1}
- #livecalls .lc-tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #livecalls .lc-tools button{padding:0 4px;font-size:13px}
  #livecalls .lc-main{display:block;height:auto}
  #livecalls .lc-map{height:360px}
  #livecalls .lc-list{height:420px;border-left:0;border-top:1px solid rgba(143,184,234,.4)}
+}
+/* one search box, then tabs; one tool shows at a time in the same place (owner, Dec 21, 2026) */
+#livecalls .lc-ask{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;margin:0 0 8px}
+#livecalls .lc-ask input{height:48px;font-size:17px}#livecalls .lc-ask button{height:48px}
+#livecalls .lc-sug{margin:0 0 8px;border:1px solid #6688AE;border-radius:6px;background:#0A1628;overflow:hidden}
+#livecalls .lc-sug button{display:block;box-sizing:border-box;width:100%;height:auto;min-height:44px;margin:0;padding:10px 12px!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;box-shadow:none!important;color:#fff;font:600 16px/1.35 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer}
+#livecalls .lc-sug button:last-child{border-bottom:0!important}
+#livecalls .lc-sug button:hover{background:#1D3A63!important}
+#livecalls .lc-sug button:disabled{color:#C9D6E6;font-weight:400;cursor:default}
+#livecalls .lc-heard{margin:0 0 8px;font:500 15px/1.4 "Libre Franklin",system-ui,sans-serif}
+#livecalls .lc-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0 0 14px;padding:1px;background:#6688AE;border-radius:6px;overflow:hidden}
+#livecalls .lc-tabs button{box-sizing:border-box;width:100%;height:46px;min-height:0;margin:0;padding:0 6px!important;background:#0F1F36!important;color:#fff;border:0!important;border-radius:0!important;box-shadow:none!important;font:600 15px/1.2 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+#livecalls .lc-tabs button:hover{background:#1D3A63!important}
+#livecalls .lc-tabs button[aria-selected=true]{background:#fff!important;color:#0A1628}
+#livecalls .lc-tabs button:focus-visible{outline-offset:-4px;outline-color:#8FB8EA}
+#livecalls .lc-pane[hidden],#livecalls .lc-sug[hidden],#livecalls .lc-heard[hidden]{display:none}
+#livecalls .lc-find>summary{display:none}
+#livecalls .lc-find{margin:0;padding-top:12px}
+#livecalls .lc-more .lc-links button,#livecalls .cmx :is(.lc-links,.cm-pick,.empty,.cm-call,figcaption) button,#livecalls .cmx .cm-more{height:auto;min-height:0;margin:0;padding:2px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff;font:600 14px/1.45 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* Check an Address, Crime by Year in 3D, When Crime Happens, Compare Neighborhoods, Street Cameras (crimemore.js) */
+#livecalls .cmx{min-height:420px}
+#livecalls .cm-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:0 0 12px}
+#livecalls .cm-addr{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 100px 150px}
+#livecalls .cm-form label{display:block;margin:0;font:600 13px/1.6 "Libre Franklin",system-ui,sans-serif;color:#A9CBF2;letter-spacing:0;text-transform:none}
+#livecalls .cmx p{margin:0 0 10px;padding:0;font:400 15px/1.5 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
+#livecalls .cmx p b{color:#fff}
+#livecalls .cmx .lc-src{margin-top:14px;font-size:12px;color:#C9D6E6}
+#livecalls .cmx h4{margin:18px 0 6px;font:700 17px/1.35 "Libre Franklin",system-ui,sans-serif;color:#fff;letter-spacing:0;text-transform:none}
+#livecalls .cmx .cm-big{font-size:18px;line-height:1.45;color:#fff}
+#livecalls .cmx .cm-big b{font-size:inherit!important}
+#livecalls .cm-sum .cm-big b,#livecalls .cm-vs .cm-big b{display:block;font:700 44px/1.1 "Libre Franklin",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+#livecalls .cm-pick{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px;font:500 15px/1.45 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
+#livecalls .cm-pick:empty{display:none}
+#livecalls .cmx .empty{padding:16px 0}#livecalls .cmx .empty button{margin-right:12px}
+#livecalls .cm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid rgba(143,184,234,.4);border-radius:6px;overflow:hidden;background:#0B172A}
+#livecalls .cm-map{position:relative;height:430px;background:#122440}
+#livecalls .cm-map .empty{padding:18px 16px}
+#livecalls .cm-sum{padding:16px 18px;min-width:0}
+#livecalls .cm-sum h4{margin:0 0 2px;font-size:20px}
+#livecalls .cmx .cm-hood{color:#A9CBF2}
+#livecalls .cmx .cm-call{margin:0 0 5px;font-size:14px}
+#livecalls .cmx table{width:100%;margin:0;border-collapse:collapse;background:none}
+#livecalls .cmx :is(th,td){padding:7px 10px 7px 0;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;font:400 15px/1.35 "Libre Franklin",system-ui,sans-serif!important;color:#fff;text-align:left;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+#livecalls .cmx thead th{font-weight:600;font-size:13px;color:#A9CBF2}
+#livecalls .cmx .cm-list p{display:grid;grid-template-columns:172px minmax(0,1fr);gap:12px;margin:0;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+#livecalls .cmx .cm-list time{font:500 13px/1.7 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+#livecalls .cmx .cm-more{margin:10px 0 0}
+#livecalls .cm-bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:130px}
+#livecalls .cm-bars span{display:grid;grid-template-rows:minmax(0,1fr) 20px;align-items:end;min-width:0}
+#livecalls .cm-bars i{display:block;background:#8FB8EA;border-radius:2px 2px 0 0}
+#livecalls .cm-bars span:hover i{background:#fff}
+#livecalls .cm-bars em{font:500 12px/20px "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;white-space:nowrap}
+#livecalls .cm-3d{position:relative;border:1px solid rgba(143,184,234,.4);border-radius:6px 6px 0 0;overflow:hidden}
+#livecalls .cm-3d .cm-map{height:560px;background:#0A1628}
+#livecalls .cmx .cm-year{position:absolute;left:14px;top:12px;z-index:3;margin:0;pointer-events:none;color:#fff;text-shadow:0 0 12px #0A1628,0 0 4px #0A1628}
+#livecalls .cm-year b{display:block;font:700 52px/1 "Libre Franklin",system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+#livecalls .cm-year span{font:600 16px/1.4 "Libre Franklin",system-ui,sans-serif}
+#livecalls .cm-yr{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:2px;height:112px;padding:8px 8px 0;border:1px solid rgba(143,184,234,.4);border-top:0;border-radius:0 0 6px 6px;background:#0B172A;margin:0 0 10px}
+#livecalls .cm-yr button{display:grid;grid-template-rows:minmax(0,1fr) 24px;align-items:end;min-width:0;width:100%;height:100%;min-height:0;margin:0;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;cursor:pointer}
+#livecalls .cm-yr i{display:block;background:#4A7FBD;border-radius:2px 2px 0 0;transition:height .4s}
+#livecalls .cm-yr .wait i{opacity:.5}
+#livecalls .cm-yr em{font:600 13px/24px "Libre Franklin",system-ui,sans-serif;font-style:normal;color:#C9D6E6;text-align:center;letter-spacing:0}
+#livecalls .cm-yr button:hover i{background:#A9CBF2}
+#livecalls .cm-yr [aria-pressed=true] i{background:#fff}#livecalls .cm-yr [aria-pressed=true] em{color:#fff}
+#livecalls .cm-grid{display:grid;grid-template-columns:38px repeat(24,minmax(0,1fr));gap:2px;margin:0 0 8px}
+#livecalls .cm-grid b{font:500 12px/1 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;align-self:center;white-space:nowrap}
+#livecalls .cm-grid i{height:34px;border-radius:2px;background:color-mix(in srgb,#fff calc((var(--v) - .5)*200%),color-mix(in srgb,#8FB8EA calc(var(--v)*200%),#14284A));cursor:pointer}
+#livecalls .cm-grid i.nw{outline:2px solid #fff;outline-offset:1px}
+#livecalls .cm-grid i.on{box-shadow:0 0 0 2px #0A1628,0 0 0 4px #fff}
+#livecalls .cmx .cm-read{min-height:1.5em;font-weight:600;color:#fff}
+#livecalls .cmx .cm-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+#livecalls .cm-key span{display:inline-flex;align-items:center;gap:7px}#livecalls .cm-key i{width:18px;height:4px;border-radius:2px}
+#livecalls .cmx .s0 i{background:#fff}#livecalls .cmx .s1 i{background:#6FA3DE}
+#livecalls .cm-vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(143,184,234,.4);border:1px solid rgba(143,184,234,.4);border-radius:6px;overflow:hidden}
+#livecalls .cm-vs>div{padding:14px 18px;background:#0B172A}
+#livecalls .cm-vs h4{margin:0 0 4px;font-size:20px}
+#livecalls .cm-vs .s1 :is(h4,.cm-big b){color:#A9CBF2}
+#livecalls .cm-ct :is(th,td):nth-child(1){width:30%}
+#livecalls .cm-ct td span{display:inline-block;min-width:52px}
+#livecalls .cm-ct td{white-space:nowrap}
+#livecalls .cm-ct td i{display:block;height:5px;margin-top:4px;border-radius:2px}
+#livecalls .cm-line{display:block;width:100%;height:auto}
+#livecalls .cm-line text{fill:#C9D6E6;font:500 12px "Libre Franklin",system-ui,sans-serif}
+#livecalls .cm-cams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#livecalls .cm-cams figure{margin:0;min-width:0}#livecalls .cm-cams figure.big{grid-column:1/-1}
+#livecalls .cm-cams figure>button{display:block;width:100%;height:auto;min-height:0;margin:0;padding:0!important;background:#060E1B!important;border:1px solid rgba(143,184,234,.4)!important;border-radius:4px!important;box-shadow:none!important;overflow:hidden;cursor:pointer}
+#livecalls .cm-cams img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+#livecalls .cm-cams .big img{aspect-ratio:auto;object-fit:contain}
+#livecalls .cm-cams figcaption{margin-top:6px;font:400 14px/1.45 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
+#livecalls .cm-cams figcaption b{display:block;color:#fff;font-weight:600}
+@media(max-width:640px){
+ #livecalls .lc-ask{grid-template-columns:minmax(0,1fr) 92px}#livecalls .lc-ask input{font-size:16px}
+ #livecalls .lc-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#livecalls .lc-tabs button{font-size:14px}
+ #livecalls .cm-form{grid-template-columns:repeat(2,minmax(0,1fr))}#livecalls .cm-form label:first-child{grid-column:1/-1}
+ #livecalls .cm-addr label:nth-child(2){grid-column:1/-1}
+ #livecalls .cm-two{grid-template-columns:minmax(0,1fr)}#livecalls .cm-two .cm-map{height:300px}#livecalls .cm-3d .cm-map{height:420px}
+ #livecalls .cmx .cm-list p{grid-template-columns:minmax(0,1fr);gap:0}
+ #livecalls .cm-grid{grid-template-columns:30px repeat(24,minmax(0,1fr));gap:1px}#livecalls .cm-grid b{font-size:10px!important}#livecalls .cm-grid .q{visibility:hidden}#livecalls .cm-grid i{height:30px}
+ #livecalls .cm-yr{gap:1px;padding:8px 4px 0}#livecalls .cm-yr em{font-size:11px}
+ #livecalls .cm-vs>div{padding:12px}#livecalls .cm-vs .cm-big b{font-size:32px!important}#livecalls .cm-vs .cm-big{font-size:15px}
+ #livecalls .cm-cams{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#livecalls .cm-year b{font-size:40px!important}
 }
 /* Full Page */
 html.lc-lock,html.lc-lock body{overflow:hidden!important}
 #livecalls.full{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;box-sizing:border-box;width:auto;max-width:none;margin:0;padding:12px 16px;background:#0B172A}
 #livecalls.full .lc-main{flex:1;height:auto;min-height:0;grid-template-columns:minmax(0,1fr) minmax(340px,430px)}
-#livecalls.full :is(.lc-src,.lc-rep,.lc-foot,.lc-rec,.lc-find){display:none}
+#livecalls.full :is(.lc-src,.lc-rep,.lc-foot,.lc-rec,.lc-find,.lc-tabs){display:none}
+#livecalls.full #lcp-live{display:flex;flex-direction:column;flex:1;min-height:0}
 #livecalls.full .lc-key{margin:8px 0 0}
-#livecalls.full .lc-bar,#livecalls.full .lc-tools{max-width:900px}
+#livecalls.full .lc-bar,#livecalls.full .lc-tools,#livecalls.full .lc-ask{box-sizing:border-box;width:100%;max-width:900px}
 #livecalls.full .lc-busy{margin:0 0 8px}
 @media(max-width:640px){
  #livecalls.full{padding:10px}
