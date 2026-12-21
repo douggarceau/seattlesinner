@@ -1,0 +1,694 @@
+{
+ "about": "Licensed live pictures already looked at and approved for Seattle Music News, by band. No cell phone pictures. Copy the photo object into the story as it is.",
+ "photos": [
+  {
+   "band": "Acid Tongue",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Acid_Tongue_(51974063296).jpg/1280px-Acid_Tongue_(51974063296).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Acid_Tongue_(51974063296).jpg",
+    "credit": "David Lee",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Acid Tongue on an outdoor stage.",
+    "caption": "Acid Tongue on an outdoor stage, 2022."
+   }
+  },
+  {
+   "band": "Alice in Chains",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Alice_in_Chains_-_2019158181114_2019-06-07_Rock_am_Ring_-_0813_-_B70I8113.jpg/1280px-Alice_in_Chains_-_2019158181114_2019-06-07_Rock_am_Ring_-_0813_-_B70I8113.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Alice_in_Chains_-_2019158181114_2019-06-07_Rock_am_Ring_-_0813_-_B70I8113.jpg",
+    "credit": "Sven Mandel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Jerry Cantrell of Alice in Chains at Rock am Ring in Germany.",
+    "caption": "Jerry Cantrell of Alice in Chains at Rock am Ring in Germany, 2019."
+   }
+  },
+  {
+   "band": "Allen Stone",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Allen_Stone_concert_at_Marine_Corps_Base_Hawaii_9800041.jpg/1280px-Allen_Stone_concert_at_Marine_Corps_Base_Hawaii_9800041.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Allen_Stone_concert_at_Marine_Corps_Base_Hawaii_9800041.jpg",
+    "credit": "Carlos Daniel Chavez-Flores / U.S. Marine Corps",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Allen_Stone_concert_at_Marine_Corps_Base_Hawaii_9800041.jpg",
+    "alt": "Allen Stone playing guitar on an outdoor stage in Hawaii.",
+    "caption": "Allen Stone playing guitar on an outdoor stage in Hawaii, 2026."
+   }
+  },
+  {
+   "band": "Andy Coe (Andy Coe Band, McTuff)",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/McTuff_Trio_-_Bumbershoot_2010_-_Andy_Coe_01.jpg/1280px-McTuff_Trio_-_Bumbershoot_2010_-_Andy_Coe_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:McTuff_Trio_-_Bumbershoot_2010_-_Andy_Coe_01.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Andy Coe playing guitar at Bumbershoot.",
+    "caption": "Andy Coe playing guitar at Bumbershoot, 2010."
+   }
+  },
+  {
+   "band": "Ann Wilson (Heart)",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Ann_Wilson_-_Wacken_Open_Air_2022_08.jpg/1280px-Ann_Wilson_-_Wacken_Open_Air_2022_08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ann_Wilson_-_Wacken_Open_Air_2022_08.jpg",
+    "credit": "Frank Schwichtenberg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Ann Wilson singing at Wacken Open Air in Germany.",
+    "caption": "Ann Wilson singing at Wacken Open Air in Germany, 2022."
+   }
+  },
+  {
+   "band": "Ayron Jones",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ayron_Jones_Macefield_Music_Festival_2015.jpg/1280px-Ayron_Jones_Macefield_Music_Festival_2015.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ayron_Jones_Macefield_Music_Festival_2015.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Ayron Jones playing acoustic guitar on stage in Seattle.",
+    "caption": "Ayron Jones playing acoustic guitar on stage in Seattle, 2015."
+   }
+  },
+  {
+   "band": "Band of Horses",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Band_of_Horses_-_Frequency_Festival_-_2017-08-17-18-34-24.jpg/1280px-Band_of_Horses_-_Frequency_Festival_-_2017-08-17-18-34-24.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Band_of_Horses_-_Frequency_Festival_-_2017-08-17-18-34-24.jpg",
+    "credit": "Biha",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Band of Horses at Frequency Festival in Austria.",
+    "caption": "Band of Horses at Frequency Festival in Austria, 2017."
+   }
+  },
+  {
+   "band": "Bell Witch",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Bell_Witch_%40_Roadburn_Festival_2018-04-21_004.jpg/1280px-Bell_Witch_%40_Roadburn_Festival_2018-04-21_004.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bell_Witch_%40_Roadburn_Festival_2018-04-21_004.jpg",
+    "credit": "Grywnn",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Bell Witch at Roadburn Festival in the Netherlands.",
+    "caption": "Bell Witch at Roadburn Festival in the Netherlands, 2018."
+   }
+  },
+  {
+   "band": "Black Ends",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Black_Ends_(51974135183).jpg/1280px-Black_Ends_(51974135183).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Black_Ends_(51974135183).jpg",
+    "credit": "David Lee",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Black Ends on stage.",
+    "caption": "Black Ends on stage, 2022."
+   }
+  },
+  {
+   "band": "Brandi Carlile",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Brandi_Carlile_-_Seattle.jpg/1280px-Brandi_Carlile_-_Seattle.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brandi_Carlile_-_Seattle.jpg",
+    "credit": "Kirk Stauffer",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Brandi Carlile singing and playing guitar in Seattle.",
+    "caption": "Brandi Carlile singing and playing guitar in Seattle, 2010."
+   }
+  },
+  {
+   "band": "Candlebox",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Candlebox_2009_Aberdeen_1.jpg/1280px-Candlebox_2009_Aberdeen_1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Candlebox_2009_Aberdeen_1.jpg",
+    "credit": "Steven Friederich",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Candlebox on stage in Aberdeen, Washington.",
+    "caption": "Candlebox on stage in Aberdeen, Washington, 2009."
+   }
+  },
+  {
+   "band": "Car Seat Headrest",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Car_Seat_Headrest_at_The_Showbox_Square_Crop.jpg/1280px-Car_Seat_Headrest_at_The_Showbox_Square_Crop.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Car_Seat_Headrest_at_The_Showbox_Square_Crop.jpg",
+    "credit": "David Lee",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Car Seat Headrest on stage in Seattle.",
+    "caption": "Car Seat Headrest on stage in Seattle, 2018."
+   }
+  },
+  {
+   "band": "Chastity Belt",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Chastity_Belt_-_Pop_Conference_2015_-_32_(17052066568).jpg/1280px-Chastity_Belt_-_Pop_Conference_2015_-_32_(17052066568).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chastity_Belt_-_Pop_Conference_2015_-_32_(17052066568).jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Chastity Belt on stage in Seattle.",
+    "caption": "Chastity Belt on stage in Seattle, 2015."
+   }
+  },
+  {
+   "band": "Christy McWilson",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Christy_McWilson_Dynette_Set_Tractor_2015.jpg/1280px-Christy_McWilson_Dynette_Set_Tractor_2015.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Christy_McWilson_Dynette_Set_Tractor_2015.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Christy McWilson singing in Ballard.",
+    "caption": "Christy McWilson singing in Ballard, 2015."
+   }
+  },
+  {
+   "band": "Coral Grief",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Coral_Grief_(52422072330).jpg/1280px-Coral_Grief_(52422072330).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coral_Grief_(52422072330).jpg",
+    "credit": "David Lee",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Coral Grief on stage in Seattle.",
+    "caption": "Coral Grief on stage in Seattle, 2022."
+   }
+  },
+  {
+   "band": "Damien Jurado",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Damien_Jurado-3_(15967987943).jpg/1280px-Damien_Jurado-3_(15967987943).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Damien_Jurado-3_(15967987943).jpg",
+    "credit": "Abby Gillardi",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Damien Jurado seated with an acoustic guitar on stage.",
+    "caption": "Damien Jurado seated with an acoustic guitar on stage, 2014."
+   }
+  },
+  {
+   "band": "Death Cab for Cutie",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Death_Cab_for_Cutie_(48982774323).jpg/1280px-Death_Cab_for_Cutie_(48982774323).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Death_Cab_for_Cutie_(48982774323).jpg",
+    "credit": "David Lee",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Death Cab for Cutie on stage.",
+    "caption": "Death Cab for Cutie on stage, 2019."
+   }
+  },
+  {
+   "band": "Deep Sea Diver",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Deep_Sea_Diver_%40_Moroccan_Lounge_04_04_2025_(54847609200).jpg/1280px-Deep_Sea_Diver_%40_Moroccan_Lounge_04_04_2025_(54847609200).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Deep_Sea_Diver_%40_Moroccan_Lounge_04_04_2025_(54847609200).jpg",
+    "credit": "Justin Higuchi",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Deep Sea Diver on stage in Los Angeles.",
+    "caption": "Deep Sea Diver on stage in Los Angeles, 2025."
+   }
+  },
+  {
+   "band": "Delvon Lamarr Organ Trio",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Delvon_Lamarr_Organ_Trio_INNt%C3%B6ne_14.jpg/1280px-Delvon_Lamarr_Organ_Trio_INNt%C3%B6ne_14.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Delvon_Lamarr_Organ_Trio_INNt%C3%B6ne_14.jpg",
+    "credit": "Schorle",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "The Delvon Lamarr Organ Trio on stage in Austria.",
+    "caption": "The Delvon Lamarr Organ Trio on stage in Austria, 2019."
+   }
+  },
+  {
+   "band": "Dusty 45s",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Dusty_45s_-_Ballard_Seafood_Fest_2019_-_05.jpg/1280px-Dusty_45s_-_Ballard_Seafood_Fest_2019_-_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dusty_45s_-_Ballard_Seafood_Fest_2019_-_05.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Billy Joe Huels of the Dusty 45s in Ballard.",
+    "caption": "Billy Joe Huels of the Dusty 45s in Ballard, 2019."
+   }
+  },
+  {
+   "band": "Fastbacks",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Fastbacks_2011_-_01.jpg/1280px-Fastbacks_2011_-_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fastbacks_2011_-_01.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "The Fastbacks on stage in West Seattle.",
+    "caption": "The Fastbacks on stage in West Seattle, 2011."
+   }
+  },
+  {
+   "band": "Fleet Foxes",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Fleet_Foxes_-_Robin_Pecknold_(52413569036).jpg/1280px-Fleet_Foxes_-_Robin_Pecknold_(52413569036).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fleet_Foxes_-_Robin_Pecknold_(52413569036).jpg",
+    "credit": "Andy Witchger",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Robin Pecknold of Fleet Foxes singing with a guitar.",
+    "caption": "Robin Pecknold of Fleet Foxes singing with a guitar, 2022."
+   }
+  },
+  {
+   "band": "Helms Alee",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Helms_Alee_%40_Roadburn_2015_02.jpg/1280px-Helms_Alee_%40_Roadburn_2015_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Helms_Alee_%40_Roadburn_2015_02.jpg",
+    "credit": "Grywnn",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Helms Alee at Roadburn Festival in the Netherlands.",
+    "caption": "Helms Alee at Roadburn Festival in the Netherlands, 2015."
+   }
+  },
+  {
+   "band": "Jack Endino",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Sky_Cries_Mary_-_2018_-_17_-_Jack_Endino_(42040771314).jpg/1280px-Sky_Cries_Mary_-_2018_-_17_-_Jack_Endino_(42040771314).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sky_Cries_Mary_-_2018_-_17_-_Jack_Endino_(42040771314).jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Jack Endino on stage with Sky Cries Mary in Georgetown.",
+    "caption": "Jack Endino on stage with Sky Cries Mary in Georgetown, 2018."
+   }
+  },
+  {
+   "band": "Jerry Cantrell",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Jerry_Cantrell_at_Roskilde_Festival_(Roskilde%2C_Denmark)_--_2_July_2010.jpg/1280px-Jerry_Cantrell_at_Roskilde_Festival_(Roskilde%2C_Denmark)_--_2_July_2010.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jerry_Cantrell_at_Roskilde_Festival_(Roskilde%2C_Denmark)_--_2_July_2010.jpg",
+    "credit": "Morten Jensen",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Jerry Cantrell at Roskilde Festival in Denmark.",
+    "caption": "Jerry Cantrell at Roskilde Festival in Denmark, 2010."
+   }
+  },
+  {
+   "band": "Khu.éex’",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Khu.%C3%A9ex%E2%80%99_at_%C3%81ak'w_Rock_2023.jpg/1280px-Khu.%C3%A9ex%E2%80%99_at_%C3%81ak'w_Rock_2023.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Khu.%C3%A9ex%E2%80%99_at_%C3%81ak'w_Rock_2023.jpg",
+    "credit": "Ben Hohenstatt",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Khu.éex’ on stage in Juneau, Alaska.",
+    "caption": "Khu.éex’ on stage in Juneau, Alaska, 2023."
+   }
+  },
+  {
+   "band": "Kim Thayil (Soundgarden)",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Kim_Thayil_-_Fabrik_Hamburg_2018_10.jpg/1280px-Kim_Thayil_-_Fabrik_Hamburg_2018_10.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kim_Thayil_-_Fabrik_Hamburg_2018_10.jpg",
+    "credit": "Frank Schwichtenberg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Kim Thayil playing guitar in Hamburg.",
+    "caption": "Kim Thayil playing guitar in Hamburg, 2018."
+   }
+  },
+  {
+   "band": "La Fonda",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/La_Fonda_(band)_08.jpg/1280px-La_Fonda_(band)_08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:La_Fonda_(band)_08.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "La Fonda at West Seattle Summer Fest.",
+    "caption": "La Fonda at West Seattle Summer Fest."
+   }
+  },
+  {
+   "band": "Lori Goldston",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Lori_Goldston%2C_Jessica_Lurie%2C_and_Eric_Padget_02.jpg/1280px-Lori_Goldston%2C_Jessica_Lurie%2C_and_Eric_Padget_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lori_Goldston%2C_Jessica_Lurie%2C_and_Eric_Padget_02.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Lori Goldston playing cello in a performance with Jessica Lurie and Eric Padget.",
+    "caption": "Lori Goldston playing cello in a performance with Jessica Lurie and Eric Padget."
+   }
+  },
+  {
+   "band": "Macklemore",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Macklemore_Ryan_Lewis_Live_2016_(3_von_20).jpg/1280px-Macklemore_Ryan_Lewis_Live_2016_(3_von_20).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Macklemore_Ryan_Lewis_Live_2016_(3_von_20).jpg",
+    "credit": "pitpony.photography",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Macklemore on stage.",
+    "caption": "Macklemore on stage, 2016."
+   }
+  },
+  {
+   "band": "Mark Pickerel",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mark_Pickerel%2C_Justin_Davis%2C_Star_Anna_%26_1_other.jpg/1280px-Mark_Pickerel%2C_Justin_Davis%2C_Star_Anna_%26_1_other.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mark_Pickerel%2C_Justin_Davis%2C_Star_Anna_%26_1_other.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Mark Pickerel on stage with Justin Davis and Star Anna.",
+    "caption": "Mark Pickerel on stage with Justin Davis and Star Anna, 2011."
+   }
+  },
+  {
+   "band": "Melvins",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/The_Melvins_-_First_Avenue_-_Minneapolis%2C_Minnesota_(43026382324).jpg/1280px-The_Melvins_-_First_Avenue_-_Minneapolis%2C_Minnesota_(43026382324).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Melvins_-_First_Avenue_-_Minneapolis%2C_Minnesota_(43026382324).jpg",
+    "credit": "Andy Witchger",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "The Melvins on stage in Minneapolis.",
+    "caption": "The Melvins on stage in Minneapolis."
+   }
+  },
+  {
+   "band": "Mike McCready (Pearl Jam)",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/McCready.jpg/1280px-McCready.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:McCready.jpg",
+    "credit": "David Lee",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Mike McCready playing guitar on stage.",
+    "caption": "Mike McCready playing guitar on stage, 2017."
+   }
+  },
+  {
+   "band": "Modest Mouse",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/2021_Shaky_Knees_-_Modest_Mouse_(3).jpg/1280px-2021_Shaky_Knees_-_Modest_Mouse_(3).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Shaky_Knees_-_Modest_Mouse_(3).jpg",
+    "credit": "Thomson200",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": "Modest Mouse at Shaky Knees in Atlanta.",
+    "caption": "Modest Mouse at Shaky Knees in Atlanta, 2021."
+   }
+  },
+  {
+   "band": "Monsterwatch",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Monsterwatch_live_at_Nada_Fest.jpg/1280px-Monsterwatch_live_at_Nada_Fest.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Monsterwatch_live_at_Nada_Fest.jpg",
+    "credit": "Monsterwatch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Monsterwatch on stage at Nada Fest.",
+    "caption": "Monsterwatch on stage at Nada Fest, 2017."
+   }
+  },
+  {
+   "band": "Mudhoney",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Mudhoney_La_Spezia_Italy.jpg/1280px-Mudhoney_La_Spezia_Italy.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mudhoney_La_Spezia_Italy.jpg",
+    "credit": "RemaG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Mudhoney on stage in La Spezia, Italy.",
+    "caption": "Mudhoney on stage in La Spezia, Italy, 2016."
+   }
+  },
+  {
+   "band": "Naked Giants",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Naked_Giants_at_The_Showbox.jpg/1280px-Naked_Giants_at_The_Showbox.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Naked_Giants_at_The_Showbox.jpg",
+    "credit": "David Lee",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Naked Giants on stage in Seattle.",
+    "caption": "Naked Giants on stage in Seattle, 2018."
+   }
+  },
+  {
+   "band": "Nevermore",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Nevermore_%C3%A0_Paris_en_premi%C3%A8re_partie_de_Judas_Priest%2C_le_17_Sep._2026.jpg/1280px-Nevermore_%C3%A0_Paris_en_premi%C3%A8re_partie_de_Judas_Priest%2C_le_17_Sep._2026.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nevermore_%C3%A0_Paris_en_premi%C3%A8re_partie_de_Judas_Priest%2C_le_17_Sep._2026.jpg",
+    "credit": "Antoine Tilly",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Nevermore on stage in Paris.",
+    "caption": "Nevermore on stage in Paris, 2026."
+   }
+  },
+  {
+   "band": "Noah Gundersen",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Noah_Gundersen_%40_Hotel_Cafe_7_10_2021_(51783474204).jpg/1280px-Noah_Gundersen_%40_Hotel_Cafe_7_10_2021_(51783474204).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Noah_Gundersen_%40_Hotel_Cafe_7_10_2021_(51783474204).jpg",
+    "credit": "Justin Higuchi",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Noah Gundersen singing with a guitar in Los Angeles.",
+    "caption": "Noah Gundersen singing with a guitar in Los Angeles, 2021."
+   }
+  },
+  {
+   "band": "Pearl Jam",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Pearl_Jam_New_York_2016_02.JPG/1280px-Pearl_Jam_New_York_2016_02.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Pearl_Jam_New_York_2016_02.JPG",
+    "credit": "Lugnuts",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Pearl Jam on stage in New York.",
+    "caption": "Pearl Jam on stage in New York, 2016."
+   }
+  },
+  {
+   "band": "Pedro the Lion",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Pedro_the_Lion_(28594129308).jpg/1280px-Pedro_the_Lion_(28594129308).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pedro_the_Lion_(28594129308).jpg",
+    "credit": "David Lee",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Pedro the Lion on stage.",
+    "caption": "Pedro the Lion on stage, 2018."
+   }
+  },
+  {
+   "band": "Queensrÿche",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Queensr%C3%BFche_-_2019214120535_2019-08-02_Wacken_-_0661_-_AK8I1483.jpg/1280px-Queensr%C3%BFche_-_2019214120535_2019-08-02_Wacken_-_0661_-_AK8I1483.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Queensr%C3%BFche_-_2019214120535_2019-08-02_Wacken_-_0661_-_AK8I1483.jpg",
+    "credit": "Sven Mandel",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Queensrÿche at Wacken Open Air in Germany.",
+    "caption": "Queensrÿche at Wacken Open Air in Germany, 2019."
+   }
+  },
+  {
+   "band": "Reignwolf",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Reignwolf-Foundry-080819-8660.jpg/1280px-Reignwolf-Foundry-080819-8660.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Reignwolf-Foundry-080819-8660.jpg",
+    "credit": "Tim Koen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Reignwolf on stage in Philadelphia.",
+    "caption": "Reignwolf on stage in Philadelphia, 2019."
+   }
+  },
+  {
+   "band": "Sera Cahoone",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Sera_Cahoone_01.jpg/1280px-Sera_Cahoone_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sera_Cahoone_01.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Sera Cahoone singing with a guitar in Ballard.",
+    "caption": "Sera Cahoone singing with a guitar in Ballard, 2011."
+   }
+  },
+  {
+   "band": "Shelby Earl",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Shelby_Earl_at_the_Tacoma_Pantages_01A.jpg/1280px-Shelby_Earl_at_the_Tacoma_Pantages_01A.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shelby_Earl_at_the_Tacoma_Pantages_01A.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Shelby Earl on stage in Tacoma.",
+    "caption": "Shelby Earl on stage in Tacoma, 2013."
+   }
+  },
+  {
+   "band": "Sir Mix-a-Lot",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Sir_Mix-A-Lot.jpg/1280px-Sir_Mix-A-Lot.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sir_Mix-A-Lot.jpg",
+    "credit": "New Millennium Music",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Sir Mix-a-Lot on stage in Portland, Oregon.",
+    "caption": "Sir Mix-a-Lot on stage in Portland, Oregon, 2016."
+   }
+  },
+  {
+   "band": "Smokey Brights",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Smokey_Brights_(36903777651).jpg/1280px-Smokey_Brights_(36903777651).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Smokey_Brights_(36903777651).jpg",
+    "credit": "David Lee",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Smokey Brights performing.",
+    "caption": "Smokey Brights performing, 2017."
+   }
+  },
+  {
+   "band": "Star Anna",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Star_Anna_05.jpg/1280px-Star_Anna_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Star_Anna_05.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Star Anna singing in Ballard.",
+    "caption": "Star Anna singing in Ballard."
+   }
+  },
+  {
+   "band": "Steve Fisk",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Steve_Fisk_02.jpg/1280px-Steve_Fisk_02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Steve_Fisk_02.jpg",
+    "credit": "Joe Mabel",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Steve Fisk performing at a keyboard.",
+    "caption": "Steve Fisk performing at a keyboard."
+   }
+  },
+  {
+   "band": "Tacocat",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Tacocat_(36184851593).jpg/1280px-Tacocat_(36184851593).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tacocat_(36184851593).jpg",
+    "credit": "David Lee",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "Tacocat on stage.",
+    "caption": "Tacocat on stage, 2017."
+   }
+  },
+  {
+   "band": "The Head and the Heart",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/The_Head_and_the_Heart_(39613973425).jpg/1280px-The_Head_and_the_Heart_(39613973425).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Head_and_the_Heart_(39613973425).jpg",
+    "credit": "Bruce, Sydney, Australia",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": "The Head and the Heart on stage in Sydney.",
+    "caption": "The Head and the Heart on stage in Sydney, 2018."
+   }
+  },
+  {
+   "band": "Thunderpussy",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Thunderpussy_05.jpg/1280px-Thunderpussy_05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Thunderpussy_05.jpg",
+    "credit": "David Lee",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": "Thunderpussy on stage in Ballard.",
+    "caption": "Thunderpussy on stage in Ballard, 2026."
+   }
+  },
+  {
+   "band": "Wimps",
+   "photo": {
+    "pro": true,
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Wimps_(43549431745).jpg/1280px-Wimps_(43549431745).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wimps_(43549431745).jpg",
+    "credit": "David Lee",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": "Wimps performing.",
+    "caption": "Wimps performing, 2018."
+   }
+  }
+ ]
+}
