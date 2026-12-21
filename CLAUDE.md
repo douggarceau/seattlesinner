@@ -325,7 +325,8 @@ Every Seattle editorial update must read the authorized private source-archive d
 - No comments under bands.
 
 ## All news is Seattle music news — owner, Dec 21, 2026 ("change all news to seattle music news only")
-- The News tab goes to Seattle Music News on page one, which shows Seattle-area music stories only, newest first. This replaces the Dec 17 "News is Crime Watch" rule and the Entertainment News, Politics, Tech and Other Stories tabs, which are out of the menu.
+- Tab names (owner, Dec 21, 2026: "the seattle tab needs to say seattle music news", "seattle music calender needs to be a tab and clearly labelled"): the news tab reads "Seattle Music News" (newsTab in window.T27) and the calendar tab reads "Seattle Music Calendar" (go('gigs'), /?go=gigs). Both open that section of page one. Never shorten either name.
+- The Seattle Music News tab goes to Seattle Music News on page one, which shows Seattle-area music stories only, newest first. This replaces the Dec 17 "News is Crime Watch" rule and the Entertainment News, Politics, Tech and Other Stories tabs, which are out of the menu.
 - A story shows when its topic is "music" (or it carries "music": true) and its slug does not start "nat-". Write Seattle music news only; do not write new politics, tech, culture or entertainment stories.
 - Crime Watch is its own tab and is unchanged. The Washington Tech Companies and Tech News boxes are gone. 
 

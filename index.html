@@ -469,7 +469,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221s"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "newsTab": "Seattle Music News", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221u"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2212,7 +2212,7 @@ function render(){if(typeof STATE!=='undefined'&&['tech','venues','scene','bars'
   if(v==='read'){const vd=document.querySelector('.reader.emma video');if(vd){vd.preload='auto';const p=vd.play();if(p&&p.catch)p.catch(()=>{vd.muted=true;vd.play().catch(()=>{})})}}
 }
 function top_(){const y=$('#view').getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:Math.max(0,y),behavior:'instant'})}
-function go(v){/* music site only (owner, Dec 21, 2026): old sections open page one */if(/^(visit|tech|politics|ent|bars|scene|ink|screen)$/.test(v))v='front';/* bands and news live on page one only */if(v==='bands'||v==='venues'){v='front';window.P1JUMP='#bandsHost'}else if(v==='stories'){v='front';window.P1JUMP='#page1 .p1-news'}if(v==='venues'&&!VENUES.length)v='bands';if(v!=='read'&&v!=='search')STATE.prev=v;STATE.view=v;render();top_();}
+function go(v){/* music site only (owner, Dec 21, 2026): old sections open page one */if(/^(visit|tech|politics|ent|bars|scene|ink|screen)$/.test(v))v='front';/* bands and news live on page one only */if(v==='bands'||v==='venues'){v='front';window.P1JUMP='#bandsHost'}else if(v==='stories'){v='front';window.P1JUMP='#page1 .p1-news'}else if(v==='gigs'){v='front';window.P1JUMP='#page1 .p1-gigs'}if(v==='venues'&&!VENUES.length)v='bands';if(v!=='read'&&v!=='search')STATE.prev=v;STATE.view=v;render();top_();}
 document.addEventListener('click',e=>{
   const zm=e.target.closest('[data-zoom]'); if(zm){const d=document.createElement('div');d.className='zoom';d.innerHTML=`<img src="${zm.dataset.zoom}" alt="The Guitar Doug Report, full size">`;d.onclick=()=>d.remove();document.body.appendChild(d);return}
   if(e.target.closest('.zoom'))return;
@@ -2408,7 +2408,7 @@ const SFX=(function(){let ctx=null,out=null,on=true,last=0;try{on=localStorage.g
 (()=>{let last=null;setInterval(()=>{const t=[...document.querySelectorAll('.vtile')];if(!t.length||document.hidden)return;if(last)last.classList.remove('lit');const n=t[Math.floor(Math.random()*t.length)];if(n.matches(':hover'))return;n.classList.add('lit');last=n;setTimeout(()=>n.classList.remove('lit'),1600)},900)})();
 </script>
 <script>
-(()=>{const P=new URLSearchParams(location.search),g=P.get('go')||location.hash.slice(1);if(g==='directory'){go('dir')}else if(g&&['advertise','tech','crime','politics','stories','bars','cal','scene','ink','screen','venues','bands','front'].includes(g)){go(g)}})();
+(()=>{const P=new URLSearchParams(location.search),g=P.get('go')||location.hash.slice(1);if(g==='directory'){go('dir')}else if(g&&['advertise','tech','crime','politics','stories','bars','cal','scene','ink','screen','venues','bands','gigs','front'].includes(g)){go(g)}})();
 (()=>{
  const slug=seaEntryStory27;
  if(!slug||typeof STORIES==='undefined')return;
@@ -2668,7 +2668,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  done=true;try{sessionStorage.setItem(KEY,"1")}catch(_){}
  setTimeout(()=>{const CI=document.querySelector(".cvr .cimg img");if(CI){const q=CI.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)CI.scrollIntoView({block:"center",behavior:"smooth"})}setTimeout(play,CI?650:0)},350)},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)stop()})})();</script>
-<!-- Site search: search27.js?v=1221s -->
+<!-- Site search: search27.js?v=1221u -->
 <style>
 .lspot a.eadv{position:absolute;inset:0;z-index:5;display:block;width:auto;height:auto;padding:0;gap:0;background:#0D0D0F url(img/ad-eric-maluk.jpg) center/cover no-repeat;border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .6s ease}
 .lspot a.eadv.on{opacity:1;pointer-events:auto}
@@ -3364,9 +3364,9 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <link rel="stylesheet" href="/player27.css?v=1221c">
 <script src="/player27.js?v=1221o" defer></script>
 <link rel="stylesheet" href="/page1.css?v=1221r">
-<script src="/page1.js?v=1221s" defer></script>
+<script src="/page1.js?v=1221u" defer></script>
 <link rel="stylesheet" href="/search27.css?v=1221a">
-<script src="/search27.js?v=1221s" defer></script>
+<script src="/search27.js?v=1221u" defer></script>
 <script src="/reader27.js?v=1217" defer></script>
 <script src="/imx.js?v=275d4ae670a5" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
 @layer tilefit{
@@ -4108,12 +4108,13 @@ a.np-book img{height:100%!important;width:auto!important;max-width:72px!importan
 </style>
 <script id="seaDock27Js">(function(){var R=document.documentElement;function dock(){R.classList.add('dock27');R.classList.remove('dir27')}
 function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('.nb27'))return false;if(!n.querySelector('.cw27')){var c=document.createElement('button');c.type='button';c.className='nb27 cw27';c.dataset.k='crime';c.innerHTML='<span class="cwl" aria-hidden="true"></span>Crime Watch';c.onclick=function(){n.classList.remove('open27');try{go('crime')}catch(e){var o=n.querySelector('[data-go="crime"]');if(o)o.click()}};n.insertBefore(c,n.firstChild)}if(!n.querySelector('.bn27nav')){var bq=document.createElement('button');bq.type='button';bq.className='nb27 bn27nav';bq.dataset.k='bands';bq.textContent='Bands';bq.onclick=function(){n.classList.remove('open27');try{go('bands')}catch(e){}};n.appendChild(bq)}
+if(!n.querySelector('.gg27nav')){var gq=document.createElement('button');gq.type='button';gq.className='nb27 gg27nav';gq.dataset.k='gigs';gq.textContent='Seattle Music Calendar';gq.onclick=function(){n.classList.remove('open27');try{go('gigs')}catch(e){}};n.appendChild(gq)}
 if(!n.querySelector('.dr27nav')){var dq=document.createElement('button');dq.type='button';dq.className='nb27 dr27nav';dq.dataset.k='directory';dq.textContent='Music Directory';dq.onclick=function(){n.classList.remove('open27');try{go('dir')}catch(e){}};n.appendChild(dq)}
 var music=n.querySelector('.nb27[data-k="music"]'),calendar=n.querySelector('.nb27[data-k="calendar"]');
 if(!music||!calendar)return false;
 if(!n.dataset.seaOrder){
- music.style.setProperty('display','none','important');var first=[n.querySelector('.nb27[data-k="now"]'),n.querySelector('.bn27nav'),n.querySelector('.dr27nav'),calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
- first.forEach(function(el,i){if(!el)return;el.style.setProperty('order',String([-60,-45,-40,-30,-20,-10][i]),'important');el.style.setProperty('display','inline-flex','important');el.style.setProperty('text-decoration','none','important')});
+ music.style.setProperty('display','none','important');var first=[n.querySelector('.nb27[data-k="now"]'),n.querySelector('.bn27nav'),n.querySelector('.gg27nav'),n.querySelector('.nb27[data-k="news"]'),n.querySelector('.dr27nav'),calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
+ first.forEach(function(el,i){if(!el)return;el.style.setProperty('order',String([-60,-50,-48,-46,-44,-30,-20,-10][i]),'important');el.style.setProperty('display','inline-flex','important');el.style.setProperty('text-decoration','none','important')});
  var ent=n.querySelector('.ent27t');if(ent){ent.style.setProperty('order','-40','important');first.splice(1,0,ent)}
  n.prepend.apply(n,first.filter(Boolean));n.dataset.seaOrder='1';
 }
