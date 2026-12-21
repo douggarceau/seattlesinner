@@ -332,12 +332,12 @@ Every Seattle editorial update must read the authorized private source-archive d
 - A closed dropdown on the Music page (desk27.js, desk27.css): bands and show history, venues, club owners and talent buyers, photographers, with its own search. It reads the public files at douggarceau.com/seattle-desk/data/ in the reader's browser: no copy in this repo and no scheduled task.
 - Only those public music records. Never bring over leads, the story queue, the source and inventory lists, contact emails, ratings, play counts or survey ranks.
 
-## 10-song player — owner, Dec 21, 2026
-- A small "10-Song Player" tab in the lower right corner (player27.js, player27.css): holds up to 10 clips, Random Mix, pick a style and Add, and Add beside any song in a band's clip list. Random draws only, one song per band. The list stays in the reader's browser. Hidden on the Crime Watch page. No scheduled task.
+## Seattle Ten Song Player — owner, Dec 21, 2026 ("call it seattle ten song player so they know")
+- A small "Seattle Ten Song Player" tab in the lower right corner (player27.js, player27.css): holds up to 10 clips, Random Mix, pick a style and Add, and Add beside any song in a band's clip list. Random draws only, one song per band. The list stays in the reader's browser. Hidden on the Crime Watch page. No scheduled task.
 
 ## Page one is the Music page — owner, Dec 21, 2026 (replaces the older front page layout)
 - "move all our cool stuff about bands to page one with the player. top of page one. make the music link first tab" / "below that the gigs and calender. move the news onto a different page" / "same with business listings and tech companies" / "page ones a music page now".
-- Order: 10-Song Player, Seattle Bands, Seattle Desk, then Gigs and Calendar (page1.js, page1.css). The first tab is "Music" and opens page one.
+- Order: Seattle Ten Song Player, Seattle Bands, Seattle Desk, then Gigs and Calendar (page1.js, page1.css). The first tab is "Music" and opens page one.
 - No news, business board, tech boxes or event cards on page one. News stays in the News, Entertainment News and Tech tabs; tech companies on the Tech tab; the business list opens from Business Directory. Nothing was deleted.
 
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)

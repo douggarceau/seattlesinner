@@ -12,7 +12,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const has=s=>L.some(x=>x.src===s.src);
 function paint(){
  if(!box)return;
- box.querySelector('.p27-tab').textContent=(au.paused?'▶':'❚❚')+' 10-Song Player';
+ box.querySelector('.p27-tab').textContent=(au.paused?'▶':'❚❚')+' Seattle Ten Song Player';
  box.querySelector('[data-a=play]').textContent=au.paused?'Play':'Pause';
  const ol=box.querySelector('ol');
  ol.innerHTML=L.map((s,i)=>'<li><button type="button" class="p27-s" data-i="'+i+'" aria-current="'+(i===at&&!!au.src)+'">'+E(s.title)+' <span>'+E(s.band)+'</span></button><button type="button" class="p27-x" data-x="'+i+'" aria-label="Remove '+E(s.title)+'">×</button></li>').join('');
@@ -47,8 +47,8 @@ function styles(){
 }
 function open(on){box.querySelector('.p27-body').hidden=!on;box.querySelector('.p27-tab').setAttribute('aria-expanded',String(on));if(on){styles();paint()}}
 function mount(){
- box=document.createElement('section');box.id='player27';box.setAttribute('aria-label','10-Song Player');
- box.innerHTML='<div class="p27-body" hidden><h2 class="p27-h">10-Song Player</h2><div class="p27-row"><button type="button" data-a="random">Random Mix</button><select aria-label="Style"><option value="">Pick a style</option></select><button type="button" data-a="add">Add</button></div>'+
+ box=document.createElement('section');box.id='player27';box.setAttribute('aria-label','Seattle Ten Song Player');
+ box.innerHTML='<div class="p27-body" hidden><h2 class="p27-h">Seattle Ten Song Player</h2><div class="p27-row"><button type="button" data-a="random">Random Mix</button><select aria-label="Style"><option value="">Pick a style</option></select><button type="button" data-a="add">Add</button></div>'+
   '<div class="p27-row"><button type="button" data-a="prev">Back</button><button type="button" data-a="play">Play</button><button type="button" data-a="next">Next</button><button type="button" data-a="clear">Clear</button></div><ol></ol><p class="p27-n" aria-live="polite"></p></div><button type="button" class="p27-tab" aria-expanded="false"></button>';
  au=document.createElement('audio');au.id='p27audio';au.preload='none';document.body.append(au,box);
  au.addEventListener('ended',()=>{if(at+1<L.length)go(at+1)});
