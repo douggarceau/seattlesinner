@@ -308,6 +308,12 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Entertainment News lists music, shows and theater, film, arts and culture, food and drink, nightlife and family or holiday stories as plain list rows: headlines only until clicked, newest first, grouped in dropdowns by topic (empty groups hidden), no counts. Shared script ent27.js (settings in window.ENT27C); a story's "topic" decides its group, so file entertainment stories with an entertainment topic (music, stage, culture, food, family, nightlife, film). Nothing is deleted: every story stays in All Stories and its own tab.
 - Every entertainment story follows the photo rule: a legal, credited photo or a simple made graphic in the site's colors and fonts.
 
+## Bands tab — owner, Dec 21, 2026 ("where are the hundreds of bands list")
+- The Bands tab sits in the top row right after Music and opens the full Seattle band list, A to Z, every name showing (/?go=bands; /#music-links and music-network.html open the same page). Never hide the list again and never let a template change drop the tab.
+- Names and links come from the SEATTLE MUSIC LINKS block of index.html: add a band there, once, with its own official link, and it appears by itself. Styles and home towns: data/bands.json. Next shows: matched from data/cal.json in the reader's browser. Files: bands27.js, bands27.css. No scheduled task, no daily work.
+- Order: short intro, search, style and town dropdowns, Playing Soon, the styles in the list and what is missing, then the names; venues, studios, radio, photographers, writers, videos and records sit in dropdowns below. Search covers all of it, and the site search box finds bands too.
+- Plain list rows, navy, cream and white. Fill in "Style not listed" only from the band's own page, its label or its venue listing.
+
 ## Comments — owner directive, Dec 17, 2026
 - Every story page, and every Crime Watch and Politics story, carries a small comment section headed "Comments". Anyone can read; only signed-in registered readers (the network's existing Supabase accounts, email confirmed) can post; everyone else sees "Sign in to comment", which opens the site's own log-in box. Reading never needs an account.
 - The editor (is_editor) can delete any comment; a reader can delete their own. The heading shows the number of comments, for example "Comments (3)" (owner, Dec 17). No cute or cursing labels, and no wording that invites tips, complaints or suggestions.

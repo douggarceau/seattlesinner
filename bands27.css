@@ -1,0 +1,42 @@
+/* Seattle Bands page (owner, Dec 21, 2026). Navy, cream, white and steel blue. Plain list rows and dropdowns, no boxes, no red. */
+@layer gdrPrint{
+#bands27{margin:0 0 28px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;min-width:0}
+#bands27 [hidden]{display:none!important}
+#bands27 .bn-in{margin:12px 0 14px!important;font:500 17px/1.5 "Libre Franklin",system-ui,sans-serif!important;color:#E3EBF5!important;max-width:none!important}
+#bands27 .bn-bar{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;margin:0 0 12px}
+#bands27 .bn-bar input{grid-column:1/-1!important}
+#bands27 :is(.bn-bar input,.bn-bar select,.bn-bar button,.bn-top button){box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;height:44px!important;min-height:0!important;margin:0!important;padding:0 12px!important;background:#0F1F36!important;color:#fff!important;border:1px solid #6688AE!important;border-radius:6px!important;box-shadow:none!important;font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+#bands27 .bn-bar input::placeholder{color:#B9C9DE!important;opacity:1!important}
+#bands27 .bn-bar button{cursor:pointer;white-space:nowrap!important}
+#bands27 :is(.bn-bar button,.bn-top button):hover{border-color:#fff!important}
+#bands27 .bn-bar button[aria-pressed=true]{background:#F3E9D2!important;color:#0A1628!important;border-color:#F3E9D2!important}
+#bands27 :is(input,select,button,a,summary):focus-visible{outline:2px solid #fff!important;outline-offset:2px!important}
+#bands27 .bn-cats{margin:0 0 14px!important;font:500 15px/1.9 "Libre Franklin",system-ui,sans-serif!important;color:#C9D6E6!important;max-width:none!important}
+#bands27 .bn-cats b{font:700 15px/1.5 "Libre Franklin",system-ui,sans-serif!important;color:#C9D6E6!important}
+#bands27 :is(.bn-cats,.bn-az) button{display:inline!important;width:auto!important;height:auto!important;min-height:0!important;margin:0 12px 0 0!important;padding:2px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;font:600 15px/1.5 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline!important;text-decoration-color:rgba(255,255,255,.4)!important;text-underline-offset:4px!important;cursor:pointer}
+#bands27 :is(.bn-cats,.bn-az) button:is(:hover,[aria-pressed=true]){color:#A9CBF2!important;text-decoration-color:currentColor!important}
+#bands27 .bn-top{display:flex!important;align-items:center;gap:14px;margin:0 0 8px;min-height:36px}
+#bands27 .bn-count{font:700 18px/1.3 "Libre Franklin",system-ui,sans-serif!important;color:#F3E9D2!important}
+#bands27 .bn-top button{width:auto!important;height:36px!important;font-size:15px!important;cursor:pointer}
+#bands27 .bn-az{margin:0 0 6px;padding:8px 0;border-top:1px solid rgba(143,184,234,.4);line-height:2.1}
+#bands27 .bn-az button{margin-right:16px!important;font-size:18px!important}
+#bands27 .bn-g{margin:0;padding:12px 0 14px;border-top:1px solid rgba(143,184,234,.4);scroll-margin-top:90px}
+#bands27 :is(.bn-g h3,.bn-resth){margin:0 0 8px!important;padding:0!important;background:none!important;font:700 24px/1.2 "Playfair Display",Georgia,serif!important;font-variant-numeric:lining-nums!important;color:#F3E9D2!important;letter-spacing:0!important;text-transform:none!important}
+#bands27 ul{list-style:none!important;margin:0!important;padding:0!important;columns:3 230px;column-gap:28px}
+#bands27 li{break-inside:avoid;margin:0!important;padding:6px 0 7px!important;border-bottom:1px solid rgba(255,255,255,.1)}
+#bands27 li>:is(a,span){display:block}
+#bands27 a{color:#fff!important;text-decoration:none!important}
+#bands27 a.bn-n{font:700 18px/1.25 "PT Serif",Georgia,serif!important;overflow-wrap:anywhere}
+#bands27 a:hover{color:#A9CBF2!important;text-decoration:underline!important;text-underline-offset:3px!important}
+#bands27 .bn-m{font:500 14px/1.4 "Libre Franklin",system-ui,sans-serif!important;color:#B9C9DE!important;letter-spacing:0!important;text-transform:none!important}
+#bands27 .bn-show{font:600 14px/1.4 "Libre Franklin",system-ui,sans-serif!important;color:#F3E9D2!important}
+#bands27 .bn-show a{font:600 14px/1.4 "Libre Franklin",system-ui,sans-serif!important;color:#F3E9D2!important;text-decoration:underline!important;text-decoration-color:rgba(243,233,210,.45)!important;text-underline-offset:3px!important}
+#bands27 .bn-none{margin:14px 0!important;font:500 17px/1.5 "Libre Franklin",system-ui,sans-serif!important;color:#fff!important}
+#bands27 .bn-resth{padding-top:18px!important}
+#bands27 details{border-top:1px solid rgba(143,184,234,.4);padding:0}
+#bands27 .bn-rest{border-bottom:1px solid rgba(143,184,234,.4)}
+#bands27 summary{padding:12px 0;cursor:pointer;font:700 18px/1.3 "Libre Franklin",system-ui,sans-serif!important;color:#fff!important}
+#bands27 summary:hover{color:#A9CBF2}
+#bands27 details ul{padding:0 0 14px!important}
+@media(max-width:560px){#bands27 .bn-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#bands27 .bn-bar button{grid-column:1/-1}#bands27 ul{columns:1}#bands27 .bn-az button{margin-right:18px!important;font-size:20px!important;padding:5px 2px!important}#bands27 a.bn-n{font-size:19px!important}}
+}
