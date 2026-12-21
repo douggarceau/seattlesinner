@@ -540,8 +540,13 @@
       },
       "public_path": "/s/washington-ferries-holiday-king-tides-band-load-ins/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-21 20:59:30 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "c9b2ef672a2dbfa4eed4356c04b14433952efde7",
+        "primary_deployed_head": "8e949aa93d02a7534f4fa47501207a7fc407c239"
       }
     },
     {
@@ -567,8 +572,13 @@
       },
       "public_path": "/s/jack-mickle-americas-automotive-trust-leadership/",
       "deployment_verification": {
-        "primary": "pending",
-        "legacy": "pending"
+        "primary": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "legacy": "verified_public_article_heading_photo_loaded_credit_license_source_links_and_no_time_badge",
+        "checked_at": "2026-12-21 20:59:30 UTC",
+        "primary_domain": "theguitardougreport.com",
+        "legacy_domain": "seattlesinner.com",
+        "legacy_mirror_commit": "c9b2ef672a2dbfa4eed4356c04b14433952efde7",
+        "primary_deployed_head": "8e949aa93d02a7534f4fa47501207a7fc407c239"
       }
     }
   ],
@@ -1265,11 +1275,11 @@
       "music": 1,
       "nonmusic": 1,
       "unmet": 8,
-      "committed": 0,
-      "verified_primary": 0,
-      "verified_legacy": 0,
-      "verified_both": 0,
-      "remaining_categories_by_both_domains_verified": 52,
+      "committed": 2,
+      "verified_primary": 2,
+      "verified_legacy": 2,
+      "verified_both": 2,
+      "remaining_categories_by_both_domains_verified": 50,
       "remaining_categories_after_commit": 50,
       "prior_active_story_count": 108,
       "prior_archive_count": 29,
@@ -1322,8 +1332,25 @@
         "Calendar events distinct by date, local time and venue/title, with repeated film showtimes individually listed. No 50/50 calendar quota. Accessibility and price marked where known. No outreach or expenditure; Daily Coverage automation unchanged.",
         "Initial 735 unique direct source attempts and 68 category searches do not establish full review of all linked webpages or 480 unselected private registry URLs. Continue rotating and retrying gaps."
       ],
-      "deployment_status": "Pending commit and public-domain verification",
-      "calendar_data_verified_both": false
+      "deployment_status": "Both articles, loaded credited images, no article publication date, What We Cover links, and identical live calendar feed verified on both domains.",
+      "calendar_data_verified_both": true,
+      "publication_commit": "fbd889552b23fb3c8c825ec0242eab3b85cb65ac",
+      "primary_deployed_head": "8e949aa93d02a7534f4fa47501207a7fc407c239",
+      "legacy_mirror_commit": "c9b2ef672a2dbfa4eed4356c04b14433952efde7",
+      "calendar_data_identical_both_hash": "FNV1a-32 codepoint 1763818199",
+      "calendar_ui_category_counts": {
+        "music": 370,
+        "theater_shows": 80,
+        "art_film": 433,
+        "tattoo_body_art": 10,
+        "markets_fairs": 15,
+        "family": 2,
+        "community": 54,
+        "more_events": 1
+      },
+      "calendar_ui_total": 965,
+      "calendar_ui_note": "Both domains show identical selectable nonmusic categories and counts. Raw feed contains 985 rows, UI category counts total 965, a 20-row discrepancy under pre-existing UI filtering/deduplication. New Calligraphic Expressions gallery reception, both Books, Brews & Tattoos events and Strip & Tell verified visible by search on both domains; not all 67 new rows individually UI-verified.",
+      "verified_at": "2026-12-21 20:59:30 UTC"
     }
   ]
 }
