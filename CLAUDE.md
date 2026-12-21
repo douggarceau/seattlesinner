@@ -349,6 +349,10 @@ Every Seattle editorial update must read the authorized private source-archive d
 ## Band names only — owner, Dec 21, 2026 ("remove all the label describing my seattle bands", "they are wrong", "just the band")
 - Seattle bands show by name alone: no style, genre, town, status, description or next-show line, anywhere (Bands list, page one, site search, Seattle Desk). No style or town filters and no style picker in the Seattle Ten Song Player. This replaces the earlier style and town rules. Never add labels back from data/bands.json unless the owner asks.
 
+## Music Directory only — owner, Dec 21, 2026 ("we should remove all business directories too, unless they have to do with music")
+- The Business Board is now the Seattle Music Directory (data/directory.json): music venues, recording studios, record stores, instrument shops, music organizations and museums. Nothing else. Never add restaurants, bars without live music, comedy or theater rooms, DJ clubs or any other business, and never restore the old categories. The full old list is in the git history before this date.
+- Blurbs say what a place is. No ratings or rankings.
+
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)
 - Every search box must work and must show its answer right under the box, never below other content. Test every box by typing in it before publishing any change near it.
 - The box in the menu searches the whole site (search27.js, search27.css): site pages, bands, music links, stories, shows and events, major events, businesses, places to visit, crime news and police statements. Best answers show as you type; Enter opens the full results page (/#search=words). It handles accents, word endings, close spellings ("Did you mean"), dates (tonight, tomorrow, this weekend) and falls back to partial matches.
