@@ -51,6 +51,8 @@ function stories(b){let L=[];try{L=(window.ALL_STORIES||STORIES).filter(s=>s.pho
 const name=b=>'<a class="bn-n" href="'+E(b.url)+'" target="_blank" rel="noopener"'+(clips[b.k]?' data-play="'+E(b.k)+'" aria-expanded="false"':'')+'>'+E(b.name)+(clips[b.k]?' <span class="bn-p" aria-hidden="true">▶</span>':'')+'</a>';
 /* Songs: 30-second clips from Apple's public music search, played on this page. data/listen.json holds only the checked artist matches. */
 function shut(){if(P){const a=P.querySelector('audio');if(a)a.pause();P.remove()}P=null;pk='';document.querySelectorAll('a[data-play][aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'))}
+/* the owner's line, at the top of the list and inside every opened band (Dec 21, 2026) */
+const ADD='<p class="bn-send">If you would like your band added, <a href="mailto:webmaster@seattlesinner.com?subject=Add%20my%20band%20to%20the%20list">contact the Publisher</a> with your links.</p>';
 const spot=(a)=>a.closest('li,article');
 function play(a){
  const k=a.dataset.play;if(pk===k&&P&&P.isConnected){shut();return}
@@ -61,14 +63,14 @@ function play(a){
  fetch('https://itunes.apple.com/lookup?country=US&entity=song&limit=40&id='+clips[k]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   if(P!==box)return;const seen=new Set(),L=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.artistId===clips[k]&&/^https:/.test(x.previewUrl||'')&&!seen.has(flat(x.trackName))&&seen.add(flat(x.trackName))).slice(0,8),who=(j.results||[]).find(x=>x.wrapperType==='artist');
   if(!L.length)throw 0;
-  box.innerHTML='<audio controls preload="none"></audio><ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button>'+(window.PLAYER27?'<button type="button" class="bn-add" data-src="'+E(x.previewUrl)+'" data-n="'+i+'" aria-label="Add '+E(x.trackName)+' to the 10-song player">Add</button>':'')+'</li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>.'+(own?' Full songs: '+own+'.':'')+'</p><button type="button" class="bn-x">Close</button>';
+  box.innerHTML='<audio controls preload="none"></audio><ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button>'+(window.PLAYER27?'<button type="button" class="bn-add" data-src="'+E(x.previewUrl)+'" data-n="'+i+'" aria-label="Add '+E(x.trackName)+' to the 10-song player">Add</button>':'')+'</li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>.'+(own?' Full songs: '+own+'.':'')+'</p>'+ADD+'<button type="button" class="bn-x">Close</button>';
   const au=box.querySelector('audio'),B=[...box.querySelectorAll('[data-i]')];let at=0;
   const go1=i=>{at=i;au.src=L[i].previewUrl;B.forEach((x,n)=>x.setAttribute('aria-current',String(n===i)));const q=au.play();if(q)q.catch(()=>{})};
   au.addEventListener('ended',()=>{if(at+1<L.length)go1(at+1)});
   box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if(t.classList.contains('bn-x'))shut();else if(t.classList.contains('bn-add')){const x=L[+t.dataset.n];PLAYER27.add({k,band:b.name,title:x.trackName,src:x.previewUrl})}else go1(+t.dataset.i)});
   if(window.PLAYER27)PLAYER27.sync();
   go1(0);
- }).catch(()=>{if(P===box)box.innerHTML='<p>The songs did not load.'+(own?' Hear them on '+own+'.':'')+'</p>'});
+ }).catch(()=>{if(P===box)box.innerHTML='<p>The songs did not load.'+(own?' Hear them on '+own+'.':'')+'</p>'+ADD});
 }
 /* put the open player back after the list is redrawn */
 function keep(){if(!P)return;const a=document.querySelector('a[data-play="'+pk+'"]');if(!a){shut();return}a.setAttribute('aria-expanded','true');spot(a).appendChild(P)}
@@ -78,7 +80,7 @@ const card=b=>{const S5=b.shows.slice(0,5),T=stories(b);
  return'<article class="bn-card"><h3>'+name(b)+'</h3>'+
  line('Listen or read more','<a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'').split('?')[0].slice(0,60))+'</a>')+
  line('Upcoming shows',S5.map(s=>/^https?:\/\//.test(s.url||'')?'<a href="'+E(s.url)+'" target="_blank" rel="noopener">'+E([day(s.date),s.time,s.venue].filter(Boolean).join(', '))+'</a>':E(day(s.date)+', '+s.venue)).join('; '))+
- line('Stories',T.map(s=>'<a href="?story='+encodeURIComponent(s.slug)+'" data-sr-story="'+E(s.slug)+'">'+E(s.title)+'</a>').join('; '))+'</article>'};
+ line('Stories',T.map(s=>'<a href="?story='+encodeURIComponent(s.slug)+'" data-sr-story="'+E(s.slug)+'">'+E(s.title)+'</a>').join('; '))+ADD+'</article>'};
 const words=()=>flat(S.q).split(' ').filter(w=>w&&!/^(the|and|bands?)$/.test(w));
 function match(b,w){
  if(S.style){const [s,g]=S.style.split('~');if(b.style!==s||(g&&b.genre!==g))return false}
@@ -111,10 +113,10 @@ function paint(full){
 function mount(){
  const host=document.getElementById('bandsHost');if(!host||host.firstChild)return;read();
  host.innerHTML='<section id="bands27" aria-labelledby="bnH"><h2 class="room" id="bnH">Seattle Bands</h2>'+
-  '<p class="bn-in">Bands and artists from Seattle and around Puget Sound. Click a name with ▶ to hear songs. Other names open the band’s own page.</p>'+
+  '<p class="bn-in">Bands and artists from Seattle and around Puget Sound. Click a name with ▶ to hear songs. Other names open the band’s own page.</p>'+ADD+
   '<div class="bn-bar"><input type="search" data-f="q" placeholder="Search a band" aria-label="Search Seattle bands" autocomplete="off"></div>'+
   '<div class="bn-top"><output class="bn-count" aria-live="polite"></output><button type="button" data-a="clear" hidden>Clear</button></div>'+
-  '<div class="bn-az" role="group" aria-label="Jump to a letter"></div><div class="bn-list"></div><p class="bn-all" hidden><button type="button" data-a="all"></button></p><p class="bn-send"><a href="mailto:webmaster@seattlesinner.com?subject=Add%20my%20band%20to%20the%20list">Contact the Publisher</a> to be added to the band list.</p></section>';
+  '<div class="bn-az" role="group" aria-label="Jump to a letter"></div><div class="bn-list"></div><p class="bn-all" hidden><button type="button" data-a="all"></button></p></section>';
  root=host.firstChild;const q=root.querySelector('[data-f=q]');q.value=S.q;let t=0;
  q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{S.q=q.value;paint();const y=q.getBoundingClientRect().top;if(innerWidth<=760&&y>innerHeight*.3)scrollBy({top:y-14,behavior:'instant'})},90)});
  /* Enter puts the box at the top of the screen with the answers under it */

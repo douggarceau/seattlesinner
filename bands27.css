@@ -61,4 +61,4 @@
 #bands27 .bn-play p,.sr27 .bn-play p,#desk27 .bn-play p{margin:4px 0!important;font:500 14px/1.5 "Libre Franklin",system-ui,sans-serif!important;color:#B9C9DE!important}
 #bands27 .bn-play p a,.sr27 .bn-play p a,#desk27 .bn-play p a{font:inherit!important;color:#fff!important;text-decoration:underline!important}
 }
-@layer gdrPrint{#bands27 .bn-send{margin:12px 0 0!important;font:500 16px/1.5 "Libre Franklin",system-ui,sans-serif!important;color:#E3EBF5!important}#bands27 .bn-send a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}}
+@layer gdrPrint{#bands27 .bn-send{margin:0 0 14px!important;font:500 16px/1.5 "Libre Franklin",system-ui,sans-serif!important;color:#E3EBF5!important}#bands27 .bn-send a{font:inherit!important;color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}}
