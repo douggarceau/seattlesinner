@@ -139,7 +139,7 @@ function news27(){let v='';try{v=STATE.view}catch(_){}R.classList.toggle('sec27'
  const day=d=>{if(!d)return '';const x=new Date(d+'T12:00:00');return x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
  const yd=ymd(new Date(Date.now()-864e5)),wk=ymd(new Date(Date.now()-6*864e5));
  const grp=d=>d>=td?'Today':d>=yd?'Yesterday':d>=wk?'Earlier this week':'Older';
- const isTech=cur==='Tech';const title=isTech?'Tech':'News';
+ const isTech=cur==='Tech';const title=isTech?'Tech':'Seattle Music News';
  const nd2=L.reduce((m,s)=>String(s.date||'')>m?String(s.date||''):m,'');const lead=(window.cwPri&&L.find(s=>cwPri(s)>0))||L.find(s=>s.lead&&String(s.date||'')>=nd2)||L.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];const rest=L.filter(s=>s!==lead&&!s.rollout_undated).concat(L.filter(s=>s!==lead&&s.rollout_undated));
  const row=s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"><h3 style="font-size:20px!important;line-height:1.25!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+(s.rollout_undated?'':'<span class="m">'+day(s.date)+(s.minutes>2?' · '+s.minutes+' min read':'')+'</span>')+'</a>';
  let html='<section id="news27" aria-labelledby="n27h"><h1 id="n27h" style="font-size:clamp(34px,4vw,48px)!important">'+title+'</h1><p class="cnt">'+(L.length?L.length+' stories, newest first':'No current '+(isTech?'tech ':'')+'stories.')+'</p>';

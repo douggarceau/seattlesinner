@@ -59,9 +59,10 @@
       tiles.forEach(t => t.remove());
       g.dataset.seatech = '1';
       g.setAttribute('aria-label', 'Tech');
-      if (g.classList.contains('np-phone')) { g.prepend(companiesBox()); g.prepend(storiesBox()); return; }
+      /* no tech news box: all news is Seattle music news (owner, Dec 21, 2026) */
+      if (g.classList.contains('np-phone')) { g.prepend(companiesBox()); return; }
       const rails = [...document.querySelectorAll('.np-set.np-rail')];
-      g.prepend(rails.indexOf(g) === 0 ? storiesBox() : companiesBox());
+      if (rails.indexOf(g) !== 0) g.prepend(companiesBox());
     });
   }
   const run = () => { try { swap(); } catch (_) {} };

@@ -340,6 +340,11 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Order: Seattle Ten Song Player, Seattle Bands, Seattle Desk, then Gigs and Calendar (page1.js, page1.css). The first tab is "Music" and opens page one.
 - No news, business board, tech boxes or event cards on page one. News stays in the News, Entertainment News and Tech tabs; tech companies on the Tech tab; the business list opens from Business Directory. Nothing was deleted.
 
+## All news is Seattle music news — owner, Dec 21, 2026 ("change all news to seattle music news only")
+- The News tab is headed "Seattle Music News" and shows Seattle-area music stories only, newest first. This replaces the Dec 17 "News is Crime Watch" rule and the Entertainment News, Politics, Tech and Other Stories tabs, which are out of the menu.
+- A story shows when its topic is "music" (or it carries "music": true) and its slug does not start "nat-". Write Seattle music news only; do not write new politics, tech, culture or entertainment stories.
+- Crime Watch is its own tab and is unchanged. Washington Tech Companies stays as a side box on inner pages; the Tech News box is gone. Old stories and share pages are not deleted.
+
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)
 - Every search box must work and must show its answer right under the box, never below other content. Test every box by typing in it before publishing any change near it.
 - The box in the menu searches the whole site (search27.js, search27.css): site pages, bands, music links, stories, shows and events, major events, businesses, places to visit, crime news and police statements. Best answers show as you type; Enter opens the full results page (/#search=words). It handles accents, word endings, close spellings ("Did you mean"), dates (tonight, tomorrow, this weekend) and falls back to partial matches.
