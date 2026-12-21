@@ -361,3 +361,6 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Set "pro": true inside the story's "photo" only after looking at the picture and checking it meets this rule. A story without it does not show in News or in search. Publish no music story without one. Crime Watch keeps its own picture rules.
 - Prefer live pictures (owner, Dec 21, 2026: "maybe we should post live pics"): look first for a credited, licensed live shot of the band on stage.
 - The owner had the THEM story (/them/) removed on Dec 21, 2026. Do not restore it or write about that band.
+
+## Seattle Music News is the first tab: owner, Dec 21, 2026
+- The tab reads "Seattle Music News" and is first in the top row, ahead of Music, Bands, Seattle Music Calendar, Music Directory, Other Events and Crime Watch. This replaces the earlier "music link first tab" order.
