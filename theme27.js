@@ -70,7 +70,7 @@ addEventListener('resize',()=>{clearTimeout(ban27.t);ban27.t=setTimeout(ban27,12
 addEventListener('popstate',ev=>{const t=ev.state&&ev.state.t27tab;if(!t||t===cur||!TABV[t])return;cur=t;SF=t==='Tech'?TECHF:null;MODE=t==='Music'?'music':null;mark()});
 let lastSec='';R.style.setProperty('--brand',C.a||'#E10600');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
 function sec27(){let v='';try{v=STATE.view}catch(_){return}
- const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':v==='crime'?'Crime Watch':v==='politics'?'Politics':v==='bands'?'Bands':v==='gov'?'Town Hall':null;
+ const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':v==='crime'?'Crime Watch':v==='politics'?'Politics':v==='bands'?'Bands':v==='search'?'Search':v==='gov'?'Town Hall':null;
  if(want&&want!==cur){cur=want;mark()}
  if(v!=='read'&&want){try{const h=history.state;if(h&&h.ep&&h.view===v&&h.t27tab!==cur)history.replaceState(Object.assign({},h,{t27tab:cur}),'')}catch(_){}}
  if(!C.sec)return;const k=v==='read'?lastSec:(want?want.toLowerCase():'');if(v!=='read')lastSec=k;
@@ -222,9 +222,11 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
    ctl.before(links);
  }
  const di=ctl.querySelector('input[type=date]');if(!CL)ctl.querySelectorAll('select,input').forEach(x=>x.style.setProperty('font-family','Geist,system-ui,sans-serif','important'));di.onchange=()=>{M27.dt=di.value;M27.n=150;if(M27.dt){M27.d='';ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed','false'))}else{M27.d='week';ctl.querySelector('[data-d=week]').setAttribute('aria-pressed','true')}draw()};
- ctl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M27.d=b.dataset.d;M27.dt='';di.value='';M27.n=150;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+ ctl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M27.d=b.dataset.d;M27.auto=0;M27.dt='';di.value='';M27.n=150;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
  ctl.querySelectorAll('select').forEach(s=>s.onchange=()=>{M27[s.dataset.k]=s.value;M27.n=150;draw()});
- const qi=ctl.querySelector('input[type=search]');let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{M27.q=qi.value;draw()},120)};
+ /* typing a search looks through every upcoming date, not just the next 7 days (owner, Dec 21, 2026); clearing it goes back */
+ const wide=()=>{const on=!!qi.value.trim();if(on&&M27.d==='week'&&!M27.dt){M27.d='all';M27.auto=1}else if(!on&&M27.auto){if(M27.d==='all'&&!M27.dt)M27.d='week';M27.auto=0}else return;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.d===M27.d&&!M27.dt)))};
+ const qi=ctl.querySelector('input[type=search]');let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{M27.q=qi.value;wide();draw()},120)};
  // A slow calendar download must not replace the user's active search field.
  host.querySelector('#music27').addEventListener('calendarfeed',()=>{
    refreshEvents();
@@ -241,7 +243,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  const big=/garden|arena|center|centre|stadium|amphitheat|pavilion|hall|theat|ballroom|paramount|steel|terminal 5|beacon|apollo|town hall|ppac|showbox|moore|paramount|vets/i;
  const foldSearch=s=>String(s||'').normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['‘’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  function draw(){const [f,t]=range();const q=foldSearch(M27.q),terms=q.split(' ');
-  const matches=e=>{const value=foldSearch([e.artists,e.venue,e.hood].filter(Boolean).join(' '));return terms.every(term=>value.includes(term))};
+  const matches=e=>{const value=foldSearch([e.artists,e.venue,e.hood,e.genre,gn(e)].filter(Boolean).join(' '));return terms.every(term=>value.includes(term))};
   const R2=ALL.filter(e=>e.date>=f&&e.date<=t&&(M27.g?gn(e)===M27.g:(MU||q||gn(e)!=='Volunteer'))&&(!M27.a||ar(e)===M27.a)&&(!q||matches(e))).sort((a,b)=>a.date.localeCompare(b.date)||((eventTime(a.time)??9999)-(eventTime(b.time)??9999)));
   /* address keeps the choices */
   try{const u=new URLSearchParams();u.set('section',K);if(M27.dt)u.set('dt',M27.dt);else if(M27.d!=='week')u.set('d',M27.d);if(M27.g)u.set('g',M27.g);if(M27.a)u.set('a',M27.a);if(M27.q)u.set('q',M27.q);history.replaceState(history.state,'','?'+u.toString())}catch(_){}
@@ -293,9 +295,11 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
   '<p class="note27">Listings come from organizers’ public pages and are updated daily. Times and prices can change, so check with the venue before you go.</p></section>';
  const ctl=host.querySelector('.ctl27');
  const di=ctl.querySelector('input[type=date]');if(!CL)ctl.querySelectorAll('select,input').forEach(x=>x.style.setProperty('font-family','Geist,system-ui,sans-serif','important'));di.onchange=()=>{M27.dt=di.value;M27.n=150;if(M27.dt){M27.d='';ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed','false'))}else{M27.d='week';ctl.querySelector('[data-d=week]').setAttribute('aria-pressed','true')}draw()};
- ctl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M27.d=b.dataset.d;M27.dt='';di.value='';M27.n=150;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+ ctl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M27.d=b.dataset.d;M27.auto=0;M27.dt='';di.value='';M27.n=150;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
  ctl.querySelectorAll('select').forEach(s=>s.onchange=()=>{M27[s.dataset.k]=s.value;M27.n=150;draw()});
- const qi=ctl.querySelector('input[type=search]');let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{M27.q=qi.value;draw()},120)};
+ /* typing a search looks through every upcoming date, not just the next 7 days (owner, Dec 21, 2026); clearing it goes back */
+ const wide=()=>{const on=!!qi.value.trim();if(on&&M27.d==='week'&&!M27.dt){M27.d='all';M27.auto=1}else if(!on&&M27.auto){if(M27.d==='all'&&!M27.dt)M27.d='week';M27.auto=0}else return;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.d===M27.d&&!M27.dt)))};
+ const qi=ctl.querySelector('input[type=search]');let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{M27.q=qi.value;wide();draw()},120)};
  host.querySelectorAll('.cov27 a[data-story]').forEach(a=>a.addEventListener('click',ev=>{if(!(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button)){ev.preventDefault();setTimeout(()=>{try{history.replaceState(history.state,'','?story='+encodeURIComponent(a.dataset.story))}catch(_){}},300)}}));
  const linkLabel=u=>'Event details';const aLab=e=>' aria-label="'+E('Event details: '+(e.artists||'')+(e.date?', '+new Date(e.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):''))+'"';
  const range=()=>{const n=new Date(),t=ymd(n),a=k=>ymd(new Date(n.getTime()+k*864e5));const dow=new Date(t+'T12:00:00').getDay();
@@ -360,9 +364,11 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
    ctl.before(links);
  }
  const di=ctl.querySelector('input[type=date]');if(!CL)ctl.querySelectorAll('select,input').forEach(x=>x.style.setProperty('font-family','Geist,system-ui,sans-serif','important'));di.onchange=()=>{M27.dt=di.value;M27.n=150;if(M27.dt){M27.d='';ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed','false'))}else{M27.d='week';ctl.querySelector('[data-d=week]').setAttribute('aria-pressed','true')}draw()};
- ctl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M27.d=b.dataset.d;M27.dt='';di.value='';M27.n=150;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+ ctl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M27.d=b.dataset.d;M27.auto=0;M27.dt='';di.value='';M27.n=150;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
  ctl.querySelectorAll('select').forEach(s=>s.onchange=()=>{M27[s.dataset.k]=s.value;M27.n=150;draw()});
- const qi=ctl.querySelector('input[type=search]');let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{M27.q=qi.value;draw()},120)};
+ /* typing a search looks through every upcoming date, not just the next 7 days (owner, Dec 21, 2026); clearing it goes back */
+ const wide=()=>{const on=!!qi.value.trim();if(on&&M27.d==='week'&&!M27.dt){M27.d='all';M27.auto=1}else if(!on&&M27.auto){if(M27.d==='all'&&!M27.dt)M27.d='week';M27.auto=0}else return;ctl.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.d===M27.d&&!M27.dt)))};
+ const qi=ctl.querySelector('input[type=search]');let qt;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{M27.q=qi.value;wide();draw()},120)};
  host.querySelectorAll('.cov27 a[data-story]').forEach(a=>a.addEventListener('click',ev=>{if(!(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button)){ev.preventDefault();setTimeout(()=>{try{history.replaceState(history.state,'','?story='+encodeURIComponent(a.dataset.story))}catch(_){}},300)}}));
  const linkLabel=u=>'Event details';
  const range=()=>{const n=new Date(),t=ymd(n),a=k=>shiftDay(t,k);const dow=new Date(t+'T12:00:00').getDay();

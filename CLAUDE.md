@@ -314,6 +314,14 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Order: short intro, search, style and town dropdowns, Playing Soon, the styles in the list and what is missing, then the names; venues, studios, radio, photographers, writers, videos and records sit in dropdowns below. Search covers all of it, and the site search box finds bands too.
 - Plain list rows, navy, cream and white. Fill in "Style not listed" only from the band's own page, its label or its venue listing.
 
+## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)
+- Every search box must work and must show its answer right under the box, never below other content. Test every box by typing in it before publishing any change near it.
+- The box in the menu searches the whole site (search27.js, search27.css): site pages, bands, music links, stories, shows and events, major events, businesses, places to visit, crime news and police statements. Best answers show as you type; Enter opens the full results page (/#search=words). It handles accents, word endings, close spellings ("Did you mean"), dates (tonight, tomorrow, this weekend) and falls back to partial matches.
+- Bands page: the box sits below the style and town dropdowns with the answers directly under it. Eight bands or fewer open with everything the site knows (link, shows, stories, rooms played, KEXP plays, bands in the same circle).
+- Business Board: event cards never cover or move the list while someone is searching or has picked a type (busy() in posters.js).
+- Music and Calendar: typing searches every upcoming date, not only the next 7 days.
+- All of it runs in the reader's browser from the site's own files: no scheduled task.
+
 ## Comments — owner directive, Dec 17, 2026
 - Every story page, and every Crime Watch and Politics story, carries a small comment section headed "Comments". Anyone can read; only signed-in registered readers (the network's existing Supabase accounts, email confirmed) can post; everyone else sees "Sign in to comment", which opens the site's own log-in box. Reading never needs an account.
 - The editor (is_editor) can delete any comment; a reader can delete their own. The heading shows the number of comments, for example "Comments (3)" (owner, Dec 17). No cute or cursing labels, and no wording that invites tips, complaints or suggestions.

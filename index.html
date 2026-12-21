@@ -359,7 +359,7 @@ html body .lsrow .lspot.hasad{animation:hgAd 5s ease-in-out infinite}
 @keyframes hgAd{0%,100%{filter:drop-shadow(0 0 5px rgba(221,225,230,.4))}50%{filter:drop-shadow(0 0 13px rgba(221,225,230,.7))}}
 @media (prefers-reduced-motion:reduce){html body .lsrow .lspot{animation:none!important}}
 </style><style id="vwebCss">.vcard .vmeta a.vweb{font-weight:700;color:var(--k,#FFFFFF)!important;text-decoration:none}.vcard .vmeta a.vweb:hover{text-decoration:underline}.vcard p{margin:6px 0 8px}</style><script>window.EP_MAST={top:'The Guitar Doug Report',name:'Seattle'};window.EP_GOTHAM=true</script>
-<script src="posters.js?v=seattle1217p"></script>
+<script src="posters.js?v=1221a"></script>
 <script src="whatson.js?v=seattle1217p" defer></script><style id="edge">
 html,html body{background:#0D0D0F!important}
 html body .wrap,html body #view{background-color:transparent}
@@ -470,7 +470,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221h"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221j"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2214,13 +2214,14 @@ function render(){if(typeof STATE!=='undefined'&&['tech','venues','scene','bars'
   const v=STATE.view;
   {const cs=document.getElementById('coverSlot');if(cs)cs.innerHTML=v==='front'?vCover(CUR):''}
   {const sb=document.getElementById('seaBanner');if(sb){const CV=new Set(((typeof CUR!=='undefined'&&CUR&&CUR.lines)||[]).map(l=>l[0]));const L=STORIES.find(x=>!CV.has(x.slug)&&!(typeof FEATURES!=='undefined'&&FEATURES.has(x.slug)));sb.innerHTML=false&&L?`<button type="button" class="spr sea-spr${L.breaking?' brk':''}" data-story="${L.slug}"><span class="spr-tag">${L.breaking?'BREAKING NEWS · SEATTLE':'SEATTLE · TOP STORY'}</span><span><b>${esc(L.title)}</b><small>${esc(L.dek)}</small></span><span class="spr-go">Read it →</span></button>`:''}}
-  $('#view').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${v==='front'?vFront():v==='stories'?vStories():v==='bars'?vBars():v==='venues'?vVenues():v==='bands'?'<div id="bandsHost"></div>':v==='visit'?vVisit():v==='tech'?vTech():v==='politics'?vPolitics():v==='ent'?(window.vEnt?vEnt():''):v==='crime'?vCrime():v==='cal'?vCal():v==='scene'?vScene():v==='privacy'?vPrivacy():v==='submit'?vSubmit():v==='inbox'?vInbox():v==='read'?vReader(STATE.story):v==='search'?vSearch(STATE.q):vFront()}</div>`;
+  $('#view').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${v==='front'?vFront():v==='stories'?vStories():v==='bars'?vBars():v==='venues'?vVenues():v==='bands'?'<div id="bandsHost"></div>':v==='visit'?vVisit():v==='tech'?vTech():v==='politics'?vPolitics():v==='ent'?(window.vEnt?vEnt():''):v==='crime'?vCrime():v==='cal'?vCal():v==='scene'?vScene():v==='privacy'?vPrivacy():v==='submit'?vSubmit():v==='inbox'?vInbox():v==='read'?vReader(STATE.story):v==='search'?'<div id="searchHost"></div>':vFront()}</div>`;
   document.querySelectorAll('#nav .nb').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===(v==='read'?STATE.prev:v))||b.setAttribute('aria-current','page'));
   document.querySelectorAll('#nav .nb').forEach(b=>{if(b.dataset.go===(v==='read'?STATE.prev:v))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='submit') wireSubmit();
   if(v==='advertise') wireAd();
   if(v==='venues'&&!STATE.vsel) paintVenues();
   if(v==='bands'&&window.BANDS27) BANDS27.mount();
+  if(v==='search'&&window.SEARCH27) SEARCH27.mount();
   if(v==='read') watchCmts(STATE.story);
   if(v==='read'){const vd=document.querySelector('.reader.emma video');if(vd){vd.preload='auto';const p=vd.play();if(p&&p.catch)p.catch(()=>{vd.muted=true;vd.play().catch(()=>{})})}}
 }
@@ -2681,52 +2682,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
  done=true;try{sessionStorage.setItem(KEY,"1")}catch(_){}
  setTimeout(()=>{const CI=document.querySelector(".cvr .cimg img");if(CI){const q=CI.getBoundingClientRect();if(q.top<0||q.bottom>innerHeight)CI.scrollIntoView({block:"center",behavior:"smooth"})}setTimeout(play,CI?650:0)},350)},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)stop()})})();</script>
-<script id="navsearch">(()=>{const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let crime=[],cal=[],places=[],arch=[],loading=null,refresh=()=>{};
-const urlOK=url=>/^https?:\/\/[^\s]+$/i.test(String(url||'').trim());
-const mapLink=v=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([v.name,v.address||v.town||'Seattle, WA'].filter(Boolean).join(', '));
-const load=()=>{
- if(loading)return;
- const get=(name,apply)=>fetch('data/'+name+'.json',{cache:'no-cache'}).then(res=>{
-  if(!res.ok)throw Error('Unavailable');
-  return res.json();
- }).then(data=>{apply(data);refresh()});
- loading=Promise.allSettled([
-  get('crime',d=>{crime=(d.items||[]).filter(c=>urlOK(c.url))}),
-  get('cal',d=>{
-   const now=new Date(),parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
-   const date=Object.fromEntries(parts.map(x=>[x.type,x.value]));
-   const today=date.year+'-'+date.month+'-'+date.day;
-   cal=(d.events||[]).filter(e=>e.date>=today&&urlOK(e.url));
-  }),
-  get('archive',d=>{arch=Array.isArray(d)?d:(d.items||d.stories||[])}),
-  get('visit',d=>{places=(d.sections||[]).flatMap(s=>(s.items||[]).map(i=>Object.assign({sec:s.title},i)))})
- ]).then(results=>{if(results.some(r=>r.status==='rejected'))loading=null});
-};
-const stories=()=>{let a=[];try{a=typeof STORIES!=="undefined"&&Array.isArray(STORIES)?STORIES:[]}catch(_){}const seen=new Set(a.map(x=>x&&x.slug));return a.concat(arch.filter(x=>x&&x.slug&&!seen.has(x.slug)))};
-const go=()=>{const n=document.getElementById("nav");if(!n||document.getElementById("nbSearch"))return;
-const f=document.createElement("form");f.id="nbSearch";f.setAttribute("role","search");f.innerHTML='<input type="search" id="nbQ" placeholder="Search" aria-label="Search stories" autocomplete="off">';
-n.appendChild(f);
-const p=document.createElement("div");p.id="srPop";p.hidden=true;document.body.appendChild(p);
-const st=document.createElement("style");st.textContent="#nbSearch{display:inline-flex;flex:none;margin:0}#nbQ{all:unset;box-sizing:border-box;width:140px;padding:7px 9px;border-radius:7px;font:700 11px/1 var(--smc,var(--mono,monospace));letter-spacing:.03em;color:#FFFFFF;background:linear-gradient(180deg,#1A1B1F,#1A1B1F);border:1px solid #DDE1E6;box-shadow:0 0 10px rgba(255,122,26,.45),inset 0 0 8px rgba(255,122,26,.18);}#nbQ::placeholder{color:#FFFFFF;opacity:.75;text-transform:uppercase}#nbQ:focus{color:#fff}#nbQ::-webkit-search-cancel-button{filter:invert(1)}#srPop{position:fixed;z-index:90;width:min(360px,calc(100vw - 16px));max-height:60vh;overflow:auto;background:#0D0D0F;border:1px solid var(--gold,#DDE1E6);border-radius:6px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.6)}#srPop a{display:block;padding:8px 10px;border-radius:4px;color:#fff;text-decoration:none;font:700 12px/1.3 var(--body,system-ui)}#srPop a:hover,#srPop a.on{background:#1A1B1F}#srPop a span{display:block;font:700 10px/1.2 var(--kick,var(--mono,monospace));letter-spacing:.1em;text-transform:uppercase;color:#8E9196;margin-top:3px}#srPop .none{padding:8px 10px;color:#8E9196;font:12px var(--body,system-ui)}";document.head.appendChild(st);
-const q=f.querySelector("input");
-const place=()=>{const r=q.getBoundingClientRect();p.style.top=(r.bottom+6)+"px";p.style.left=Math.max(8,Math.min(r.left,innerWidth-p.offsetWidth-8))+"px"};
-const run=()=>{const t=q.value.trim().toLowerCase();if(t.length<2){p.hidden=true;p.replaceChildren();return}const w=t.split(/\s+/);
-const sc=(h,b)=>{let n=0;for(const x of w){if(h.includes(x))n+=3;else if(b.includes(x))n+=1;else return 0}return n};
-const r1=stories().filter(s=>s&&s.slug).map(s=>{const h=(s.title+" "+s.dek).toLowerCase();return{s,n:sc(h,[].concat(s.body||[]).join(" ").toLowerCase())}}).filter(x=>x.n).sort((a,b)=>b.n-a.n||String(b.s.date||"").localeCompare(String(a.s.date||""))).slice(0,8)
- .map(x=>'<a href="?story='+encodeURIComponent(x.s.slug)+'">'+esc(x.s.title)+'<span>Story'+(x.s.rollout_undated?'':' · '+esc(x.s.date))+'</span></a>');
-const r2=crime.map(c=>({c,n:sc((c.headline+" "+(c.hood||"")).toLowerCase(),(c.blurb||"").toLowerCase())})).filter(x=>x.n).sort((a,b)=>b.n-a.n||String(b.c.date).localeCompare(a.c.date)).slice(0,5)
- .map(x=>'<a href="'+esc(x.c.url)+'" target="_blank" rel="noopener">'+esc(x.c.headline)+'<span>Crime & Safety · '+esc([x.c.hood,x.c.outlet].filter(Boolean).join(" · "))+'</span></a>');
-const r3=cal.map(e=>({e,n:sc((e.artists+" "+(e.venue||"")).toLowerCase(),((e.hood||"")+" "+(e.genre||"")+" "+(e.blurb||"")).toLowerCase())})).filter(x=>x.n).sort((a,b)=>String(a.e.date+a.e.time).localeCompare(b.e.date+b.e.time)).filter((x,i,A)=>A.findIndex(y=>y.e.artists===x.e.artists&&y.e.venue===x.e.venue&&y.e.date===x.e.date&&y.e.time===x.e.time)===i).slice(0,8).map(x=>'<a href="'+esc(x.e.url)+'" target="_blank" rel="noopener">'+esc(x.e.artists)+'<span>Event · '+esc([new Date(x.e.date+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),x.e.time,x.e.venue].filter(Boolean).join(' · '))+'</span></a>');const r4=places.map(v=>({v,n:String(v.name||"").toLowerCase().trim()===t?1000:sc((v.name+" "+v.sec).toLowerCase(),((v.blurb||"")+" "+(v.address||"")).toLowerCase())})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,5).map(x=>'<a href="'+esc(urlOK(x.v.url)?x.v.url:mapLink(x.v))+'" target="_blank" rel="noopener">'+esc(x.v.name)+'<span>'+esc([urlOK(x.v.url)?'':'Map search',x.v.sec,x.v.address].filter(Boolean).join(' · '))+'</span></a>');const r5=(window.BANDS27?BANDS27.find(t):[]).map(x=>[x.s,'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'<span>'+esc(x.t)+'</span></a>']);const top5=r5.filter(x=>x[0]>1).map(x=>x[1]),low5=r5.filter(x=>x[0]<2).map(x=>x[1]);p.innerHTML=top5.concat(r1,r3,low5,r4,r2).join("")||'<div class="none">Nothing found for “'+esc(q.value.trim())+'”</div>';p.hidden=false;place();q.dispatchEvent(new Event("resultsupdated"))};
-refresh=()=>{if(document.activeElement===q&&!p.hidden&&q.value.trim().length>1&&!p.querySelector("a.on"))run()};
-["focus","pointerdown","input"].forEach(type=>q.addEventListener(type,load));
-q.addEventListener("input",run);q.addEventListener("focus",()=>{if(q.value.trim().length>1)run()});
-f.addEventListener("submit",e=>{e.preventDefault();if(q.value.trim().length<2||p.hidden)return;const a=p.querySelector("a.on")||p.querySelector("a");if(a)a.click()});
-q.addEventListener("keydown",e=>{if(e.key==="Escape"){p.hidden=true;q.blur();return}const L=[...p.querySelectorAll("a")];if(!L.length||p.hidden)return;let i=L.findIndex(a=>a.classList.contains("on"));
- if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();L[i]&&L[i].classList.remove("on");i=e.key==="ArrowDown"?(i+1)%L.length:(i<=0?L.length-1:i-1);L[i].classList.add("on");L[i].scrollIntoView({block:"nearest"})}
- else if(e.key==="Enter"&&i>=0){e.preventDefault();L[i].click()}});
-document.addEventListener("click",e=>{if(!p.contains(e.target)&&e.target!==q)p.hidden=true});addEventListener("scroll",()=>{if(!p.hidden)place()},{passive:true});addEventListener("resize",()=>{p.hidden=true})};
-document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>setTimeout(go,0)):setTimeout(go,0)})();</script>
+<!-- Site search: search27.js -->
 <style>
 .lspot a.eadv{position:absolute;inset:0;z-index:5;display:block;width:auto;height:auto;padding:0;gap:0;background:#0D0D0F url(img/ad-eric-maluk.jpg) center/cover no-repeat;border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .6s ease}
 .lspot a.eadv.on{opacity:1;pointer-events:auto}
@@ -3076,9 +3032,14 @@ function row(x){
 }
 function draw(){
  if(!D)return;
- const t=q.value.trim().toLowerCase(),c=sel.value;
- const L=D.items.filter(x=>(c==='all'||x.c===c)&&(!t||(x.n+' '+x.c+' '+x.a+' '+x.b).toLowerCase().includes(t)));
- list.innerHTML=L.length?businessCards(L).map(row).join(''):'<div class="none">No matches. Try a different word.</div>';
+ const F=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[’'`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const t=q.value.trim(),w=F(t).split(' ').filter(Boolean),c=sel.value;
+ /* every word must match; a business with the words in its name comes first */
+ const L=businessCards(D.items.filter(x=>(c==='all'||x.c===c)&&(!w.length||(h=>w.every(y=>h.includes(y.length<4?' '+y:y)))(' '+F(x.n+' '+x.c+' '+x.a+' '+x.b)))));
+ if(w.length){const inName=x=>w.every(y=>F(x.n).includes(y))?0:1;L.sort((a,b)=>inName(a)-inName(b))}
+ const all=t.length>1&&window.SEARCH27?'<button type="button" data-sr-all="'+E(t)+'">Search the whole site for “'+E(t)+'”</button>':'';
+ list.innerHTML=(w.length||c!=='all'?'<div class="dsay" role="status">'+(L.length?L.length+(L.length===1?' business':' businesses'):'No businesses match')+all+'</div>':'')+L.map(row).join('');
+ list.scrollTop=0;
 }
 fetch('data/directory.json?'+Math.floor(Date.now()/6e5),{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
  if(!d||!d.items)throw 0;D=d;
@@ -3410,8 +3371,10 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <script src="/cmt27.js?v=1217b" defer></script>
 <link rel="stylesheet" href="/crimemap.css?v=1221o">
 <script src="/crimemap.js?v=1221o" defer></script>
-<link rel="stylesheet" href="/bands27.css?v=1221b">
-<script src="/bands27.js?v=1221b" defer></script>
+<link rel="stylesheet" href="/bands27.css?v=1221c">
+<script src="/bands27.js?v=1221c" defer></script>
+<link rel="stylesheet" href="/search27.css?v=1221a">
+<script src="/search27.js?v=1221a" defer></script>
 <script src="/reader27.js?v=1217" defer></script>
 <script src="/imx.js?v=275d4ae670a5" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
 @layer tilefit{
