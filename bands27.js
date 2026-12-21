@@ -60,11 +60,12 @@ function play(a){
  fetch('https://itunes.apple.com/lookup?country=US&entity=song&limit=40&id='+clips[k]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   if(P!==box)return;const seen=new Set(),L=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.artistId===clips[k]&&/^https:/.test(x.previewUrl||'')&&!seen.has(flat(x.trackName))&&seen.add(flat(x.trackName))).slice(0,8),who=(j.results||[]).find(x=>x.wrapperType==='artist');
   if(!L.length)throw 0;
-  box.innerHTML='<audio controls preload="none"></audio><ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button></li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>.'+(own?' Full songs: '+own+'.':'')+'</p><button type="button" class="bn-x">Close</button>';
+  box.innerHTML='<audio controls preload="none"></audio><ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button>'+(window.PLAYER27?'<button type="button" class="bn-add" data-src="'+E(x.previewUrl)+'" data-n="'+i+'" aria-label="Add '+E(x.trackName)+' to the 10-song player">Add</button>':'')+'</li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>.'+(own?' Full songs: '+own+'.':'')+'</p><button type="button" class="bn-x">Close</button>';
   const au=box.querySelector('audio'),B=[...box.querySelectorAll('[data-i]')];let at=0;
   const go1=i=>{at=i;au.src=L[i].previewUrl;B.forEach((x,n)=>x.setAttribute('aria-current',String(n===i)));const q=au.play();if(q)q.catch(()=>{})};
   au.addEventListener('ended',()=>{if(at+1<L.length)go1(at+1)});
-  box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if(t.classList.contains('bn-x'))shut();else go1(+t.dataset.i)});
+  box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if(t.classList.contains('bn-x'))shut();else if(t.classList.contains('bn-add')){const x=L[+t.dataset.n];PLAYER27.add({k,band:b.name,title:x.trackName,src:x.previewUrl})}else go1(+t.dataset.i)});
+  if(window.PLAYER27)PLAYER27.sync();
   go1(0);
  }).catch(()=>{if(P===box)box.innerHTML='<p>The songs did not load.'+(own?' Hear them on '+own+'.':'')+'</p>'});
 }

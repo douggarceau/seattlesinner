@@ -332,6 +332,9 @@ Every Seattle editorial update must read the authorized private source-archive d
 - A closed dropdown on the Music page (desk27.js, desk27.css): bands and show history, venues, club owners and talent buyers, photographers, with its own search. It reads the public files at douggarceau.com/seattle-desk/data/ in the reader's browser: no copy in this repo and no scheduled task.
 - Only those public music records. Never bring over leads, the story queue, the source and inventory lists, contact emails, ratings, play counts or survey ranks.
 
+## 10-song player — owner, Dec 21, 2026
+- A small "10-Song Player" tab in the lower right corner (player27.js, player27.css): holds up to 10 clips, Random Mix, pick a style and Add, and Add beside any song in a band's clip list. Random draws only, one song per band. The list stays in the reader's browser. Hidden on the Crime Watch page. No scheduled task.
+
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)
 - Every search box must work and must show its answer right under the box, never below other content. Test every box by typing in it before publishing any change near it.
 - The box in the menu searches the whole site (search27.js, search27.css): site pages, bands, music links, stories, shows and events, major events, businesses, places to visit, crime news and police statements. Best answers show as you type; Enter opens the full results page (/#search=words). It handles accents, word endings, close spellings ("Did you mean"), dates (tonight, tomorrow, this weekend) and falls back to partial matches.
