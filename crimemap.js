@@ -6,21 +6,20 @@
      33kz-ixgy  SPD Call Data     police beat only (the city withholds the address), released days later
      kzjm-xkqj  Fire 911 Calls    live, within minutes: scenes of violence for the dates picked, fires and crashes
                                   for the past 24 hours
-   Privacy (owner hard rule, no victim information): sexual assault, kidnapping and domestic violence never
-   get a pin or a block; a scene of violence at a street address gets its neighborhood only; fire addresses
-   are cut to the hundred block and the pin is rounded; calls about
-   children, crisis, suicide, overdose, medical and missing people are left out; so are animal calls.
+   Locations (owner, Dec 21, 2026: the map's own victim filters are lifted for now): every report shows the
+   location the city releases. Where police withhold the block, the map has none to show. The fire feed gives
+   house numbers, so those are cut to the hundred block, the same level police use. Suicide, crisis, overdose,
+   medical, missing-person and animal calls are not crimes and are left out.
    No red. White = crimes against people, steel blue = property, cream diamond = live fire and medic. */
 (function(){
 'use strict';
 const API='https://data.seattle.gov/resource/',GIS='https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/';
 const GQ='/FeatureServer/0/query?where=1%3D1&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.0002&f=geojson&outFields=';
 const LIB='/lib/maplibre/maplibre-gl',DAY=864e5;
-const T={homicide:['Homicide','people',1],shooting:['Shooting or shots fired','people',2],kidnap:['Kidnapping or trafficking','people',3],sexual:['Sexual assault','people',3],robbery:['Robbery','people',4],assault:['Assault or threat','people',5],dv:['Domestic violence','people',5],weapon:['Weapons','people',6],
+const T={homicide:['Homicide','people',1],shooting:['Shooting or shots fired','people',2],kidnap:['Kidnapping or trafficking','people',3],sexual:['Sexual assault','people',3],child:['Crime against a child','people',3],robbery:['Robbery','people',4],assault:['Assault or threat','people',5],dv:['Domestic violence','people',5],weapon:['Weapons','people',6],
  arson:['Arson or explosive','property',7],burglary:['Burglary','property',8],cartheft:['Stolen car','property',9],carprowl:['Theft from a car','property',10],theft:['Theft or shoplifting','property',11],damage:['Property damage','property',12],
  drugs:['Drugs','other',13],dui:['Driving under the influence','other',13],trespass:['Trespass or prowler','other',14],fraud:['Fraud','other',15],fight:['Fight or disturbance','other',16],
  violence:['Scene of violence','fire',1],fire:['Fire','fire',2],crash:['Crash','fire',3]};
-const NOPIN={sexual:1,kidnap:1,dv:1};
 const SRC={crime:'Police report',call:'Police call',fire:'Fire and medic call'};
 const HN={'DOWNTOWN COMMERCIAL':'Downtown','UNIVERSITY':'University District','SLU/CASCADE':'South Lake Union','CENTRAL AREA/SQUIRE PARK':'Central District','CHINATOWN/INTERNATIONAL DISTRICT':'Chinatown-International District','LAKECITY':'Lake City','SANDPOINT':'Sand Point','BITTERLAKE':'Bitter Lake','EASTLAKE - EAST':'Eastlake (east)','EASTLAKE - WEST':'Eastlake (west)','ROXHILL/WESTWOOD/ARBOR HEIGHTS':'Roxhill, Westwood and Arbor Heights','JUDKINS PARK/NORTH BEACON HILL':'Judkins Park','MONTLAKE/PORTAGE BAY':'Montlake and Portage Bay','MADRONA/LESCHI':'Madrona and Leschi','ROOSEVELT/RAVENNA':'Roosevelt and Ravenna','BRIGHTON/DUNLAP':'Brighton and Dunlap','LAKEWOOD/SEWARD PARK':'Lakewood and Seward Park','CLAREMONT/RAINIER VISTA':'Claremont and Rainier Vista','FAUNTLEROY SW':'Fauntleroy','COMMERCIAL DUWAMISH':'Duwamish industrial area','COMMERCIAL HARBOR ISLAND':'Harbor Island','SODO':'Sodo','BALLARD SOUTH':'Ballard (south)','BALLARD NORTH':'Ballard (north)'};
 /* Neighborhoods inside each police beat, most reports first (SPD Crime Data, Dec 2025 to Dec 2026). */
@@ -47,10 +46,11 @@ function crimeKind(r){const d=r.d||'',s=r.sub||'';
  if(/fraud|identity|swindle|impersonation|counterfeit|extortion|embezzle|hacking/i.test(d))return'fraud';
  if(/theft|larceny|shoplift|pocket|purse|stolen property/i.test(d))return'theft';if(/vandalism/i.test(d))return'damage';
  if(/drug/i.test(d))return'drugs';if(/driving under/i.test(d))return'dui';if(/trespass/i.test(d))return'trespass';if(/disorderly/i.test(d))return'fight';return''}
-const CALLQ=['ASSAULT','ASLT','THREAT','SHOTS','SHOOTING','ROBB','CARJACK','KIDNAP','RAPE','SEX OFFENSES','LEWD','DV','DOMESTIC','WEAPON','WEAPN','ARSON','BOMB','BURG','THEFT','SHOPLIFT','AUTO RECOVERY','PROPERTY DEST','PROPERTY - DAMAGE','NARCOTIC','TRESPASS','PROWLER','FIGHT','DISTURBANCE','D.U.I','DUI'];
+const CALLQ=['ASSAULT','ASLT','THREAT','SHOTS','SHOOTING','ROBB','CARJACK','KIDNAP','RAPE','SEX OFFENSES','LEWD','DV','DOMESTIC','WEAPON','WEAPN','ARSON','BOMB','BURG','THEFT','SHOPLIFT','AUTO RECOVERY','PROPERTY DEST','PROPERTY - DAMAGE','NARCOTIC','TRESPASS','PROWLER','FIGHT','DISTURBANCE','D.U.I','DUI','CHILD','EXPLOITATION OF MINORS'];
 function callKind(t){t=String(t||'').replace(/\(NO SHOOTINGS?\)/g,'').replace(/\(EXCEPT[^)]*\)/g,'');
- if(/CRISIS|SUICID|CHILD|JUVENILE|MINORS|CSEC|ANIMAL|CASUALTY|DOA|OVERDOSE|WELFARE|MISSING|RUNAWAY|CCR ONLY|VULNERABLE|TRAFFICKING|REGISTER|BIAS|ALARM|NOISE|FIREWORKS|COURT ORDER SVC|SERVICE OF|STANDBY|ASSIST/.test(t))return'';
- if(/SHOTS|SHOOTING|FIREARM INVOLVED/.test(t))return'shooting';if(/KIDNAP/.test(t))return'kidnap';if(/RAPE|SEX OFFENSES|LEWD|MOLEST/.test(t))return'sexual';
+ if(/CHILD\b.*(ABUS|ABAND|NEGLECT|ENDANGER|MOLEST)|EXPLOITATION OF MINORS/.test(t))return'child';
+ if(/CRISIS|SUICID|CHILD|JUVENILE|MINORS|CSEC|ANIMAL|CASUALTY|DOA|OVERDOSE|WELFARE|MISSING|RUNAWAY|CCR ONLY|REGISTER|BIAS|ALARM|NOISE|FIREWORKS|COURT ORDER SVC|SERVICE OF|STANDBY|ASSIST/.test(t))return'';
+ if(/SHOTS|SHOOTING|FIREARM INVOLVED/.test(t))return'shooting';if(/KIDNAP|TRAFFICKING/.test(t))return'kidnap';if(/RAPE|SEX OFFENSES|LEWD|MOLEST/.test(t))return'sexual';
  if(/\bDV\b|DOMESTIC/.test(t))return'dv';if(/ROBB|CARJACK/.test(t))return'robbery';if(/ARSON|BOMB/.test(t)&&!/RECKLESS BURNING/.test(t))return'arson';
  if(/ASSAULT|ASLT|THREAT/.test(t))return'assault';if(/WEAPON|WEAPN/.test(t))return'weapon';if(/BURG/.test(t))return'burglary';
  if(/AUTO THEFT|AUTO RECOVERY|AUTOMOBILES - RECOVERY/.test(t))return'cartheft';if(/CAR PROWL|AUTO ACC|PLATE/.test(t))return'carprowl';
@@ -71,14 +71,14 @@ async function loadCrime(days){const a=iso(now()-days*DAY);
  const by=new Map();
  for(const r of rows){const k=crimeKind(r);if(!k)continue;const p=by.get(r.n);if(p){if(T[k][2]<T[p.k][2]){p.also.push(p.k);p.k=k}else if(k!==p.k)p.also.push(k);continue}
   by.set(r.n,{id:'c'+r.n,src:'crime',k,also:[],t:P(r.o),b:r.b,x:+r.x,y:+r.y,beat:r.beat,h:/^(-|UNKNOWN)?$/.test(r.h||'')?'':r.h,note:/justifiable/i.test(r.d||'')?'Listed by police as justifiable':''})}
- return [...by.values()].map(r=>{const pin=!NOPIN[r.k]&&!r.also.some(k=>NOPIN[k])&&r.y>47&&r.y<48;r.pin=pin;r.where=pin&&/BLOCK|\//i.test(r.b||'')?block(r.b):'';if(!pin){r.x=r.y=null}delete r.b;r.also=[...new Set(r.also)].filter(k=>k!==r.k);return r})}
+ return [...by.values()].map(r=>{const pin=r.y>47&&r.y<48;r.pin=pin;r.where=pin&&/BLOCK|\//i.test(r.b||'')?block(r.b):'';if(!pin){r.x=r.y=null}delete r.b;r.also=[...new Set(r.also)].filter(k=>k!==r.k);return r})}
 async function loadCalls(days){const a=iso(now()-days*DAY);
  const rows=await soda('33kz-ixgy',{select:'cad_event_number as n,max(final_call_type) as d,max(dispatch_beat) as beat,max(cad_event_original_time_queued) as q,max(cad_event_clearance_description) as c',where:`cad_event_original_time_queued>'${a}' AND (${CALLQ.map(w=>`final_call_type like '%${w}%'`).join(' OR ')})`,group:'n',order:'q DESC',limit:30000});
  return rows.map(r=>({id:'p'+r.n,src:'call',k:/UNFOUNDED|DUPLICATE|CANCELLED/i.test(r.c||'')?'':callKind(r.d),also:[],t:P(r.q),beat:r.beat,h:'',pin:false,where:'',note:/ARREST MADE/i.test(r.c||'')?'Arrest made':/^REPORT WRITTEN|OTHER REPORT/i.test(r.c||'')?'Report written':''})).filter(r=>r.k&&BH[r.beat])}
 async function loadFire(days){const a=iso(now()-days*DAY);
  const rows=await soda('kzjm-xkqj',{select:'incident_number as n,address as b,type as d,datetime as o,latitude as y,longitude as x',where:`datetime>'${a}' AND (type like '%Fire%' OR type like '%MVI%' OR type like '%iolence%')`,order:'datetime DESC',limit:10000});
- return rows.map(r=>{const cross=/\//.test(r.b||''),q=v=>cross?+v:Math.round(+v*1e3)/1e3,k=fireKind(r.d),on=+r.y>47&&+r.y<48,hide=k==='violence'&&!cross;
-  return {id:'f'+r.n,src:'fire',k,also:[],t:P(r.o),where:hide?'':fireBlock(r.b),x:q(r.x),y:q(r.y),on,pin:on&&!hide,h:'',beat:'',dt:k==='violence'?'':r.d}}).filter(r=>r.k==='violence'||r.k&&r.t>now()-DAY)}
+ return rows.map(r=>{const cross=/\//.test(r.b||''),q=v=>cross?+v:Math.round(+v*1e3)/1e3,k=fireKind(r.d),on=+r.y>47&&+r.y<48;
+  return {id:'f'+r.n,src:'fire',k,also:[],t:P(r.o),where:fireBlock(r.b),x:q(r.x),y:q(r.y),on,pin:on,h:'',beat:'',dt:k==='violence'?'':r.d}}).filter(r=>r.k==='violence'||r.k&&r.t>now()-DAY)}
 const newest=L=>L.reduce((m,r)=>r.t>m?r.t:m,0);
 async function load(which){const id=++loadId,days=S.days;
  const F={crime:loadCrime,call:loadCalls,fire:loadFire};
