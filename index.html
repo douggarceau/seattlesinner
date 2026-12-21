@@ -1930,14 +1930,15 @@ function vCrime(){setTimeout(()=>{cwFill();cwLoad();fillNightScene();cwxLoad();i
   <h2 class="room">Crime Watch</h2>
   <p class="cwx-presume">All arrested people are innocent until proven guilty in a court of law.</p>
   <div id="crmapHost"></div>
-  <section class="cwx-sec cwx-first" aria-labelledby="cwxS"><h3 id="cwxS">Crime Stories</h3><div id="cwxStories"><p class="empty">Loading…</p></div><div id="cwxNews"></div></section>
-  <section class="cwx-sec" aria-labelledby="cwxN"><h3 id="cwxN">By Neighborhood</h3>
+  <section class="cwx-sec cwx-first" aria-labelledby="cwxS"><h3 id="cwxS">Crime Stories</h3><div id="cwxStories"><p class="empty">Loading…</p></div></section>
+  <details class="cwx-sec cwx-fold"><summary>More Crime Headlines</summary><div id="cwxNews"></div></details>
+  <details class="cwx-sec cwx-fold"><summary>By Neighborhood</summary>
    <div class="cwx-pick"><label for="cwxHood">Neighborhood</label><select id="cwxHood"><option value="">All neighborhoods</option></select></div>
-   <div id="cwxHoods"><p class="empty">Loading…</p></div></section>
-  <section class="cwx-sec cwx-radio" aria-label="Seattle police radio">${scanBox()}</section>
-  <section class="cwx-sec" aria-labelledby="cwxP"><h3 id="cwxP">Seattle Police Statements</h3><div id="cwxStmts"><p class="empty">Loading…</p></div></section>
-  <section class="cwx-sec" aria-labelledby="cwxB"><h3 id="cwxB">Bars, Clubs and Shows</h3><div id="night-reports" aria-live="polite"><p>Loading reports…</p></div></section>
-  <details class="night-more"><summary>Citywide headlines</summary>
+   <div id="cwxHoods"><p class="empty">Loading…</p></div></details>
+  <details class="cwx-sec cwx-fold cwx-radio"><summary>Seattle Police Radio</summary>${scanBox()}</details>
+  <details class="cwx-sec cwx-fold"><summary>Seattle Police Statements</summary><div id="cwxStmts"><p class="empty">Loading…</p></div></details>
+  <details class="cwx-sec cwx-fold"><summary>Bars, Clubs and Shows</summary><div id="night-reports" aria-live="polite"><p>Loading reports…</p></div></details>
+  <details class="night-more cwx-sec cwx-fold"><summary>Citywide Headlines</summary>
   <p class="jtemg"><b>Emergency services</b> 911 · Seattle Police (non-emergency) <a href="tel:+12066255011">206-625-5011</a></p>
   <div class="crstat" id="cwStat" hidden></div><div id="cwSpd" hidden></div><div id="cwFire" hidden></div><span id="cwUp" hidden></span>
   <section class="box" style="--c:#fff"><div class="bh"><b>Citywide headlines</b></div><div id="cwNews"></div></section></details>
@@ -1952,13 +1953,14 @@ async function cwxLoad(){
   cwxPaint()}
 const CWX_FALLBACK={src:'img/graphics/crime-watch-police-lights.svg',alt:'Crime Watch graphic: a red and a blue police light above the letters SPD',credit:'The Guitar Doug Report',graphic:true};
 function cwxPhoto(p,v){if(v&&window.VID27&&VID27.ok(v)&&(!p||!p.src||!p.credit||p.graphic))return VID27.fig(v,'cwx-ph',cwxPhoto(p));if(!p||!p.src||!p.credit)p=CWX_FALLBACK;return `<figure class="cwx-ph"><img src="${esc(p.src)}" alt="${esc(p.alt||'')}" loading="lazy"><figcaption>${p.note?esc(p.note)+' ':''}${p.graphic?'Graphic: ':'Photo: '}${esc(p.credit)}${p.license?' · '+(p.license_url?`<a href="${esc(p.license_url)}" target="_blank" rel="noopener">${esc(p.license)}</a>`:esc(p.license)):''}${p.page?` · <a href="${esc(p.page)}" target="_blank" rel="noopener">source</a>`:''}</figcaption></figure>`}
-function cwxStory(s){const st=s.statement;return `<article class="cwx-story" id="${esc(s.id||'')}"><div class="night-meta">${esc(s.kind||'Crime')} · ${esc(s.hood||'Seattle')} · <time datetime="${esc(s.date)}">${esc(cwxD(s.date))}</time></div><h4>${esc(s.headline)}</h4>${cwxPhoto(s.photo,s.video)}${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${st&&st.quote?`<blockquote class="cwx-q">“${esc(st.quote)}”<cite>${esc(st.who)}${st.url?` · <a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.source||'source')}</a>`:''}</cite></blockquote>`:''}<p class="cwx-src">Sources: ${(s.sources||[]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>${window.CMT27?CMT27.block('cw-'+(s.id||'')):''}</article>`}
+function cwxStory(s){const st=s.statement;return `<article class="cwx-story" id="${esc(s.id||'')}"><details class="cwx-d"><summary><span class="night-meta">${esc(cwxD(s.date))} · ${esc(s.hood||'Seattle')} · ${esc(s.kind||'Crime')}</span><b role="heading" aria-level="4">${esc(s.headline)}</b></summary><h4 hidden>${esc(s.headline)}</h4>${cwxPhoto(s.photo)}${(s.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${st&&st.quote?`<blockquote class="cwx-q">“${esc(st.quote)}”<cite>${esc(st.who)}${st.url?` · <a href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.source||'source')}</a>`:''}</cite></blockquote>`:''}<p class="cwx-src">Sources: ${(s.sources||[]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ')}</p>${window.CMT27?CMT27.block('cw-'+(s.id||'')):''}</details></article>`}
 function cwxStmt(x){return `<div class="cwx-st"><div class="night-meta">${esc(x.hood||'Seattle')} · <time datetime="${esc(x.date)}">${esc(cwxD(x.date))}</time></div><a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.headline)}</b></a>${x.quote?`<blockquote class="cwx-q">“${esc(x.quote)}”<cite>${esc(x.who)} · ${esc(x.source||'')}</cite></blockquote>`:''}${x.summary?`<p>${esc(x.summary)}</p>`:''}${!x.quote?`<p class="cwx-src">${esc(x.who)} · <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source||'source')}</a></p>`:''}</div>`}
 function cwxRow(r){const inner=r.url.charAt(0)==='#';return `<a class="crrow" href="${inner?'#night-scene':esc(r.url)}"${inner?` data-cwx-to="${esc(r.url.slice(1))}"`:' target="_blank" rel="noopener"'}><span class="crtag">${esc(r.tag)}</span><span><b>${esc(r.h)}</b><span class="m">${esc(cwxD(r.date))}${r.src?' · '+esc(r.src):''}</span></span></a>`}
 function cwxPaint(){const q=id=>document.getElementById(id);if(!CWX||!q('cwxStories'))return;
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
   const S=(CWX.w.stories||[]).filter(s=>s.date<=today).sort((a,b)=>(cwPri(b)-cwPri(a))||b.date.localeCompare(a.date));
-  q('cwxStories').innerHTML=S.map(cwxStory).join('');
+  const was=[...document.querySelectorAll('#cwxStories details[open]')].map(d=>d.parentNode.id);if(!q('cwxStories').querySelector('article'))try{const m=/[?&]cw=([\w-]+)/.exec(location.search+' '+performance.getEntriesByType('navigation')[0].name);if(m)was.push(m[1])}catch(_){}
+  q('cwxStories').innerHTML=S.map(cwxStory).join('');was.forEach(id=>{const a=document.getElementById(id),d=a&&a.querySelector('details');if(d)d.open=true});
   const used=new Set();S.forEach(s=>(s.sources||[]).forEach(x=>used.add(x[1])));
   const news=[];const nseen=new Set();
   CWX.c.filter(x=>x.date<=today&&!['crash','fire'].includes(x.kind)).forEach(x=>news.push({date:x.date,h:x.headline,url:x.url,tag:(CRK[x.kind]||CRK.other)[1],src:(x.outlet||'')+(x.hood&&cwxHood(x.hood)!=='Citywide and region'?' · '+x.hood:'')}));
@@ -1979,7 +1981,7 @@ function cwxPaint(){const q=id=>document.getElementById(id);if(!CWX||!q('cwxStor
   if(sel)sel.innerHTML='<option value="">All neighborhoods</option>'+hs.map(h=>`<option value="${esc(h)}"${h===want?' selected':''}>${esc(h)}</option>`).join('');
   q('cwxHoods').innerHTML=hs.filter(h=>!want||h===want).map(h=>`<details class="cwx-hood"${want?' open':''}><summary>${esc(h)}</summary>${by[h].sort((a,b)=>b.date.localeCompare(a.date)).map(cwxRow).join('')}</details>`).join('')||'<p class="empty">No reports listed.</p>'}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='cwxHood')cwxPaint()});
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-cwx-to]');if(!a)return;e.preventDefault();e.stopPropagation();const t=document.getElementById(a.dataset.cwxTo);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-cwx-to]');if(!a)return;e.preventDefault();e.stopPropagation();const t=document.getElementById(a.dataset.cwxTo);if(t&&t.querySelector('details'))t.querySelector('details').open=true;if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},true);
 function vBars(){
   const ks=[...new Set(BARS.map(b=>b.kind))];
   const hn=h=>{h=(h||'').replace(/\(.*?\)/g,'').split(/,| and | & |\//)[0].trim();if(!h||/citywide|statewide|regional|various|multiple|king county|puget sound|western washington|washington state|pacific northwest/i.test(h))return'';if(/^seattle$/i.test(h))return'';if(/^u[ -]?district$|^university district$/i.test(h))return'University District';if(/^pike place/i.test(h))return'Pike Place Market';if(/^(chinatown|international district)/i.test(h))return'Chinatown-International District';if(/^downtown (bellevue|edmonds|renton)$/i.test(h))return h.split(' ')[1];return h};
@@ -3358,8 +3360,8 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 
 <script src="xmas.js?v=20261216-parity1" data-end="2027-01-02T00:00:00-08:00" data-nored defer></script><script src="/accounts/account.js?v=10" defer></script>
 <script src="/cmt27.js?v=1217b" defer></script>
-<link rel="stylesheet" href="/crimemap.css?v=1221q">
-<script src="/crimemap.js?v=1221q" defer></script>
+<link rel="stylesheet" href="/crimemap.css?v=1221s">
+<script src="/crimemap.js?v=1221s" defer></script>
 <link rel="stylesheet" href="/bands27.css?v=1221c">
 <script src="/bands27.js?v=1221d" defer></script>
 <link rel="stylesheet" href="/search27.css?v=1221a">

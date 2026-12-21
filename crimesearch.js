@@ -77,6 +77,8 @@ const REC=[['King County Jail Lookup','https://dajd-jms.powerappsportals.us/publ
 const QUICK=[['Police shootings',{src:'ois'}],['Robbery arrests this year',{src:'arrests',type:'robbery',when:'y'+YEAR}],['Shootings since 2012',{type:'shooting'}],['Homicides since 2008',{type:'homicide',src:'reports'}],['Stolen cars, past 90 days',{type:'cars',when:'90'}],['Overnight burglaries',{type:'burglary',day:'h:0-6'}],['Weekend robberies',{type:'robbery',day:'d:0,6'}],['Car break-ins on Capitol Hill',{type:'prowl',hood:'Capitol Hill'}],['Building and car fires',{type:'fires',src:'fire'}]];
 
 const S={src:'',type:'',hood:'',pct:'',when:'',day:'',from:'',to:'',q:''},EMPTY={...S};
+/* the plain three-step search looks at police crime reports only; choosing a kind of record or a common search widens it */
+let easy=true;const inReports=k=>{const L=subs(k);return !L||L.some(s=>s.desc||s.shoot)};
 let el=null,seq=0,news=null,waiting=0,P=null,rem=[],local=[],open='',facets=null,limit=30;
 const $=s=>el.querySelector(s);
 /* words typed in the box: a neighborhood, a precinct, a year or a kind of crime is turned into that filter; the rest is matched as text */
@@ -90,6 +92,8 @@ function parse(){const p={...S,words:[],notes:[]};let t=' '+S.q.toLowerCase().re
  if(!p.when)for(const [x,v] of [[/ (?:in |from |over )?(?:the )?(?:past|last) (\d{1,3}) (day|week|month|year)s? /,0],[/ (?:in |from |over )?(?:the )?(?:past|last) (?:24 hours|day) | today /,'1'],[/ (?:in |from |over )?(?:the )?(?:past|last) week | this week /,'7'],[/ (?:in |from |over )?(?:the )?(?:past|last) month | this month /,'30'],[/ this year /,'y'+YEAR],[/ last year /,'y'+(YEAR-1)]]){const m=x.exec(t);if(m){p.when=v||String(Math.min(6900,m[1]*({day:1,week:7,month:30,year:365})[m[2]]));t=t.replace(m[0],' ');break}}
  if(!p.day)for(const [x,v] of [[/ (?:at |over)night | late night | nights? /,'h:0-6'],[/ (?:in the |on )?(?:mornings?) /,'h:6-12'],[/ (?:in the )?afternoons? /,'h:12-18'],[/ (?:in the )?evenings? /,'h:18-24'],[/ (?:on )?(?:the )?weekends? /,'d:0,6'],[/ (?:on )?weekdays? /,'d:1-5']]){const m=x.exec(t);if(m){p.day=v;t=t.replace(m[0],' ');break}}
  if(!p.type)for(const s of Object.values(SUB).sort((a,b)=>(b.say&&b.only?1:0)-(a.say&&a.only?1:0))){const r=s.say||s.text,u=s.drop?t.replace(s.drop,' '):t;if(r&&(s.g!=='justice'||s.say)&&r.test(u)){p.type=s.k;t=t.replace(r,' ');break}}
+ if(!p.type&&easy&&!p.src&&/\bcar\b.*\bstolen\b/.test(t))p.type='cars';
+ p.easy=easy&&!p.src&&inReports(p.type);if(p.easy)p.src='reports';
  p.words=t.split(/\s+/).filter(w=>w&&!/^(block|blocks|of|and|the|near|in|on|at|&|a|for|from|show|me|find|all|any|happened|crime|crimes|calls?|reports?|seattle)$/.test(w)).slice(0,6);
  if(p.when==='c'){p.a=p.from?p.from+'T00:00:00':'';p.b=p.to?p.to+'T23:59:59':''}else if(p.when[0]==='m'){p.a=p.when.slice(1)+'-01T00:00:00';p.b=p.when.slice(1)+'-31T23:59:59'.replace('31',String(new Date(Date.UTC(+p.when.slice(1,5),+p.when.slice(6),0)).getUTCDate()))}else if(/^y\d/.test(p.when)){p.a=p.when.slice(1)+'-01-01T00:00:00';p.b=p.when.slice(1)+'-12-31T23:59:59'}else if(p.when){p.a=A.pac(Date.now()-p.when*864e5);p.b=''}
  return p}
@@ -201,20 +205,21 @@ function detail(o){const L=[],add=(k,v)=>v&&L.push(`<dt>${k}</dt><dd>${E(v)}</dd
  return `<dl>${L.join('')}</dl><p class="lc-links">${o.xy?`<a href="https://www.google.com/maps/search/?api=1&query=${o.xy[1].toFixed(4)},${o.xy[0].toFixed(4)}" target="_blank" rel="noopener">Open this block in Google Maps</a>`:''}${/^c/.test(o.id)&&o.s>=A.pac(Date.now()-90*864e5)?'<a href="https://www.seattle.gov/public-records/public-records-request-center" target="_blank" rel="noopener">Request the 911 recording</a>':''}${/block of/.test(o.place)?`<button type="button" data-cs-block="${E(o.place)}">Search this block</button>`:''}</p>`}
 const chips=(t,L,k,n)=>L.length>1?`<p><b>${t}</b>${L.slice(0,n).map(x=>`<button type="button" data-cs-set="${k}" data-v="${E(x[0])}">${E(x[1])} <i>${nf(x[2])}</i></button>`).join('')}</p>`:'';
 function paint(){if(!el)return;const p=P,R=ready(),bad=rem.some(m=>m.bad),busy=waiting;
- const on=[p.type&&NAME(p.type),p.hood,p.pct&&p.pct+' Precinct',p.when&&(p.when==='c'?(p.from||'the start')+' to '+(p.to||'today'):whenName(p.when)),p.day&&(HOUR.concat(DAYS).find(x=>x[0]===p.day)||[])[1],p.words.length&&'"'+p.words.join(' ')+'"',p.src&&(SRC.find(x=>x[0]===p.src)||[])[1]].filter(Boolean);
+ const on=[p.type&&NAME(p.type),p.hood,p.pct&&p.pct+' Precinct',p.when&&(p.when==='c'?(p.from||'the start')+' to '+(p.to||'today'):whenName(p.when)),p.day&&(HOUR.concat(DAYS).find(x=>x[0]===p.day)||[])[1],p.words.length&&'"'+p.words.join(' ')+'"',p.src&&!p.easy&&(SRC.find(x=>x[0]===p.src)||[])[1]].filter(Boolean);
  el.querySelectorAll('.cs-cats [data-v],.cs-kinds [data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===p[b.dataset.csSet])));$('.cs-dates').hidden=S.when!=='c';drawYears();
  const notes=[p.hood&&hasOld(p)&&rem.some(m=>m.f.k==='reports')?'The city left neighborhoods off crime reports before 2017, so those years are matched by map location. More than a third of them have no location and cannot be matched.':'',p.hood&&rem.some(m=>/^(calls|stops|force)$/.test(m.f.k))?'Police 911 calls, stops and use of force are recorded by police beat, so a neighborhood shows the beats that are mostly in it.':'',p.words.length&&(!p.src||/^(calls|stops|force)$/.test(p.src))?'Past police 911 calls, stops and use of force have no street address, so a word search leaves them out.':'',p.type==='opa'||p.src==='opa'?'A complaint is an allegation until the Office of Police Accountability makes a finding.':'',p.src==='arrests'?'An arrest is not a conviction.':'',p.type==='shooting'?'Crime reports mark shootings from 2012 on.':'',p.type==='sexual'?'Police withhold the location of sexual assaults.':'',/^h/.test(p.day)?'Police often enter midnight or noon when the exact time is not known.':'',!busy&&p.type&&!rem.length&&!p.src?'No city file has this category. These are stories and statements.':'',bad?'One of the city files did not answer. Try again in a minute.':''].filter(Boolean);
  const recs=p.src==='records'?REC:p.rec;
- $('.cs-on').innerHTML=`<b>${on.length?'Showing: '+E(on.join(', ')):'Showing: every police crime report, 2008 to now, newest first'}</b>${on.length?'<button type="button" data-cs="clear">Clear</button>':''}`;
+ $('.cs-on').innerHTML=`<b>${on.length?E(on.join(', ')):'Every police crime report, 2008 to now'}</b>${on.length?'<button type="button" data-cs="clear">Start Over</button>':''}`;
  const f=facets,q=rem.find(m=>m.f.k==='reports'),K=FILES.map(x=>rem.find(m=>m.f===x)).filter(m=>m&&!m.bad&&(m.total||m.rows.length));
- $('.cs-facets').innerHTML=(K.length&&!p.src?`<p><b>Kind of record</b>${K.map(m=>`<button type="button" data-cs-set="src" data-v="${m.f.k}">${E((SRC.find(x=>x[0]===m.f.k)||[])[1].replace(/ since.*/,''))}${m.total===null?'':` <i>${nf(m.total)}</i>`}</button>`).join('')}</p>`:p.src&&K[0]&&K[0].total!==null?`<p><b>${nf(K[0].total)} ${K[0].total===1?'record matches':'records match'}</b></p>`:'')+(!q||q.bad?'':!f?'<p>Counting the crime reports.</p>':f.bad?'':`${p.type&&!p.type.startsWith('g-')?'':chips('Crime reports by type',f.type.filter(x=>x[0]!=='misc'),'type',12)}${p.hood?'':chips('By neighborhood',f.hood,'hood',16)}`);
+ $('.cs-facets').innerHTML=(K.length&&(!p.src||p.start)?`<p><b>Kind of record</b>${K.map(m=>`<button type="button" data-cs-set="src" data-v="${m.f.k}">${E((SRC.find(x=>x[0]===m.f.k)||[])[1].replace(/ since.*/,''))}${m.total===null?'':` <i>${nf(m.total)}</i>`}</button>`).join('')}</p>`:'')+(!q||q.bad?'':!f?'<p>Counting the crime reports.</p>':f.bad?'':`${p.type&&!p.type.startsWith('g-')?'':chips('Crime reports by type',f.type.filter(x=>x[0]!=='misc'),'type',12)}${p.hood?'':chips('By neighborhood',f.hood,'hood',16)}`);
+ $('.cs-n').textContent=busy&&!R.length?'Searching the police records.':p.src&&K[0]&&K[0].total!==null?`${nf(K[0].total)} ${p.src==='reports'?(K[0].total===1?'crime report':'crime reports'):(K[0].total===1?'record':'records')} found. Newest first.`:R.length?'Newest first.':'';
  $('.cs-notes').innerHTML=notes.map(n=>`<p>${E(n)}</p>`).join('');
  $('.cs-list').innerHTML=recs.map(r=>`<a class="cs-row" href="${E(r[1])}" target="_blank" rel="noopener"><time>Lookup</time><span><b>${E(r[0])}</b><span>${E(r[2])}</span></span><em>Public record</em></a>`).join('')+R.slice(0,limit).map(row).join('')+(busy?'<p class="empty">Searching.</p>':!R.length&&!recs.length?'<p class="empty">Nothing matches. Take out a word or choose fewer categories.</p>':'');
  $('.cs-foot').hidden=p.src==='records'||!R.length;$('[data-cs=more]').hidden=!(R.length>limit||rem.some(m=>!m.done&&m.n))}
 /* every year back to 2008, with this search's own count for each, and the months of the chosen year */
-let yearsDrawn='';function drawYears(){const y=/^[ym]/.test(P.when)?P.when.slice(1,5):'',Y=facets&&facets.year||{},no=P.src&&P.src!=='reports'||!rem.some(m=>m.f.k==='reports');let h='<b>Crimes by year</b>';for(let i=YEAR;i>=2008;i--)h+=`<button type="button" data-cs-year="y${i}" aria-pressed="${y===String(i)}">${i}${!no&&Y[i]?` <i>${nf(Y[i])}</i>`:''}</button>`;
- if(y)h+=`<span class="cs-mon"><b>${y}</b>${MON.map((m,i)=>{const v='m'+y+'-'+String(i+1).padStart(2,'0');return y===String(YEAR)&&v.slice(1)>A.pac(Date.now()).slice(0,7)?'':`<button type="button" data-cs-year="${v}" aria-pressed="${P.when===v}">${m}</button>`}).join('')}</span>`;if(h!==yearsDrawn){yearsDrawn=h;$('.cs-years').innerHTML=h}}
-function sync(){Object.keys(S).forEach(k=>{const f=el.querySelector(`[data-cs-f=${k}]`);if(f&&f.value!==S[k]){if(f.tagName==='SELECT'&&S[k]&&![...f.options].some(o=>o.value===S[k]))f.add(new Option(k==='when'?whenName(S[k]):S[k],S[k]));f.value=S[k]}})}
+let yearsDrawn='';function drawYears(){const y=/^[ym]/.test(P.when)?P.when.slice(1,5):'',Y=facets&&facets.year||{},no=P.src&&P.src!=='reports'||!rem.some(m=>m.f.k==='reports');let h=`<button type="button" data-cs-year="" aria-pressed="${!P.when}">All</button>`;for(let i=YEAR;i>=2008;i--)h+=`<button type="button" data-cs-year="y${i}" aria-pressed="${y===String(i)}">${i}</button>`;
+ if(y)h+=`<span class="cs-mon"><b>Month in ${y}</b>${MON.map((m,i)=>{const v='m'+y+'-'+String(i+1).padStart(2,'0');return y===String(YEAR)&&v.slice(1)>A.pac(Date.now()).slice(0,7)?'':`<button type="button" data-cs-year="${v}" aria-pressed="${P.when===v}">${m}</button>`}).join('')}</span>`;if(h!==yearsDrawn){yearsDrawn=h;$('.cs-years').innerHTML=h}}
+function sync(){Object.keys(S).forEach(k=>{const f=el.querySelector(`[data-cs-f=${k}]`);if(f&&f.value!==S[k]){if(f.tagName==='SELECT'&&S[k]&&![...f.options].some(o=>o.value===S[k]))f.add(new Option(k==='when'?whenName(S[k]):k==='type'?NAME(S[k]):S[k],S[k]));f.value=S[k]}})}
 function set(o,fresh){if(fresh)Object.assign(S,EMPTY);Object.assign(S,o);sync();run()}
 /* ---- the address of a search, and the results as a spreadsheet ---- */
 const link=()=>'https://theguitardougreport.com/?go=crime&find='+encodeURIComponent(Object.keys(S).filter(k=>S[k]).map(k=>k+':'+S[k]).join('~')||'all');
@@ -227,34 +232,40 @@ const opts=(L,v)=>L.map(x=>`<option value="${E(x[0])}"${x[0]===v?' selected':''}
 function mount(host){if(el)return;el=host;
  const years=[];for(let y=YEAR-1;y>=2008;y--)years.push(['y'+y,String(y)]);
  const B=(k,L,g)=>L.map(x=>`<button type="button"${g?' class="g"':''} data-cs-set="${k}" data-v="${E(x[0])}">${E(x[1])}</button>`).join('');
- host.innerHTML=`<p class="cs-in">Every Seattle police crime report from January 2008 to now, plus eight more city files and everything on this page. More than 15 million records. Type any words, pick a year, or choose from the lists.</p>
- <input type="search" data-cs-f="q" placeholder="Street, neighborhood, crime or name" aria-label="Search the crime database" autocomplete="off">
- <p class="cs-years"></p>
- <p class="cs-kinds"><b>What is in it</b>${B('src',SRC.slice(1))}</p>
- <p class="cs-miss"><b>What is not in it</b> Names of victims and callers, medical calls, and the location of sexual assaults, which police withhold.</p>
- <div class="cs-sel"><label>Kind of record<select data-cs-f="src">${opts(SRC)}</select></label>
- <label>Type of crime<select data-cs-f="type"><option value="">All types</option>${G.map(g=>`<optgroup label="${E(g[1])}"><option value="g-${g[0]}">All: ${E(g[1])}</option>${opts(g[2])}</optgroup>`).join('')}</select></label>
- <label>Neighborhood<select data-cs-f="hood"><option value="">All of Seattle</option>${opts(A.hoodNames().map(h=>[h,h]))}</select></label>
+ const EASY=Object.values(SUB).filter(x=>(x.desc||x.shoot)&&x.k!=='misc').map(x=>[x.k,x.n]).sort((a,b)=>a[1].localeCompare(b[1]));
+ host.innerHTML=`<h4 class="cs-h">Search every Seattle police crime report, 2008 to now</h4>
+ <div class="cs-steps"><label><b>1. What crime?</b><select data-cs-f="type"><option value="">Any crime</option>${opts(EASY)}</select></label>
+ <label><b>2. What neighborhood?</b><select data-cs-f="hood"><option value="">All of Seattle</option>${opts(A.hoodNames().map(h=>[h,h]))}</select></label>
+ <label><b>Street, if you know it</b><input type="search" data-cs-f="q" placeholder="Example: Pike St" autocomplete="off"></label></div>
+ <p class="cs-step"><b>3. What year?</b></p><div class="cs-years"></div>
+ <button type="button" class="cs-go" data-cs="go">Show the Crimes</button>
+ <div class="cs-res"><p class="cs-on" role="status"></p><p class="cs-n"></p></div><div class="cs-list"></div>
+ <p class="cs-foot" hidden><button type="button" data-cs="more">Show More</button><button type="button" data-cs="save">Download These Results</button><button type="button" data-cs="copy">Copy Link to This Search</button></p>
+ <div class="cs-notes"></div>
+ <details class="cs-cats cs-adv"><summary>More ways to search: arrests, 911 calls, police shootings, exact dates</summary>
+ <p class="cs-quick"><b>Common searches</b>${QUICK.map((x,i)=>`<button type="button" data-cs-quick="${i}">${E(x[0])}</button>`).join('')}</p>
+ <div class="cs-sel"><label>Kind of record<select data-cs-f="src">${opts([['','Crime reports'],['all','All records']].concat(SRC.slice(1)))}</select></label>
  <label>Police precinct<select data-cs-f="pct"><option value="">All precincts</option>${opts(PCT.map(x=>[x,x+' Precinct']))}</select></label>
  <label>Date<select data-cs-f="when">${opts(WHEN)}<option value="c">Choose dates</option><optgroup label="Year">${opts(years)}</optgroup></select></label>
  <label>Time or day<select data-cs-f="day"><option value="">Any time or day</option><optgroup label="Time of day">${opts(HOUR)}</optgroup><optgroup label="Day of the week">${opts(DAYS)}</optgroup></select></label></div>
  <div class="cs-dates" hidden><label>From<input type="date" data-cs-f="from" min="2003-01-01"></label><label>To<input type="date" data-cs-f="to" min="2003-01-01"></label></div>
- <details class="cs-cats"><summary>Browse by type of crime</summary>${G.map(g=>`<p>${B('type',[['g-'+g[0],g[1]]],1)}${B('type',g[2])}</p>`).join('')}</details>
- <details class="cs-cats"><summary>Browse by neighborhood</summary><p>${B('hood',A.hoodNames().map(h=>[h,h]))}</p></details>
- <details class="cs-cats"><summary>Browse by police precinct</summary><p>${B('pct',PCT.map(x=>[x,x+' Precinct']))}</p></details>
- <details class="cs-cats"><summary>Browse by year, time of day and day of the week</summary><p>${B('when',[['y'+YEAR,String(YEAR)]].concat(years))}</p><p>${B('day',HOUR)}</p><p>${B('day',DAYS)}</p></details>
- <p class="cs-quick"><b>Common searches</b>${QUICK.map((x,i)=>`<button type="button" data-cs-quick="${i}">${E(x[0])}</button>`).join('')}</p>
- <p class="cs-on" role="status"></p><div class="cs-facets"></div><div class="cs-notes"></div><div class="cs-list"></div>
- <p class="cs-foot" hidden><button type="button" data-cs="more">Show More</button><button type="button" data-cs="save">Download These Results</button><button type="button" data-cs="copy">Copy Link to This Search</button></p>
+ <div class="cs-facets"></div>
+ <p class="cs-kinds"><b>What is in it</b>${B('src',SRC.slice(1))}</p>
+ <p class="cs-miss"><b>What is not in it</b> Names of victims and callers, medical calls, and the location of sexual assaults, which police withhold.</p>
+ ${G.map(g=>`<p>${B('type',[['g-'+g[0],g[1]]],1)}${B('type',g[2])}</p>`).join('')}</details>
  <p class="lc-src">City of Seattle files: ${[['Crime reports','tazs-3rd5'],['Police 911 calls','33kz-ixgy'],['Arrests','9bjs-7a7w'],['Fire 911 calls','kzjm-xkqj'],['Graffiti','jucr-xeky'],['Police shootings','mg5r-efcm'],['Use of force','ppi5-g2bj'],['Complaints against police','hyay-5x7b'],['Police stops','28ny-9ts8']].map(x=>`<a href="https://data.seattle.gov/d/${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}. The city adds new records after they are approved, usually within a few days. A report, an arrest or a complaint is not proof of a crime.</p>`;
   let t=0;host.addEventListener('input',e=>{const k=e.target.dataset.csF;if(k!=='q')return;clearTimeout(t);t=setTimeout(()=>{S.q=e.target.value.trim();run()},450)});
- host.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.csF==='q'){clearTimeout(t);S.q=e.target.value.trim();run()}});
- host.addEventListener('change',e=>{const k=e.target.dataset.csF;if(!k||k==='q')return;S[k]=e.target.value;run()});
+ host.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.csF==='q'){clearTimeout(t);S.q=e.target.value.trim();run();toRes()}});
+ host.addEventListener('change',e=>{const k=e.target.dataset.csF;if(!k||k==='q')return;if(k==='src'){easy=!e.target.value;S.src=e.target.value==='all'?'':e.target.value}else S[k]=e.target.value;run()});
  host.addEventListener('click',e=>{const b=e.target.closest('[data-cs],[data-cs-set],[data-cs-year],[data-cs-quick],[data-cs-row],[data-cs-block]');if(!b)return;const k=b.dataset;
-  if(k.csSet){const v=S[k.csSet]===k.v?'':k.v;set({[k.csSet]:v});const n=$('.cs-on').getBoundingClientRect();if(n.top>innerHeight-160||n.top<0)$('.cs-on').scrollIntoView({block:'center'})}else if(k.csYear){const n={when:S.when===k.csYear?(k.csYear[0]==='m'?'y'+k.csYear.slice(1,5):''):k.csYear};if(P.start)n.src='reports';set(n)}else if(k.csQuick)set(QUICK[k.csQuick][1],1);else if(k.csBlock)set({q:k.csBlock},1);
+  if(k.cs==='go'){clearTimeout(t);const q=host.querySelector('[data-cs-f=q]').value.trim();if(q!==S.q){S.q=q;run()}toRes()}else if(k.csSet){if(k.csSet==='src'||k.csSet==='type'&&!inReports(k.v))easy=false;const v=S[k.csSet]===k.v?'':k.v;set({[k.csSet]:v});toRes()}else if('csYear' in k){const n={when:!k.csYear?'':S.when===k.csYear?(k.csYear[0]==='m'?'y'+k.csYear.slice(1,5):''):k.csYear};set(n)}else if(k.csQuick){easy=false;set(QUICK[k.csQuick][1],1);toRes()}else if(k.csBlock)set({q:k.csBlock},1);
   else if(k.csRow){const o=ready().find(x=>x.id===k.csRow);if(!o)return;if(o.call)A.openCall(o.call);else{open=open===o.id?'':o.id;const y=b.getBoundingClientRect().top;paint();const n=el.querySelector(`[data-cs-row="${CSS.escape(o.id)}"]`);if(n){scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}}}
-  else if(k.cs==='clear')set({},1);else if(k.cs==='more')moreRows();else if(k.cs==='save')save(b);else if(k.cs==='copy')copy(b)});
- const m=/[?&]find=([^&\s#]{1,600})/.exec(A.came);if(m)try{decodeURIComponent(m[1]).split('~').forEach(x=>{const i=x.indexOf(':'),k=x.slice(0,i),v=x.slice(i+1);if(!(k in S)||!v||v.length>120)return;const f=el.querySelector(`[data-cs-f=${k}]`);if(k==='q'||(k==='from'||k==='to')&&/^\d{4}-\d\d-\d\d$/.test(v)||f&&[...f.options||[]].some(o=>o.value===v)||k==='hood'&&/^[A-Za-z .,'-]{2,40}$/.test(v)||k==='when'&&/^m20[0-2]\d-(0[1-9]|1[0-2])$/.test(v))S[k]=v})}catch(_){}
- sync();run();return true}
-window.CRSEARCH={mount,search:q=>{set({q},1);if(el)el.querySelector('.cs-on').scrollIntoView({block:'center'})},_t:{S,FILES,get local(){return local},get waiting(){return waiting},parse:q=>{const k=S.q;S.q=q;const p=parse();S.q=k;return p},ready,get rem(){return rem},get facets(){return facets},SUB,DESC}};
+  else if(k.cs==='clear'){easy=true;set({},1)}else if(k.cs==='more')moreRows();else if(k.cs==='save')save(b);else if(k.cs==='copy')copy(b)});
+ const m=/[?&]find=([^&\s#]{1,600})/.exec(A.came);if(m)try{decodeURIComponent(m[1]).split('~').forEach(x=>{const i=x.indexOf(':'),k=x.slice(0,i),v=x.slice(i+1);if(!(k in S)||!v||v.length>120)return;const f=el.querySelector(`[data-cs-f=${k}]`);if(k==='q'||(k==='from'||k==='to')&&/^\d{4}-\d\d-\d\d$/.test(v)||f&&[...f.options||[]].some(o=>o.value===v)||k==='type'&&NAME(v)||k==='hood'&&/^[A-Za-z .,'-]{2,40}$/.test(v)||k==='when'&&/^m20[0-2]\d-(0[1-9]|1[0-2])$/.test(v))S[k]=v})}catch(_){}
+ if(S.src||!inReports(S.type))easy=false;sync();run();return true}
+/* results sit right under the button; bring them into view when they are off the screen */
+function toRes(){const n=$('.cs-res').getBoundingClientRect();if(n.top>innerHeight-220||n.top<110)scrollBy({top:n.top-130,behavior:'smooth'})}
+/* words from the page's search box fill in the three steps, so the reader sees what was understood */
+function search(q){easy=true;Object.assign(S,EMPTY,{q});const p=parse();if(p.easy)Object.assign(S,{type:p.type,hood:p.hood,when:p.when,day:p.day,pct:p.pct,q:p.words.join(' ')});else easy=false;sync();run()}
+window.CRSEARCH={mount,search,_t:{S,FILES,get local(){return local},get waiting(){return waiting},parse:q=>{const k=S.q;S.q=q;const p=parse();S.q=k;return p},ready,get rem(){return rem},get facets(){return facets},SUB,DESC}};
 })();
