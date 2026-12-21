@@ -8,7 +8,7 @@
    No red. White = violent crime, steel blue = other crime. Brighter = newer. */
 (function(){
 'use strict';
-const FEED='https://utility.arcgis.com/usrsvcs/servers/5dc6326b7a0149979ab447a57cda8d67/rest/services/secure/911IncidentResponses/MapServer/0/query?where=1%3D1&outFields=cadeventnum,ORIG_TIME_QUEUED,calltype,addressblock,beat&outSR=4326&f=json';
+const FEED='https://utility.arcgis.com/usrsvcs/servers/5dc6326b7a0149979ab447a57cda8d67/rest/services/secure/911IncidentResponses/MapServer/0/query?where=1%3D1&outFields=cadeventnum,ORIG_TIME_QUEUED,calltype,addressblock,beat,precinct&outSR=4326&f=json';
 const HOODS='https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/MCPPs_WebMerc/FeatureServer/0/query?where=1%3D1&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.0002&f=geojson&outFields=neighborhood';
 const LIB='/lib/maplibre/maplibre-gl',CITY=[[-122.437,47.495],[-122.236,47.736]],HOUR=36e5;
 const HN={'DOWNTOWN COMMERCIAL':'Downtown','UNIVERSITY':'University District','SLU/CASCADE':'South Lake Union','CENTRAL AREA/SQUIRE PARK':'Central District','CHINATOWN/INTERNATIONAL DISTRICT':'Chinatown-International District','LAKECITY':'Lake City','SANDPOINT':'Sand Point','BITTERLAKE':'Bitter Lake','EASTLAKE - EAST':'Eastlake','EASTLAKE - WEST':'Eastlake','ROXHILL/WESTWOOD/ARBOR HEIGHTS':'Roxhill and Westwood','JUDKINS PARK/NORTH BEACON HILL':'Judkins Park','MONTLAKE/PORTAGE BAY':'Montlake','MADRONA/LESCHI':'Madrona and Leschi','ROOSEVELT/RAVENNA':'Roosevelt and Ravenna','BRIGHTON/DUNLAP':'Brighton','LAKEWOOD/SEWARD PARK':'Seward Park','CLAREMONT/RAINIER VISTA':'Rainier Vista','FAUNTLEROY SW':'Fauntleroy','COMMERCIAL DUWAMISH':'Duwamish','COMMERCIAL HARBOR ISLAND':'Harbor Island','SODO':'Sodo','BALLARD SOUTH':'Ballard','BALLARD NORTH':'Ballard'};
@@ -21,6 +21,12 @@ const W=[[/\bDV\b|DOMESTIC/,'Domestic violence','v'],[/HARAS/,'Harassment','d'],
  [/ARSON/,'Arson','d'],[/DAMAGE|DESTRUCT|GRAFFITI/,'Property damage','d'],[/NARC|DRUG/,'Drugs','d'],[/DUI|D\.U\.I|UNDER INFLUENCE/,'Driving under the influence','d'],[/HIT AND RUN/,'Hit and run','d'],[/ROAD RAGE/,'Road rage','d'],[/ELUD|REFUSE TO STOP|PURSUIT/,'Driver fled police','d'],[/PROWLER/,'Prowler','d'],[/TRESPASS/,'Trespassing','d'],[/LEWD|EXPOS/,'Lewd conduct','d'],[/FRAUD|FORGERY/,'Fraud','d'],[/RECKLESS BURN/,'Reckless burning','d'],[/SUSPICIOUS/,'Suspicious person or vehicle','d'],[/NOISE/,'Noise complaint','o'],[/DISTURB/,'Disturbance','d'],
  [/COLLISION|MVC/,'Car crash','o'],[/WIRES DOWN/,'Power lines down','o'],[/TREES? DOWN/,'Tree down','o'],[/ALARM.*(HOLD|PANIC|DURESS|ROBB)/,'Panic alarm','o'],[/ALARM/,'Burglar alarm','o'],[/EXPLOSION/,'Explosion reported','o'],[/TRAFFIC STOP|MOVING VIOL/,'Traffic stop','o'],[/BLOCKING/,'Road blocked','o'],[/SIGNALS?/,'Traffic signal out','o'],[/OPEN - BUILD|OPEN DOOR/,'Open door or building','o'],[/DEMONSTRAT|CROWD/,'Demonstration','o'],[/HAZ/,'Safety hazard','o'],[/NUISANCE|MISCHIEF/,'Nuisance','o'],[/HARBOR|WATER EMERG/,'Harbor patrol call','o'],[/FIREWORKS/,'Fireworks','o']];
 const plain=c=>{const t=String(c||'').toUpperCase().replace(/\([^)]*\)/g,'');if(!t||SKIP.test(t))return null;for(const w of W)if(w[0].test(t))return [w[1],w[2]];return null};
+/* what was reported, in one plain sentence taken from the police code and its own notes */
+const N=[[/HARAS/,'Someone being harassed.'],[/ASLT.*WITH OR W\/O/,'An assault, with or without a weapon. Not a shooting.'],[/ASLT.*CRITICAL/,'An assault police marked critical. Not a shooting.'],[/SHOTS HEARD.*PROGRESS/,'Gunshots heard, reported as happening at that moment.'],[/SHOTS HEARD.*DELAY/,'Gunshots heard, reported some time afterward.'],[/DRIVE BY/,'A drive-by shooting. No injuries reported.'],[/CARJACK/,'A car taken from its driver by force or threat.'],[/ROBB.*CRITICAL/,'A robbery by force or threat, marked critical by police.'],[/ROBB/,'A robbery by force or threat.'],[/FIGHT.*WITH WEAP/,'A fight with weapons involved.'],[/FIGHT.*PHYSICAL/,'A physical fight. No weapons reported.'],[/WEAPN|WEAPON/,'Someone with a gun or other deadly weapon. No threat or assault reported.'],[/THREATS/,'Threats made in person, by phone or in writing.'],
+ [/BURG.*OCCUPIED/,'A break-in at an occupied home.'],[/BURG.*RESD/,'A break-in at a home, or at a garage or shed on the property.'],[/COMM(ERCIAL)? BURG/,'A break-in at a business.'],[/SHOPLIFT(?!.*OR SVCS)/,'Goods stolen from a store.'],[/PLATES/,'License plates stolen or lost.'],[/VEH THEFT|AUTO THEFT/,'A vehicle reported stolen.'],[/RECOVERY/,'A stolen vehicle was found.'],[/THEFT/,'Property stolen. Not shoplifting.'],
+ [/ARSON/,'A fire reported as set on purpose.'],[/RECKLESS BURN/,'An unsafe or illegal fire.'],[/DAMAGE|DESTRUCT/,'Property damaged on purpose or by accident.'],[/NARC/,'Drug use, drug sales or drug loitering.'],[/DUI/,'A driver suspected of being drunk or on drugs.'],[/HIT AND RUN/,'A driver left the scene of a crash.'],[/ROAD RAGE/,'A conflict between drivers.'],[/TRESPASS/,'Someone on property without permission.'],[/SUSPICIOUS STOP/,'An officer stopped someone suspicious.'],[/SUSPICIOUS/,'A suspicious person, vehicle or incident.'],[/FRAUD/,'A fraud or scam.'],[/DISTURB/,'A person or group causing a disturbance.'],[/COLLISION/,'A vehicle crash.'],[/WIRES/,'Power, phone or cable lines down.'],[/TREES/,'A tree down on public property.'],[/ALARM.*BURG/,'A burglar alarm went off. Many turn out to be false.'],[/ALARM/,'A panic or hold-up alarm went off. Many turn out to be false.'],[/EXPLOSION/,'A loud blast or explosion reported.'],[/TRAFFIC STOP/,'An officer pulled a driver over.'],[/NOISE/,'A noise complaint.']];
+const note=c=>{const t=String(c||'').toUpperCase(),f=N.find(x=>x[0].test(t));return [f?f[1]:'',/^TRU\b/.test(t)?'Report taken by phone.':'',/CRITICAL/.test(t)&&!(f&&/critical/.test(f[1]))?'Marked critical by police.':''].filter(Boolean).join(' ')};
+const PCT={NORTH:'North',SOUTH:'South',EAST:'East',WEST:'West',SW:'Southwest'};
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>String(s||'').toLowerCase().replace(/(^|[\s/(\-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Nw|Ne|Sw|Se)\b/g,m=>m.toUpperCase());
 const street=s=>cap(s).replace(/\bAv\b/g,'Ave').replace(/\bWy\b/g,'Way').replace(/\bBv\b/g,'Blvd').replace(/\bPkwy\b/g,'Parkway').replace(/\b(\d+) (?=(Ave|St|Pl|Dr|Ct|Ln|Way|Blvd)\b)/g,(m,n)=>{const k=n%100,j=n%10;return n+(k>10&&k<14?'th':j===1?'st':j===2?'nd':j===3?'rd':'th')+' '}).replace(/\bM L King Jr\b/,'Martin Luther King Jr');
@@ -28,14 +34,14 @@ const where=a=>{const m=/^(\d*)XX BLOCK OF (.+)$/i.exec(String(a||'').trim());re
 const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?m+' min ago':Math.round(m/60)+(Math.round(m/60)===1?' hour ago':' hours ago')};
 const clock=t=>new Date(t).toLocaleTimeString('en-US',{timeZone:'America/Los_Angeles',hour:'numeric',minute:'2-digit'});
 
-const S={hood:'',type:'crime'};
+const S={hood:'',type:'crime',open:''};
 let root=null,calls=[],hoods=null,map=null,ready=false,pop=null,checked=0,failed=0,spot=-1,touched=0,started=false,still=false,lastOk=0;
 try{still=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(_){}
 const $=s=>root.querySelector(s);
 const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 function read(j){const seen=new Set(calls.map(c=>c.id)),first=!calls.length,out=[],ids=new Set();
  for(const f of j.features||[]){const a=f.attributes,g=f.geometry,p=plain(a.calltype),t=+a.ORIG_TIME_QUEUED;if(!p||!g||!(g.y>47&&g.y<48)||!(g.x<-122&&g.x>-123)||ids.has(a.cadeventnum)||Date.now()-t>25*HOUR||t>Date.now()+3e5)continue;ids.add(a.cadeventnum);
-  out.push({id:String(a.cadeventnum),what:p[0],g:p[1],t,where:where(a.addressblock),beat:a.beat,x:g.x,y:g.y,hood:hoodAt(g.x,g.y)||BEAT[a.beat]||'',fresh:!first&&!seen.has(String(a.cadeventnum))})}
+  out.push({id:String(a.cadeventnum),what:p[0],g:p[1],note:note(a.calltype),pct:PCT[a.precinct]||'',t,where:where(a.addressblock),beat:a.beat,x:g.x,y:g.y,hood:hoodAt(g.x,g.y)||BEAT[a.beat]||'',fresh:!first&&!seen.has(String(a.cadeventnum))})}
  return out.sort((a,b)=>b.t-a.t)}
 async function load(){try{const j=await get(FEED);if(j.error)throw new Error(j.error.code);calls=read(j);failed=0;lastOk=Date.now()}catch(_){failed=1}checked=Date.now();paint()}
 const pass=c=>(!S.hood||c.hood===S.hood)&&(S.type==='all'||(S.type==='crime'?c.g!=='o':c.g===S.type));
@@ -45,7 +51,7 @@ function paint(){if(!root)return;shown=calls.filter(pass);
  if(sel.dataset.s!==sig){sel.dataset.s=sig;sel.innerHTML='<option value="">All of Seattle</option>'+H.map(h=>`<option value="${E(h)}"${h===S.hood?' selected':''}>${E(h)}</option>`).join('')}
  $('.lc-stat').innerHTML=failed&&!lastOk?'The city feed is not answering. Trying again.':lastOk?`<i class="lc-dot"></i>Live. Updated ${E(clock(lastOk))} Seattle time`:'Loading';
  const L=$('.lc-list'),top=L.scrollTop;
- L.innerHTML=shown.map(c=>`<button type="button" class="lc-row g-${c.g}${c.fresh?' new':''}" data-id="${E(c.id)}"><time>${E(ago(c.t))}</time><span><b>${E(c.what)}</b><span>${E(c.where)}${c.hood?', '+E(c.hood):''}</span></span></button>`).join('')||`<p class="empty">${lastOk?'No calls of this kind here in the past 24 hours.':failed?'The city feed is not answering. Trying again.':'Loading the latest calls.'}</p>`;
+ L.innerHTML=shown.map(c=>`<button type="button" class="lc-row g-${c.g}${c.fresh?' new':''}" data-id="${E(c.id)}" aria-expanded="${S.open===c.id}"><time>${E(ago(c.t))}</time><span><b>${E(c.what)}</b><span>${E(c.where)}${c.hood?', '+E(c.hood):''}</span>${c.note?`<em>${E(c.note)}</em>`:''}</span><i aria-hidden="true">${S.open===c.id?'\u2212':'+'}</i></button>${S.open===c.id?`<div class="lc-more">${more(c)}</div>`:''}`).join('')||`<p class="empty">${lastOk?'No calls of this kind here in the past 24 hours.':failed?'The city feed is not answering. Trying again.':'Loading the latest calls.'}</p>`;
  L.scrollTop=top;draw();mark()}
 const FC=f=>({type:'FeatureCollection',features:f}),pt=(c,p)=>({type:'Feature',geometry:{type:'Point',coordinates:c},properties:p||{}});
 function draw(){if(!ready)return;const n=Date.now();map.getSource('c').setData(FC(shown.slice().reverse().map(c=>pt([c.x,c.y],{id:c.id,v:c.g==='v'?1:0,h:Math.min(24,(n-c.t)/HOUR)}))))}
@@ -53,7 +59,27 @@ function draw(){if(!ready)return;const n=Date.now();map.getSource('c').setData(F
 /* ---- the list and the map point at the same call; it steps through the newest ones until someone touches it ---- */
 function mark(){root.querySelectorAll('.lc-row.on').forEach(e=>e.classList.remove('on'));const c=shown[spot];if(!c)return;const e=root.querySelector(`.lc-row[data-id="${c.id}"]`);if(e)e.classList.add('on')}
 function show(c){if(!map)return;if(pop)pop.remove();pop=new maplibregl.Popup({maxWidth:'210px',className:'lc-pop',offset:12,closeButton:false,focusAfterOpen:false,closeOnClick:false}).setLngLat([c.x,c.y]).setHTML(`<b>${E(c.what)}</b><span>${E(c.where)}</span><span>${E(ago(c.t))}</span>`).addTo(map)}
-function step(){if(!ready||still||document.hidden||!root.isConnected||!shown.length)return;const idle=Date.now()-touched;if(touched&&idle<45e3)return;if(touched){touched=0;zoomHood()}spot=(spot+1)%Math.min(8,shown.length);show(shown[spot]);mark()}
+function step(){if(!ready||still||document.hidden||!root.isConnected||!shown.length)return;const idle=Date.now()-touched;if(S.open||touched&&idle<45e3)return;if(touched){touched=0;zoomHood()}spot=(spot+1)%Math.min(8,shown.length);show(shown[spot]);mark()}
+/* ---- details for one call, loaded only when a reader opens it ---- */
+const DATA='https://data.seattle.gov/resource/',DET={},LATR=.0014,LONR=.0021;/* about 500 feet each way */
+const kind=d=>/not reportable|all other offenses|animal|pornograph|prostitut|family offenses|liquor|curfew|^-$/i.test(d)?'':/homicide|murder|manslaughter/i.test(d)?'Homicide':/rape|fondling|sodomy|sexual/i.test(d)?'Sexual assault':/robbery/i.test(d)?'Robbery':/no contact/i.test(d)?'Protection order broken':/aggravated assault/i.test(d)?'Serious assault':/assault/i.test(d)?'Assault':/intimidation/i.test(d)?'Threats':/weapon/i.test(d)?'Weapons':/burglary/i.test(d)?'Burglary':/^motor vehicle theft/i.test(d)?'Stolen car':/motor vehicle/i.test(d)?'Theft from a car':/shoplift/i.test(d)?'Shoplifting':/fraud|identity|swindle|impersonat|counterfeit|extortion|embezzle|hacking/i.test(d)?'Fraud':/theft|larceny|pocket|purse|stolen property/i.test(d)?'Theft':/vandalism/i.test(d)?'Property damage':/arson/i.test(d)?'Arson':/drug/i.test(d)?'Drugs':/driving under/i.test(d)?'Driving under the influence':/trespass/i.test(d)?'Trespassing':/disorderly/i.test(d)?'Disturbance':/kidnap/i.test(d)?'Kidnapping':'';
+const pac=t=>new Date(t).toLocaleString('sv-SE',{timeZone:'America/Los_Angeles'}).replace(' ','T');
+const nearBy=(a,b)=>Math.abs(a.y-b.y)<LATR&&Math.abs(a.x-b.x)<LONR;
+const soda=(id,o)=>get(DATA+id+'.json?'+Object.keys(o).map(k=>'$'+k+'='+encodeURIComponent(o[k])).join('&'));
+async function detail(c){if(DET[c.id])return;const d=DET[c.id]={};const f=v=>Math.abs(v).toFixed(5);
+ const area=`latitude between '${f(c.y-LATR)}' and '${f(c.y+LATR)}' AND longitude between '-${f(Math.abs(c.x)-LONR)}' and '-${f(Math.abs(c.x)+LONR)}'`;
+ const jobs=[soda('tazs-3rd5',{select:'nibrs_offense_code_description as d,count(distinct report_number) as n',where:`offense_date>'${pac(Date.now()-30*24*HOUR)}' AND ${area}`,group:'d',limit:80}).then(R=>{const m={};R.forEach(r=>{const k=kind(r.d||'');if(k)m[k]=(m[k]||0)+(+r.n)});d.past=Object.entries(m).sort((a,b)=>b[1]-a[1])}).catch(()=>{d.past=null})];
+ if(c.g==='v'||/crash|Hit and run/i.test(c.what))jobs.push(soda('kzjm-xkqj',{select:'type,datetime',where:`datetime between '${pac(c.t-20*6e4)}' and '${pac(c.t+60*6e4)}' AND ${area}`,order:'datetime',limit:10}).then(R=>{const x=R.find(r=>/violence|medic|aid|mvi/i.test(r.type)&&!/alarm|hang/i.test(r.type));if(x)d.med=(/violence/i.test(x.type)?'Fire department sent to a scene of violence':/medic/i.test(x.type)?'Medics sent':'Fire department aid crew sent')+' within about 500 feet at '+new Date(x.datetime.slice(0,19)+'Z').toLocaleTimeString('en-US',{timeZone:'UTC',hour:'numeric',minute:'2-digit'})+'.'}).catch(()=>{}));
+ await Promise.all(jobs);d.done=1;if(S.open===c.id)paint()}
+function more(c){const d=DET[c.id]||{},near=calls.filter(o=>o.id!==c.id&&nearBy(o,c)&&!/Power lines|Tree down/.test(o.what)).slice(0,5),L=[];
+ const row=(k,v)=>L.push(`<dt>${k}</dt><dd>${v}</dd>`);
+ row('Called in',E(new Date(c.t).toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',hour:'numeric',minute:'2-digit'})));
+ row('Police area',E([c.pct?c.pct+' Precinct':'',c.beat?'Beat '+c.beat:''].filter(Boolean).join(', ')));
+ if(d.med)row('Medical help',E(d.med));
+ row('Other calls close by, past 24 hours',near.length?near.map(o=>E(o.what+', '+clock(o.t))).join('<br>'):'None');
+ row('Crime reports within about 500 feet, past 30 days',!d.done?'Loading':d.past===null?'Not available right now':d.past.length?d.past.slice(0,7).map(x=>E(x[0]+': '+x[1])).join('<br>'):'None released');
+ return `<dl>${L.join('')}</dl><a href="https://www.google.com/maps/search/?api=1&query=${c.y.toFixed(5)},${c.x.toFixed(5)}" target="_blank" rel="noopener">Open this block in Google Maps</a>`}
+function toggle(id){const c=calls.find(x=>x.id===id);if(!c)return;S.open=S.open===id?'':id;touched=Date.now();if(S.open)detail(c);paint();if(S.open){pickCall(id,true);const L=$('.lc-list'),e=root.querySelector(`.lc-row[data-id="${id}"]`);if(e)L.scrollTo({top:e.offsetTop-L.offsetTop,behavior:still?'auto':'smooth'})}}
 function pickCall(id,fly){const i=shown.findIndex(c=>c.id===id);if(i<0)return;touched=Date.now();spot=i;mark();const c=shown[i];if(!ready)return;if(fly)map.flyTo({center:[c.x,c.y],zoom:14.5,duration:still?0:900});show(c)}
 const box=g=>{const b=[[180,90],[-180,-90]],w=c=>{if(typeof c[0]==='number'){b[0][0]=Math.min(b[0][0],c[0]);b[0][1]=Math.min(b[0][1],c[1]);b[1][0]=Math.max(b[1][0],c[0]);b[1][1]=Math.max(b[1][1],c[1])}else c.forEach(w)};w(g);return b};
 const nameOf=n=>HN[n]||cap(n);
@@ -85,7 +111,7 @@ async function build(){const [h,tj]=await Promise.all([get(HOODS).catch(()=>null
  map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
  map.on('load',()=>{ready=true;draw();if(S.hood)zoomHood();if(!still){setTimeout(step,900);setInterval(step,5000);pulse()}});
  ['dragstart','zoomstart'].forEach(k=>map.on(k,e=>{if(e.originalEvent)touched=Date.now()}));
- map.on('click',e=>{const f=map.queryRenderedFeatures([[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]],{layers:['dot']});if(f.length)pickCall(f[f.length-1].properties.id)});
+ map.on('click',e=>{const f=map.queryRenderedFeatures([[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]],{layers:['dot']});if(f.length){const id=f[f.length-1].properties.id;if(S.open!==id)toggle(id)}});
  map.on('mouseenter','dot',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','dot',()=>map.getCanvas().style.cursor='')}
 function pulse(){let last=0;const f=ts=>{if(ts-last>50&&!document.hidden&&root.isConnected){last=ts;const p=(ts%2000)/2000;map.setPaintProperty('ring','circle-radius',6+p*20);map.setPaintProperty('ring','circle-stroke-opacity',(1-p)*.9)}requestAnimationFrame(f)};requestAnimationFrame(f)}
 function near(){const m=$('.lc-msg'),say=t=>{m.textContent=t;m.hidden=!t};say('');if(!navigator.geolocation){say('This browser does not share its location.');return}
@@ -99,8 +125,8 @@ function shell(){const d=document.createElement('section');d.id='livecalls';d.se
  <div class="lc-main"><div class="lc-map" aria-label="Map of police 911 calls in Seattle in the past 24 hours"><p class="empty">Loading the map.</p></div><div class="lc-list" tabindex="0" aria-label="Police 911 calls, newest first"></div></div>
  <p class="lc-key"><span><i class="kv"></i>Violent crime</span><span><i class="kt"></i>Other crime</span><span>Glowing: past hour. Small: earlier today.</span></p>
  <p class="lc-src">Source: <a href="https://www.seattle.gov/police/information-and-data/data/online-crime-maps" target="_blank" rel="noopener">Seattle Police 911 calls</a>, past 24 hours. The city adds new calls about every 10 minutes.</p>`;
- d.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;S[f]=e.target.value;spot=-1;touched=0;if(pop)pop.remove();$('.lc-list').scrollTop=0;paint();zoomHood()});
- d.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-a]');if(!b)return;b.dataset.id?pickCall(b.dataset.id,true):near()});
+ d.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;S[f]=e.target.value;S.open='';spot=-1;touched=0;if(pop)pop.remove();$('.lc-list').scrollTop=0;paint();zoomHood()});
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-a]');if(!b)return;b.dataset.id?toggle(b.dataset.id):near()});
  return d}
 /* Crime Watch is redrawn from time to time; the section moves into the new page instead of starting over. */
 function mount(){const h=document.getElementById('crmapHost');if(!h)return;if(!root)root=shell();if(root.parentNode!==h){h.appendChild(root);if(map)setTimeout(()=>map.resize(),30)}
@@ -108,6 +134,6 @@ function mount(){const h=document.getElementById('crmapHost');if(!h)return;if(!r
  build().catch(()=>{$('.lc-map').innerHTML='<p class="empty">The map cannot be drawn in this browser. The list has every call.</p>'});
  setInterval(()=>{if(!document.hidden&&root.isConnected)load()},6e4);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&root.isConnected&&Date.now()-checked>5e4)load()})}
-window.CRMAP={mount,_t:{plain,where,S,get calls(){return calls},get shown(){return shown},get map(){return map}}};
+window.CRMAP={mount,_t:{plain,note,where,S,get calls(){return calls},get shown(){return shown},get map(){return map}}};
 mount();
 })();
