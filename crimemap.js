@@ -15,7 +15,7 @@
 const API='https://data.seattle.gov/resource/',GIS='https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/';
 const GQ='/FeatureServer/0/query?where=1%3D1&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.0002&f=geojson&outFields=';
 const LIB='/lib/maplibre/maplibre-gl',DAY=864e5;
-const T={homicide:['Homicide','people',1],shooting:['Shooting or shots fired','people',2],kidnap:['Kidnapping','people',3],sexual:['Sexual assault','people',3],robbery:['Robbery','people',4],assault:['Assault or threat','people',5],dv:['Domestic violence','people',5],weapon:['Weapons','people',6],
+const T={homicide:['Homicide','people',1],shooting:['Shooting or shots fired','people',2],kidnap:['Kidnapping or trafficking','people',3],sexual:['Sexual assault','people',3],robbery:['Robbery','people',4],assault:['Assault or threat','people',5],dv:['Domestic violence','people',5],weapon:['Weapons','people',6],
  arson:['Arson or explosive','property',7],burglary:['Burglary','property',8],cartheft:['Stolen car','property',9],carprowl:['Theft from a car','property',10],theft:['Theft or shoplifting','property',11],damage:['Property damage','property',12],
  drugs:['Drugs','other',13],dui:['Driving under the influence','other',13],trespass:['Trespass or prowler','other',14],fraud:['Fraud','other',15],fight:['Fight or disturbance','other',16],
  violence:['Scene of violence','fire',1],fire:['Fire','fire',2],crash:['Crash','fire',3]};
@@ -69,7 +69,7 @@ async function loadCrime(days){const a=iso(now()-days*DAY);
  const rows=await soda('tazs-3rd5',{select:'report_number as n,offense_date as o,report_date_time as r,nibrs_offense_code_description as d,offense_sub_category as sub,shooting_type_group as sh,block_address as b,latitude as y,longitude as x,beat,neighborhood as h',where:`offense_date>'${a}' AND offense_date<='${iso(now())}'`,order:'offense_date DESC',limit:20000});
  const by=new Map();
  for(const r of rows){const k=crimeKind(r);if(!k)continue;const p=by.get(r.n);if(p){if(T[k][2]<T[p.k][2]){p.also.push(p.k);p.k=k}else if(k!==p.k)p.also.push(k);continue}
-  by.set(r.n,{id:'c'+r.n,src:'crime',k,also:[],t:P(r.o),b:r.b,x:+r.x,y:+r.y,beat:r.beat,h:/^(-|UNKNOWN)?$/.test(r.h||'')?'':r.h})}
+  by.set(r.n,{id:'c'+r.n,src:'crime',k,also:[],t:P(r.o),b:r.b,x:+r.x,y:+r.y,beat:r.beat,h:/^(-|UNKNOWN)?$/.test(r.h||'')?'':r.h,note:/justifiable/i.test(r.d||'')?'Listed by police as justifiable':''})}
  return [...by.values()].map(r=>{const pin=!NOPIN[r.k]&&!r.also.some(k=>NOPIN[k])&&r.y>47&&r.y<48;r.pin=pin;r.where=pin&&/BLOCK|\//i.test(r.b||'')?block(r.b):'';if(!pin){r.x=r.y=null}delete r.b;r.also=[...new Set(r.also)].filter(k=>k!==r.k);return r})}
 async function loadCalls(days){const a=iso(now()-days*DAY);
  const rows=await soda('33kz-ixgy',{select:'cad_event_number as n,max(final_call_type) as d,max(dispatch_beat) as beat,max(cad_event_original_time_queued) as q,max(cad_event_clearance_description) as c',where:`cad_event_original_time_queued>'${a}' AND (${CALLQ.map(w=>`final_call_type like '%${w}%'`).join(' OR ')})`,group:'n',order:'q DESC',limit:30000});
@@ -156,7 +156,7 @@ function style(tj){const F=['Noto Sans Regular'],B=['Noto Sans Bold'],z=(...a)=>
   road('r1',['motorway'],'#41658F',z(8,.8,16,12)),
   {id:'bld',type:'fill',source:'base','source-layer':'building',minzoom:15,paint:{'fill-color':'#182D4C','fill-opacity':.8}});
  L.push(
-  {id:'bfill',type:'fill',source:'beats',paint:{'fill-color':['interpolate',['linear'],['coalesce',['feature-state','v'],0],0,'#1B3B66',.5,'#3F6EA8',1,'#9CC0EC'],'fill-opacity':['interpolate',['linear'],['coalesce',['feature-state','v'],0],0,0,.02,.12,1,.5]}},
+  {id:'bfill',type:'fill',source:'beats',paint:{'fill-color':['interpolate',['linear'],['coalesce',['feature-state','v'],0],0,'#1B3B66',.5,'#3F6EA8',1,'#9CC0EC'],'fill-opacity':['interpolate',['linear'],['zoom'],12,['interpolate',['linear'],['coalesce',['feature-state','v'],0],0,0,.02,.12,1,.5],15,['interpolate',['linear'],['coalesce',['feature-state','v'],0],0,0,.02,.05,1,.22]]}},
   {id:'bline',type:'line',source:'beats',paint:{'line-color':'#6E93C2','line-opacity':.35,'line-width':1}},
   {id:'hglow',type:'line',source:'hoods',filter:['==',['get','neighborhood'],''],paint:{'line-color':'#fff','line-width':9,'line-blur':8,'line-opacity':.55}},
   {id:'hline',type:'line',source:'hoods',filter:['==',['get','neighborhood'],''],paint:{'line-color':'#fff','line-width':1.5}});
@@ -192,12 +192,14 @@ async function build(){
  ['dot','fdot'].forEach(l=>{map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')})}
 const find=id=>{for(const k in SRC){const r=D[k].find(x=>x.id===id);if(r)return r}return null};
 function card(R,at,head){if(!map)return;if(pop)pop.remove();
- const one=r=>`<div class="cm-c"><b>${E(T[r.k][0])}</b>${r.where&&!head?`<span>${E(r.where)}</span>`:''}${head?'':`<span>${E(place(r))}</span>`}<span>${E(when(r.t))}</span><small>${E([SRC[r.src],r.note,r.also.length?'Also reported: '+r.also.map(k=>T[k][0].toLowerCase()).join(', '):''].filter(Boolean).join(' · '))}</small></div>`;
+ const one=r=>`<div class="cm-c"><b>${E(T[r.k][0])}</b>${r.where&&!head?`<span>${E(r.where)}</span>`:''}${head?'':`<span>${E(place(r))}</span>`}<span>${E(when(r.t))}</span><small>${E([SRC[r.src],r.dt||'',r.note,r.also.length?'Also reported: '+r.also.map(k=>T[k][0].toLowerCase()).join(', '):''].filter(Boolean).join(' · '))}</small></div>`;
  pop=new maplibregl.Popup({maxWidth:'270px',className:'cm-pop',offset:10,focusAfterOpen:false}).setLngLat(at).setHTML((head?`<div class="cm-ch">${E(head)}</div>`:'')+R.slice(0,25).map(one).join('')).addTo(map);
  map.getSource('sel').setData(FC(head?[]:[pt(at)]));pop.on('close',()=>{if(map&&map.getSource('sel'))map.getSource('sel').setData(FC([]))})}
 const pt=(c,p)=>({type:'Feature',geometry:{type:'Point',coordinates:c},properties:p||{}});
 function counts(a,b){const n={};let m=0;for(const r of shown){if(r.src!=='call'||r.t<a||r.t>b)continue;n[r.beat]=(n[r.beat]||0)+1;if(n[r.beat]>m)m=n[r.beat]}return [n,m]}
-function shade(a,b,max){if(!D.beats)return;const [n,m]=counts(a,b),M=max||m||1;D.beats.features.forEach(f=>{const k=f.properties.beat;map.setFeatureState({source:'beats',id:k},{v:Math.min(1,Math.sqrt((n[k]||0)/M))})})}
+function shade(a,b,max){if(!D.beats)return;const [n]=counts(a,b),M=max||cityMax()||1;D.beats.features.forEach(f=>{const k=f.properties.beat;map.setFeatureState({source:'beats',id:k},{v:Math.min(1,Math.sqrt((n[k]||0)/M))})})}
+/* shading is always measured against the busiest beat in the whole city, so one neighborhood is not overstated */
+function cityMax(){const n={};let m=0;for(const r of D.call)if(!S.kind||r.k===S.kind){n[r.beat]=(n[r.beat]||0)+1;if(n[r.beat]>m)m=n[r.beat]}return m}
 function draw(){if(!ready||!root)return;const p=[],f=[];for(const r of shown){if(!r.pin)continue;const o={id:r.id,g:T[r.k][1],sev:T[r.k][2],t:r.t/36e5};(r.src==='fire'?f:p).push(pt([r.x,r.y],o))}
  map.getSource('pts').setData(FC(p));map.getSource('fire').setData(FC(f));
  const fl=['==',['get','neighborhood'],S.hood||''];map.setFilter('hglow',fl);map.setFilter('hline',fl);
@@ -230,7 +232,7 @@ function box(g){const b=[[180,90],[-180,-90]],w=c=>{if(typeof c[0]==='number'){b
 const fit=(b,z)=>map.fitBounds(b,{padding:36,maxZoom:z||16,duration:still?0:900});
 function zoomHood(){if(!ready)return;const f=S.hood&&D.hoods&&D.hoods.features.find(f=>f.properties.neighborhood===S.hood);fit(f?box(f.geometry.coordinates):CITY)}
 function fitResults(){if(!ready)return;if(!S.q){zoomHood();return}const c=shown.filter(r=>r.pin).map(r=>[r.x,r.y]);if(c.length)fit(box(c),15.5)}
-function go(id){const r=find(id);if(!r)return;if(S.at!=null)reset();$('.cm-map').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});if(!ready)return;
+function go(id){const r=find(id);if(!r)return;if(S.at!=null)reset();$('.cm-map').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});if(!ready)return;
  if(r.pin){map.flyTo({center:[r.x,r.y],zoom:Math.max(map.getZoom(),15),duration:still?0:900});card([r],[r.x,r.y]);return}
  const f=r.src!=='call'&&r.h&&D.hoods&&D.hoods.features.find(f=>f.properties.neighborhood===r.h)||r.beat&&D.beats&&D.beats.features.find(f=>f.properties.beat===r.beat);
  if(f){const b=box(f.geometry.coordinates);fit(b);card([r],[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2]);map.getSource('sel').setData(FC([]))}}

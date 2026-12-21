@@ -11,7 +11,7 @@
 #crmap .cm-btn[hidden],#crmap .cm-msg[hidden]{display:none}
 #crmap :is(select,input,button,summary):focus-visible{outline:2px solid #fff;outline-offset:2px}
 #crmap .cm-msg{margin:0 0 10px;font:500 14px/1.4 "Libre Franklin",system-ui,sans-serif;color:#fff}
-#crmap .cm-map{position:relative;height:min(600px,74vh);background:#0E1D34;border:1px solid rgba(143,184,234,.35);border-radius:6px;overflow:hidden}
+#crmap .cm-map{position:relative;height:min(600px,calc(100vh - 250px));min-height:360px;scroll-margin-top:168px;background:#0E1D34;border:1px solid rgba(143,184,234,.35);border-radius:6px;overflow:hidden}
 #crmap .cm-wait{margin:0;padding:18px;font:500 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
 #crmap .cm-play{display:flex;gap:10px;align-items:center;margin:10px 0}
 #crmap .cm-play [data-a=play]{min-width:76px}
@@ -58,7 +58,7 @@
  #crmap .cm-q{grid-column:1/2}
  #crmap .cm-bar select,#crmap .cm-bar input{font-size:16px}
  #crmap .cm-row{grid-template-columns:minmax(0,1fr);gap:5px}
- #crmap .cm-map{height:66vh}
+ #crmap .cm-map{height:62vh;scroll-margin-top:120px}
  #crmap .cm-play{flex-wrap:wrap}
  #crmap .cm-play output{order:5;flex-basis:100%;text-align:left}
 }
