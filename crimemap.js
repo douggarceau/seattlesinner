@@ -80,7 +80,7 @@ function draw(){if(!ready)return;beams();const n=T0();map.getSource('c').setData
 
 /* ---- the list and the map point at the same call; it steps through the newest ones until someone touches it ---- */
 function mark(){root.querySelectorAll('.lc-row.on').forEach(e=>e.classList.remove('on'));const c=shown[spot];if(!c)return;const e=root.querySelector(`.lc-row[data-id="${c.id}"]`);if(e)e.classList.add('on')}
-function show(c){if(!map)return;if(pop)pop.remove();pop=new maplibregl.Popup({maxWidth:'210px',className:'lc-pop',offset:12,closeButton:false,focusAfterOpen:false,closeOnClick:false}).setLngLat([c.x,c.y]).setHTML(`<b>${E(c.what)}</b><span>${E(c.where)}</span><span>${E(ago(c.t))}</span>`).addTo(map)}
+function show(c){if(!map)return;if(pop)pop.remove();pop=new maplibregl.Popup({maxWidth:'210px',className:'lc-pop',offset:12,closeButton:false,focusAfterOpen:false,closeOnClick:false,...(S.d3?{anchor:'top'}:{})}).setLngLat([c.x,c.y]).setHTML(`<b>${E(c.what)}</b><span>${E(c.where)}</span><span>${E(ago(c.t))}</span>`).addTo(map)}
 function step(){if(!ready||still||S.at||document.hidden||!root.isConnected||!shown.length)return;const idle=Date.now()-touched;if(S.open||S.read||touched&&idle<45e3||S.d3&&map.isMoving())return;if(touched){touched=0;if(!S.d3)zoomHood()}spot=(spot+1)%Math.min(8,shown.length);show(shown[spot]);mark();if(S.d3)fly(shown[spot])}
 /* ---- details for one call, loaded only when a reader opens it ---- */
 const DATA='https://data.seattle.gov/resource/',DET={},LATR=.0014,LONR=.0021;/* about 500 feet each way */
