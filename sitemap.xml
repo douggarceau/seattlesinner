@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://theguitardougreport.com/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-<url><loc>https://theguitardougreport.com/s/</loc><lastmod>2026-12-20</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+<url><loc>https://theguitardougreport.com/</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+<url><loc>https://theguitardougreport.com/s/</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://theguitardougreport.com/standards/</loc></url>
+<url><loc>https://theguitardougreport.com/s/tech-openai-eim1-goal-drift-2026-12-21/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://theguitardougreport.com/s/tech-unitree-robot-training-data-2026-12-21/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://theguitardougreport.com/s/jazz-alley-temptations-four-night-farewell-booking/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://theguitardougreport.com/s/hugo-house-long-story-short-second-issue/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://theguitardougreport.com/s/tech-mistral-5-nano-flash-open-weight-models-2026-12-20/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
