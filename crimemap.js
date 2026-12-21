@@ -117,19 +117,25 @@ function pulse(){let last=0;const f=ts=>{if(ts-last>50&&!document.hidden&&root.i
 function near(){const m=$('.lc-msg'),say=t=>{m.textContent=t;m.hidden=!t};say('');if(!navigator.geolocation){say('This browser does not share its location.');return}
  navigator.geolocation.getCurrentPosition(p=>{const x=p.coords.longitude,y=p.coords.latitude,h=hoodAt(x,y);if(!h){say('Your location is outside Seattle.');return}S.hood=h;$('[data-f=hood]').dataset.s='';paint();touched=0;zoomHood();if(ready)map.getSource('me').setData(FC([pt([x,y])]))},()=>say('Location is turned off for this site in your browser.'),{maximumAge:6e4,timeout:1e4})}
 
+/* Full Page: the section moves on top of the page and fills the window; works on phones too. Escape or Close returns it. */
+let isFull=false,backY=0;
+function full(on){if(on===isFull)return;isFull=on;const b=$('[data-a=full]'),h=document.getElementById('crmapHost');if(on){backY=scrollY;if(h)h.style.minHeight=root.offsetHeight+'px';document.body.appendChild(root)}else if(h){h.appendChild(root);h.style.minHeight=''}
+ root.classList.toggle('full',on);document.documentElement.classList.toggle('lc-lock',on);b.textContent=on?'Close Full Page':'Full Page';b.setAttribute('aria-pressed',String(on));if(!on)scrollTo(0,backY);b.focus({preventScroll:true});
+ if(map){on?map.cooperativeGestures.disable():map.cooperativeGestures.enable();map.resize();const c=calls.find(x=>x.id===S.open);if(c)map.jumpTo({center:[c.x,c.y]});else zoomHood()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull)full(false)});
 function shell(){const d=document.createElement('section');d.id='livecalls';d.setAttribute('aria-labelledby','lcH');
  d.innerHTML=`<div class="lc-head"><h3 id="lcH">Live Police 911 Calls</h3><p class="lc-stat" role="status">Loading</p></div>
  <div class="lc-bar"><select data-f="hood" aria-label="Neighborhood"><option value="">All of Seattle</option></select>
  <select data-f="type" aria-label="Type of call"><option value="crime">All crime</option><option value="v">Violent crime</option><option value="t">Theft and burglary</option><option value="all">Every police call</option></select>
- <button type="button" data-a="me">Near Me</button></div><p class="lc-msg" role="status" hidden></p>
+ <button type="button" data-a="me">Near Me</button><button type="button" data-a="full" aria-pressed="false">Full Page</button></div><p class="lc-msg" role="status" hidden></p>
  <div class="lc-main"><div class="lc-map" aria-label="Map of police 911 calls in Seattle in the past 24 hours"><p class="empty">Loading the map.</p></div><div class="lc-list" tabindex="0" aria-label="Police 911 calls, newest first"></div></div>
  <p class="lc-key"><span><i class="kv"></i>Violent crime</span><span><i class="kt"></i>Other crime</span><span>Glowing: past hour. Small: earlier today.</span></p>
  <p class="lc-src">Source: <a href="https://www.seattle.gov/police/information-and-data/data/online-crime-maps" target="_blank" rel="noopener">Seattle Police 911 calls</a>, past 24 hours. The city adds new calls about every 10 minutes.</p>`;
  d.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;S[f]=e.target.value;S.open='';spot=-1;touched=0;if(pop)pop.remove();$('.lc-list').scrollTop=0;paint();zoomHood()});
- d.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-a]');if(!b)return;b.dataset.id?toggle(b.dataset.id):near()});
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-a]');if(!b)return;if(b.dataset.id)toggle(b.dataset.id);else if(b.dataset.a==='full')full(!isFull);else near()});
  return d}
 /* Crime Watch is redrawn from time to time; the section moves into the new page instead of starting over. */
-function mount(){const h=document.getElementById('crmapHost');if(!h)return;if(!root)root=shell();if(root.parentNode!==h){h.appendChild(root);if(map)setTimeout(()=>map.resize(),30)}
+function mount(){const h=document.getElementById('crmapHost');if(!h)return;if(!root)root=shell();if(isFull)return;if(root.parentNode!==h){h.appendChild(root);if(map)setTimeout(()=>map.resize(),30)}
  if(started)return;started=true;load();
  build().catch(()=>{$('.lc-map').innerHTML='<p class="empty">The map cannot be drawn in this browser. The list has every call.</p>'});
  setInterval(()=>{if(!document.hidden&&root.isConnected)load()},6e4);
