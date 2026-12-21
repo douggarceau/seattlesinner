@@ -29,7 +29,7 @@ let now='';const P={};/* each tab's own state */
 
 /* ---- a map for these tools, built only when one of them needs it ---- */
 async function mapIn(el,o){await A.lib();const st=A.style();st.layers=st.layers.filter(l=>!/^(glow|ring|dot|me|beam|b3)$/.test(l.id));
- const m=new maplibregl.Map({container:el,style:st,maxBounds:[[-122.8,47.3],[-121.9,47.92]],minZoom:8.5,maxZoom:17,cooperativeGestures:true,attributionControl:{compact:true},...o});m.addControl(new maplibregl.NavigationControl({showCompass:!!o.pitch}),'top-right');
+ const m=new maplibregl.Map({container:el,style:st,maxBounds:[[-122.8,47.3],[-121.9,47.92]],minZoom:8.5,maxZoom:17,cooperativeGestures:true,attributionControl:{compact:false},...o});m.addControl(new maplibregl.NavigationControl({showCompass:!!o.pitch}),'top-right');
  await new Promise((ok,no)=>{m.on('load',ok);setTimeout(ok,9000);m.on('webglcontextlost',no)});return m}
 const popup=(m,at,h)=>new maplibregl.Popup({maxWidth:'230px',className:'lc-pop',offset:10,closeButton:false,focusAfterOpen:false}).setLngLat(at).setHTML(h).addTo(m);
 
@@ -37,11 +37,13 @@ const popup=(m,at,h)=>new maplibregl.Popup({maxWidth:'230px',className:'lc-pop',
 const NORM={STREET:'ST',AVENUE:'AVE',AV:'AVE',BOULEVARD:'BLVD',PLACE:'PL',ROAD:'RD',DRIVE:'DR',LANE:'LN',COURT:'CT',PARKWAY:'PKWY',NORTH:'N',SOUTH:'S',EAST:'E',WEST:'W',NORTHWEST:'NW',NORTHEAST:'NE',SOUTHWEST:'SW',SOUTHEAST:'SE',FIRST:'1ST',SECOND:'2ND',THIRD:'3RD',FOURTH:'4TH',FIFTH:'5TH',SIXTH:'6TH',SEVENTH:'7TH',EIGHTH:'8TH',NINTH:'9TH',TENTH:'10TH',ELEVENTH:'11TH',TWELFTH:'12TH'};
 const tidy=s=>String(s).toUpperCase().replace(/,?\s*SEATTLE.*$/,'').replace(/\s(APT|UNIT|STE|SUITE|#).*$/,'').replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/).map(w=>NORM[w]||w).join(' ');
 /* the city's own block list places the address, so what a reader types goes to no mapping company */
+const NEW="offense_date>='2019-01-01T00:00:00' AND ";
 async function place(text){const cross=String(text).split(/\s+(?:and|at)\s+|\s*[&\/]\s*/i).map(tidy).filter(Boolean),pick=R=>R.map(r=>({y:+r.y,x:+r.x,raw:r.b,name:A.where(r.b)})).filter(r=>r.y>47&&r.y<48);
  const find=w=>once(`SELECT block_address AS b, min(latitude) AS y, min(longitude) AS x WHERE ${w} AND ${LOC} GROUP BY b LIMIT 400`).then(pick);
- if(cross.length===2&&!/^\d+ /.test(cross[0])){const side=w=>`(block_address like ${qt(w+'%')} OR block_address like ${qt('% '+w+'%')})`;const R=await find(`block_address like '%/%' AND ${side(cross[0])} AND ${side(cross[1])}`);const ok=R.filter(r=>{const h=r.raw.split('/').map(x=>x.trim());return cross.every(c=>h.some(x=>(' '+x+' ').includes(' '+c+' ')))});const at=new Set();return{list:(ok.length?ok:R).filter(r=>{const k=r.x.toFixed(4)+r.y.toFixed(4);return !at.has(k)&&at.add(k)})}}
- const m=/^(\d{1,5}) (.+)$/.exec(tidy(text));if(!m)return{need:1};const n=Math.floor(m[1]/100),st=m[2];let R=(await find(`block_address like ${qt('%XX BLOCK OF '+st+'%')}`));
- if(!R.length&&/ /.test(st))R=await find(`block_address like ${qt('%XX BLOCK OF %'+st.replace(/^(N|S|E|W|NE|NW|SE|SW) /,'').replace(/ (AVE|ST|PL|DR|WAY|BLVD|RD|LN|CT|PKWY)\b.*$/,'')+'%')}`);
+ if(cross.length===2&&!/^\d+ /.test(cross[0])){const side=w=>`(block_address like ${qt(w+'%')} OR block_address like ${qt('% '+w+'%')})`;const w=`block_address like '%/%' AND ${side(cross[0])} AND ${side(cross[1])}`;let R=await find(NEW+w);if(!R.length)R=await find(w);const ok=R.filter(r=>{const h=r.raw.split('/').map(x=>x.trim());return cross.every(c=>h.some(x=>(' '+x+' ').includes(' '+c+' ')))});const at=new Set();return{list:(ok.length?ok:R).filter(r=>{const k=r.x.toFixed(4)+r.y.toFixed(4);return !at.has(k)&&at.add(k)})}}
+ const m=/^(\d{1,5}) (.+)$/.exec(tidy(text));if(!m)return{need:1};const n=Math.floor(m[1]/100),st=m[2];/* the exact block first, which is quick; the whole street only when that block has no reports */
+ let R=await find(`block_address like ${qt((n||'')+'XX BLOCK OF '+st+'%')}`);if(!R.length)R=await find(NEW+`block_address like ${qt('%XX BLOCK OF '+st+'%')}`);
+ if(!R.length&&/ /.test(st))R=await find(NEW+`block_address like ${qt('%XX BLOCK OF %'+st.replace(/^(N|S|E|W|NE|NW|SE|SW) /,'').replace(/ (AVE|ST|PL|DR|WAY|BLVD|RD|LN|CT|PKWY)\b.*$/,'')+'%')}`);
  R.forEach(r=>{const k=/^(\d*)XX BLOCK OF (.+)$/.exec(r.raw);r.n=k?+(k[1]||0):-1;r.st=k?k[2]:''});R=R.filter(r=>r.n>=0);
  const ex=R.filter(r=>r.n===n),full=ex.filter(r=>r.st===st);if(full.length)return{list:full.slice(0,1)};if(ex.length)return{list:ex.sort((a,b)=>a.name.localeCompare(b.name))};
  const near=R.filter(r=>Math.abs(r.n-n)<=6).sort((a,b)=>Math.abs(a.n-n)-Math.abs(b.n-n));return{list:near.slice(0,1),moved:near.length?1:0}}
