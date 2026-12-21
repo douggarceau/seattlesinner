@@ -7,7 +7,8 @@
      kzjm-xkqj  Fire 911 Calls    live, within minutes: scenes of violence for the dates picked, fires and crashes
                                   for the past 24 hours
    Privacy (owner hard rule, no victim information): sexual assault, kidnapping and domestic violence never
-   get a pin or a block; fire addresses are cut to the hundred block and the pin is rounded; calls about
+   get a pin or a block; a scene of violence at a street address gets its neighborhood only; fire addresses
+   are cut to the hundred block and the pin is rounded; calls about
    children, crisis, suicide, overdose, medical and missing people are left out; so are animal calls.
    No red. White = crimes against people, steel blue = property, cream diamond = live fire and medic. */
 (function(){
@@ -34,7 +35,7 @@ const cap=s=>String(s||'').toLowerCase().replace(/(^|[\s/(\-&])([a-z])/g,(m,a,b)
 const hood=h=>HN[h]||cap(h);
 const beatName=b=>(BH[b]||[]).slice(0,2).map(hood).join(' and ')||'Seattle';
 const block=a=>cap(String(a||'').replace(/^(\d*)XX\s+BLOCK\s+OF\s+/i,(m,n)=>(n?n+'00':'First')+' block of ')).replace(/^(\S+) Block Of /,'$1 block of ').replace(/\s*\/\s*/,' and ');
-const fireBlock=a=>{const s=String(a||'').trim(),m=/^(\d+)\s+(.+)$/.exec(s);if(!m||/\//.test(s))return s.replace(/\s*\/\s*/g,' and ');const n=Math.floor(+m[1]/100)*100;return (n?n:'First')+' block of '+m[2]};
+const fireBlock=a=>{const s=String(a||'').trim(),m=/^(\d+)\s+(.+)$/.exec(s);if(!m||/\//.test(s))return cap(s).replace(/\s*\/\s*/g,' and ');const n=Math.floor(+m[1]/100)*100;return (n?n:'First')+' block of '+cap(m[2])};
 
 function crimeKind(r){const d=r.d||'',s=r.sub||'';
  if(/^Shooting|^Shots/i.test(r.sh||''))return /homicide|murder/i.test(d)?'homicide':'shooting';
@@ -76,11 +77,12 @@ async function loadCalls(days){const a=iso(now()-days*DAY);
  return rows.map(r=>({id:'p'+r.n,src:'call',k:/UNFOUNDED|DUPLICATE|CANCELLED/i.test(r.c||'')?'':callKind(r.d),also:[],t:P(r.q),beat:r.beat,h:'',pin:false,where:'',note:/ARREST MADE/i.test(r.c||'')?'Arrest made':/^REPORT WRITTEN|OTHER REPORT/i.test(r.c||'')?'Report written':''})).filter(r=>r.k&&BH[r.beat])}
 async function loadFire(days){const a=iso(now()-days*DAY);
  const rows=await soda('kzjm-xkqj',{select:'incident_number as n,address as b,type as d,datetime as o,latitude as y,longitude as x',where:`datetime>'${a}' AND (type like '%Fire%' OR type like '%MVI%' OR type like '%iolence%')`,order:'datetime DESC',limit:10000});
- return rows.map(r=>{const cross=/\//.test(r.b||''),q=v=>cross?+v:Math.round(+v*1e3)/1e3;return {id:'f'+r.n,src:'fire',k:fireKind(r.d),also:[],t:P(r.o),where:fireBlock(r.b),x:q(r.x),y:q(r.y),pin:+r.y>47&&+r.y<48,h:'',beat:'',dt:r.d}}).filter(r=>r.k==='violence'||r.k&&r.t>now()-DAY)}
+ return rows.map(r=>{const cross=/\//.test(r.b||''),q=v=>cross?+v:Math.round(+v*1e3)/1e3,k=fireKind(r.d),on=+r.y>47&&+r.y<48,hide=k==='violence'&&!cross;
+  return {id:'f'+r.n,src:'fire',k,also:[],t:P(r.o),where:hide?'':fireBlock(r.b),x:q(r.x),y:q(r.y),on,pin:on&&!hide,h:'',beat:'',dt:k==='violence'?'':r.d}}).filter(r=>r.k==='violence'||r.k&&r.t>now()-DAY)}
 const newest=L=>L.reduce((m,r)=>r.t>m?r.t:m,0);
 async function load(which){const id=++loadId,days=S.days;
  const F={crime:loadCrime,call:loadCalls,fire:loadFire};
- await Promise.all((which||['fire','crime','call']).map(async k=>{try{const L=await F[k](days);if(S.days!==days)return;if(k==='fire')L.forEach(r=>{if(r.pin)r.h=hoodAt(r.x,r.y)});
+ await Promise.all((which||['fire','crime','call']).map(async k=>{try{const L=await F[k](days);if(S.days!==days)return;if(k==='fire')L.forEach(r=>{if(r.on)r.h=hoodAt(r.x,r.y)});
    if(k==='fire'&&D.fire.length&&!still){const old=new Set(D.fire.map(r=>r.id));L.forEach(r=>{if(!old.has(r.id))r.fresh=1})}
    D[k]=L;D.stamp[k]=newest(L);D.err[k]=0;if(k==='fire')D.checked=now()}catch(e){D.err[k]=1}
   if(S.days===days)paint()}));
@@ -162,7 +164,7 @@ function style(tj){const F=['Noto Sans Regular'],B=['Noto Sans Bold'],z=(...a)=>
   {id:'hline',type:'line',source:'hoods',filter:['==',['get','neighborhood'],''],paint:{'line-color':'#fff','line-width':1.5}});
  if(tj)L.push(
   {id:'rname',type:'symbol',source:'base','source-layer':'transportation_name',minzoom:13,layout:{'text-field':['get','name'],'text-font':F,'text-size':z(13,10,17,14),'symbol-placement':'line'},paint:{'text-color':'#B9C9DE','text-halo-color':'#0A1628','text-halo-width':1.4}});
- L.push({id:'pname',type:'symbol',source:'names',maxzoom:15.5,layout:{'text-field':['get','name'],'text-font':B,'text-size':z(10,10,14,15),'text-max-width':7,'text-padding':3,'symbol-sort-key':['get','o']},paint:{'text-color':'#F3E9D2','text-opacity':.9,'text-halo-color':'#0A1628','text-halo-width':1.6}});
+ if(tj)L.push({id:'pname',type:'symbol',source:'names',maxzoom:15.5,layout:{'text-field':['get','name'],'text-font':B,'text-size':z(10,10,14,15),'text-max-width':7,'text-padding':3,'symbol-sort-key':['get','o']},paint:{'text-color':'#F3E9D2','text-opacity':.9,'text-halo-color':'#0A1628','text-halo-width':1.6}});
  const R=(a,b,c)=>['match',['get','g'],'people',a,'property',b,c];
  L.push(
   {id:'halo',type:'circle',source:'pts',filter:['==',['get','g'],'people'],paint:{'circle-color':'#fff','circle-blur':1,'circle-opacity':.38,'circle-radius':['interpolate',['linear'],['zoom'],10,['case',['<=',['get','sev'],2],15,8],15,['case',['<=',['get','sev'],2],38,22]]}},
@@ -181,7 +183,7 @@ const CITY=[[-122.437,47.495],[-122.236,47.736]];
 async function build(){
  const [b,h,tj]=await Promise.all([get(GIS+'Current_Beats'+GQ+'beat').catch(()=>null),get(GIS+'MCPPs_WebMerc'+GQ+'neighborhood').catch(()=>null),get('https://tiles.openfreemap.org/planet').catch(()=>null),lib()]);
  if(b&&b.features)D.beats=FC(b.features.filter(f=>BH[f.properties.beat]));
- if(h&&h.features){D.hoods=h;D.fire.forEach(r=>{if(r.pin){r.h=hoodAt(r.x,r.y);r._s=''}});$('[data-f=hood]').innerHTML='';paint()}
+ if(h&&h.features){D.hoods=h;D.fire.forEach(r=>{if(r.on){r.h=hoodAt(r.x,r.y);r._s=''}});$('[data-f=hood]').innerHTML='';paint()}
  const el=$('.cm-map');el.innerHTML='';
  map=new maplibregl.Map({container:el,style:style(tj),bounds:CITY,fitBoundsOptions:{padding:14},maxBounds:[[-122.75,47.35],[-121.95,47.88]],minZoom:9,maxZoom:17.5,cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:false}});
  map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');map.addControl(new maplibregl.FullscreenControl(),'top-right');
@@ -208,7 +210,7 @@ function draw(){if(!ready||!root)return;const p=[],f=[];for(const r of shown){if
 
 /* ---- play through the dates ---- */
 const span=()=>{const b=now(),a=b-S.days*DAY;return [a,b]};
-const TRAIL=6;/* hours a report stays lit */
+const TRAIL=12;/* hours a report stays lit */
 let lastF=0;
 function frame(t){S.at=t;const [a,b]=span();$('input[type=range]').value=Math.round((t-a)/(b-a)*1000);$('output').textContent=when(t);$('[data-a=all]').hidden=false;
  if(!ready)return;const h=t/36e5,age=['-',h,['get','t']],trail=TRAIL*Math.max(1,S.days/7);
