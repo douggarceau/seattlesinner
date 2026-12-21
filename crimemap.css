@@ -190,7 +190,7 @@
 #livecalls .lc-find>summary{display:none}
 #livecalls .lc-find{margin:0;padding-top:12px}
 #livecalls .lc-more .lc-links button,#livecalls .cmx :is(.lc-links,.cm-pick,.empty,.cm-call,figcaption) button,#livecalls .cmx .cm-more{height:auto;min-height:0;margin:0;padding:2px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff;font:600 14px/1.45 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-/* Check an Address, Crime by Year in 3D, When Crime Happens, Compare Neighborhoods, Street Cameras (crimemore.js) */
+/* Check an Address, When Crime Happens, Compare Neighborhoods, Street Cameras (crimemore.js) */
 #livecalls .cmx{min-height:420px}
 #livecalls .cm-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:0 0 12px}
 #livecalls .cm-addr{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 100px 150px}
