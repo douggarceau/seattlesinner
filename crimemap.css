@@ -1,0 +1,61 @@
+/* Crime Map row in Crime Watch (owner, Dec 21, 2026). Navy, white, steel blue and cream only. No red. */
+#crmap{margin:0 0 18px;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+#crmap .cm-in{padding:4px 0 14px}
+#crmap .cm-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin:0 0 10px}
+#crmap .cm-bar label{display:block;min-width:0;font:600 12px/1.2 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;letter-spacing:0;text-transform:none}
+#crmap .cm-bar select,#crmap .cm-bar input{display:block;box-sizing:border-box;width:100%;max-width:none;height:40px;margin:4px 0 0;padding:0 9px;background:#0F1F36;color:#fff;border:1px solid #6688AE;border-radius:6px;font:500 15px/1.2 "Libre Franklin",system-ui,sans-serif}
+#crmap .cm-bar input::placeholder{color:#A9BAD0;opacity:1}
+#crmap .cm-q{grid-column:1/4}
+#crmap .cm-btn{box-sizing:border-box;height:40px;padding:0 14px;background:#0F1F36;color:#fff;border:1px solid #6688AE;border-radius:6px;font:600 14px/1 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;white-space:nowrap}
+#crmap .cm-btn:hover{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.25)}
+#crmap .cm-btn[hidden],#crmap .cm-msg[hidden]{display:none}
+#crmap :is(select,input,button,summary):focus-visible{outline:2px solid #fff;outline-offset:2px}
+#crmap .cm-msg{margin:0 0 10px;font:500 14px/1.4 "Libre Franklin",system-ui,sans-serif;color:#fff}
+#crmap .cm-map{position:relative;height:min(600px,74vh);background:#0E1D34;border:1px solid rgba(143,184,234,.35);border-radius:6px;overflow:hidden}
+#crmap .cm-wait{margin:0;padding:18px;font:500 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
+#crmap .cm-play{display:flex;gap:10px;align-items:center;margin:10px 0}
+#crmap .cm-play [data-a=play]{min-width:76px}
+#crmap .cm-play input{flex:1;min-width:0;height:24px;accent-color:#8FB8EA;cursor:pointer}
+#crmap .cm-play output{min-width:148px;font:600 14px/1.2 "Libre Franklin",system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;text-align:right}
+#crmap .cm-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;font:500 13px/1.3 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
+#crmap .cm-key span{display:inline-flex;align-items:center;gap:7px}
+#crmap .cm-key i{display:inline-block;box-sizing:border-box;width:11px;height:11px;border-radius:50%}
+#crmap .k1{background:#fff;box-shadow:0 0 8px #fff}
+#crmap .k2{background:#0E1D34;border:2px solid #8FB8EA}
+#crmap .k3{background:#8296B0}
+#crmap .cm-key .k4{border-radius:0;transform:rotate(45deg) scale(.85);background:#0E1D34;border:3px solid #F3E9D2}
+#crmap .cm-key .k5{width:46px;border-radius:2px;background:linear-gradient(90deg,#1B3B66,#3F6EA8,#9CC0EC)}
+#crmap .cm-stamp{display:grid;gap:2px;margin:0 0 6px;font:400 13px/1.45 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
+#crmap .cm-stamp b{color:#fff;font-weight:600}
+#crmap .cm-list{border-top:1px solid rgba(255,255,255,.1)}
+#crmap .cm-row{width:100%;background:none;border-left:0;border-right:0;border-top:0;border-radius:0;text-align:left;cursor:pointer;color:#fff}
+#crmap .cm-more{margin:12px 0 0}
+#crmap .cm-src{margin:12px 0 0}
+#crmap .cm-src a{color:#fff}
+#crmap .maplibregl-map{font:500 13px/1.4 "Libre Franklin",system-ui,sans-serif}
+#crmap .maplibregl-ctrl-group{background:#0F1F36;border:1px solid #6688AE;box-shadow:none}
+#crmap .maplibregl-ctrl-group button+button{border-top:1px solid #6688AE}
+#crmap .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+#crmap .maplibregl-ctrl-attrib{background:rgba(10,22,40,.8);color:#C9D6E6;font-size:11px}
+#crmap .maplibregl-ctrl-attrib a{color:#C9D6E6}
+#crmap .maplibregl-ctrl-attrib-button{filter:invert(1)}
+#crmap .maplibregl-cooperative-gesture-screen{background:rgba(6,14,27,.72);color:#fff;font:600 18px/1.4 "Libre Franklin",system-ui,sans-serif}
+#crmap .cm-pop .maplibregl-popup-content{max-height:260px;overflow:auto;padding:12px 30px 12px 14px;background:#0A1628;color:#fff;border:1px solid #8FB8EA;border-radius:6px;box-shadow:0 0 22px rgba(255,255,255,.18)}
+#crmap .cm-pop .maplibregl-popup-close-button{width:28px;height:28px;color:#fff;font-size:20px}
+#crmap .cm-pop.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,#crmap .cm-pop[class*=anchor-bottom-] .maplibregl-popup-tip{border-top-color:#8FB8EA}
+#crmap .cm-pop.maplibregl-popup-anchor-top .maplibregl-popup-tip,#crmap .cm-pop[class*=anchor-top-] .maplibregl-popup-tip{border-bottom-color:#8FB8EA}
+#crmap .cm-pop.maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:#8FB8EA}
+#crmap .cm-pop.maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:#8FB8EA}
+#crmap .cm-c+.cm-c{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.16)}
+#crmap .cm-c b,#crmap .cm-c span,#crmap .cm-c small{display:block}
+#crmap .cm-c b{font:700 15px/1.3 "Libre Franklin",system-ui,sans-serif}
+#crmap .cm-c small{margin-top:2px;font-size:12px;color:#C9D6E6}
+#crmap .cm-ch{margin:0 0 9px;font:700 15px/1.3 "Libre Franklin",system-ui,sans-serif;color:#F3E9D2}
+@media(max-width:640px){
+ #crmap .cm-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #crmap .cm-q{grid-column:1/2}
+ #crmap .cm-bar select,#crmap .cm-bar input{font-size:16px}
+ #crmap .cm-map{height:66vh}
+ #crmap .cm-play{flex-wrap:wrap}
+ #crmap .cm-play output{order:5;flex-basis:100%;text-align:left}
+}

@@ -6755,10 +6755,11 @@ async function fillNightScene(){
 /* Owner's News and Crime Watch priority (Dec 17, 2026): story field "top" = school (1), scandal (2), official (3, arrest of a politician or police officer), brutality (4). Pinned while current: until "topUntil", or 30 days after the story date. Used by Crime Watch, the News tab (theme27.js) and the homepage News block. */
 function cwPri(s){const r={school:4,scandal:3,official:2,brutality:1}[s&&s.top]||0;if(!r)return 0;let u=s.topUntil;if(!u){const d=new Date(String(s.date)+'T12:00:00Z');if(isNaN(d))return 0;d.setUTCDate(d.getUTCDate()+30);u=d.toISOString().slice(0,10)}return u>=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date())?r:0}
 window.cwPri=cwPri;
-function vCrime(){setTimeout(()=>{cwFill();cwLoad();fillNightScene();cwxLoad()},0);cwSiren();
+function vCrime(){setTimeout(()=>{cwFill();cwLoad();fillNightScene();cwxLoad();if(window.CRMAP)CRMAP.mount()},0);cwSiren();
   return `<div class="crw" id="night-scene">
   <h2 class="room">Crime Watch</h2>
   <p class="cwx-presume">All arrested people are innocent until proven guilty in a court of law.</p>
+  <div id="crmapHost"></div>
   <section class="cwx-sec cwx-first" aria-labelledby="cwxS"><h3 id="cwxS">Crime Stories</h3><div id="cwxStories"><p class="empty">Loading…</p></div><div id="cwxNews"></div></section>
   <section class="cwx-sec" aria-labelledby="cwxN"><h3 id="cwxN">By Neighborhood</h3>
    <div class="cwx-pick"><label for="cwxHood">Neighborhood</label><select id="cwxHood"><option value="">All neighborhoods</option></select></div>
@@ -8239,6 +8240,8 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 
 <script src="xmas.js?v=20261216-parity1" data-end="2027-01-02T00:00:00-08:00" data-nored defer></script><script src="/accounts/account.js?v=10" defer></script>
 <script src="/cmt27.js?v=1217b" defer></script>
+<link rel="stylesheet" href="/crimemap.css?v=1221a">
+<script src="/crimemap.js?v=1221a" defer></script>
 <script src="/reader27.js?v=1217" defer></script>
 <script src="/imx.js?v=275d4ae670a5" defer></script><style id="tiles-uniform">/* Side link boxes are one size on every site: short rectangles that fit the logos (owner's rule, Dec 14, 2026) */
 @layer tilefit{
