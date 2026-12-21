@@ -314,6 +314,7 @@ Every Seattle editorial update must read the authorized private source-archive d
 
 ## Seattle Ten Song Player — owner, Dec 21, 2026 ("call it seattle ten song player so they know")
 - A small "Seattle Ten Song Player" tab in the lower right corner (player27.js, player27.css): holds up to 10 clips, Random Mix, pick a style and Add, and Add beside any song in a band's clip list. Random draws only, one song per band. The list stays in the reader's browser. Hidden on the Crime Watch page. No scheduled task.
+- The player has its own "Add songs: type a band name" box, with the songs and Add buttons right under it (owner, Dec 21, 2026: "no way to add songs").
 
 ## Page one, top to bottom — owner, Dec 21, 2026 ("we'll have a nice, simple page", "let's not just keep repeating")
 - Order: Seattle Ten Song Player, Today's Featured Band, Seattle Bands, Seattle Music Directory, Seattle Music News, Seattle Music Calendar (page1.js, page1.css, bands27.js, dir27.js).

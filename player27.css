@@ -29,4 +29,12 @@ html:has(#night-scene) #player27{display:none!important}
 #player27 .p27-h{margin:0 0 10px!important;font:700 26px/1.2 "Playfair Display",Georgia,serif!important;color:#F3E9D2!important}
 #player27:not(.p27-top) .p27-h{display:none!important}
 #player27.p27-top .p27-row{flex-wrap:wrap;max-width:560px}
+#player27 .p27-l{display:block;margin:0 0 4px;font:600 14px/1.3 "Libre Franklin",system-ui,sans-serif;color:#F3E9D2}
+#player27 .p27-q{box-sizing:border-box!important;width:100%!important;max-width:560px!important;height:38px!important;margin:0 0 8px!important;padding:0 10px!important;background:#0F1F36!important;color:#fff!important;border:1px solid #6688AE!important;border-radius:6px!important;font:500 16px/1.2 "Libre Franklin",system-ui,sans-serif!important;color-scheme:dark}
+#player27 .p27-found:not(:empty){margin:0 0 10px;max-width:560px}
+#player27 .p27-found p{margin:0 0 6px!important;font:500 13px/1.4 "Libre Franklin",system-ui,sans-serif!important;color:#B9C9DE!important}
+#player27 .p27-bands{display:flex;flex-wrap:wrap;gap:6px}
+#player27 .p27-found ul{list-style:none!important;margin:0!important;padding:0!important}
+#player27 .p27-found li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0!important;font-size:14px;color:#fff}
+#player27 .p27-found li button{flex:none;height:30px!important;border:1px solid #6688AE!important;background:#0F1F36!important}
 }
