@@ -335,6 +335,11 @@ Every Seattle editorial update must read the authorized private source-archive d
 ## 10-song player — owner, Dec 21, 2026
 - A small "10-Song Player" tab in the lower right corner (player27.js, player27.css): holds up to 10 clips, Random Mix, pick a style and Add, and Add beside any song in a band's clip list. Random draws only, one song per band. The list stays in the reader's browser. Hidden on the Crime Watch page. No scheduled task.
 
+## Page one is the Music page — owner, Dec 21, 2026 (replaces the older front page layout)
+- "move all our cool stuff about bands to page one with the player. top of page one. make the music link first tab" / "below that the gigs and calender. move the news onto a different page" / "same with business listings and tech companies" / "page ones a music page now".
+- Order: 10-Song Player, Seattle Bands, Seattle Desk, then Gigs and Calendar (page1.js, page1.css). The first tab is "Music" and opens page one.
+- No news, business board, tech boxes or event cards on page one. News stays in the News, Entertainment News and Tech tabs; tech companies on the Tech tab; the business list opens from Business Directory. Nothing was deleted.
+
 ## Search boxes — owner, Dec 21, 2026 ("search box doesnt work"; asked many times)
 - Every search box must work and must show its answer right under the box, never below other content. Test every box by typing in it before publishing any change near it.
 - The box in the menu searches the whole site (search27.js, search27.css): site pages, bands, music links, stories, shows and events, major events, businesses, places to visit, crime news and police statements. Best answers show as you type; Enter opens the full results page (/#search=words). It handles accents, word endings, close spellings ("Did you mean"), dates (tonight, tomorrow, this weekend) and falls back to partial matches.

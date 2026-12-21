@@ -21,4 +21,12 @@ html:has(#night-scene) #player27{display:none!important}
 #player27 .p27-n{margin:8px 0 0!important;font:500 13px/1.4 "Libre Franklin",system-ui,sans-serif!important;color:#B9C9DE!important}
 :is(#bands27,.sr27,#desk27) .bn-play .bn-add{margin-left:12px!important;font-size:14px!important;text-decoration:underline!important;color:#A9CBF2!important}
 :is(#bands27,.sr27,#desk27) .bn-play .bn-add:disabled{color:#B9C9DE!important;text-decoration:none!important;cursor:default}
+#player27.p27-top{position:static!important;align-items:stretch;margin:0 0 18px;box-shadow:none}
+#player27.p27-top .p27-tab{display:none!important}
+#player27.p27-top .p27-body{width:100%;max-height:none;overflow:visible;box-shadow:none;padding:14px;border-radius:6px}
+#player27.p27-top ol{columns:2 280px;column-gap:28px}
+#player27.p27-top li{break-inside:avoid}
+#player27 .p27-h{margin:0 0 10px!important;font:700 26px/1.2 "Playfair Display",Georgia,serif!important;color:#F3E9D2!important}
+#player27:not(.p27-top) .p27-h{display:none!important}
+#player27.p27-top .p27-row{flex-wrap:wrap;max-width:560px}
 }

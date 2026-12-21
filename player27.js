@@ -13,6 +13,7 @@ const has=s=>L.some(x=>x.src===s.src);
 function paint(){
  if(!box)return;
  box.querySelector('.p27-tab').textContent=(au.paused?'▶':'❚❚')+' 10-Song Player';
+ box.querySelector('[data-a=play]').textContent=au.paused?'Play':'Pause';
  const ol=box.querySelector('ol');
  ol.innerHTML=L.map((s,i)=>'<li><button type="button" class="p27-s" data-i="'+i+'" aria-current="'+(i===at&&!!au.src)+'">'+E(s.title)+' <span>'+E(s.band)+'</span></button><button type="button" class="p27-x" data-x="'+i+'" aria-label="Remove '+E(s.title)+'">×</button></li>').join('');
  box.querySelector('.p27-n').textContent=note||(L.length?L.length+' of '+MAX+' songs. 30-second clips from Apple Music.':'Empty. Press Random Mix, pick a style, or press Add beside any song.');
@@ -47,16 +48,16 @@ function styles(){
 function open(on){box.querySelector('.p27-body').hidden=!on;box.querySelector('.p27-tab').setAttribute('aria-expanded',String(on));if(on){styles();paint()}}
 function mount(){
  box=document.createElement('section');box.id='player27';box.setAttribute('aria-label','10-Song Player');
- box.innerHTML='<div class="p27-body" hidden><div class="p27-row"><button type="button" data-a="random">Random Mix</button><select aria-label="Style"><option value="">Pick a style</option></select><button type="button" data-a="add">Add</button></div>'+
-  '<audio controls preload="none"></audio><div class="p27-row"><button type="button" data-a="prev">Back</button><button type="button" data-a="next">Next</button><button type="button" data-a="clear">Clear</button></div><ol></ol><p class="p27-n" aria-live="polite"></p></div><button type="button" class="p27-tab" aria-expanded="false"></button>';
- document.body.appendChild(box);au=box.querySelector('audio');
+ box.innerHTML='<div class="p27-body" hidden><h2 class="p27-h">10-Song Player</h2><div class="p27-row"><button type="button" data-a="random">Random Mix</button><select aria-label="Style"><option value="">Pick a style</option></select><button type="button" data-a="add">Add</button></div>'+
+  '<div class="p27-row"><button type="button" data-a="prev">Back</button><button type="button" data-a="play">Play</button><button type="button" data-a="next">Next</button><button type="button" data-a="clear">Clear</button></div><ol></ol><p class="p27-n" aria-live="polite"></p></div><button type="button" class="p27-tab" aria-expanded="false"></button>';
+ au=document.createElement('audio');au.id='p27audio';au.preload='none';document.body.append(au,box);
  au.addEventListener('ended',()=>{if(at+1<L.length)go(at+1)});
  ['play','pause'].forEach(ev=>au.addEventListener(ev,paint));
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();note='';const d=b.dataset;
   if(b.classList.contains('p27-tab'))open(box.querySelector('.p27-body').hidden);
   else if(d.a==='random')fill(true,'');
   else if(d.a==='add'){const v=box.querySelector('select').value;if(v)fill(false,v);else{note='Pick a style first.';paint()}}
-  else if(d.a==='prev')go(at-1);else if(d.a==='next')go(at+1);
+  else if(d.a==='play'){if(!au.paused)au.pause();else if(au.src)au.play().catch(()=>{});else if(L.length)go(at);else fill(true,'')}else if(d.a==='prev')go(at-1);else if(d.a==='next')go(at+1);
   else if(d.a==='clear'){L=[];at=0;au.pause();au.removeAttribute('src');au.load();save();paint()}
   else if(d.i!==undefined)go(+d.i);
   else if(d.x!==undefined){const i=+d.x,cur=i===at;L.splice(i,1);if(i<at)at--;save();if(cur&&au.src){const was=!au.paused;au.pause();au.removeAttribute('src');au.load();if(was&&L.length)go(Math.min(at,L.length-1))}paint()}});
@@ -64,6 +65,11 @@ function mount(){
  document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
  paint();
 }
-window.PLAYER27={add(s){const ok=add(s);if(ok&&box.querySelector('.p27-body').hidden)paint();return ok},sync:paint,get list(){return L.slice()}};
+/* page one holds the player open at the top; everywhere else it is the small corner tab */
+function place(host){
+ if(host){if(box.parentNode!==host){host.appendChild(box);box.classList.add('p27-top');open(true)}}
+ else if(box.parentNode!==document.body){document.body.appendChild(box);box.classList.remove('p27-top');open(false)}
+}
+window.PLAYER27={place,add(s){const ok=add(s);if(ok&&box.querySelector('.p27-body').hidden)paint();return ok},sync:paint,get list(){return L.slice()}};
 mount();
 })();

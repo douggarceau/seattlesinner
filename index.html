@@ -470,7 +470,7 @@ html body #whatsOn::before{content:"";position:absolute;left:0;right:0;top:0;hei
 #whatsOn .wo-n small,#whatsOn .wo-e{color:#8E9196!important}
 #whatsOn .wo-l{scrollbar-color:#D4ECF555 transparent!important}
 #whatsOn *,.lspot *').forEach(e=>{if(e.closest('.bp,.ep,#flagLine,.logo,svg,.artShow'))return;if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim()))return;const s=getComputedStyle(e);const bg=bgOf(e);if(!bg)return;const c=P(s.color);if((P(s.color)[3]??1)<.05&&s.webkitTextFillColor&&s.webkitTextFillColor!==s.color)return;const a=L(c),b=L(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<3.2){const col=b<.25?'#FFFFFF':'#0D0D0F';e.style.setProperty('color',col,'important');e.style.setProperty('-webkit-text-fill-color',col,'important')}</style>
-<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221k"></script>
+<title>The Guitar Doug Report</title><script>window.T27={"a": "#FFFFFF", "k": "Guitar Doug Report", "n": "SEATTLE", "tz": "America/Los_Angeles", "sis": [], "skin": "nautical", "sec": {"now": "#FFFFFF", "news": "#2F8CFF", "music": "#FF8A00", "tech": "#DDE1E6", "calendar": "#B65CFF", "explore": "#FFD400"}, "secFill": {"now": "#FFFFFF", "news": "#1F66D1", "tech": "#5E6B7C", "calendar": "#8A3FD6"}, "kTop": true}</script><script src="theme27.js?v=1221p1"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3365,9 +3365,11 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <link rel="stylesheet" href="/bands27.css?v=1221f">
 <script src="/bands27.js?v=1221g" defer></script>
 <link rel="stylesheet" href="/desk27.css?v=1221a">
-<script src="/desk27.js?v=1221a" defer></script>
-<link rel="stylesheet" href="/player27.css?v=1221a">
-<script src="/player27.js?v=1221a" defer></script>
+<script src="/desk27.js?v=1221b" defer></script>
+<link rel="stylesheet" href="/player27.css?v=1221b">
+<script src="/player27.js?v=1221b" defer></script>
+<link rel="stylesheet" href="/page1.css?v=1221a">
+<script src="/page1.js?v=1221a" defer></script>
 <link rel="stylesheet" href="/search27.css?v=1221a">
 <script src="/search27.js?v=1221a" defer></script>
 <script src="/reader27.js?v=1217" defer></script>
@@ -4202,13 +4204,13 @@ function addAll(){var n=document.getElementById('nav');if(!n||!n.querySelector('
 var music=n.querySelector('.nb27[data-k="music"]'),calendar=n.querySelector('.nb27[data-k="calendar"]');
 if(!music||!calendar)return false;
 if(!n.dataset.seaOrder){
- var first=[n.querySelector('.nb27[data-k="now"]'),music,n.querySelector('.bn27nav'),calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
- first.forEach(function(el,i){if(!el)return;el.style.setProperty('order',String([-60,-50,-45,-30,-20,-10][i]),'important');el.style.setProperty('display','inline-flex','important');el.style.setProperty('text-decoration','none','important')});
- var ent=n.querySelector('.ent27t');if(ent)first.splice(1,0,ent);
+ music.style.setProperty('display','none','important');var first=[n.querySelector('.nb27[data-k="now"]'),n.querySelector('.bn27nav'),calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
+ first.forEach(function(el,i){if(!el)return;el.style.setProperty('order',String([-60,-45,-30,-20,-10][i]),'important');el.style.setProperty('display','inline-flex','important');el.style.setProperty('text-decoration','none','important')});
+ var ent=n.querySelector('.ent27t');if(ent){ent.style.setProperty('order','-40','important');first.splice(1,0,ent)}
  n.prepend.apply(n,first);n.dataset.seaOrder='1';
 }
 return true}
-function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Front Page','front'],['explore','Visit Seattle','visit'],['crime','Crime Watch','crime'],['politics','Politics','politics'],['bands','Bands','bands']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});var pq=v==='politics'?'.pol27nav':v==='bands'?'.bn27nav':'';if(pq)n.querySelectorAll('.nb27[aria-current]:not('+pq+')').forEach(function(x){x.removeAttribute('aria-current')})}
+function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Music','front'],['explore','Visit Seattle','visit'],['crime','Crime Watch','crime'],['politics','Politics','politics'],['bands','Bands','bands']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});var pq=v==='politics'?'.pol27nav':v==='bands'?'.bn27nav':'';if(pq)n.querySelectorAll('.nb27[aria-current]:not('+pq+')').forEach(function(x){x.removeAttribute('aria-current')})}
 dock();var t=0,iv=setInterval(function(){if(addAll()||++t>80)clearInterval(iv)},100);setInterval(front,300);document.addEventListener('DOMContentLoaded',addAll);addEventListener('load',addAll)})();</script>
 <script id="seaNewsCrime">/* Owner, Dec 17, 2026: News (tab and homepage block) shows Crime Watch stories only, newest first. Tech keeps its own filter; music, tech and every other story stay in their own tabs and All Stories. */
 (function(){function wrap(){if(!window.T27S||window.T27S.__crime)return false;var o=window.T27S;var f=function(s){var tech=document.querySelector('#nav .nb27[data-k="tech"][aria-current]');if(tech)return o(s);return !!s&&s.topic==='crime'&&o(s)};f.__crime=1;window.T27S=f;return true}

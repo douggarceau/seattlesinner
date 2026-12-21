@@ -67,7 +67,7 @@ function paint(S){
  }).catch(()=>{out.innerHTML='<p>The Seattle Desk did not load. Close it and open it again.</p>'});
 }
 function mount(){
- const m=document.querySelector('#music27[data-m27="music"]');if(!m||m.querySelector('#desk27'))return;const ctl=m.querySelector('.ctl27');if(!ctl)return;
+ if(document.getElementById('desk27'))return;const ctl=document.querySelector('#page1 .p1-gigs')||document.querySelector('#music27[data-m27="music"] .ctl27');if(!ctl)return;
  const S=document.createElement('details');S.id='desk27';
  S.innerHTML='<summary>Seattle Desk: bands, venues, owners and bookers, photographers</summary><input type="search" placeholder="Search the Seattle Desk" aria-label="Search the Seattle Desk" autocomplete="off"><div class="dk-out"></div>';
  const inp=S.querySelector('input');let t=0;inp.value=q;

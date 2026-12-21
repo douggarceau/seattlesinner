@@ -412,6 +412,7 @@ function pool2(){let P=[];try{P=window.jtEvPool?jtEvPool():[]}catch(_){}let U=[]
 let R27sig='';
 function fitRails(){const box=document.getElementById('rails27'),w=document.querySelector('.wrap'),c=document.getElementById('main27')||document.getElementById('view');if(!box||!w||!c)return;
  if(document.getElementById('night-scene')){/* the crime page holds Crime Watch only (owner, Dec 21, 2026) */['max-width','margin-left','margin-right'].forEach(k=>c.style.removeProperty(k));box.style.setProperty('display','none','important');return}
+ if(R.hasAttribute('data-p1')){/* page one is the Music page: no side cards (owner, Dec 21, 2026) */['max-width','margin-left','margin-right'].forEach(k=>c.style.removeProperty(k));box.style.setProperty('display','none','important');return}
  const W=w.getBoundingClientRect();if(innerWidth<900||W.width<760){c.style.removeProperty('max-width');box.style.setProperty('display','none','important');return}
  const want=Math.round(Math.max(150,Math.min(250,W.width*.17)));c.style.setProperty('max-width',Math.round(W.width-2*(want+30))+'px','important');c.style.setProperty('margin-left','auto','important');c.style.setProperty('margin-right','auto','important');
  const M=c.getBoundingClientRect();const gl=M.left-W.left-16,gr=W.right-M.right-16;const cw=Math.min(250,gl,gr);
