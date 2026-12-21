@@ -63,17 +63,19 @@ function readFire(R){const seen=new Set(fires.map(c=>c.id)),first=!fires.length,
 const twin=(f,p)=>Math.abs(f.t-p.t)<25*6e4&&feet(f,p)<900&&(f.g==='v'&&p.g==='v'||/crash/i.test(f.what)&&/crash|hit and run/i.test(p.what)||f.what===p.what);
 const join=()=>{calls=police.concat(fires.filter(f=>!police.some(p=>twin(f,p)))).sort((a,b)=>b.t-a.t)};
 async function load(){const [a,b]=await Promise.all([get(FEED).then(j=>{if(j.error)throw new Error(j.error.code);return read(j)}).catch(()=>null),get(FIRE+encodeURIComponent(`datetime>'${pac(Date.now()-24*HOUR)}'`)).then(readFire).catch(()=>null)]);
- if(b)fires=b;else fires.forEach(c=>{c.fresh=false});if(a){police=a;failed=0;lastOk=Date.now()}else{failed=1;police.forEach(c=>{c.fresh=false})}join();checked=Date.now();if(a||b)ring();if(!S.at)paint();openShared();if(a)since()}
+ if(b)fires=b;else fires.forEach(c=>{c.fresh=false});if(a){police=a;failed=0;lastOk=Date.now()}else{failed=1;police.forEach(c=>{c.fresh=false})}join();checked=Date.now();beat();if(a||b)ring();if(!S.at)paint();openShared();if(a)since()}
 /* what came in since this reader's last visit; the time is kept in this browser only */
 let told=false;
 function since(){const was=+keep('seen');if(!document.hidden)keep('seen',String(Date.now()));if(told)return;told=true;if(asked||!was||Date.now()-was<10*6e4||Date.now()-was>24*HOUR||!$('.lc-msg').hidden)return;const n=shown.filter(c=>c.t>was).length;if(n)say(`${n} new ${n===1?'call':'calls'}${S.hood?' in '+S.hood:''} since you were last here at ${clock(was)}, Seattle time.`)}
 const words=c=>c._w||(c._w=[c.what,c.note,c.where,c.hood,c.pct&&c.pct+' precinct',c.beat&&'beat '+c.beat,c.fire?'fire department':'police'].join(' ').toLowerCase());
 const pass=c=>(!S.at||c.t<=S.at&&c.t>S.at-24*HOUR)&&(!S.hood||c.hood===S.hood)&&(!S.me||feet(c,S.me)<5280)&&(!S.q||S.q.split(/\s+/).every(w=>words(c).includes(w)))&&(S.type==='all'||(S.type==='crime'?/[vtd]/.test(c.g):c.g===S.type));
 let shown=[];
+function beat(){const el=root&&root.querySelector('.lc-rt');if(!el)return;const off=S.at||failed||!lastOk;el.classList.toggle('off',!!off);const n=Math.max(0,Math.round((Date.now()-checked)/1e3));el.querySelector('.lc-ck').textContent=off?'':'Checked '+n+(n===1?' second':' seconds')+' ago'}
+setInterval(()=>{if(!document.hidden)beat()},1000);
 function paint(){if(!root)return;shown=calls.filter(pass);busy();
  const H=[...new Set(calls.map(c=>c.hood).filter(Boolean).concat(S.hood||[]))].sort(),sel=$('[data-f=hood]'),sig=H.join('|');
  if(sel.dataset.s!==sig){sel.dataset.s=sig;sel.innerHTML='<option value="">All of Seattle</option>'+H.map(h=>`<option value="${E(h)}"${h===S.hood?' selected':''}>${E(h)}</option>`).join('')}
- $('.lc-stat').innerHTML=S.at?`Replay: ${E(new Date(S.at).toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',hour:'numeric',minute:'2-digit'}))}`:failed&&!lastOk?'The city feed is not answering. Trying again.':lastOk?`<i class="lc-dot"></i>Live. Updated ${E(clock(lastOk))} Seattle time`:'Loading';
+ $('.lc-stat').innerHTML=S.at?`Replay: ${E(new Date(S.at).toLocaleString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',hour:'numeric',minute:'2-digit'}))}`:failed&&!lastOk?'The city feed is not answering. Trying again.':lastOk?`Updated ${E(clock(lastOk))} Seattle time`:'Loading';
  const L=$('.lc-list'),top=L.scrollTop;
  L.innerHTML=(S.at?shown.slice(0,20):shown).map(c=>`<button type="button" class="lc-row g-${c.g}${c.fresh?' new':''}" data-id="${E(c.id)}" aria-expanded="${S.open===c.id}"><time>${E(ago(c.t))}</time><span><b>${E(c.what)}</b><span>${E(c.where)}${c.hood?', '+E(c.hood):''}${S.me?'. '+far(feet(c,S.me))+' from you':''}</span>${c.note?`<em>${E(c.note)}</em>`:''}</span><i aria-hidden="true">${S.open===c.id?'\u2212':'+'}</i></button>${S.open===c.id?`<div class="lc-more">${more(c)}</div>`:''}`).join('')||`<p class="empty">${lastOk?S.at?'No calls yet at this hour.':S.q?'No calls match that search in the past 24 hours.':'No calls of this kind here in the past 24 hours.':failed?'The city feed is not answering. Trying again.':'Loading the latest calls.'}</p>`;
  L.scrollTop=top;$('.lc-kf').hidden=!/f|all/.test(S.type);draw();mark();report()}
@@ -246,9 +248,9 @@ function full(on){if(on===isFull)return;if(on)tab('live');isFull=on;const b=$('[
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isFull)full(false)});
 /* ---- tabs: one tool at a time, in the same place (owner, Dec 21, 2026: "make it more user friendly"). The tools other
    than the live map are in crimemore.js, loaded the first time one is opened. ---- */
-const TABS=[['live','Live 911 Calls'],['db','Search Old Crimes'],['check','Check an Address'],['compare','Compare Neighborhoods'],['records','Police Radio and Records'],['cams','Street Cameras'],['when','When Crime Happens']];
+const TABS=[['live','Live 911 Calls'],['db','Search Old Crimes'],['check','Check an Address'],['compare','Compare Neighborhoods'],['records','Police Radio and Records'],['cams','Street Cameras']];
 let tabNow='live',tools=null;
-const loadTools=()=>tools||(tools=(async()=>{for(let i=0;i<60&&!hoodsDone;i++)await new Promise(r=>setTimeout(r,150));if(!window.CRMORE)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/crimemore.js?v=1221u'+VER;s.onload=ok;s.onerror=no;document.head.appendChild(s)});return CRMORE})().catch(e=>{tools=null;throw e}));
+const loadTools=()=>tools||(tools=(async()=>{for(let i=0;i<60&&!hoodsDone;i++)await new Promise(r=>setTimeout(r,150));if(!window.CRMORE)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/crimemore.js?v=1221v'+VER;s.onload=ok;s.onerror=no;document.head.appendChild(s)});return CRMORE})().catch(e=>{tools=null;throw e}));
 function tab(k,arg){if(!TABS.some(t=>t[0]===k))return;if(tabNow!==k&&S.at)endReplay();tabNow=k;root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===k)));{const m=$('[data-more]');m.value=/^(live|db)$/.test(k)?'':k;m.classList.toggle('on',!!m.value)}TABS.forEach(t=>{$('#lcp-'+t[0]).hidden=t[0]!==k});
  if(window.CRMORE)CRMORE.leave(k);if(k==='live'){if(map)map.resize();return}if(k==='records')return;if(k==='db'){const d=$('.lc-find');d.open=true;finder();if(arg&&finding)finding.then(()=>window.CRSEARCH&&CRSEARCH.search(arg));return}
  const h=$('#lcp-'+k);if(!h.childElementCount)h.innerHTML='<p class="empty">Loading.</p>';loadTools().then(m=>{if(tabNow===k)m.open(k,h,arg)}).catch(()=>{h.innerHTML='<p class="empty">This did not load. Choose it again in a minute.</p>'})}
@@ -258,7 +260,6 @@ let sug=[];
 function suggest(){const el=$('.lc-sug'),raw=$('[data-f=q]').value.trim();sug=[];if(raw.length>1){const t=' '+raw.toLowerCase()+' ',H=hoodNames().slice().sort((a,b)=>b.length-a.length);let u=t;const two=H.filter(h=>{const k=' '+h.toLowerCase()+' ';if(!u.replace(/[,?]/g,' ').includes(k))return false;u=u.replace(/[,?]/g,' ').replace(k,'  ');return true}).slice(0,2).sort((a,b)=>t.indexOf(a.toLowerCase())-t.indexOf(b.toLowerCase()));
   if(two.length===2)sug.push(['compare',`Compare ${two[0]} and ${two[1]}`,two]);
   if(ADDR.test(raw)||CROSS.test(raw)&&two.length<2&&!/\b(theft|robber|burglar|shoot|assault|stolen|crime)/i.test(raw))sug.push(['check','Check this address: '+raw,raw]);
-  if(/\b(when|what time|what day|time of day|hours?)\b/.test(t))sug.push(['when','When crime happens'+(two[0]?' in '+two[0]:''),{hood:two[0]||'',q:raw}]);
   sug.push(['db','Search old crimes, 2008 to now: '+raw,raw]);
   const n=calls.filter(pass).length;sug.push(['live',n?'Show the live 911 calls that match, past 24 hours':'No live 911 calls match, past 24 hours',''])}
  el.hidden=!sug.length;el.innerHTML=sug.map((x,i)=>`<button type="button" data-sug="${i}"${x[0]==='live'&&/^No/.test(x[1])?' disabled':''}>${E(x[1])}</button>`).join('')}
@@ -272,12 +273,13 @@ function mic(){const b=$('[data-a=mic]'),m=$('.lc-heard'),R=window.SpeechRecogni
  r.onend=()=>{off();if(!done)return;tell('');S.q=done.toLowerCase();suggest();choose(0)};try{r.start()}catch(_){off()}}
 function shell(){const d=document.createElement('section');d.id='livecalls';d.setAttribute('aria-labelledby','lcH');
  d.innerHTML=`<div class="lc-head"><h3 id="lcH">Live Police and Fire 911 Calls</h3><p class="lc-stat" role="status">Loading</p></div>
+ <p class="lc-rt"><b><i class="lc-dot" aria-hidden="true"></i>LIVE</b><span>Real-time stream of Seattle police and fire 911 calls. Each one appears as soon as the city releases it.</span><span class="lc-ck" aria-hidden="true"></span></p>
  <div class="lc-tabs" role="group" aria-label="Crime Watch tools">${TABS.slice(0,2).map(t=>`<button type="button" id="lct-${t[0]}" aria-pressed="${t[0]==='live'}" data-tab="${t[0]}">${t[1]}</button>`).join('')}<select data-more aria-label="More tools"><option value="">More Tools</option>${TABS.slice(2).map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select></div>
  <div class="lc-pane" id="lcp-live"><div class="lc-bar"><input type="search" data-f="q" placeholder="Search street or crime" aria-label="Search the live calls by street or crime" autocomplete="off"><select data-f="hood" aria-label="Neighborhood"><option value="">All of Seattle</option></select>
  <select data-f="type" aria-label="Type of call"><option value="all">Every police and fire call</option><option value="crime">All crime</option><option value="v">Violent crime</option><option value="t">Theft and burglary</option><option value="f">Fires, crashes and rescues</option></select></div><div class="lc-sug" hidden></div><p class="lc-heard" role="status" hidden></p>
  <p class="lc-msg" role="status" hidden></p>
  <div class="lc-main"><output class="lc-clock" hidden></output><div class="lc-map" aria-label="Map of police and fire 911 calls in Seattle in the past 24 hours"><p class="empty">Loading the map.</p></div><div class="lc-list" tabindex="0" aria-label="Police and fire 911 calls, newest first"></div></div>
- <p class="lc-key"><span><i class="kv"></i>Violent crime</span><span><i class="kt"></i>Other crime</span><span class="lc-kf" hidden><i class="kf"></i>Fire, crash or rescue</span><span>Glowing: past hour. Small: earlier today.</span></p>
+ <p class="lc-key"><span><i class="kv"></i>Violent crime</span><span><i class="kt"></i>Other calls</span><span class="lc-kf" hidden><i class="kf"></i>Fire, crash or rescue</span><span>Glowing: past hour. Small: earlier today.</span></p>
  <details class="lc-opt"><summary>More map options</summary><div class="lc-tools"><button type="button" data-a="me" aria-pressed="false">Near Me</button><button type="button" data-a="alert" aria-pressed="false">Alert Me</button><button type="button" data-a="mic" aria-pressed="false">Speak</button><button type="button" data-a="read" aria-pressed="false">Read Aloud</button><button type="button" data-a="d3" aria-pressed="false">3D View</button><button type="button" data-a="replay">Replay 24 Hours</button><button type="button" data-a="full" aria-pressed="false">Full Page</button></div>
  <details class="lc-rep"><summary>Crime in Seattle: up or down</summary><div class="lc-repb"></div></details>
  <p class="lc-links lc-foot"><a href="https://www.flightaware.com/live/flight/N422CT" target="_blank" rel="noopener">Track the Sheriff\u2019s Helicopter, Guardian One</a><button type="button" data-a="csv">Download This List</button><button type="button" data-a="view">Copy Link to This View</button></p>
@@ -307,8 +309,8 @@ function shell(){const d=document.createElement('section');d.id='livecalls';d.se
 function mount(){const h=document.getElementById('crmapHost');if(!h)return;if(!root)root=shell();if(isFull)return;if(root.parentNode!==h){h.appendChild(root);if(map)setTimeout(()=>map.resize(),30)}
  if(started)return;started=true;load();tapes();{const c=/[?&]check=([^&\s#]{1,120})/.exec(came),t=/[?&]tab=(\w+)/.exec(came);let a='';try{a=c?decodeURIComponent(c[1].replace(/\+/g,' ')):''}catch(_){}if(/[?&]find=/.test(came))tab('db');else if(a)tab('check',a);else if(t)tab(t[1])}
  build().catch(()=>{$('.lc-map').innerHTML='<p class="empty">The map cannot be drawn in this browser. The list has every call.</p>'});
- setInterval(()=>{if((!document.hidden||S.alert||S.read)&&root.isConnected)load()},6e4);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&title){document.title=title;title='';missed=0}if(!document.hidden&&root.isConnected&&Date.now()-checked>5e4)load()})}
+ setInterval(()=>{if((!document.hidden||S.alert||S.read)&&root.isConnected)load()},3e4);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&title){document.title=title;title='';missed=0}if(!document.hidden&&root.isConnected&&Date.now()-checked>25e3)load()})}
 window.CRMAP={mount,api:{E,get,pac,where,plain,note,span,BEAT,block,nameOf,hoodAt,fireKind,hoodNames,rawHoods,outline,rings,openCall,came,calls:()=>calls,SITE,kind,feet,far,camList,picture,lib,FC,pt,box,ago,clock,still:()=>still,style:()=>style(TJ),hood:()=>S.hood,tab},_t:{plain,note,where,S,get calls(){return calls},get shown(){return shown},get map(){return map},suggest,get sug(){return sug},tab,readFire,block,span,aloud,twin}};
 mount();
 })();

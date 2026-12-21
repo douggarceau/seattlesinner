@@ -190,7 +190,7 @@
 #livecalls .lc-find>summary{display:none}
 #livecalls .lc-find{margin:0;padding-top:12px}
 #livecalls .lc-more .lc-links button,#livecalls .cmx :is(.lc-links,.cm-pick,.empty,.cm-call,figcaption) button,#livecalls .cmx .cm-more{height:auto;min-height:0;margin:0;padding:2px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff;font:600 14px/1.45 "Libre Franklin",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-/* Check an Address, When Crime Happens, Compare Neighborhoods, Street Cameras (crimemore.js) */
+/* Check an Address, Compare Neighborhoods, Street Cameras (crimemore.js) */
 #livecalls .cmx{min-height:420px}
 #livecalls .cm-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:0 0 12px}
 #livecalls .cm-addr{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 100px 150px}
@@ -218,11 +218,6 @@
 #livecalls .cmx .cm-list p{display:grid;grid-template-columns:172px minmax(0,1fr);gap:12px;margin:0;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 #livecalls .cmx .cm-list time{font:500 13px/1.7 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
 #livecalls .cmx .cm-more{margin:10px 0 0}
-#livecalls .cm-bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:130px}
-#livecalls .cm-bars span{display:grid;grid-template-rows:minmax(0,1fr) 20px;align-items:end;min-width:0}
-#livecalls .cm-bars i{display:block;background:#8FB8EA;border-radius:2px 2px 0 0}
-#livecalls .cm-bars span:hover i{background:#fff}
-#livecalls .cm-bars em{font:500 12px/20px "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;white-space:nowrap}
 #livecalls .cm-3d{position:relative;border:1px solid rgba(143,184,234,.4);border-radius:6px 6px 0 0;overflow:hidden}
 #livecalls .cm-3d .cm-map{height:560px;background:#0A1628}
 #livecalls .cmx .cm-year{position:absolute;left:14px;top:12px;z-index:3;margin:0;pointer-events:none;color:#fff;text-shadow:0 0 12px #0A1628,0 0 4px #0A1628}
@@ -235,12 +230,6 @@
 #livecalls .cm-yr em{font:600 13px/24px "Libre Franklin",system-ui,sans-serif;font-style:normal;color:#C9D6E6;text-align:center;letter-spacing:0}
 #livecalls .cm-yr button:hover i{background:#A9CBF2}
 #livecalls .cm-yr [aria-pressed=true] i{background:#fff}#livecalls .cm-yr [aria-pressed=true] em{color:#fff}
-#livecalls .cm-grid{display:grid;grid-template-columns:38px repeat(24,minmax(0,1fr));gap:2px;margin:0 0 8px}
-#livecalls .cm-grid b{font:500 12px/1 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6;align-self:center;white-space:nowrap}
-#livecalls .cm-grid i{height:34px;border-radius:2px;background:color-mix(in srgb,#fff calc((var(--v) - .5)*200%),color-mix(in srgb,#8FB8EA calc(var(--v)*200%),#14284A));cursor:pointer}
-#livecalls .cm-grid i.nw{outline:2px solid #fff;outline-offset:1px}
-#livecalls .cm-grid i.on{box-shadow:0 0 0 2px #0A1628,0 0 0 4px #fff}
-#livecalls .cmx .cm-read{min-height:1.5em;font-weight:600;color:#fff}
 #livecalls .cmx .cm-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
 #livecalls .cm-key span{display:inline-flex;align-items:center;gap:7px}#livecalls .cm-key i{width:18px;height:4px;border-radius:2px}
 #livecalls .cmx .s0 i{background:#fff}#livecalls .cmx .s1 i{background:#6FA3DE}
@@ -269,7 +258,6 @@
  #livecalls .cm-addr label:nth-child(2){grid-column:1/-1}
  #livecalls .cm-two{grid-template-columns:minmax(0,1fr)}#livecalls .cm-two .cm-map{height:300px}#livecalls .cm-3d .cm-map{height:420px}
  #livecalls .cmx .cm-list p{grid-template-columns:minmax(0,1fr);gap:0}
- #livecalls .cm-grid{grid-template-columns:30px repeat(24,minmax(0,1fr));gap:1px}#livecalls .cm-grid b{font-size:10px!important}#livecalls .cm-grid .q{visibility:hidden}#livecalls .cm-grid i{height:30px}
  #livecalls .cm-yr{gap:1px;padding:8px 4px 0}#livecalls .cm-yr em{font-size:11px}
  #livecalls .cm-vs>div{padding:12px}#livecalls .cm-vs .cm-big b{font-size:32px!important}#livecalls .cm-vs .cm-big{font-size:15px}
  #livecalls .cm-cams{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#livecalls .cm-year b{font-size:40px!important}
@@ -319,3 +307,9 @@ html:has(#night-scene):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(
 }
 }
 @media(prefers-reduced-motion:reduce){#livecalls .lc-dot,#livecalls .lc-row.new{animation:none}}
+
+/* live stream indicator (owner, Dec 21, 2026) */
+#livecalls .lc-rt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:9px 12px;border:1px solid rgba(255,255,255,.55);border-radius:6px;background:#0B172A;font:500 15px/1.4 "Libre Franklin",system-ui,sans-serif;color:#E6EDF6}
+#livecalls .lc-rt b{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.12em;color:#fff}
+#livecalls .lc-rt .lc-ck{margin-left:auto;font-variant-numeric:tabular-nums;color:#A9CBF2}
+#livecalls .lc-rt.off{display:none}
