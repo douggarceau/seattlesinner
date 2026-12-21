@@ -1,7 +1,7 @@
 /* Live Police 911 Calls at the top of Crime Watch (owner, Dec 21, 2026). Navy, white, steel blue. No red. */
 #livecalls{margin:0 0 24px;color:#fff;font-family:"Libre Franklin",system-ui,sans-serif}
 #livecalls .lc-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 0 10px}
-#livecalls h3{margin:0;font:700 22px/1.25 "Playfair Display",Georgia,serif;color:#fff;letter-spacing:0;text-transform:none}
+#livecalls h3{margin:0;font:700 22px/1.25 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:#fff;letter-spacing:0;text-transform:none}
 #livecalls .lc-stat{display:flex;align-items:center;gap:8px;margin:0;font:600 14px/1.3 "Libre Franklin",system-ui,sans-serif;color:#fff}
 #livecalls .lc-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff;animation:lcBlink 1.6s ease-in-out infinite}
 @keyframes lcBlink{50%{opacity:.35;box-shadow:0 0 2px #fff}}
