@@ -1,4 +1,4 @@
-/* Page one is the Music page (owner, Dec 21, 2026): the 10-song player, Today's Featured Band, Seattle Bands, the Seattle Music Directory, Seattle Music News, then the Seattle Music Calendar (music only).
+/* Page one is the Music page (owner, Dec 21, 2026): the 10-song player, Today's Featured Band, Seattle Bands, Seattle Music News, then the Seattle Music Calendar (music only).
    News, business listings and tech companies live on their own pages. Everything runs in the reader's browser: no scheduled task. */
 (()=>{'use strict';
 const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -36,7 +36,7 @@ function list(){
 const PAGES=[{date:'2026-12-16',title:'THEM Return to Seattle on January 8 With New Songs',url:'/them/',until:'2027-01-08'}];
 function news(){
  const P=document.getElementById('page1');if(!P)return;let A=[];try{A=STORIES.slice()}catch(_){}
- const t=today(),L=A.filter(s=>s&&s.title&&s.slug&&(s.topic==='music'||s.music===true)&&!/^nat-/.test(s.slug)&&s.photo&&s.photo.src).concat(PAGES).filter(s=>!s.until||s.until>=t).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ const t=today(),L=A.filter(s=>s&&s.title&&s.slug&&s.band===true&&!/^nat-/.test(s.slug)&&s.photo&&s.photo.src).concat(PAGES).filter(s=>!s.until||s.until>=t).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
  const box=P.querySelector('.p1-news');box.hidden=!L.length;
  box.querySelector('ul').innerHTML=L.slice(0,S.m).map(s=>'<li><span class="p1-t">'+E(s.date?new Date(s.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+'</span><a '+(s.url?'href="'+E(s.url)+'"':'href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'"')+'>'+E(s.title)+'</a></li>').join('');
  box.querySelector('[data-a=news]').hidden=L.length<=S.m;
@@ -59,7 +59,7 @@ function featured(P){
 function jump(){const s=window.P1JUMP,x=s&&document.querySelector(s);if(!x)return;window.P1JUMP='';const at=()=>{const n=document.getElementById('nav'),y=x.getBoundingClientRect().top+scrollY,f=n&&/fixed|sticky/.test(getComputedStyle(n).position)?n.offsetHeight:0;scrollTo({top:y-f-12,behavior:'instant'})};at();setTimeout(at,350)}
 function build(){
  const P=document.createElement('div');P.id='page1';
- P.innerHTML='<div class="p1-player"></div><div class="p1-today" hidden></div><div id="bandsHost"></div><div id="dirHost"></div><section class="p1-news" aria-labelledby="p1n"><h2 id="p1n">Seattle Music News</h2><ul></ul><button type="button" data-a="news" hidden>Show More News</button></section><section class="p1-gigs" aria-labelledby="p1h"><h2 id="p1h">Seattle Music Calendar</h2>'+
+ P.innerHTML='<div class="p1-player"></div><div class="p1-today" hidden></div><div id="bandsHost"></div><section class="p1-news" aria-labelledby="p1n"><h2 id="p1n">Seattle Music News</h2><ul></ul><button type="button" data-a="news" hidden>Show More News</button></section><section class="p1-gigs" aria-labelledby="p1h"><h2 id="p1h">Seattle Music Calendar</h2>'+
   '<div class="p1-bar" role="group" aria-label="Date">'+[['tonight','Tonight'],['tomorrow','Tomorrow'],['weekend','This Weekend'],['week','Next 7 Days'],['all','All Upcoming']].map(([k,t])=>'<button type="button" data-d="'+k+'" aria-pressed="'+(!S.dt&&S.d===k)+'">'+t+'</button>').join('')+'</div>'+
   '<div class="p1-bar p1-f"><label>Pick a date<input type="date" min="'+today()+'" value="'+E(S.dt)+'"></label><label>Neighborhood or town<select><option value="">All</option></select></label><label>Search<input type="search" placeholder="Band, venue or neighborhood" value="'+E(S.q)+'" autocomplete="off"></label></div>'+
   '<div class="p1-list"><p>Loading shows…</p></div><button type="button" data-a="more" hidden>Show More Days</button> <button type="button" data-a="cal">Other Events</button></section>';
@@ -80,7 +80,7 @@ function build(){
 function sync(){
  const on=view()==='front';let P=document.getElementById('page1');
  if(on){R.setAttribute('data-p1','');const v=document.getElementById('view');if(!v)return;
-  if(!P){P=build();v.parentNode.insertBefore(P,v);if(window.BANDS27)BANDS27.mount();if(window.DIR27)DIR27.mount(document.getElementById('dirHost'));news();list();featured(P)}
+  if(!P){P=build();v.parentNode.insertBefore(P,v);if(window.BANDS27)BANDS27.mount();news();list();featured(P)}
   else if(P.parentNode!==v.parentNode||P.nextElementSibling!==v){/* keep it first in the column */if(P.parentNode!==v.parentNode)v.parentNode.insertBefore(P,v)}
   const host=P.querySelector('.p1-player');if(window.PLAYER27&&!host.firstChild)PLAYER27.place(host);jump();
  }else if(R.hasAttribute('data-p1')){R.removeAttribute('data-p1');if(window.PLAYER27)PLAYER27.place(null);if(P)P.remove();/* the next page opens at its top */scrollTo(0,0)}

@@ -40,12 +40,12 @@ html:not([data-p1]) #page1{display:none!important}
 #page1 .p1-today a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px}
 #page1 .p1-today audio{height:32px;width:min(300px,100%);color-scheme:dark}
 #page1 .p1-today small{font:500 12px/1.4 "Libre Franklin",system-ui,sans-serif;color:#B9C9DE}
-#dir27s{margin:22px 0 10px;border-top:1px solid rgba(143,184,234,.4);padding-top:14px}
+#dir27s{margin:6px 0 10px;min-width:0;color:#fff;font:500 16px/1.5 "Libre Franklin",system-ui,sans-serif;text-align:left}
 #dir27s h2{margin:0 0 10px!important;padding:0!important;background:none!important;font:700 30px/1.2 "Playfair Display",Georgia,serif!important;color:#F3E9D2!important;text-transform:none!important;letter-spacing:0!important}
 #dir27s input{box-sizing:border-box!important;width:100%!important;max-width:none!important;height:44px!important;margin:0 0 8px!important;padding:0 12px!important;background:#0F1F36!important;color:#fff!important;border:1px solid #6688AE!important;border-radius:6px!important;font:500 16px/1.2 "Libre Franklin",system-ui,sans-serif!important}
 #dir27s summary{cursor:pointer;padding:10px 0;font:700 17px/1.4 "Libre Franklin",system-ui,sans-serif;color:#fff}
 #dir27s details{border-bottom:1px solid rgba(143,184,234,.4)}
-#dir27s ul{columns:2;column-gap:28px;padding:0 0 12px!important}
+#dir27s ul{list-style:none!important;margin:0!important;columns:2;column-gap:28px;padding:0 0 12px!important}
 #dir27s li{break-inside:avoid;padding:6px 0!important;margin:0!important}
 #dir27s li :is(a,b){font:700 17px/1.35 "PT Serif",Georgia,serif!important;color:#fff!important;text-decoration:none!important}
 #dir27s li a:is(:hover,:focus-visible){text-decoration:underline!important}

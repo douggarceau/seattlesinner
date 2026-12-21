@@ -1,4 +1,4 @@
-/* Seattle Music Directory on page one (owner, Dec 21, 2026): the only place on the site that lists venues, bars, nightclubs, studios, shops, bookers and radio.
+/* Seattle Music Directory, its own page at /?go=directory (owner, Dec 21, 2026): the only place on the site that lists venues, bars, nightclubs, studios, shops, bookers and radio.
    It replaced the side board, the Seattle Desk and the lists under the bands, which repeated each other.
    Places: data/directory.json and the venue and studio links in the SEATTLE MUSIC LINKS block. Owners and bookers: the public file at douggarceau.com/seattle-desk/data/.
    Everything runs in the reader's browser: no scheduled task. */
@@ -30,8 +30,9 @@ function mount(host){if(!host||host.firstChild)return;
  host.innerHTML='<section id="dir27s" aria-labelledby="d27h"><h2 id="d27h">Seattle Music Directory</h2><input type="search" placeholder="Search a venue, bar, studio, shop or booker" aria-label="Search the music directory" autocomplete="off"><div class="d27-out"><p>Loading…</p></div></section>';
  const S=host.firstChild,i=S.querySelector('input');let t=0;i.value=q;i.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{q=i.value.trim();paint(S)},120)});
  S.addEventListener('toggle',e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g||q)return;if(e.target.open)open.add(g);else open.delete(g)},true);paint(S)}
-function show(n){q=n||'';const i=document.querySelector('#dir27s input');if(i){i.value=q;paint(document.getElementById('dir27s'))}window.P1JUMP='#dir27s';if(STATE.view!=='front')go('front')}
+function show(n){q=n||'';const i=document.querySelector('#dir27s input');if(i){i.value=q;paint(document.getElementById('dir27s'))}if(STATE.view!=='dir')go('dir')}
 /* every old Business Directory button opens it here */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dirNb,.biz27,button[data-dir]');if(!a)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();show('')},true);
 window.DIR27={mount,show};
+mount(document.getElementById('dirHost'));
 })();

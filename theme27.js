@@ -32,10 +32,10 @@ if(C.items){ITEMS.splice(0,ITEMS.length,...C.items.map(([t,v,m,d])=>[t,()=>nav(v
 let cur='Now';
 function mark(explicit=false){const mb=document.querySelector('#nav .more27');if(mb)mb.classList.toggle('on27',/^(Music|Tech|Explore)$/.test(cur));document.querySelectorAll('#nav .nb27').forEach(b=>{if(b.textContent===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const sec=cur==='News'?'news':cur==='Tech'?'tech':cur==='Music'?'music':cur==='Calendar'?'calendar':cur==='Explore'?'explore':'';
- const routes={'Crime Watch':'crime',Politics:'politics',Bands:'bands','Town Hall':'gov'};
+ const routes={'Crime Watch':'crime',Politics:'politics',Bands:'bands','Music Directory':'directory','Town Hall':'gov'};
  const params=new URLSearchParams(location.search);
  const pending=!explicit&&cur==='Now'&&!mark.done&&
-   (SEC0||/^(crime|politics|gov|bands)$/.test(params.get('go')||'')||params.has('cw')||params.has('pol'));
+   (SEC0||/^(crime|politics|gov|bands|directory)$/.test(params.get('go')||'')||params.has('cw')||params.has('pol'));
  const detail=(cur==='Crime Watch'&&params.has('cw'))||(cur==='Politics'&&params.has('pol'));
  try{if(!pending&&!detail&&!params.has('story')){
    const qs=routes[cur]?'?go='+routes[cur]:sec?'?section='+sec:'';
@@ -70,7 +70,7 @@ addEventListener('resize',()=>{clearTimeout(ban27.t);ban27.t=setTimeout(ban27,12
 addEventListener('popstate',ev=>{const t=ev.state&&ev.state.t27tab;if(!t||t===cur||!TABV[t])return;cur=t;SF=t==='Tech'?TECHF:null;MODE=t==='Music'?'music':null;mark()});
 let lastSec='';R.style.setProperty('--brand',C.a||'#E10600');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
 function sec27(){let v='';try{v=STATE.view}catch(_){return}
- const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':v==='crime'?'Crime Watch':v==='politics'?'Politics':v==='bands'?'Bands':v==='search'?'Search':v==='gov'?'Town Hall':null;
+ const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':v==='crime'?'Crime Watch':v==='politics'?'Politics':v==='bands'?'Bands':v==='dir'?'Music Directory':v==='search'?'Search':v==='gov'?'Town Hall':null;
  if(want&&want!==cur){cur=want;mark()}
  if(v!=='read'&&want){try{const h=history.state;if(h&&h.ep&&h.view===v&&h.t27tab!==cur)history.replaceState(Object.assign({},h,{t27tab:cur}),'')}catch(_){}}
  if(!C.sec)return;const k=v==='read'?lastSec:(want?want.toLowerCase():'');if(v!=='read')lastSec=k;
@@ -215,7 +215,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  const ctl=host.querySelector('.ctl27');
  const shortcuts=[];if(!MU&&window.MUSIC27)shortcuts.push(['/','Seattle Music Calendar']);
  if(!MU && document.querySelector('a[href="/major-events/"]'))shortcuts.push(['/major-events/','Major Events & Tickets']);
- if(MU && document.getElementById('music-links'))shortcuts.push(['/#music-links','Seattle music directory']);
+ if(MU && document.getElementById('music-links'))shortcuts.push(['/#music-links','Seattle bands']);
  if(shortcuts.length){
    const links=document.createElement('div');links.className='edition-links';
    for(const [href,title] of shortcuts){const a=document.createElement('a');a.href=href;a.textContent=title;links.append(a)}
@@ -357,7 +357,7 @@ function music27(){let v='';try{v=STATE.view}catch(_){}const K=cur==='Music'?'mu
  const ctl=host.querySelector('.ctl27');
  const shortcuts=[];
  if(!MU && document.querySelector('a[href="/major-events/"]'))shortcuts.push(['/major-events/','Major Events & Tickets']);
- if(MU && document.getElementById('music-links'))shortcuts.push(['/#music-links','Seattle music directory']);
+ if(MU && document.getElementById('music-links'))shortcuts.push(['/#music-links','Seattle bands']);
  if(shortcuts.length){
    const links=document.createElement('div');links.className='edition-links';
    for(const [href,title] of shortcuts){const a=document.createElement('a');a.href=href;a.textContent=title;links.append(a)}
