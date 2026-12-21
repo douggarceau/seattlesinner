@@ -337,8 +337,9 @@ Every Seattle editorial update must read the authorized private source-archive d
 
 ## Page one is the Music page — owner, Dec 21, 2026 (replaces the older front page layout)
 - "move all our cool stuff about bands to page one with the player. top of page one. make the music link first tab" / "below that the gigs and calender. move the news onto a different page" / "same with business listings and tech companies" / "page ones a music page now".
-- Order: Seattle Ten Song Player, Seattle Bands, Seattle Desk, then Gigs and Calendar (page1.js, page1.css). The first tab is "Music" and opens page one.
-- No news, business board, tech boxes or event cards on page one. News stays in the News, Entertainment News and Tech tabs; tech companies on the Tech tab; the business list opens from Business Directory. Nothing was deleted.
+- Order: Seattle Ten Song Player, Seattle Bands, Seattle Desk, Seattle Music News, then the Seattle Music Calendar (page1.js, page1.css). The first tab is "Music" and opens page one.
+- Everything about music is on page one ("page one should be all music because that's my signature thing", "the music should be its own events calendar", "then there can be an other somewhere"): only Seattle-area music news, and a calendar of music only, including the concerts and festivals in data/major-events.json. Every other event (burlesque, theater, art, film, markets, conventions) is on the "Other Events" tab, which carries no music. MUSIC27 in edition27.js decides which calendar an event is in.
+- No other news, business board, tech boxes or event cards on page one. News stays in the News, Entertainment News and Tech tabs; tech companies on the Tech tab; the business list opens from Business Directory. Nothing was deleted.
 
 ## All news is Seattle music news — owner, Dec 21, 2026 ("change all news to seattle music news only")
 - The News tab is headed "Seattle Music News" and shows Seattle-area music stories only, newest first. This replaces the Dec 17 "News is Crime Watch" rule and the Entertainment News, Politics, Tech and Other Stories tabs, which are out of the menu.
