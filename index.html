@@ -4207,7 +4207,7 @@ if(!n.dataset.seaOrder){
  music.style.setProperty('display','none','important');var first=[n.querySelector('.nb27[data-k="now"]'),n.querySelector('.bn27nav'),calendar,n.querySelector('.all27nav'),n.querySelector('.cw27')];
  first.forEach(function(el,i){if(!el)return;el.style.setProperty('order',String([-60,-45,-30,-20,-10][i]),'important');el.style.setProperty('display','inline-flex','important');el.style.setProperty('text-decoration','none','important')});
  var ent=n.querySelector('.ent27t');if(ent){ent.style.setProperty('order','-40','important');first.splice(1,0,ent)}
- n.prepend.apply(n,first);n.dataset.seaOrder='1';
+ n.prepend.apply(n,first.filter(Boolean));n.dataset.seaOrder='1';
 }
 return true}
 function front(){var n=document.getElementById('nav');if(!n)return;var v='';try{v=STATE.view}catch(e){}[['now','Music','front'],['explore','Visit Seattle','visit'],['crime','Crime Watch','crime'],['politics','Politics','politics'],['bands','Bands','bands']].forEach(function(x){var b=n.querySelector('.nb27[data-k="'+x[0]+'"]');if(!b)return;if(b.textContent!==x[1])b.textContent=x[1];if(v===x[2])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});var pq=v==='politics'?'.pol27nav':v==='bands'?'.bn27nav':'';if(pq)n.querySelectorAll('.nb27[aria-current]:not('+pq+')').forEach(function(x){x.removeAttribute('aria-current')})}
