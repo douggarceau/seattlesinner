@@ -95,7 +95,7 @@ function mount(){
   if(b.dataset.a==='soon'){S.soon=!S.soon;paint()}
   else if(b.dataset.a==='clear'){S.q=S.style=S.area='';S.soon=false;q.value='';paint(true)}
   else if(b.dataset.style){S.style=S.style===b.dataset.style?'':b.dataset.style;root.querySelector('[data-f=style]').value=S.style;paint()}
-  else if(b.dataset.l){const g=document.getElementById('bn-'+b.dataset.l);if(g)g.scrollIntoView({block:'start',behavior:'instant'})}});
+  else if(b.dataset.l){const g=document.getElementById('bn-'+b.dataset.l);if(g){g.scrollIntoView({block:'start',behavior:'instant'});requestAnimationFrame(()=>{const n=document.getElementById('nav').getBoundingClientRect(),y=g.getBoundingClientRect().top;if(n.bottom>0&&n.top<90)scrollBy({top:y-n.bottom-10,behavior:'instant'})})}}});
  paint(true);details();
 }
 /* the old address of the list */
