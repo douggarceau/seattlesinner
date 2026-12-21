@@ -1,8 +1,7 @@
 /* Seattle Crime Database (owner, Dec 21, 2026: "make various ways to search all this by categories", "make it a huge
    crime database"). One search over everything on the crime page and nine City of Seattle files, more than 15 million
    records. Loaded only when a reader opens it. The reader's browser asks the city directly: no scheduled job, no data file.
-   Never shown, though some city files carry them: anyone's race, gender, age, birth date or ID number, medical and
-   suicide calls, the narrative text of police shootings, and exact addresses (blocks only).
+   Never shown, though some city files carry them: anyone's race, gender, age, birth date or ID number, the narrative text of police shootings, and exact addresses (blocks only).
    The city left neighborhoods off crime reports before 2017, so those years are matched here by map location (strips).
    Known gaps are stated on the page: over a third of the reports before 2017 have no location, shootings are marked from
    2012, 911 call records and stops carry only a police beat. */
@@ -251,7 +250,7 @@ function mount(host){if(el)return;el=host;
  <div class="cs-dates" hidden><label>From<input type="date" data-cs-f="from" min="2003-01-01"></label><label>To<input type="date" data-cs-f="to" min="2003-01-01"></label></div>
  <div class="cs-facets"></div>
  <p class="cs-kinds"><b>What is in it</b>${B('src',SRC.slice(1))}</p>
- <p class="cs-miss"><b>What is not in it</b> Names of victims and callers, medical calls, and the location of sexual assaults, which police withhold.</p>
+ <p class="cs-miss"><b>What is not in it</b> Names of victims and callers, and the location of sexual assaults, which police withhold.</p>
  ${G.map(g=>`<p>${B('type',[['g-'+g[0],g[1]]],1)}${B('type',g[2])}</p>`).join('')}</details>
  <p class="lc-src">City of Seattle files: ${[['Crime reports','tazs-3rd5'],['Police 911 calls','33kz-ixgy'],['Arrests','9bjs-7a7w'],['Fire 911 calls','kzjm-xkqj'],['Graffiti','jucr-xeky'],['Police shootings','mg5r-efcm'],['Use of force','ppi5-g2bj'],['Complaints against police','hyay-5x7b'],['Police stops','28ny-9ts8']].map(x=>`<a href="https://data.seattle.gov/d/${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}. The city adds new records after they are approved, usually within a few days. A report, an arrest or a complaint is not proof of a crime.</p>`;
   let t=0;host.addEventListener('input',e=>{const k=e.target.dataset.csF;if(k!=='q')return;clearTimeout(t);t=setTimeout(()=>{S.q=e.target.value.trim();run()},450)});
