@@ -389,3 +389,8 @@ Every Seattle editorial update must read the authorized private source-archive d
 ## Coast Guard radio (owner, Dec 22, 2026)
 - The Police Scanner has a "Listen: Coast Guard and Marine" button (Broadcastify feed 30659, Ballard Marine: channels 13, 14, 16 and 22A). No public ICE radio feed was found. Links only.
 - Law Enforcement Links (owner, Dec 22, 2026): a Crime Watch dropdown of official agency pages as name tiles (end of index.html crime view, styles in crimemap.css). No agency seals or logos.
+
+## Today's ten songs: owner, Dec 22, 2026 ("grab a different set of 10 each days totally randomly. do it for all sites that have the player", "automatic")
+- Every day the Ten Song Player opens with ten songs by ten different bands, drawn at random from the date in the site's own time zone, so every visitor sees the same ten. Nobody picks them and there is no scheduled task (player27.js, today()). It never starts by itself: the reader presses Play.
+- A reader's own changes stay in that reader's browser until the next day. "Today's Ten" brings the day's songs back.
+- Clicking a band with a play mark starts its first song at once (bands27.js), and so does the name in Today's Featured Band.

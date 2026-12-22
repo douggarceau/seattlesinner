@@ -52,7 +52,7 @@ function featured(P){
   return fetch('https://itunes.apple.com/lookup?country=US&entity=song&limit=20&id='+id).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
    const T=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.artistId===id&&/^https:\/\/[^/]+\.apple\.com\//.test(x.previewUrl||''));if(!T.length||!box.isConnected)return;
    box.innerHTML='<span>Today’s Featured Band: <a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.name)+'</a></span><audio controls preload="none" aria-label="Songs by '+E(b.name)+'"></audio><small>Clips from Apple Music</small>';
-   const a=box.querySelector('audio');let i=0;a.src=T[0].previewUrl;a.addEventListener('ended',()=>{if(++i<T.length){a.src=T[i].previewUrl;a.play().catch(()=>{})}else{i=0;a.src=T[0].previewUrl}});box.hidden=false;
+   const a=box.querySelector('audio');let i=0;box.querySelector('a').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(a.paused)a.play().catch(()=>{});else a.pause()});a.src=T[0].previewUrl;a.addEventListener('ended',()=>{if(++i<T.length){a.src=T[i].previewUrl;a.play().catch(()=>{})}else{i=0;a.src=T[0].previewUrl}});box.hidden=false;
   })}).catch(()=>{});
 }
 /* the Bands, News and Directory buttons go to their place on this page: nothing is on two pages */

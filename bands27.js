@@ -50,7 +50,10 @@ function stories(b){let L=[];try{L=(window.ALL_STORIES||STORIES).filter(s=>s.pho
  const s=L.filter(x=>x&&x.slug&&r.test([x.title,x.dek].concat(x.body||[]).join(' '))),seen=new Set();return s.filter(x=>!seen.has(x.slug)&&seen.add(x.slug)).sort((a,c)=>String(c.date).localeCompare(String(a.date))).slice(0,4)}
 const name=b=>'<a class="bn-n" href="'+E(b.url)+'" target="_blank" rel="noopener"'+(clips[b.k]?' data-play="'+E(b.k)+'" aria-expanded="false"':'')+'>'+E(b.name)+(clips[b.k]?' <span class="bn-p" aria-hidden="true">▶</span>':'')+'</a>';
 /* Songs: 30-second clips from Apple's public music search, played on this page. data/listen.json holds only the checked artist matches. */
-function shut(){if(P){const a=P.querySelector('audio');if(a)a.pause();P.remove()}P=null;pk='';document.querySelectorAll('a[data-play][aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'))}
+/* one audio element, started inside the click itself: strict browsers refuse sound that starts after the song list has loaded */
+const AU=document.createElement('audio'),HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=',GOT={};AU.controls=true;AU.preload='auto';
+const songs=k=>GOT[k]||(GOT[k]=fetch('https://itunes.apple.com/lookup?country=US&entity=song&limit=40&id='+clips[k]).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete GOT[k];throw e}));
+function shut(){if(P){AU.onended=null;AU.pause();P.remove()}P=null;pk='';document.querySelectorAll('a[data-play][aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'))}
 /* the owner's line, at the top of the list and inside every opened band (Dec 21, 2026) */
 const ADD='<p class="bn-send">If you would like your band added, <a href="mailto:webmaster@seattlesinner.com?subject=Add%20my%20band%20to%20the%20list">contact the Publisher</a> with your links.</p>';
 const spot=(a)=>a.closest('li,article');
@@ -60,13 +63,14 @@ function play(a){
  const b=(bands&&bands.find(x=>x.k===k))||{name:a.dataset.name,url:a.dataset.url||''},box=P=document.createElement('div');box.className='bn-play';box.setAttribute('role','region');box.setAttribute('aria-label','Songs by '+b.name);
  const own=b.url?'<a href="'+E(b.url)+'" target="_blank" rel="noopener">'+E(b.name)+'’s own page</a>':'';
  box.innerHTML='<p>Loading songs…</p>';spot(a).appendChild(box);
- fetch('https://itunes.apple.com/lookup?country=US&entity=song&limit=40&id='+clips[k]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ AU.onended=null;AU.src=HUSH;const w=AU.play();if(w)w.catch(()=>{});
+ songs(k).then(j=>{
   if(P!==box)return;const seen=new Set(),L=(j.results||[]).filter(x=>x.wrapperType==='track'&&x.artistId===clips[k]&&/^https:/.test(x.previewUrl||'')&&!seen.has(flat(x.trackName))&&seen.add(flat(x.trackName))).slice(0,8),who=(j.results||[]).find(x=>x.wrapperType==='artist');
   if(!L.length)throw 0;
-  box.innerHTML='<audio controls preload="none"></audio><ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button>'+(window.PLAYER27?'<button type="button" class="bn-add" data-src="'+E(x.previewUrl)+'" data-n="'+i+'" aria-label="Add '+E(x.trackName)+' to the 10-song player">Add</button>':'')+'</li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>.'+(own?' Full songs: '+own+'.':'')+'</p>'+ADD+'<button type="button" class="bn-x">Close</button>';
-  const au=box.querySelector('audio'),B=[...box.querySelectorAll('[data-i]')];let at=0;
+  box.innerHTML='<ol>'+L.map((x,i)=>'<li><button type="button" data-i="'+i+'">'+E(x.trackName)+'</button>'+(window.PLAYER27?'<button type="button" class="bn-add" data-src="'+E(x.previewUrl)+'" data-n="'+i+'" aria-label="Add '+E(x.trackName)+' to the 10-song player">Add</button>':'')+'</li>').join('')+'</ol><p>30-second clips from <a href="'+E((who&&who.artistLinkUrl)||L[0].trackViewUrl)+'" target="_blank" rel="noopener">Apple Music</a>.'+(own?' Full songs: '+own+'.':'')+'</p>'+ADD+'<button type="button" class="bn-x">Close</button>';
+  box.prepend(AU);const au=AU,B=[...box.querySelectorAll('[data-i]')];let at=0;
   const go1=i=>{at=i;au.src=L[i].previewUrl;B.forEach((x,n)=>x.setAttribute('aria-current',String(n===i)));const q=au.play();if(q)q.catch(()=>{})};
-  au.addEventListener('ended',()=>{if(at+1<L.length)go1(at+1)});
+  au.onended=()=>{if(at+1<L.length)go1(at+1)};
   box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;e.stopPropagation();if(t.classList.contains('bn-x'))shut();else if(t.classList.contains('bn-add')){const x=L[+t.dataset.n];PLAYER27.add({k,band:b.name,title:x.trackName,src:x.previewUrl})}else go1(+t.dataset.i)});
   if(window.PLAYER27)PLAYER27.sync();
   go1(0);
@@ -74,6 +78,8 @@ function play(a){
 }
 /* put the open player back after the list is redrawn */
 function keep(){if(!P)return;const a=document.querySelector('a[data-play="'+pk+'"]');if(!a){shut();return}a.setAttribute('aria-expanded','true');spot(a).appendChild(P)}
+/* the song list starts loading when the pointer reaches the name, so the click plays at once */
+['pointerover','touchstart'].forEach(v=>document.addEventListener(v,e=>{const a=e.target.closest&&e.target.closest('a[data-play]');if(a&&clips[a.dataset.play]&&!GOT[a.dataset.play])songs(a.dataset.play).catch(()=>{})},{passive:true,capture:true}));
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-play]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();play(a)},true);
 const card=b=>{const S5=b.shows.slice(0,5),T=stories(b);
  const line=(t,h)=>h?'<p><b>'+t+':</b> '+h+'</p>':'';
