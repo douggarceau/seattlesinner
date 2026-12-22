@@ -1412,10 +1412,33 @@
         "PRFM December 11–13 is past; no confirmed new date. Easy Street quiz and Carissa's Wierd performance already in calendar. Other selected record stores no new confirmed dates; inaccessible sources retained. No guesses, paid research or outreach.",
         "Category query coverage is 68 attempted, not an assertion of every entity or source reviewed. Unreachable/remaining private URLs recorded; no bypass."
       ],
-      "deployment_status": "Calendar changes prepared; deployment verification pending.",
+      "deployment_status": "Verified both public feeds and all 39 new calendar results; no new articles committed.",
       "historical_completed_categories": 18,
       "prior_rollout_share_paths_retained": 7,
-      "prior_rollout_share_paths_absent": 11
+      "prior_rollout_share_paths_absent": 11,
+      "calendar_data_verified_both": true,
+      "calendar_verified_primary": 39,
+      "calendar_verified_legacy": 39,
+      "calendar_verified_both": 39,
+      "calendar_ui_verified_primary": 39,
+      "calendar_ui_verified_legacy": 39,
+      "calendar_data_count": 1053,
+      "calendar_upcoming_rows_as_of_date": 1037,
+      "calendar_data_identical_both_hash": "FNV1a-32 codepoint 1830874632",
+      "calendar_ui_category_counts": {
+        "theater_shows": 86,
+        "art_film": 445,
+        "tattoo_body_art": 10,
+        "markets_fairs": 28,
+        "family": 2,
+        "community": 64,
+        "more_events": 1
+      },
+      "calendar_ui_note": "Both live JSON feeds match the committed event array. Both public Other Events displays verified 12 Magnolia dates, 16 Pioneer Square/gallery listings, 3 Fatlesque shows, 2 Do Not Disturb performances and 5 Town Hall talks/theater events by calendar search; both Seattle Music Calendar displays verified Rahim AlHaj. Existing nonmusic category options visible. No claim that every retained row is visible or upcoming; 16 past-date source rows retained.",
+      "publication_commit": "f54721062d25f1ff5e001493cfe331186e5ab96f",
+      "legacy_mirror_commit": "b76d7949291babe3cb6f9ba92778dc3f50d04660",
+      "registry_commit": "39d1f449335b12fd68382dffaf0636dbfe8c244d",
+      "verified_at": "2026-12-22 20:39:31 UTC"
     }
   ],
   "closed": {
@@ -1424,6 +1447,10 @@
     "historically_committed_and_verified": 18,
     "never_completed": 50,
     "retained_repository_share_paths": 7,
-    "absent_repository_share_paths": 11
+    "absent_repository_share_paths": 11,
+    "calendar_new_over_seven_days": 839,
+    "calendar_updates_over_seven_days": 1,
+    "calendar_final_data_count": 1053,
+    "verification_at": "2026-12-22 20:39:31 UTC"
   }
 }
