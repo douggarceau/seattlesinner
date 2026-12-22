@@ -3,7 +3,7 @@
   "rollout_start": "2026-12-16",
   "rollout_end": "2026-12-22",
   "policy": "News only, 5 music + 5 nonmusic daily target; final 4+4 target. Reduce proportionally for verification shortfall. One completed story per original category, distinct subjects, internal dates only. Not a profile rollout.",
-  "source_head": "3e289572dd94aebc7bda3c9f8555f0bb2d371910",
+  "source_head": "029a588baa9e26e58796f9cee50a9dc2bfc0f980",
   "records": [
     {
       "category_id": 1,
@@ -1351,6 +1351,79 @@
       "calendar_ui_total": 965,
       "calendar_ui_note": "Both domains show identical selectable nonmusic categories and counts. Raw feed contains 985 rows, UI category counts total 965, a 20-row discrepancy under pre-existing UI filtering/deduplication. New Calligraphic Expressions gallery reception, both Books, Brews & Tattoos events and Strip & Tell verified visible by search on both domains; not all 67 new rows individually UI-verified.",
       "verified_at": "2026-12-21 20:59:30 UTC"
+    },
+    {
+      "date": "2026-12-22",
+      "final_run": true,
+      "prepared": 0,
+      "music": 0,
+      "nonmusic": 0,
+      "unmet": 8,
+      "committed": 0,
+      "verified_primary": 0,
+      "verified_legacy": 0,
+      "verified_both": 0,
+      "remaining_categories_by_both_domains_verified": 50,
+      "remaining_categories_after_commit": 50,
+      "calendar_new": 39,
+      "calendar_updated": 0,
+      "calendar_preserved": 1014,
+      "calendar_total": 1053,
+      "calendar_genres": {
+        "market": 13,
+        "arts": 14,
+        "community": 5,
+        "burlesque": 5,
+        "live": 1,
+        "theater": 1
+      },
+      "registry_counts": {
+        "date": "2026-12-22",
+        "initial_unique_urls": 981,
+        "attempted": 981,
+        "retrieved": 805,
+        "unreachable": 176,
+        "public_attempted": 390,
+        "public_retrieved": 351,
+        "public_unreachable": 39,
+        "private_initial_unique_urls": 1422,
+        "private_attempted": 913,
+        "private_retrieved": 762,
+        "private_unreachable": 151,
+        "private_prior_records": 1618,
+        "private_not_selected": 509,
+        "category_queries": 68,
+        "note": "Initial direct normalized URL sweep plus separate verified supplemental event links; retrieval does not establish review of every linked page. Original 68 categories searched, not restored to site. Unreachable and unselected sources retained for regular desk rotation.",
+        "supplemental_verified_distinct_urls": 32,
+        "supplemental_urls_outside_initial_sweep": 31,
+        "new_public_source_urls": 31,
+        "new_private_source_urls": 31,
+        "private_result_total": 1649,
+        "private_checked_registry_rows": 1138,
+        "private_unselected_registry_rows": 511,
+        "private_not_selected_after_supplemental": 509,
+        "unique_total_including_supplemental": 1012,
+        "unique_retrieved_including_supplemental": 836,
+        "unique_unreachable_including_supplemental": 176
+      },
+      "category_queries": 68,
+      "shortfall_reasons": [
+        "Dec 21 owner hard rule in CLAUDE.md explicitly supersedes all older 68-category/nonmusic-quota tasks. Site has removed What I Cover, and music-only publishing filter rejects stories outside current music/band photo rules. No permissible balanced batch; no articles, no restored pages, no repeat subjects or changes to existing story dates.",
+        "PRFM December 11–13 is past; no confirmed new date. Easy Street quiz and Carissa's Wierd performance already in calendar. Other selected record stores no new confirmed dates; inaccessible sources retained. No guesses, paid research or outreach.",
+        "Category query coverage is 68 attempted, not an assertion of every entity or source reviewed. Unreachable/remaining private URLs recorded; no bypass."
+      ],
+      "deployment_status": "Calendar changes prepared; deployment verification pending.",
+      "historical_completed_categories": 18,
+      "prior_rollout_share_paths_retained": 7,
+      "prior_rollout_share_paths_absent": 11
     }
-  ]
+  ],
+  "closed": {
+    "date": "2026-12-22",
+    "reason": "Scheduled seven-day rollout ended; latest editorial rules superseded original category batch policy.",
+    "historically_committed_and_verified": 18,
+    "never_completed": 50,
+    "retained_repository_share_paths": 7,
+    "absent_repository_share_paths": 11
+  }
 }
