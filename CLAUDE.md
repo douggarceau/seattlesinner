@@ -388,3 +388,4 @@ Every Seattle editorial update must read the authorized private source-archive d
 
 ## Coast Guard radio (owner, Dec 22, 2026)
 - The Police Scanner has a "Listen: Coast Guard and Marine" button (Broadcastify feed 30659, Ballard Marine: channels 13, 14, 16 and 22A). No public ICE radio feed was found. Links only.
+- Law Enforcement Links (owner, Dec 22, 2026): a Crime Watch dropdown of official agency pages as name tiles (end of index.html crime view, styles in crimemap.css). No agency seals or logos.

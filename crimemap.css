@@ -320,3 +320,9 @@ html:has(#night-scene):not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(
 #livecalls .lc-scan a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #6688AE;border-radius:6px;background:#0A1628;font:600 15px/1.2 "Libre Franklin",system-ui,sans-serif;color:#fff;text-decoration:none}
 #livecalls .lc-scan a:hover{border-color:#fff}
 #livecalls .lc-scan span{flex:1 1 100%;font:400 13px/1.4 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
+
+/* official agency links as plain name tiles; agency seals are restricted by federal law (Dec 22, 2026) */
+#cw27 .lel{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:4px 0 6px}
+#cw27 .lel a{display:block;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:12px;text-decoration:none;color:#fff;background:#122440}
+#cw27 .lel b{display:block;font:800 18px/1.15 "Libre Franklin",system-ui,sans-serif}
+#cw27 .lel span{display:block;margin-top:4px;font:400 13px/1.35 "Libre Franklin",system-ui,sans-serif;color:#C9D6E6}
