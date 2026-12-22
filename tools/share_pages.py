@@ -179,6 +179,32 @@ def article_data(x, img):
     return json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
 
 
+def story_photo(x):
+    """Every story page shows a photo (owner, Dec 21, 2026). A crime story with no photo of its own gets the same
+    file photo the site shows: its neighborhood, the courthouse for court news, or Seattle Police (crimephotos.js)."""
+    p = x.get('photo') if isinstance(x.get('photo'), dict) else None
+    if p and p.get('src') and p.get('credit') and not (p.get('graphic') and x.get('topic') == 'crime'):
+        return p
+    if x.get('topic') != 'crime':
+        return None
+    try:
+        js = open(os.path.join(ROOT, 'crimephotos.js'), encoding='utf-8').read()
+        L = json.loads('[' + js.split('const P=[', 1)[1].split('\n];', 1)[0] + ']')
+    except Exception:
+        return p
+    text = f'{x.get("title") or ""} {x.get("dek") or ""}'
+    word = lambda k: re.search(r'(^|[^a-z])' + k + r'($|[^a-z])', text, re.I)
+    named = [f for f in L if f[0][0] not in ('police', 'court', 'state') and any(word(k) for k in f[0])]
+    court = re.search(r'sentenc|charge|court|judge|trial|plead|guilty|prosecut|indict|jail|inmate', text, re.I)
+    police = [f for f in L if f[0][0] == 'police']
+    h = 7
+    for c in x['slug']:
+        h = (h * 31 + ord(c)) & 0xffffffff
+    f = named[0] if named else [f for f in L if f[0][0] == 'court'][0] if court else police[h % len(police)]
+    return {'src': f[1] + '1280' + f[2], 'alt': f[7] + ', a file photo', 'credit': f[4], 'license': f[5], 'license_url': f[6],
+            'page': f[3], 'note': f'File photo: {f[7]}. This is not the scene.'}
+
+
 def article_html(x):
     """The story's own text, readable without scripts."""
     e = lambda v: html.escape(str(v or ''), quote=True)
@@ -187,9 +213,13 @@ def article_html(x):
         out.append(f'<time datetime="{e(x["date"])}">{e(seo_links.nice(x["date"]))}</time>')
     if x.get('dek'):
         out.append(f'<p><em>{e(x["dek"])}</em></p>')
-    if x.get('rollout_undated') and isinstance(x.get('photo'), dict):
-        p = x['photo']
-        out.append(f'<figure><img src="{e(p.get("src"))}" alt="{e(p.get("alt"))}" style="max-width:100%;height:auto"><figcaption>Photo: {e(p.get("credit"))} · <a href="{e(p.get("license_url"))}">{e(p.get("license"))}</a> · <a href="{e(p.get("page"))}">source</a></figcaption></figure>')
+    p = story_photo(x)
+    if p:
+        note = f'{e(p["note"])} ' if p.get('note') else ''
+        lic = f' · <a href="{e(p.get("license_url"))}">{e(p["license"])}</a>' if p.get('license') and str(p.get('license_url') or '').startswith('http') else (f' · {e(p["license"])}' if p.get('license') else '')
+        src = f' · <a href="{e(p["page"])}">source</a>' if str(p.get('page') or '').startswith('http') else ''
+        url = str(p['src']) if str(p['src']).startswith('http') else '/' + str(p['src']).lstrip('/')
+        out.append(f'<figure><img src="{e(url)}" alt="{e(p.get("alt"))}" style="max-width:100%;height:auto"><figcaption>{note}{"Graphic" if p.get("graphic") else "Photo"}: {e(p.get("credit"))}{lic}{src}</figcaption></figure>')
     for p in x.get('body') or []:
         if not isinstance(p, str) or not p.strip():
             continue

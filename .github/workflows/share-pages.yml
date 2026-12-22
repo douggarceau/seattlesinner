@@ -4,7 +4,7 @@ name: Story share pages
 on:
   push:
     branches: [main]
-    paths: [index.html, "data/**", tools/share_pages.py, tools/banned_words.py, tools/banned_extra.json]
+    paths: [index.html, crimephotos.js, "data/**", tools/share_pages.py, tools/banned_words.py, tools/banned_extra.json]
   workflow_dispatch:
 permissions:
   contents: write

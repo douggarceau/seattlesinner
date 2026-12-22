@@ -380,3 +380,8 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Crime stories, crime headlines, police statements, bars and clubs reports, neighborhood lists and crime story pages all show a photo. crimephotos.js does it in the reader's browser, for old items and every new one: the item's own legal photo first, then a file photo of its neighborhood, then the King County Courthouse for court news, then Seattle Police.
 - File photos are real, licensed and credited (Photo Credits at the bottom of Crime Watch), and the caption says it is a file photo and not the scene. Never one that shows a victim, a suspect or an identifiable person, or a private business that could be taken for the place of the crime. To add a neighborhood, add a line to crimephotos.js.
 - A story page with a local news video shows the photo first, then the video. The police lights graphic now shows only if a photo fails to load.
+
+## Site upkeep: Dec 21, 2026
+- Every story page in s/ shows its photo (story_photo in tools/share_pages.py). A crime story without its own photo gets the same file photo the site uses.
+- The small script at the top of index.html makes every part of the page share one download of each data file. Keep it first in the head.
+- Descriptions for search engines, link previews and manifest.webmanifest say what the site carries now: bands, music news, the show calendar and Crime Watch.

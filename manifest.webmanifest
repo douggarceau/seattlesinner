@@ -1,7 +1,7 @@
 {
  "name": "The Guitar Doug Report",
  "short_name": "Guitar Doug",
- "description": "Seattle news, music, food and the city calendar.",
+ "description": "Seattle bands with songs to play, Seattle music news, a calendar of shows and Crime Watch with live 911 calls.",
  "id": "/",
  "start_url": "/?source=app",
  "scope": "/",
