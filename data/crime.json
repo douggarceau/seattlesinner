@@ -2,6 +2,16 @@
  "asof": "2026-12-21T06:15:41-08:00",
  "items": [
   {
+   "kind": "crash",
+   "headline": "Southbound I-5 in Arlington fully reopens after semi-truck crash",
+   "blurb": "",
+   "hood": "Arlington (Snohomish County)",
+   "spd": [],
+   "date": "2026-12-21",
+   "url": "https://mynorthwest.com/chokepoints/arlington-sb-i-5-crash/4314599",
+   "outlet": "MyNorthwest"
+  },
+  {
    "kind": "courts",
    "headline": "Man sentenced to 74 months for two robberies and 11 identity theft counts",
    "blurb": "",
@@ -10,6 +20,26 @@
    "date": "2026-12-18",
    "url": "https://komonews.com/news/operation-crime-justice/man-sentenced-after-conviction-on-11-identity-theft-counts-two-seattle-area-robberies-bellevue-square-federal-way-72-year-old-victim-teen-crime-king-county",
    "outlet": "KOMO News"
+  },
+  {
+   "kind": "arrest",
+   "headline": "Driver arrested on suspicion of DUI after northbound I-5 rollover near Puyallup River Bridge",
+   "blurb": "",
+   "hood": "Puyallup (Pierce County)",
+   "spd": [],
+   "date": "2026-12-18",
+   "url": "https://mynorthwest.com/chokepoints/puyallup-bridge-crash-nb-i-5/4313626",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "crash",
+   "headline": "Crashes block I-5 lanes in Seattle, slowing traffic both directions",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-12-11",
+   "url": "https://www.fox13seattle.com/news/crashes-block-lanes-i-5-seattle",
+   "outlet": "FOX 13 Seattle"
   },
   {
    "kind": "courts",
@@ -42,6 +72,36 @@
    "outlet": "MyNorthwest"
   },
   {
+   "kind": "crash",
+   "headline": "All southbound I-405 lanes near Bothell reopen after collision; hourslong delays remain",
+   "blurb": "",
+   "hood": "Bothell",
+   "spd": [],
+   "date": "2026-12-07",
+   "url": "https://mynorthwest.com/chokepoints/405-collision-bothell-everett/4309044",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "crash",
+   "headline": "Leschi pileup kills 55-year-old man, two more hurt",
+   "blurb": "",
+   "hood": "Leschi",
+   "spd": [],
+   "date": "2026-12-04",
+   "url": "https://mynorthwest.com/crime-blotter/multi-car-crash-in-seattle/4308194",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "crash",
+   "headline": "Jackknifed semi closes southbound I-5 express lanes near Mercer Street for nearly 10 hours; driver cited",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-12-03",
+   "url": "https://mynorthwest.com/chokepoints/mercer-street-i-5-closed/4307620",
+   "outlet": "MyNorthwest"
+  },
+  {
    "kind": "vandalism",
    "headline": "Smashed glass again: Mioposto restaurants hit by their eighth break-in this year",
    "blurb": "",
@@ -59,6 +119,36 @@
    "spd": [],
    "date": "2026-11-16",
    "url": "https://mynorthwest.com/crime-blotter/ballard-burglary-business/4298223",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "other",
+   "headline": "Seattle I-5 express lanes reopen after emergency repairs",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-11-16",
+   "url": "https://www.fox13seattle.com/news/i-5-express-lanes-emergency-repairs",
+   "outlet": "FOX 13"
+  },
+  {
+   "kind": "police",
+   "headline": "Police find no threat in unattended item that closed streets near Capitol Hill precinct",
+   "blurb": "",
+   "hood": "Capitol Hill",
+   "spd": [],
+   "date": "2026-11-16",
+   "url": "https://mynorthwest.com/crime-blotter/seattle-suspicious-package/4300791",
+   "outlet": "MyNorthwest"
+  },
+  {
+   "kind": "police",
+   "headline": "Seattle Police unveil new four-legged robot for arson and bomb investigations",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-11-16",
+   "url": "https://mynorthwest.com/local/seattle-police-robot-arson/4300707",
    "outlet": "MyNorthwest"
   },
   {

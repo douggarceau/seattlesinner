@@ -1838,7 +1838,7 @@ function brief(b){const k=BK[b.kind]||BK.other;return `<a class="bw" href="${esc
   <span class="kick" style="--tc:${k[0]}"><span class="dot"></span>${k[1]}<time>${shortDay(b.date)}</time></span>
   <b>${esc(b.headline)}</b><span class="bwv">${esc(b.venue)}${b.hood?' · '+esc(b.hood):''}</span><p>${esc(b.blurb)}</p><span class="bws">${esc(b.outlet)} →</span></a>`}
 
-const CRK={homicide:['#FFFFFF','Homicide'],shooting:['#FFFFFF','Shooting'],stabbing:['#FFFFFF','Stabbing'],assault:['#DDE1E6','Assault'],robbery:['#DDE1E6','Robbery'],burglary:['#DDE1E6','Burglary'],theft:['#DDE1E6','Theft'],arrest:['#FFFFFF','Arrest'],courts:['#DDE1E6','Courts'],police:['#DDE1E6','Police'],crash:['#DDE1E6','Crash'],fire:['#DDE1E6','Fire'],other:['#8E9196','Crime']};
+const CRK={sexcrime:['#DDE1E6','Sex crime'],kidnap:['#DDE1E6','Kidnapping'],drugs:['#DDE1E6','Drugs'],homeless:['#DDE1E6','Encampment'],fight:['#DDE1E6','Fight'],vandalism:['#DDE1E6','Vandalism'],missing:['#DDE1E6','Missing'],motorcycle:['#DDE1E6','Crash'],arson:['#DDE1E6','Arson'],fraud:['#DDE1E6','Fraud'],homicide:['#FFFFFF','Homicide'],shooting:['#FFFFFF','Shooting'],stabbing:['#FFFFFF','Stabbing'],assault:['#DDE1E6','Assault'],robbery:['#DDE1E6','Robbery'],burglary:['#DDE1E6','Burglary'],theft:['#DDE1E6','Theft'],arrest:['#FFFFFF','Arrest'],courts:['#DDE1E6','Courts'],police:['#DDE1E6','Police'],crash:['#DDE1E6','Crash'],fire:['#DDE1E6','Fire'],other:['#8E9196','Crime']};
 const CITYD={"JT":"Seattle","A1": "Downtown / North End / Chinatown", "A7": "East Seattle", "A15": "Charlestown", "B2": "Roxbury", "B3": "Mattapan", "C6": "South Seattle", "C11": "Dorchester", "D4": "South End / Back Bay / Fenway", "D14": "Allston / Brighton", "E5": "West Roxbury / Roslindale", "E13": "Jamaica Plain", "E18": "Hyde Park"};
 const CW={news:[],asof:'',spd:[],fire:[],t:0,seen:new Set(),hood:''};
 const CWH=["JT"];
@@ -1965,7 +1965,7 @@ function cwxPaint(){const q=id=>document.getElementById(id);if(!CWX||!q('cwxStor
   q('cwxStories').innerHTML=S.map(cwxStory).join('');was.forEach(id=>{const a=document.getElementById(id),d=a&&a.querySelector('details');if(d)d.open=true});
   const used=new Set();S.forEach(s=>(s.sources||[]).forEach(x=>used.add(x[1])));
   const news=[];const nseen=new Set();
-  CWX.c.filter(x=>x.date<=today&&!['crash','fire'].includes(x.kind)).forEach(x=>news.push({photo:x.photo,place:x.hood,date:x.date,h:x.headline,url:x.url,tag:(CRK[x.kind]||CRK.other)[1],src:(x.outlet||'')+(x.hood&&cwxHood(x.hood)!=='Citywide and region'?' · '+x.hood:'')}));
+  CWX.c.filter(x=>x.date<=today).forEach(x=>news.push({photo:x.photo,place:x.hood,date:x.date,h:x.headline,url:x.url,tag:(CRK[x.kind]||CRK.other)[1],src:(x.outlet||'')+(x.hood&&cwxHood(x.hood)!=='Citywide and region'?' · '+x.hood:'')}));
   CWX.n.filter(x=>x.date<=today).forEach(x=>news.push({photo:x.photo,place:x.place,date:x.date,h:x.headline,url:x.url,tag:x.category||'Night scene',src:(x.source||'')+(x.place&&!/^seattle$/i.test(x.place)?' · '+x.place:'')}));
   const NL=news.filter(r=>r.url&&!used.has(r.url)&&!nseen.has(r.url)&&nseen.add(r.url)).sort((a,b)=>b.date.localeCompare(a.date));
   if(q('cwxNews'))q('cwxNews').innerHTML=NL.length?'<div class="cwx-nl">'+NL.map(cwxRow).join('')+'</div>':'';
