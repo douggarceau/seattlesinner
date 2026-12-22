@@ -385,3 +385,6 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Every story page in s/ shows its photo (story_photo in tools/share_pages.py). A crime story without its own photo gets the same file photo the site uses.
 - The small script at the top of index.html makes every part of the page share one download of each data file. Keep it first in the head.
 - Descriptions for search engines, link previews and manifest.webmanifest say what the site carries now: bands, music news, the show calendar and Crime Watch.
+
+## Coast Guard radio (owner, Dec 22, 2026)
+- The Police Scanner has a "Listen: Coast Guard and Marine" button (Broadcastify feed 30659, Ballard Marine: channels 13, 14, 16 and 22A). No public ICE radio feed was found. Links only.
