@@ -45,8 +45,22 @@ LOCAL_CONTACT = '<a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Con
 LOCAL_SCRIPT = '<script src="/imx.js?v=275d4ae670a5" defer></script>'
 
 
+# Google Analytics for the Seattle edition only (same ID as index.html). Other editions have their own.
+LOCAL_ANALYTICS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-6EP1DJLX5Z"></script>'
+                   "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+                   "gtag('js',new Date());gtag('config','G-6EP1DJLX5Z');</script>")
+
+
+def add_analytics(page):
+    """Tag pages readers stay on. Pages that forward to the front page are counted there."""
+    if 'googletagmanager.com/gtag/js' in page or 'location.replace(' in page or 'http-equiv="refresh"' in page:
+        return page
+    return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + LOCAL_ANALYTICS, 1)
+
+
 def seattle_markup(page):
     """Refresh the shared navigation on existing static pages, including unlisted ones."""
+    page = add_analytics(page)
     page = page.replace(NETWORK_CONTACT, LOCAL_CONTACT)
     if '/imx.js' in page:
         return re.sub(r'(<script src="/imx\.js)(?:\?[^"]*)?"', r'\1?v=seattle1217p"', page)
