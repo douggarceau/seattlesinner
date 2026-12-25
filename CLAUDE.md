@@ -2,6 +2,13 @@
 
 These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad coverage and photo directives supersede all earlier music-only and fixed-priority selection rules. Every daily update, routine or helper working in this repo follows them.
 
+## Front page is the Dec 10, 2026 layout (owner, Dec 25, 2026: "return the home page to the way it was before, about dec 10th. keep the updated crime watch but return the rest back to normal. the calendar and crime watch seem to be the big draws so keep those the first tabs")
+- This replaces every page-one, tab-name and tab-order rule below dated Dec 11 to Dec 22, 2026 (including "Page one, top to bottom", "Top row order", the Bands tab, the Ten Song Player on page one, the Music Directory tab, and the removal of Explore, Donate and Advertise).
+- Tab order: Calendar, Crime Watch, Now, News, Music, Explore. Calendar and Crime Watch always stay first, on phones too. The order lives in ITEMS in theme27.js.
+- Crime Watch stays the current version (vCrime in index.html, crimemap.*, crimesearch.js, crimemore.js, crimephotos.js, cmt27.js, vid27.js). Its rules below still apply.
+- The Calendar tab lists every event in data/cal.json. The front page lists and the Music tab show music only.
+- Story, photo, source and no-favorites writing rules are unchanged.
+
 ## No rankings, no favorites (owner hard rule, Dec 21, 2026: "dont show any top 5 or other favoritism")
 - Nothing on the site ranks, picks or favors anyone or anything. No top 5, top 10, best of, picks, favorites, featured, must-see, hottest, most popular, fan polls, countdowns or "worst city" lists, and no story about somebody else's ranking.
 - Lists run A to Z, or by date and time. No band, venue, business or genre goes first because of who it is, how big the room is or how often it plays. Event cards give every show the same chance.
