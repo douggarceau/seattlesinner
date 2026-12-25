@@ -1,6 +1,16 @@
 {
- "asof": "2026-12-21T06:15:41-08:00",
+ "asof": "2026-12-25T06:20:11-08:00",
  "items": [
+  {
+   "kind": "crash",
+   "headline": "Driver flees after car hits tree, shutting down 15th Avenue NW in Ballard",
+   "blurb": "",
+   "hood": "Ballard",
+   "spd": [],
+   "date": "2026-12-23",
+   "url": "https://mynorthwest.com/chokepoints/ballard-driver-car-tree/4315493",
+   "outlet": "MyNorthwest"
+  },
   {
    "kind": "crash",
    "headline": "Southbound I-5 in Arlington fully reopens after semi-truck crash",
