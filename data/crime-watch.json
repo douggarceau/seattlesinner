@@ -1,7 +1,32 @@
 {
- "asof": "2026-12-21",
+ "asof": "2026-12-26",
  "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
  "stories": [
+  {
+   "id": "cw-2026-12-23-jewelry-robbery-charges",
+   "date": "2026-12-23",
+   "published": "2026-12-26",
+   "hood": "Citywide and region",
+   "kind": "Armed robbery",
+   "headline": "Two Seattle men charged in armed jewelry store robbery; police link crew to holdups across the region",
+   "body": [
+    "Two Seattle men, Maurice Allen, 24, and Tyree Lee, 25, are charged with first-degree robbery, first-degree burglary and unlawful imprisonment in the Nov. 25 armed robbery of a North Tacoma jewelry store, KOMO News reported Dec. 23, citing court documents and police. Detectives say four masked men entered the store at about 2:35 p.m.; at least one carried a handgun, and others used axes to smash display cases and take jewelry. KOMO reported the stolen items were worth up to $300,000, and none has been recovered.",
+    "Seattle police arrested one of the men on Dec. 11 with a firearm and a large amount of cash, and the other was arrested Dec. 22, according to Tacoma police; the report did not say which man was arrested on which date. Investigators believe the same group robbed a Lakewood jewelry store in October and struck in Lynnwood and Kent, with robberies every three to four weeks. Kent police separately arrested a 23-year-old Sammamish man on suspicion of conspiracy to commit armed robbery and trafficking in stolen property. Pierce County deputy prosecutor Lisa Wagner said in court documents reported by KOMO, “This was an extremely traumatizing incident for the employees, one of whom had a gun pointed in his head as he was forced to the ground.” The Tacoma investigation is continuing. Both men are presumed innocent."
+   ],
+   "sources": [
+    [
+     "KOMO News, Dec. 23, 2026",
+     "https://komonews.com/news/local/suspects-arrested-in-connection-with-jewelry-heists-in-king-and-pierce-counties-sammamish-conspiracy-lakewood-tacoma-lynnwood-kent-investigation-crime-ak-47"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
   {
    "id": "cw-2026-12-18-cid-gun-arrest",
    "date": "2026-12-18",
@@ -767,6 +792,26 @@
     "https://mynorthwest.com/crime-blotter/renton-swat-homicide-arrest/4313326",
     "https://www.seattleweekly.com/2026/12/18/man-charged-with-renton-murder-at-mcdonalds-parking-lot/",
     "https://www.kiro7.com/news/local/renton-man-charged-with-second-degree-murder-fatal-shooting/3OBWENVJCNHQPP3NWL7UT2SNGQ/"
+   ]
+  },
+  {
+   "id": "sea-jewelry-robbery-crew",
+   "title": "Armed jewelry store robberies in Tacoma, Lakewood, Lynnwood and Kent (Oct. to Nov.)",
+   "area": "Citywide and region",
+   "opened": "2026-12-26",
+   "storyIds": [
+    "cw-2026-12-23-jewelry-robbery-charges"
+   ],
+   "status": "open: two Seattle men charged; Sammamish man arrested on conspiracy",
+   "watch": [
+    "arraignment and plea",
+    "more arrests",
+    "charges in Lakewood, Lynnwood and Kent",
+    "Tacoma police statements"
+   ],
+   "next": "Arraignment, Pierce County Superior Court",
+   "sources": [
+    "https://komonews.com/news/local/suspects-arrested-in-connection-with-jewelry-heists-in-king-and-pierce-counties-sammamish-conspiracy-lakewood-tacoma-lynnwood-kent-investigation-crime-ak-47"
    ]
   }
  ]
