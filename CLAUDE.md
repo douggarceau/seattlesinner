@@ -11,6 +11,11 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - No "Local Music Network" button in the menu (owner removed it, Dec 25, 2026).
 - New Year's decorations (owner, Dec 25, 2026): newyear.js. They turn off on their own Jan 3, 2027, 12:00 a.m. Pacific; do not remove them before then.
 
+## Both addresses match right after every publish (owner, Dec 25, 2026: "supposed to be a pair of identical" sites)
+- seattlesinner.com is copied from this repo by mirror.yml in `douggarceau/seattlesinner-redirect`. Its timer often runs 10 to 20 minutes late, so after every push here (and after the share-pages run it sets off, if any) start the copy at once:
+  `gh api -X POST repos/douggarceau/seattlesinner-redirect/actions/workflows/mirror.yml/dispatches -f ref=main`
+- Then check that both sites show the change before calling it done. If the session cannot reach that repo, the timer still copies it.
+
 ## No rankings, no favorites (owner hard rule, Dec 21, 2026: "dont show any top 5 or other favoritism")
 - Nothing on the site ranks, picks or favors anyone or anything. No top 5, top 10, best of, picks, favorites, featured, must-see, hottest, most popular, fan polls, countdowns or "worst city" lists, and no story about somebody else's ranking.
 - Lists run A to Z, or by date and time. No band, venue, business or genre goes first because of who it is, how big the room is or how often it plays. Event cards give every show the same chance.
