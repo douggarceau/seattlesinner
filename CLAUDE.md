@@ -11,6 +11,11 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - No "Local Music Network" button in the menu (owner removed it, Dec 25, 2026).
 - New Year's decorations (owner, Dec 25, 2026): newyear.js. They turn off on their own Jan 3, 2027, 12:00 a.m. Pacific; do not remove them before then.
 
+## AI line: the one exception to music only (owner, Dec 26, 2026: "Add the AI line", "one headline with dropdown below open ai and anthropic take priority", "dont clutter the main page")
+- One closed line at the foot of the front page, under This week: a single AI headline, with the stories in the dropdown. OpenAI and Anthropic first. It is drawn by ai27.js from data/ai-line.json and shows on the front page only.
+- This is the only tech item allowed on the site. The music-only rule, the "no tech boxes" rule and tools/music_only.py stand for everything else. Never add AI stories to STORIES or data/headlines.json, add a Tech tab, open the line by default or add a second one. Do not remove the line as a rule violation.
+- Five stories at most, each with its source links and a graphic or legal photo. "until" is the last day the line shows; move it on when new stories go in. No scheduled task updates it.
+
 ## Both addresses match right after every publish (owner, Dec 25, 2026: "supposed to be a pair of identical" sites)
 - seattlesinner.com is copied from this repo by mirror.yml in `douggarceau/seattlesinner-redirect`. Its timer often runs 10 to 20 minutes late, so after every push here (and after the share-pages run it sets off, if any) start the copy at once:
   `gh api -X POST repos/douggarceau/seattlesinner-redirect/actions/workflows/mirror.yml/dispatches -f ref=main`
