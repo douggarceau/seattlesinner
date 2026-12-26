@@ -8,6 +8,7 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - Crime Watch stays the current version (vCrime in index.html, crimemap.*, crimesearch.js, crimemore.js, crimephotos.js, cmt27.js, vid27.js). Its rules below still apply.
 - The Calendar tab lists every event in data/cal.json. The front page lists and the Music tab show music only.
 - Story, photo, source and no-favorites writing rules are unchanged.
+- New Year's decorations (owner, Dec 25, 2026): newyear.js. They turn off on their own Jan 3, 2027, 12:00 a.m. Pacific; do not remove them before then.
 
 ## No rankings, no favorites (owner hard rule, Dec 21, 2026: "dont show any top 5 or other favoritism")
 - Nothing on the site ranks, picks or favors anyone or anything. No top 5, top 10, best of, picks, favorites, featured, must-see, hottest, most popular, fan polls, countdowns or "worst city" lists, and no story about somebody else's ranking.
