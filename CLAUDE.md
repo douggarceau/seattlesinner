@@ -4,7 +4,7 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 
 ## Front page is the Dec 10, 2026 layout (owner, Dec 25, 2026: "return the home page to the way it was before, about dec 10th. keep the updated crime watch but return the rest back to normal. the calendar and crime watch seem to be the big draws so keep those the first tabs")
 - This replaces every page-one, tab-name and tab-order rule below dated Dec 11 to Dec 22, 2026 (including "Page one, top to bottom", "Top row order", the Bands tab, the Ten Song Player on page one, the Music Directory tab, and the removal of Explore, Donate and Advertise).
-- Tab order: Calendar, Crime Watch, Now, News, Music, Explore. Calendar and Crime Watch always stay first, on phones too. The order lives in ITEMS in theme27.js.
+- Tab order: Calendar, Crime Watch, Front Page, News, Music, Explore. Calendar and Crime Watch always stay first, on phones too. The order lives in ITEMS in theme27.js.
 - Crime Watch stays the current version (vCrime in index.html, crimemap.*, crimesearch.js, crimemore.js, crimephotos.js, cmt27.js, vid27.js). Its rules below still apply.
 - The Calendar tab lists every event in data/cal.json. The front page lists and the Music tab show music only.
 - Story, photo, source and no-favorites writing rules are unchanged.
