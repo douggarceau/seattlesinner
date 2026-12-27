@@ -1,7 +1,65 @@
 {
- "asof": "2026-12-26",
+ "asof": "2026-12-27",
  "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
  "stories": [
+  {
+   "id": "cw-2026-12-23-seatac-jewelry-robbery",
+   "date": "2026-12-23",
+   "published": "2026-12-27",
+   "hood": "Citywide and region",
+   "kind": "Armed robbery",
+   "headline": "Deputies arrest man after armed robbery of jewelry store at SeaTac’s Mall of Africa; second suspect sought",
+   "body": [
+    "King County sheriff’s deputies arrested a 28-year-old man after two men armed with handguns robbed a jewelry store at the Mall of Africa in SeaTac on the evening of Wednesday, Dec. 23, FOX 13 Seattle reported, citing the Sheriff’s Office and the King County Prosecuting Attorney’s Office. Deputies received 911 calls just after 7 p.m. from the store near Pacific Highway South and South 208th Street, heard a gunshot inside and saw two men with handguns leave through a broken glass door. Employees told deputies the men pointed guns, demanded cash and jewelry and tried to lock an employee in a safe. No injuries were reported.",
+    "The men allegedly took about $100 in cash and thousands of dollars in gold jewelry. Deputies found a duffel bag of jewelry in a nearby wooded area and a signal jammer inside the store, according to the report. Leonardo Aguirre, 28, was arrested and is held on $250,000 bail; court documents cited by FOX 13 refer to a loaded 9mm handgun without a serial number. The second man had not been arrested. Aguirre is presumed innocent."
+   ],
+   "sources": [
+    [
+     "FOX 13 Seattle, Dec. 25, 2026",
+     "https://www.fox13seattle.com/news/mall-of-africa-armed-robbery"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-2026-12-25-lake-city-homicide",
+   "date": "2026-12-25",
+   "published": "2026-12-27",
+   "hood": "Lake City",
+   "kind": "Homicide",
+   "headline": "Man, 42, found shot to death in a car in Lake City on Christmas Day; no suspect in custody",
+   "body": [
+    "A 42-year-old man was found dead from a gunshot wound inside a vehicle in Lake City on Christmas Day, the Seattle Police Department said. According to the department, 911 dispatchers received reports shortly before 4 p.m. Friday, Dec. 25, of an unresponsive man inside a vehicle in the 12700 block of 33rd Avenue Northeast. “Officers arrived and found the victim in the driver’s seat with a gunshot wound,” the department said. Seattle Fire Department personnel pronounced him dead at the scene.",
+    "Crime scene investigators and Homicide Unit detectives responded. “The Homicide Unit will be working to determine the circumstances that led up to the shooting,” the department said, adding, “No suspect is in custody currently.” Police have released no description of a suspect. The case number is 2026-380257, and police ask anyone with information to call the SPD Violent Crimes Tip Line at (206) 233-5000."
+   ],
+   "sources": [
+    [
+     "SPD Blotter, Dec. 25, 2026",
+     "https://spdblotter.seattle.gov/2026/12/25/detectives-investigate-fatal-shooting-in-lake-city/"
+    ],
+    [
+     "KIRO 7, Dec. 25, 2026",
+     "https://www.kiro7.com/news/local/1-man-dead-after-christmas-day-shooting-lake-city-spd-investigating/IB2IQXTNUFGF5HF3WDRSZ4GACU/"
+    ],
+    [
+     "FOX 13 Seattle, Dec. 26, 2026",
+     "https://www.fox13seattle.com/news/deadly-shooting-lake-city"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
   {
    "id": "cw-2026-12-23-jewelry-robbery-charges",
    "date": "2026-12-23",
@@ -495,6 +553,15 @@
  ],
  "statements": [
   {
+   "date": "2026-12-25",
+   "hood": "Lake City",
+   "who": "Seattle Police Department",
+   "headline": "Detectives investigate fatal shooting in Lake City",
+   "summary": "“Detectives are investigating a shooting that left a 42-year-old man dead in Lake City neighborhood.” The department said no suspect is in custody.",
+   "url": "https://spdblotter.seattle.gov/2026/12/25/detectives-investigate-fatal-shooting-in-lake-city/",
+   "source": "SPD Blotter"
+  },
+  {
    "date": "2026-12-18",
    "hood": "Chinatown-International District",
    "who": "Seattle Police Department",
@@ -812,6 +879,45 @@
    "next": "Arraignment, Pierce County Superior Court",
    "sources": [
     "https://komonews.com/news/local/suspects-arrested-in-connection-with-jewelry-heists-in-king-and-pierce-counties-sammamish-conspiracy-lakewood-tacoma-lynnwood-kent-investigation-crime-ak-47"
+   ]
+  },
+  {
+   "id": "sea-lake-city-homicide",
+   "title": "Fatal shooting in a car in Lake City (Dec. 25)",
+   "area": "Lake City",
+   "opened": "2026-12-27",
+   "storyIds": [
+    "cw-2026-12-25-lake-city-homicide"
+   ],
+   "status": "open: no suspect in custody",
+   "watch": [
+    "arrest",
+    "charges",
+    "SPD statements",
+    "medical examiner ruling"
+   ],
+   "next": "",
+   "sources": [
+    "https://spdblotter.seattle.gov/2026/12/25/detectives-investigate-fatal-shooting-in-lake-city/"
+   ]
+  },
+  {
+   "id": "sea-seatac-jewelry-robbery",
+   "title": "Armed robbery of a jewelry store at the Mall of Africa, SeaTac (Dec. 23)",
+   "area": "Citywide and region",
+   "opened": "2026-12-27",
+   "storyIds": [
+    "cw-2026-12-23-seatac-jewelry-robbery"
+   ],
+   "status": "open: one man arrested, held on $250,000 bail; second suspect sought",
+   "watch": [
+    "charges filed",
+    "arraignment",
+    "second arrest"
+   ],
+   "next": "Charging decision, King County Prosecuting Attorney's Office",
+   "sources": [
+    "https://www.fox13seattle.com/news/mall-of-africa-armed-robbery"
    ]
   }
  ]
