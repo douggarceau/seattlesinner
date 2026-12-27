@@ -2,7 +2,7 @@
   "schema_version": 1,
   "hub": "seattle",
   "timezone": "America/Los_Angeles",
-  "last_verified": "2026-12-21",
+  "last_verified": "2026-12-27",
   "events": [
     {
       "id": "qotsa27",
@@ -10,18 +10,20 @@
       "event_type": "Concert",
       "venue": "Climate Pledge Arena",
       "actual_city_state": "Seattle, WA",
-      "event_start": "2027-05-07",
+      "event_start": "2027-05-07T18:30:00",
       "event_end": null,
-      "official_event_url": "https://climatepledgearena.com/events/list/?hide_subsequent_recurrences=1&shortcode=c5c08445&tribe-bar-date=2027-05-01&usheru_archive_term=tribe_events_cat%3A199",
-      "primary_ticket_url": null,
-      "ticket_status": "Announced — check current ticket availability",
-      "general_on_sale_start": null,
+      "official_event_url": "https://climatepledgearena.com/event/queens-of-the-stone-age-27/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F006554AA2D7170",
+      "ticket_status": "Official ticket link available; current inventory not verified",
+      "general_on_sale_start": "2026-10-29T10:00:00",
       "presale_start": null,
       "presale_end": null,
       "source_urls": [
-        "https://climatepledgearena.com/events/list/?hide_subsequent_recurrences=1&shortcode=c5c08445&tribe-bar-date=2027-05-01&usheru_archive_term=tribe_events_cat%3A199"
+        "https://climatepledgearena.com/event/queens-of-the-stone-age-27/",
+        "https://www.ticketmaster.com/event/0F006554AA2D7170",
+        "https://climatepledgearena.com/?eventDisplay=organizer"
       ],
-      "verified_at": "2026-12-16",
+      "verified_at": "2026-12-27",
       "timezone": "America/Los_Angeles"
     },
     {
@@ -65,6 +67,28 @@
       ],
       "notes": "Venue confirms doors at 5:30 PM.",
       "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "stars-on-ice27",
+      "event_name": "Stifel Stars on Ice",
+      "event_type": "Ice show",
+      "venue": "Climate Pledge Arena",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-05-22T19:00:00",
+      "event_end": null,
+      "official_event_url": "https://climatepledgearena.com/event/stars-on-ice-27/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F006584D5F9A1E1",
+      "ticket_status": "Official ticket link available; current inventory not verified",
+      "general_on_sale_start": "2026-12-18T10:00:00",
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://climatepledgearena.com/event/stars-on-ice-27/",
+        "https://www.ticketmaster.com/event/0F006584D5F9A1E1",
+        "https://climatepledgearena.com/back-by-popular-demand-olympic-gold-medalists-return-for-an-all-new-2027-stifel-stars-on-ice-tour/"
+      ],
+      "verified_at": "2026-12-27",
       "timezone": "America/Los_Angeles"
     },
     {
@@ -148,6 +172,28 @@
         "https://bumbershoot.com/"
       ],
       "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "kings-of-leon27",
+      "event_name": "Kings of Leon with Band of Horses and Dexter and The Moonrocks",
+      "event_type": "Concert",
+      "venue": "Climate Pledge Arena",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2027-09-15T19:00:00",
+      "event_end": null,
+      "official_event_url": "https://climatepledgearena.com/kings-of-leon-announce-north-american-dates-for-2027-world-tour/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F006562C4887F64",
+      "ticket_status": "Official ticket link available; current inventory not verified",
+      "general_on_sale_start": "2026-11-13T10:00:00",
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://climatepledgearena.com/kings-of-leon-announce-north-american-dates-for-2027-world-tour/",
+        "https://www.ticketmaster.com/event/0F006562C4887F64",
+        "https://climatepledgearena.com/?eventDisplay=organizer"
+      ],
+      "verified_at": "2026-12-27",
       "timezone": "America/Los_Angeles"
     }
   ]
