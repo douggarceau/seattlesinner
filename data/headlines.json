@@ -1,6 +1,36 @@
 {
- "asof": "2026-12-27",
+ "asof": "2026-12-28T12:00:00Z",
  "items": [
+  {
+   "h": "Pedro the Lion books a February through April 2027 tour",
+   "sum": "The Seattle band plays Orlando on February 26 and Atlanta on March 2, with more Southern, Midwestern and Eastern dates.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=pedro-the-lion-spring-2027-tour",
+   "story": "pedro-the-lion-spring-2027-tour",
+   "town": "Seattle",
+   "date": "2026-12-28",
+   "rank": 5
+  },
+  {
+   "h": "Candlebox lists 2027 concerts, starting April 3 in Kansas City",
+   "sum": "Listings show a May 8 show in Bay Saint Louis, Mississippi, and a September 29 concert in Menlo Park, California.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=candlebox-2027-concert-dates",
+   "story": "candlebox-2027-concert-dates",
+   "town": "Seattle",
+   "date": "2026-12-28",
+   "rank": 5
+  },
+  {
+   "h": "Kim Thayil describes Soundgarden's final album, aimed for 2027",
+   "sum": "The Soundgarden guitarist says the record includes unreleased recordings with Chris Cornell and has no release date yet.",
+   "outlet": "The Guitar Doug Report",
+   "url": "?story=kim-thayil-soundgarden-final-album-2027",
+   "story": "kim-thayil-soundgarden-final-album-2027",
+   "town": "Seattle",
+   "date": "2026-12-28",
+   "rank": 5
+  },
   {
    "h": "The Head and the Heart joins the High Water Festival lineup for April 2027",
    "sum": "The Seattle band is listed for Sunday, April 18, at Riverfront Park in North Charleston, South Carolina.",
