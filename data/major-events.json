@@ -2,7 +2,7 @@
   "schema_version": 1,
   "hub": "seattle",
   "timezone": "America/Los_Angeles",
-  "last_verified": "2026-12-27",
+  "last_verified": "2026-12-28",
   "events": [
     {
       "id": "qotsa27",
@@ -92,6 +92,27 @@
       "timezone": "America/Los_Angeles"
     },
     {
+      "id": "goodguys-pnwn27",
+      "event_name": "39th Griot’s Garage Pacific Northwest Nationals",
+      "event_type": "Custom car show",
+      "venue": "Washington State Fair Event Center",
+      "actual_city_state": "Puyallup, WA",
+      "event_start": "2027-07-23T08:00:00",
+      "event_end": "2027-07-25",
+      "official_event_url": "https://good-guys.com/pnwn",
+      "primary_ticket_url": "https://goodguysrodcustomassociation.ticketspice.com/39th-griots-garage-pacific-northwest-nationals?t=PNWN27Nm",
+      "ticket_status": "Official primary ticket page available; inventory not verified",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://good-guys.com/pnwn",
+        "https://goodguysrodcustomassociation.ticketspice.com/39th-griots-garage-pacific-northwest-nationals?t=PNWN27Nm"
+      ],
+      "verified_at": "2026-12-28",
+      "timezone": "America/Los_Angeles"
+    },
+    {
       "id": "zach27",
       "event_name": "Zach Bryan",
       "event_type": "Concert",
@@ -152,6 +173,27 @@
       ],
       "notes": "Doors at 4 PM; newsletter presale Dec 8 and artist presale Dec 9 were separate windows.",
       "verified_at": "2026-12-16",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "isbell-dbt-remlinger27",
+      "event_name": "Jason Isbell and the 400 Unit & Drive-By Truckers",
+      "event_type": "Concert",
+      "venue": "Remlinger Farms Amphitheatre",
+      "actual_city_state": "Carnation, WA",
+      "event_start": "2027-09-02T18:30:00",
+      "event_end": null,
+      "official_event_url": "https://remlingerfarms.com/jason-isbell-and-the-400-unit-drive-by-truckers/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F006565D249CE98",
+      "ticket_status": "Official primary ticket page available; inventory not verified",
+      "general_on_sale_start": "2026-11-20T10:00:00",
+      "presale_start": "2026-11-19T10:00:00",
+      "presale_end": "2026-11-19T22:00:00",
+      "source_urls": [
+        "https://remlingerfarms.com/jason-isbell-and-the-400-unit-drive-by-truckers/",
+        "https://www.ticketmaster.com/event/0F006565D249CE98"
+      ],
+      "verified_at": "2026-12-28",
       "timezone": "America/Los_Angeles"
     },
     {
