@@ -1,6 +1,26 @@
 {
- "asof": "2026-12-25T06:20:11-08:00",
+ "asof": "2026-12-29T09:20:00-08:00",
  "items": [
+  {
+   "kind": "fire",
+   "headline": "Restaurant fire in West Seattle spreads to second-floor residence",
+   "blurb": "",
+   "hood": "West Seattle",
+   "spd": [],
+   "date": "2026-12-27",
+   "url": "https://www.fox13seattle.com/news/woman-hospitalized-restaurant-fire-west-seattle",
+   "outlet": "FOX 13 Seattle"
+  },
+  {
+   "kind": "theft",
+   "headline": "Community rallies behind Seattle toy store after thieves break in and steal donations",
+   "blurb": "",
+   "hood": "Seattle",
+   "spd": [],
+   "date": "2026-12-23",
+   "url": "https://mynorthwest.com/crime-blotter/seattle-toy-store-thieves/4315461",
+   "outlet": "MyNorthwest"
+  },
   {
    "kind": "crash",
    "headline": "Driver flees after car hits tree, shutting down 15th Avenue NW in Ballard",
@@ -159,17 +179,6 @@
    "spd": [],
    "date": "2026-11-16",
    "url": "https://mynorthwest.com/local/seattle-police-robot-arson/4300707",
-   "outlet": "MyNorthwest"
-  },
-  {
-   "kind": "robbery",
-   "headline": "Gun-toting robbery suspect barricades himself in Rainier Avenue apartment",
-   "blurb": "",
-   "hood": "Rainier Valley",
-   "spd": [],
-   "date": "2026-11-12",
-   "date_approx": true,
-   "url": "https://mynorthwest.com/crime-blotter/robbery-suspect-arrested/4298438",
    "outlet": "MyNorthwest"
   }
  ]
