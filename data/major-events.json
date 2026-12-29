@@ -2,8 +2,30 @@
   "schema_version": 1,
   "hub": "seattle",
   "timezone": "America/Los_Angeles",
-  "last_verified": "2026-12-28",
+  "last_verified": "2026-12-29",
   "events": [
+    {
+      "id": "tacoma-tattoo-expo-2027",
+      "event_name": "Tacoma Tattoo Expo",
+      "event_type": "Tattoo convention",
+      "venue": "Tacoma Dome",
+      "actual_city_state": "Tacoma, WA",
+      "event_start": "2027-03-12T12:00:00",
+      "event_end": "2027-03-14T19:00:00",
+      "official_event_url": "https://www.tacomadome.org/events/detail/tacoma-tattoo-expo-2027",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F0065060F21E4C0",
+      "ticket_status": "Venue confirms on sale; weekend pass; inventory not verified",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.tacomadome.org/events/detail/tacoma-tattoo-expo-2027",
+        "https://www.ticketmaster.com/tacoma-dome-tickets-tacoma/venue/122998?endDate=2027-03-14&startDate=2027-03-12",
+        "https://www.ticketmaster.com/event/0F0065060F21E4C0"
+      ],
+      "verified_at": "2026-12-29",
+      "timezone": "America/Los_Angeles"
+    },
     {
       "id": "qotsa27",
       "event_name": "Queens of the Stone Age",
@@ -92,6 +114,50 @@
       "timezone": "America/Los_Angeles"
     },
     {
+      "id": "remlinger-76-2027",
+      "event_name": "The Teskey Brothers and Durand Jones & The Indications",
+      "event_type": "Concert",
+      "venue": "Remlinger Farms",
+      "actual_city_state": "Carnation, WA",
+      "event_start": "2027-07-10T18:00:00",
+      "event_end": null,
+      "official_event_url": "https://www.stgpresents.org/events/the-teskey-brothers-and-durand-jones-the-indications/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F00656ADD24D36B?brand=remlinger",
+      "ticket_status": "Official primary ticket link confirmed; inventory not verified",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.stgpresents.org/events/the-teskey-brothers-and-durand-jones-the-indications/",
+        "https://www.ticketmaster.com/event/0F00656ADD24D36B?brand=remlinger"
+      ],
+      "verified_at": "2026-12-29",
+      "timezone": "America/Los_Angeles",
+      "notes": "Venue confirms doors 4:30 PM. Sale dates not inferred."
+    },
+    {
+      "id": "remlinger-78-2027",
+      "event_name": "AJR",
+      "event_type": "Concert",
+      "venue": "Remlinger Farms",
+      "actual_city_state": "Carnation, WA",
+      "event_start": "2027-07-17T18:30:00",
+      "event_end": null,
+      "official_event_url": "https://www.stgpresents.org/events/ajr/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F006582B10E8058?brand=remlinger",
+      "ticket_status": "Official primary ticket link confirmed; inventory not verified",
+      "general_on_sale_start": "2026-12-11T10:00:00",
+      "presale_start": "2026-12-10T10:00:00",
+      "presale_end": "2026-12-10T22:00:00",
+      "source_urls": [
+        "https://www.stgpresents.org/events/ajr/",
+        "https://www.ticketmaster.com/event/0F006582B10E8058?brand=remlinger"
+      ],
+      "verified_at": "2026-12-29",
+      "timezone": "America/Los_Angeles",
+      "notes": "Venue confirms doors 5:00 PM. Sale dates not inferred."
+    },
+    {
       "id": "goodguys-pnwn27",
       "event_name": "39th Griot’s Garage Pacific Northwest Nationals",
       "event_type": "Custom car show",
@@ -111,6 +177,28 @@
       ],
       "verified_at": "2026-12-28",
       "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "remlinger-80-2027",
+      "event_name": "Ben Folds Five",
+      "event_type": "Concert",
+      "venue": "Remlinger Farms",
+      "actual_city_state": "Carnation, WA",
+      "event_start": "2027-07-23T19:00:00",
+      "event_end": null,
+      "official_event_url": "https://www.stgpresents.org/events/ben-folds-five/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F00656BC529B8F3?brand=remlinger",
+      "ticket_status": "Official primary ticket link confirmed; inventory not verified",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.stgpresents.org/events/ben-folds-five/",
+        "https://www.ticketmaster.com/event/0F00656BC529B8F3?brand=remlinger"
+      ],
+      "verified_at": "2026-12-29",
+      "timezone": "America/Los_Angeles",
+      "notes": "Venue confirms doors 5:30 PM. Sale dates not inferred."
     },
     {
       "id": "zach27",
