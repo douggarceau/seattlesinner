@@ -4,7 +4,7 @@
 For every story in index.html this writes:
   s/<slug>/index.html   share page with the story's headline, summary and card image
                         (people who open it are sent straight to the story on the site)
-  Each preview uses the publication masthead only. Article text stays on the article.
+  Music stories may use their credited photo. The publication masthead is the fallback.
 Run from the repo root. Safe to run repeatedly; only changed stories are rewritten.
 """
 import hashlib, html, json, os, re, shutil, sys
@@ -145,11 +145,13 @@ def seo_keywords(x):
     return ', '.join(dict.fromkeys(k))
 
 
-def update_archived_mastheads():
+def update_archived_mastheads(known):
     """Keep the links for older stories. Change only the preview metadata."""
     from pathlib import Path
     mast = SITE + '/' + SHARE_ART
     for file in (Path(ROOT) / 's').glob('*/index.html'):
+        if file.parent.name in known:
+            continue
         original = file.read_text(encoding='utf-8')
         head, end, body = original.partition('</head>')
         if not end or 'og:image' not in head:
@@ -167,7 +169,7 @@ def article_data(x, img):
     d = {'@context': 'https://schema.org', '@type': 'NewsArticle',
          'headline': (x['title'] or '')[:110],
          'description': seo_desc(x),
-         'image': [f'{SITE}/{img}'],
+         'image': [img],
          'mainEntityOfPage': f'{SITE}/s/{x["slug"]}/',
          'author': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/'},
          'publisher': {'@type': 'Organization', 'name': NAME, 'url': SITE + '/',
@@ -175,7 +177,10 @@ def article_data(x, img):
     if seo_keywords(x):
         d['keywords'] = seo_keywords(x)
     if x.get('date') and (not x.get('rollout_undated') or x.get('until')):
-        d['datePublished'] = d['dateModified'] = x['date']
+        d['datePublished'] = x['date']
+        d['dateModified'] = x.get('revised') or x['date']
+    if x.get('storyKind'):
+        d['articleSection'] = x['storyKind']
     return json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
 
 
@@ -205,21 +210,58 @@ def story_photo(x):
             'page': f[3], 'note': f'File photo: {f[7]}. This is not the scene.'}
 
 
+def preview(x):
+    """Credit lives in the alternative text and the visible caption on the destination."""
+    p = x.get('photo') or {}
+    if (x.get('topic') == 'music' and x.get('storyKind') and not p.get('graphic')
+            and all(p.get(k) for k in ('credit', 'license', 'page', 'alt'))
+            and re.fullmatch(r'https://[^\s<>"\']+', str(p.get('src') or ''))):
+        return p['src'], f'{p["alt"]} · {p["credit"]} · {p["license"]}'
+    return SITE + '/' + SHARE_ART, NAME
+
+
+def linked_text(text, links, seen):
+    """Link names and original reporting at first mention, before HTML escaping."""
+    pieces = []
+    start = 0
+    while True:
+        candidates = [(text.find(k, start), -len(k), k) for k, url in links.items()
+                      if k and k not in seen and k in text[start:] and re.fullmatch(r'https://[^\s<>"\']+', url)]
+        if not candidates:
+            return ''.join(pieces) + html.escape(text[start:])
+        i, _, key = min(candidates)
+        pieces.append(html.escape(text[start:i]))
+        pieces.append(f'<a href="{html.escape(links[key])}">{html.escape(key)}</a>')
+        seen.add(key)
+        start = i + len(key)
+
+
 def article_html(x):
     """The story's own text, readable without scripts."""
     e = lambda v: html.escape(str(v or ''), quote=True)
     out = [f'<h1>{e(x["title"])}</h1>']
     if x.get('date') and (not x.get('rollout_undated') or x.get('until')):
         out.append(f'<time datetime="{e(x["date"])}">{e(seo_links.nice(x["date"]))}</time>')
+    if x.get('storyKind'):
+        out.append(f' · {e(x["storyKind"])}')
+        if x.get('revised') and x['revised'] != x.get('date'):
+            out.append(f' · Updated {e(seo_links.nice(x["revised"]))}')
     if x.get('dek'):
         out.append(f'<p><em>{e(x["dek"])}</em></p>')
     p = story_photo(x)
     if p:
-        note = f'{e(p["note"])} ' if p.get('note') else ''
+        caption = p.get('note') or (p.get('caption') if x.get('storyKind') else '')
+        note = f'{e(caption)} ' if caption and caption not in p.get('credit', '') else ''
         lic = f' · <a href="{e(p.get("license_url"))}">{e(p["license"])}</a>' if p.get('license') and str(p.get('license_url') or '').startswith('http') else (f' · {e(p["license"])}' if p.get('license') else '')
         src = f' · <a href="{e(p["page"])}">source</a>' if str(p.get('page') or '').startswith('http') else ''
         url = str(p['src']) if str(p['src']).startswith('http') else '/' + str(p['src']).lstrip('/')
         out.append(f'<figure><img src="{e(url)}" alt="{e(p.get("alt"))}" style="max-width:100%;height:auto"><figcaption>{note}{"Graphic" if p.get("graphic") else "Photo"}: {e(p.get("credit"))}{lic}{src}</figcaption></figure>')
+    if x.get('correction'):
+        out.append(f'<aside><strong>Correction · {e(seo_links.nice(x["correctionDate"]))}</strong> {e(x["correction"])}</aside>')
+    if x.get('listen'):
+        out.append(f'<p><a href="{e(x["listen"]["url"])}">{e(x["listen"]["title"])}</a></p>')
+    seen = set()
+    links_in_text = (x.get('links') or {}) if x.get('storyKind') else {}
     for p in x.get('body') or []:
         if not isinstance(p, str) or not p.strip():
             continue
@@ -233,8 +275,12 @@ def article_html(x):
             rows = ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in row) + '</tr>' for row in t.get('rows') or [] if isinstance(row, list))
             out.append(f'<table>{cap}<tr>{head}</tr>{rows}</table>')
             continue
-        out.append(f'<h2>{e(p[3:])}</h2>' if p.startswith('## ') else f'<p>{e(p)}</p>')
-    links = [f'<li><a href="{e(s.get("url"))}">{e(s.get("outlet") or s.get("title") or s.get("url"))}</a></li>'
+        out.append(f'<h2>{e(p[3:])}</h2>' if p.startswith('## ') else f'<p>{linked_text(p, links_in_text, seen)}</p>')
+    def link_title(s):
+        if x.get('storyKind') and s.get('title') and s.get('outlet'):
+            return s['outlet'] + ' · ' + s['title']
+        return s.get('outlet') or s.get('title') or s.get('url')
+    links = [f'<li><a href="{e(s.get("url"))}">{e(link_title(s))}</a></li>'
              for s in (x.get('sources') or []) if isinstance(s, dict) and str(s.get('url') or '').startswith('http')]
     if links:
         out.append('<h2>Sources</h2><ul>' + ''.join(links) + '</ul>')
@@ -273,7 +319,7 @@ def sitemap(L, older=()):
             f'<url><loc>{SITE}/s/</loc><lastmod>{top}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>']
     if os.path.exists(os.path.join(ROOT, 'standards', 'index.html')):
         rows.append(f'<url><loc>{SITE}/standards/</loc></url>')
-    rows += [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><lastmod>{x["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' for x in S]
+    rows += [f'<url><loc>{SITE}/s/{e(x["slug"])}/</loc><lastmod>{x.get("revised") or x["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' for x in S]
     write_if_changed('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 
 
@@ -296,14 +342,22 @@ def news_sitemap(L):
     write_if_changed('news-sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + '\n'.join(rows) + ('\n' if rows else '') + '</urlset>\n')
 
 
-def page(x, img):
+def page(x):
+    img, alt = preview(x)
+    dims = '' if img != SITE + '/' + SHARE_ART else '''<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+'''
     e = lambda v: html.escape(v or '', quote=True)
+    twitter_alt = f'\n<meta name="twitter:image:alt" content="{e(alt)}">' if dims == '' else ''
     url = f'{SITE}/s/{x["slug"]}/'
     dest = f'/?story={x["slug"]}'
     desc = seo_desc(x)
     kw = seo_keywords(x)
     kwtag = f'<meta name="keywords" content="{e(kw)}">\n' if kw else ''
     pubtag = '' if x.get('rollout_undated') and not x.get('until') else f'<meta property="article:published_time" content="{e(x.get("date"))}">'
+    if x.get('revised'):
+        pubtag += f'\n<meta property="article:modified_time" content="{e(x["revised"])}">'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -315,17 +369,14 @@ def page(x, img):
 <meta property="og:title" content="{e(x["title"])}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/{img}">
-<meta property="og:image:secure_url" content="{SITE}/{img}">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(NAME)}">
+<meta property="og:image" content="{e(img)}">
+<meta property="og:image:secure_url" content="{e(img)}">
+{dims}<meta property="og:image:alt" content="{e(alt)}">
 {pubtag}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(x["title"])}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{SITE}/{img}">
+<meta name="twitter:image" content="{e(img)}">{twitter_alt}
 <script type="application/ld+json">{article_data(x, img)}</script>
 <script>location.replace({json.dumps(dest)})</script>
 <link rel="stylesheet" href="/network-type.css?v=1230s1"><link rel="stylesheet" href="/network-reading.css?v=1230s1">
@@ -334,21 +385,46 @@ def page(x, img):
 '''
 
 
+def redirects():
+    # The reader and /s/ pages share the same map. Rebuilds must never relist duplicates.
+    src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    raw = src.partition('const STORY_REDIRECTS=')[2]
+    return json.JSONDecoder().raw_decode(raw)[0] if raw else {}
+
+
+def alias_page(x):
+    dest = '/?story=' + x['slug']
+    head = page(x).split('<script type="application/ld+json">', 1)[0]
+    return head + f'''<meta name="robots" content="noindex,follow">
+<script>location.replace({json.dumps(dest)})</script>
+<meta http-equiv="refresh" content="0;url={dest}">
+</head><body><main><a href="{dest}">{html.escape(x["title"])}</a></main></body></html>
+'''
+
+
 def main():
     global LINKS
     music_only.run()
     L = stories()
-    known = known_slugs() | {x['slug'] for x in L}
+    targets = {x['slug']: x for x in L}
+    aliases = redirects()
+    known = known_slugs() | set(targets) | set(aliases)
     LINKS = seo_links.Links(ROOT, SITE, NAME)
     older = LINKS.older(known)
     LINKS.arrange(listed(L) + older)
     for x in L:
-        img = SHARE_ART
         d = os.path.join(ROOT, 's', x['slug']); os.makedirs(d, exist_ok=True)
-        p = os.path.join(d, 'index.html'); new = page(x, img)
+        p = os.path.join(d, 'index.html'); new = page(x)
         if not os.path.exists(p) or open(p, encoding='utf-8').read() != new:
             open(p, 'w', encoding='utf-8').write(new)
-    update_archived_mastheads()
+    for old, target in aliases.items():
+        if old in targets or not re.fullmatch(r'[a-z0-9-]+', old):
+            raise ValueError(f'Invalid or duplicate story alias {old}')
+        if target not in targets:
+            continue  # Keep the last generated link if a future run retires the destination.
+        os.makedirs(os.path.join(ROOT, 's', old), exist_ok=True)
+        write_if_changed(f's/{old}/index.html', alias_page(targets[target]))
+    update_archived_mastheads(known)
     LINKS.refresh_older(known)
     # The archive lists all published stories. Keep distribution rules separate.
     LINKS.arrange(L + older)

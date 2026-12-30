@@ -178,7 +178,8 @@ class Links:
                 open(p, 'w', encoding='utf-8').write(new)
 
     def item(self, x, date=False):
-        return f'<li><a href="{self.path}s/{E(x["slug"])}/">{E(x["title"])}</a>{" · " + nice(x["date"]) if date else ""}</li>'
+        kind = ' · ' + E(x['storyKind']) if date and x.get('storyKind') else ''
+        return f'<li><a href="{self.path}s/{E(x["slug"])}/">{E(x["title"])}</a>{kind}{" · " + nice(x["date"]) if date else ""}</li>'
 
     def more(self, slug):
         """Links to the neighbouring stories. Only neighbours, so a new story changes a few pages, not all."""
