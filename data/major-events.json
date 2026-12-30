@@ -2,7 +2,7 @@
   "schema_version": 1,
   "hub": "seattle",
   "timezone": "America/Los_Angeles",
-  "last_verified": "2026-12-29",
+  "last_verified": "2026-12-30",
   "events": [
     {
       "id": "tacoma-tattoo-expo-2027",
@@ -222,6 +222,28 @@
       "timezone": "America/Los_Angeles"
     },
     {
+      "id": "nhra-northwest-nationals-2027",
+      "event_name": "Muckleshoot Casino Resort NHRA Northwest Nationals",
+      "event_type": "Motorsport / hot rods",
+      "venue": "Pacific Raceways",
+      "actual_city_state": "Kent, WA",
+      "event_start": "2027-07-30",
+      "event_end": "2027-08-01",
+      "official_event_url": "https://www.nhra.com/schedule/2027/nhra-mission-foods-drag-racing-series/muckleshoot-casino-resort-nhra-northwest",
+      "primary_ticket_url": "https://nhra.evenue.net/list/SW",
+      "ticket_status": "Organizer publishes primary purchase link; general-sale date, inventory and complete race times not verified",
+      "general_on_sale_start": null,
+      "presale_start": null,
+      "presale_end": null,
+      "source_urls": [
+        "https://www.nhra.com/schedule/2027/nhra-mission-foods-drag-racing-series/muckleshoot-casino-resort-nhra-northwest",
+        "https://pacificraceways.com/schedule/nhra-northwest-nationals-2026/",
+        "https://nhra.evenue.net/list/SW"
+      ],
+      "verified_at": "2026-12-30",
+      "timezone": "America/Los_Angeles"
+    },
+    {
       "id": "fob27",
       "event_name": "Fall Out Boy",
       "event_type": "Concert",
@@ -324,6 +346,27 @@
         "https://climatepledgearena.com/?eventDisplay=organizer"
       ],
       "verified_at": "2026-12-27",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "taskmaster-live-seattle-2028",
+      "event_name": "Taskmaster Live On Stage: The World Tour",
+      "event_type": "Comedy / live entertainment",
+      "venue": "Climate Pledge Arena",
+      "actual_city_state": "Seattle, WA",
+      "event_start": "2028-01-08",
+      "event_end": null,
+      "official_event_url": "https://climatepledgearena.com/greg-davies-and-alex-horneto-bring-taskmaster-live-arena-world-tour-across-north-america-and-canada/",
+      "primary_ticket_url": "https://www.ticketmaster.com/event/0F006584D5F9A1E1",
+      "ticket_status": "Venue announces mailing-list presale February 2 and general sale February 4, 2027; event time inconsistent between press release and calendar, confirm before attendance",
+      "general_on_sale_start": "2027-02-04T10:00:00",
+      "presale_start": "2027-02-02T10:00:00",
+      "presale_end": null,
+      "source_urls": [
+        "https://climatepledgearena.com/greg-davies-and-alex-horneto-bring-taskmaster-live-arena-world-tour-across-north-america-and-canada/",
+        "https://www.ticketmaster.com/event/0F006584D5F9A1E1"
+      ],
+      "verified_at": "2026-12-30",
       "timezone": "America/Los_Angeles"
     }
   ]
