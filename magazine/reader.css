@@ -205,3 +205,17 @@
  #book .pg .fo:has(.readFull) i{margin-right:auto}
  #book .fp .continue,#book .sd2 .continue{order:7;background:transparent;color:#fff;border-top:1px solid #888;padding:12px 0 0}
 }
+
+@media(min-width:981px){
+ #book #g4 .fo .readFull,#book #g6 .fo .readFull{display:none}
+ #book #g4 .fo,#book #g6 .fo{bottom:19px}
+ #book .ox .bd{font-size:17px;line-height:22px}
+ #book .ox .pq{margin-top:22px}
+ #book .cn .mb p br{display:block}
+ #book .cn .mb p a{margin:0}
+ #book .cn .mb p{font-size:13px;line-height:18px}
+ #book .cn .g .big{height:215px}
+ #book .cn .g>div{scrollbar-gutter:stable}
+ #book #g2 .g li a{padding-block:4px}
+ #book .mj .bt1{bottom:62px}
+}
