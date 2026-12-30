@@ -16,6 +16,7 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 ## Front page mix: new bands and older bands (owner, Dec 30, 2026)
 - "It's supposed to be a mix, anyways, of new bands and old"; "for every three stories, have two new bands and maybe one old one, or three new bands and one old one." The front page runs three new-band stories, then one older-band story, repeating, newest first within each group. `frontMix()` in index.html does it.
 - Every new story in STORIES needs `"era": "new"` or `"era": "older"`. New means the act's first record or first shows came in 2006 or later; everything else is older. A story with no mark counts as older, so mark each one. The mark is never shown to readers, and neither are the words "new band".
+- Feature Stories (owner, Dec 30, 2026: "make sure the long long stories u wrote this morning are inserted back in"): every story with `"storyKind": "Feature"` shows in its own list, on the front page under News (seven headlines, three new bands to one older, the rest under "More feature stories") and at the top of News (all of them, newest first). Headlines only, no pictures, reading times or word counts. Never drop or shorten a feature; `featureStories()` and `featureFront()` in index.html fill both lists.
 - News and All Stories stay plain newest first. Never change a story's date to move it.
 - Look for new local bands first when choosing the daily stories.
 
