@@ -205,6 +205,12 @@ a.h:hover{text-shadow:0 0 16px rgba(255,255,255,.55)}
 .lt .ld{position:absolute;inset:60px 0 auto;display:block}.lt .ld .ph{height:300px}.lt .ld h2{font:900 34px/32px var(--ar);font-stretch:68%;text-transform:uppercase;letter-spacing:-.012em;margin:9px 0 5px;text-wrap:balance}.lt .ld p{font:500 13px/16px var(--nn);color:#dcdbd8}.lt .ld .cp{padding-top:3px}.lt .ls{columns:2;font-size:13px;line-height:16px}.lt .ls b{font-size:14.6px;line-height:16.4px;display:block}.lt .ls a{padding-bottom:7px}#la{top:500px}#lb{inset:60px 0 62px}
 .al{position:absolute;inset:auto 0 0;font:500 13px/17px var(--nn);display:flex;flex-direction:column-reverse}.al .mo{align-self:start;color:#fff;font-weight:700;border-bottom:1px solid #8b8a87;margin-top:6px}.al details{background:#19191a;border-top:1px solid #57565a;border-bottom:1px solid #57565a}.al details>div{max-height:430px;overflow:auto;padding:4px 0 8px}.al summary{cursor:pointer;color:#fff;font-weight:700;padding:5px 0}.al p{margin:0 0 7px}.al h3{font:700 15px/18px var(--nn);margin:8px 0 3px}.al div a{border-bottom:1px solid #8b8a87;margin-right:10px}
 @media(max-width:760px){.lt .ld,.al{position:static}.lt .ld{padding-top:14px}.lt .ld .ph{height:74vw}.lt .ld h2{font-size:9.4vw;line-height:.96}.lt .ld p{font-size:17px;line-height:23px}.lt .ls{columns:1;font-size:16px;line-height:21px}.lt .ls b{font-size:19px;line-height:23px}.al{font-size:16px;line-height:22px;margin-top:16px}.al summary{padding:11px 0}.al h3{font-size:19px;line-height:23px}.al .mo{margin-top:14px}.al details>div{max-height:none}}
+
+.lt .nw-item{display:block;break-inside:avoid;border-bottom:1px solid #444;padding:0 0 9px;margin:0 0 8px}
+.lt .nw-pic{display:block;min-width:0;margin:0 0 5px}.lt .nw-pic img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 32%;border:1px solid #555}
+.lt .nw-pic small{display:block;font:500 9px/11px var(--lf);color:#c4c4c4;margin:3px 0 0;overflow-wrap:anywhere}
+.lt .ld .ph img{filter:contrast(1.01) saturate(.88)}
+@media(max-width:760px){.lt .nw-item{padding:0 0 14px;margin:0 0 14px}.lt .nw-pic small{font-size:11px;line-height:14px}}
 </style></head><body>
 <nav aria-label="Sections"><div class="w" id="tabs"></div></nav>
 <div id="res" hidden></div>
@@ -257,7 +263,7 @@ const ent=(p,s,n)=>{const [a,b]=n?cut(s,n):[NM[s.id],s.t];return `<li><a class="
 const hd=s=>e(s.t);
 const NEWS=LIVE.filter(s=>s&&s.slug&&s.title&&s.topic==='music'&&!/^(nat|heart)-/.test(s.slug)&&s.photo&&s.photo.src&&(!s.until||s.until>=TD)).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.published_at||'').localeCompare(String(a.published_at||'')));
 if(!NEWS.length)S.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(s=>NEWS.push({slug:s.id,title:s.t,dek:s.dek,date:s.date,photo:{src:s.src,alt:s.alt,credit:s.cr,license:s.lic}}));
-const N0=NEWS[0],nws=a=>[...new Set(a.map(x=>x.date))].map(d=>`<h2>${day(d,{weekday:'long',month:'long',day:'numeric'})}</h2>`+a.filter(x=>x.date===d).map(x=>`<a href="/s/${u(x.slug)}/"><b>${e(x.title)}</b></a>`).join('')).join('');
+const N0=NEWS[0],nws=a=>[...new Set(a.map(x=>x.date))].map(d=>`<h2>${day(d,{weekday:'long',month:'long',day:'numeric'})}</h2>`+a.filter(x=>x.date===d).map(x=>`<a class="nw-item" href="/s/${u(x.slug)}/">${x.photo&&x.photo.src&&x.photo.alt&&x.photo.credit&&x.photo.license&&!x.photo.graphic?`<span class="nw-pic"><img src="${u(x.photo.src)}" alt="${u(x.photo.alt)}" loading="lazy" decoding="async" onerror="this.closest(\'.nw-pic\').remove()"><small>Photo: ${e(x.photo.credit)} · ${e(x.photo.license)} · cropped</small></span>`:""}<b>${e(x.title)}</b></a>`).join('')).join('');
 const shows=L2=>[...new Set(L2.map(x=>x.d))].map(d=>`<h2>${day(d,{weekday:'long',month:'long',day:'numeric'})}</h2>`+L2.filter(x=>x.d===d).map(x=>`<a href="${u(x.u)}" target="_blank" rel="noopener" data-i="${E.indexOf(x)}"><b>${e(x.a)}</b> ${e(x.v)}, ${e(x.h)}. ${e([x.tm,x.p,x.g].filter(Boolean).map(v=>v.replace(/(\d) ([AP]M)/g,'$1\u00a0$2').replace(/^No charge/,'No\u00a0charge').replace('All ages','All\u00a0ages')).join(', '))}</a>`).join('')).join('');
 const PG=[
 /*1*/['cv','Cover',()=>`<div class="c"><p class="sky"><span>${[['Alice in Chains',14],['Queensr\u00ffche',3],['Monsterwatch',8],['Ayron Jones',9]].map(a=>`<a href="#p${a[1]}">${a[0]}</a>`).join('')}</span><span>${ISSUE}</span></p>
