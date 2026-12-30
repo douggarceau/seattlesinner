@@ -148,7 +148,7 @@ function news27(){let v='';try{v=STATE.view}catch(_){}R.classList.toggle('sec27'
  const grp=d=>d>=td?'Today':d>=yd?'Yesterday':d>=wk?'Earlier this week':'Older';
  const isTech=cur==='Tech';const title=isTech?'Tech':'News';
  const nd2=L.reduce((m,s)=>String(s.date||'')>m?String(s.date||''):m,'');const lead=L.find(s=>s.lead&&String(s.date||'')>=nd2)||L.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];const rest=L.filter(s=>s!==lead);
- const row=s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'">'+gdrPhoto(s)+'<h3 style="font-size:20px!important;line-height:1.25!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+'<span class="m">'+day(s.date)+(s.minutes>2?' · '+s.minutes+' min read':'')+'</span></a>';
+ const row=s=>'<a class="row27" href="?story='+encodeURIComponent(s.slug)+'" data-story="'+E(s.slug)+'">'+gdrPhoto(s)+'<h3 style="font-size:20px!important;line-height:1.25!important">'+E(s.title)+'</h3>'+(s.dek?'<p>'+E(s.dek)+'</p>':'')+'<span class="m">'+day(s.date)+'</span></a>';
  let html='<section id="news27" aria-labelledby="n27h"><h1 id="n27h" style="font-size:clamp(34px,4vw,48px)!important">'+title+'</h1><p class="cnt">'+(L.length?L.length+' stories, newest first':'No '+(isTech?'tech ':'')+'stories yet. New ones will appear here.')+'</p>';
  if(lead)html+='<a class="lead27" href="?story='+encodeURIComponent(lead.slug)+'" data-story="'+E(lead.slug)+'">'+gdrPhoto(lead,true)+'<span class="m">'+day(lead.date)+'</span><h2>'+E(lead.title)+'</h2>'+(lead.dek?'<p>'+E(lead.dek)+'</p>':'')+'<span class="go">Read the story →</span></a>';
  html+=(rest.length?'<h2 class="lh">Latest</h2>':'')+'<div class="list27">';let g='';

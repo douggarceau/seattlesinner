@@ -448,3 +448,6 @@ Every Seattle editorial update must read the authorized private source-archive d
 - The name at the top is the magazine's cut-paper lettering (`img/gdr-name.webp`, two lines on phones: `img/gdr-name-2.webp`). It links to the magazine.
 - Photos in the Calendar, Music, Explore and search lists come from `mag-photos.js` and `data/list-photos.json`: licensed photos of that exact artist, venue or place, with credit and license, shown in black and white. Add a photo as a line in `tools/list_photos.py`, then run `python3 tools/list_photos.py` from the repository root. Never use a stand-in person, a generated picture or a photo with no license. A listing with no photo gets the plain panel with the venue's name.
 - Ways back: branches `backup/before-no-blue-2026-12-30` and `backup/before-photos-2026-12-30`.
+
+## No reading times (owner, Dec 30, 2026)
+- Owner: "get rid of the number og monutes it takes to read things". No "min read" or any other reading time anywhere: lists, search, story pages, the magazine, All Stories, print. Dates stay. Never add one back.

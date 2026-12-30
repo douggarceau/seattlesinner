@@ -264,7 +264,7 @@ const bd=(s,c='',a=0,b=9,dc='')=>`<div class="bd ${c}">${s.intro.slice(a,b).map(
 const src=s=>`<p class="sr">Reported from ${s.so.filter((o,i,a)=>o[0]!=='Watch video'&&a.findIndex(x=>x[0]===o[0])===i).slice(0,2).map(o=>`<a href="${u(o[2])}" target="_blank" rel="noopener">${e(o[0])}</a>`).join(', ')}</p>`;
 const nb=s=>e(s).replace(/ /g,'&nbsp;').replace(/-/g,'&#8209;');
 const readURL=(s,n=s.pg)=>'/?story='+u(s.id)+'&amp;issue='+n;
-const readLink=(s,n=s.pg)=>`<a class="readFull" href="${readURL(s,n)}" aria-label="Read full feature on ${u(s.nm)}, ${s.min} minutes">Read full feature · ${s.min} min →</a>`;
+const readLink=(s,n=s.pg)=>`<a class="readFull" href="${readURL(s,n)}" aria-label="Read full feature on ${u(s.nm)}">Read full feature →</a>`;
 const BYL=s=>`<p class="by">By The Guitar Doug Report${readLink(s)}</p>`;
 /* the headline is split for size only: the words stay in order */
 const cut=(s,n)=>[s.t.slice(0,n.length),s.t.slice(n.length).trim()];
