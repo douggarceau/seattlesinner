@@ -1,0 +1,21 @@
+/* The magazine front page (owner, Dec 30, 2026: "post it and change the site").
+   Lays /magazine/ over the front page only. Every other address and tab works as before, and if the magazine
+   does not load the regular front page shows. To go back: remove the mag27.js line from index.html. */
+(()=>{const q=window.ENTRY27||location.search,H=location.hash;let P;try{P=new URLSearchParams(q)}catch(_){return}
+if(P.has('classic')||self!==top)return;
+/* an address that asks for something else goes straight there */
+const other=[...P.keys()].some(k=>!/^(utm_.*|fbclid|gclid|ref|source|v|nostats|stats)$/.test(k))||(H.length>1&&!/^#p\d+$/.test(H));
+const R=document.documentElement;let f=null,ok=false,dead=false,left=other,t=0;
+const st=document.createElement('style');st.textContent='#mag27{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:2147483000;background:#060606;display:none}html.mag27{overflow:hidden!important;background:#060606!important}html.mag27 body{opacity:1!important}html.mag27 #mag27{display:block}html.mag27 body>*:not(#mag27){display:none!important}';document.head.append(st);
+const view=()=>{try{return STATE.view}catch(_){return'front'}};
+const make=()=>{f=document.createElement('iframe');f.id='mag27';f.title='The Guitar Doug Report magazine';f.src='/magazine/'+(/^#p\d+$/.test(H)?H:'');document.body.prepend(f);t=setTimeout(()=>{if(!ok){dead=true;sync()}},12000)};
+const sync=()=>{const front=view()==='front';if(!front)left=false;const on=!dead&&front&&!left;if(on&&!f)make();if(R.classList.contains('mag27')!==on){R.classList.toggle('mag27',on);if(!on)setTimeout(()=>dispatchEvent(new Event("resize")),30);if(on&&ok)try{f.contentWindow.focus()}catch(_){}}};
+window.MAG27={ready(){ok=true;clearTimeout(t);dead=false;sync()},back:(()=>{try{return performance.getEntriesByType('navigation')[0].type==='back_forward'}catch(_){return false}})(),
+stories:()=>new Promise(r=>{const a=Date.now(),g=()=>{let L=null;try{L=STORIES}catch(_){}if(L)r(L.map(s=>s));else if(Date.now()-a>8000)r([]);else setTimeout(g,40)};g()})};
+sync();
+/* Front Page, the name at the top and any other way back to the front open the magazine again */
+addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nav .nb27[data-k="now"],.wm27')){left=false;setTimeout(sync,0)}},true);
+const go=()=>{const v=document.getElementById('view');if(v)new MutationObserver(sync).observe(v,{childList:true});setInterval(sync,300);
+/* a search started in the magazine carries on on the site's own search page */
+const w=P.get('find27');if(w){let n=0;const s=setInterval(()=>{try{STATE.q=w.slice(0,80);window.go('search');clearInterval(s)}catch(_){if(++n>60)clearInterval(s)}},120)}};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();

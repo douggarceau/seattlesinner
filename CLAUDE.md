@@ -2,6 +2,13 @@
 
 These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad coverage and photo directives supersede all earlier music-only and fixed-priority selection rules. Every daily update, routine or helper working in this repo follows them.
 
+## The front page is a magazine (owner, Dec 30, 2026: "ok post it and change the sight")
+- The front page opens as a rock magazine with turning pages: `magazine/index.html`, laid over the front page by `mag27.js` (one script line right after `<body>` in index.html). It shows on the front page only. Every other address, tab and story page works as before. This replaces the Dec 16 "no cover" rule.
+- To put the regular front page back: remove that one `mag27.js` line from index.html. The regular front page is still there under it, and shows by itself if the magazine does not load. `/?classic=1` opens it.
+- Daily story and calendar work does not change. Pages 10 and 11, Latest Stories, are drawn from STORIES in index.html (topic "music", newest first), and pages 17 to 19 from data/cal.json, in the reader's browser. Never write daily stories into magazine/index.html.
+- The cover and feature pages are the January 2027 issue: Mike McCready on the cover, half big Seattle names and half club bands, only with strong professional photos. Their text sits in the data block of magazine/index.html. Correct a fact there when the story itself is corrected.
+- Look, set by the owner: ransom-note name, charcoal pages, white bars, no red, no blue, no green, no gold. Heart is left out of the magazine; its stories stay in News. No taglines, no picks, no "free".
+
 ## Front page is the Dec 10, 2026 layout (owner, Dec 25, 2026: "return the home page to the way it was before, about dec 10th. keep the updated crime watch but return the rest back to normal. the calendar and crime watch seem to be the big draws so keep those the first tabs")
 - This replaces every page-one, tab-name and tab-order rule below dated Dec 11 to Dec 22, 2026 (including "Page one, top to bottom", "Top row order", the Bands tab, the Ten Song Player on page one, the Music Directory tab, and the removal of Explore, Donate and Advertise).
 - Tab order: Calendar, Crime Watch, Front Page, News, Music, Explore. Calendar and Crime Watch always stay first, on phones too. The order lives in ITEMS in theme27.js.
