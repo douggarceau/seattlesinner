@@ -450,4 +450,4 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Ways back: branches `backup/before-no-blue-2026-12-30` and `backup/before-photos-2026-12-30`.
 
 ## No reading times (owner, Dec 30, 2026)
-- Owner: "get rid of the number og monutes it takes to read things". No "min read" or any other reading time anywhere: lists, search, story pages, the magazine, All Stories, print. Dates stay. Never add one back.
+- Owner: "get rid of the number og monutes it takes to read things". No "min read", reading time or word count shown to readers anywhere: lists, search, story pages, the magazine, All Stories, print. Dates stay. Never add one back.
