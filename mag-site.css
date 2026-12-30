@@ -219,3 +219,24 @@
   #view #find27 button,#view #find27 summary{color:#111!important;-webkit-text-fill-color:#111!important}
  }
 }
+@layer mag {
+@media screen {
+ html:not(.mag27) .clsbar.top{min-height:32px!important;height:auto!important;box-sizing:border-box!important;width:100%!important;gap:14px!important;padding:3px clamp(10px,2vw,30px)!important;border-bottom:1px solid #454545!important;background:#0c0c0c!important;justify-content:space-between!important}
+ .clsbar.top .nav27x{display:flex!important;align-items:center!important;gap:14px!important;margin:0!important}
+ .clsbar.top .nav27x .nx,.clsbar.top .biz27,.clsbar.top .upd27,.clsbar.top .twb,.clsbar.top .twb b{font:600 12px/1.35 var(--issue-label)!important;color:#dedede!important;border:0!important;padding:3px 0!important;letter-spacing:0!important;background:none!important;border-radius:0!important;text-transform:none!important}
+ .clsbar.top .nav27x a:hover,.clsbar.top a:hover{text-decoration:underline!important}
+ .clsbar.top .rec{display:none!important}
+ .clsbar.top .upd27{margin-left:auto!important}
+ #music27 .dt27 button{height:auto!important;min-height:40px!important}
+ #music27 .ctl27 .sel27 label input{min-inline-size:0!important}
+}
+@media screen and (max-width:740px){
+ html:not(.mag27) .clsbar.top{gap:6px!important}
+ .clsbar.top .nav27x{gap:11px!important}
+ .clsbar.top .nav27x .nx,.clsbar.top .twb,.clsbar.top .twb b{font-size:11px!important}
+ #music27 .dt27 button{font-size:13px!important;padding-inline:8px!important}
+ #music27 .ctl27 .sel27 .q27{grid-column:1/-1!important}
+ #music27 .sel27 label:has([type=date]){grid-column:1/-1!important}
+}
+@media screen and (max-width:350px){html:not(.mag27) .clsbar.top .twb{display:none!important}}
+}

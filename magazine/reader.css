@@ -61,7 +61,7 @@
 #desk{scrollbar-color:#777 #141414}
 #desk.enlarged{overflow:auto}
 #desk.enlarged .fit{margin-inline:auto}
-#desk:not(.enlarged) .fit{overflow:clip}
+@media(min-width:981px){#desk:not(.enlarged) .fit{overflow:clip}}
 #desk .pg:focus{outline:none}
 @media(min-width:981px){
   .mj.on .cap{top:26px;bottom:auto;right:28px;width:190px;padding:8px;background:#080808cf;text-align:left;line-height:15px}
