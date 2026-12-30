@@ -718,3 +718,5 @@
 
 /* Black, white and silver (owner, Dec 30, 2026) */
 :root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) #news27 .lead27 .go,:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) #music27 .pk27 .go{background:#FFFFFF!important;color:#080808!important;-webkit-text-fill-color:#080808!important}
+/* the lead box is as tall as its headline, so a short one leaves no empty space above it */
+:root[data-t27]:not(#_):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#n1):not(#n2):not(#n3):not(#n4):not(#n5) #hero27{min-height:0!important}

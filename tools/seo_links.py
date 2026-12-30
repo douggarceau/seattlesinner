@@ -89,7 +89,7 @@ def archive_page(name, src='', unavailable=False):
 {head}
 <link{marker} rel="stylesheet" href="/archive-reader.css?v=1230s1">
 <link rel="stylesheet" href="/network-type.css?v=1230s1"><link rel="stylesheet" href="/network-reading.css?v=1230s1">
-<link rel="stylesheet" href="/theme27.css?v=1230s1">
+<link rel="stylesheet" href="/theme27.css?v=1230s3">
 </head><body>
 <a class="skip27" href="#main27">Skip to content</a>
 <div class="clsbar top"><span class="nav27x"><a class="nx" href="/">← Home</a>{LOCAL_CONTACT if name == SEATTLE else NETWORK_CONTACT}</span></div>
