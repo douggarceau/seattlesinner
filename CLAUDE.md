@@ -3,7 +3,7 @@
 These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad coverage and photo directives supersede all earlier music-only and fixed-priority selection rules. Every daily update, routine or helper working in this repo follows them.
 
 ## Old layout in black, white and silver (owner, Dec 30, 2026; replaces the magazine look)
-- Owner: "I want it to go back to the way it was", "black, white, and silver would give it that rock and roll look, but the exact same layout as we had", "the old masthead too". The layout, masthead, menu and boxes are the ones from before the magazine. Backgrounds are black, text is white, lines and accents are silver (#C4C4C4). No blue, yellow, orange, red, green, gold or cream in the design, images included. The small Crime Watch police light is the one exception. Story photos keep their own colors.
+- Owner: "I want it to go back to the way it was", "black, white, and silver would give it that rock and roll look, but the exact same layout as we had", "the old masthead too". The layout, masthead, menu and boxes are the ones from before the magazine. Backgrounds are black, text is white, lines and accents are silver (#C4C4C4). No blue, yellow, orange, red, green, gold or cream in the design, images included. The small Crime Watch police light and the New Year's fireworks are the only exceptions. Story photos keep their own colors.
 - The magazine is off: no page turning, no ransom-note name, no large cover pictures on the front page, no print edition, no 1,500-word minimum. The long stories written on December 30 stay as ordinary stories. `/magazine/` forwards to the front page. The whole magazine version is saved in the branch `backup/magazine-2026-12-30`; do not bring it back unless the owner asks.
 - "We don't need huge pictures of Mike McCready or Soundgarden" on the front page. Stories there are headlines in the normal boxes.
 
@@ -26,7 +26,7 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - The Calendar tab lists every event in data/cal.json. The front page lists and the Music tab show music only.
 - Story, photo, source and no-favorites writing rules are unchanged.
 - No "Local Music Network" button in the menu (owner removed it, Dec 25, 2026).
-- New Year's decorations (owner, Dec 25, 2026): newyear.js. They turn off on their own Jan 3, 2027, 12:00 a.m. Pacific; do not remove them before then.
+- New Year's decorations (owner, Dec 25, 2026): newyear.js. They turn off on their own Jan 3, 2027, 12:00 a.m. Pacific; do not remove them before then. The fireworks run in full color (owner, Dec 30, 2026: "make the fireworks in color"), never gray and with no red; the page around them stays black, white and silver.
 
 ## AI line: the one exception to music only (owner, Dec 26, 2026: "Add the AI line", "one headline with dropdown below open ai and anthropic take priority", "dont clutter the main page")
 - One closed line at the foot of the front page, under This week: a single AI headline, with the stories in the dropdown. OpenAI and Anthropic first. It is drawn by ai27.js from data/ai-line.json and shows on the front page only.
