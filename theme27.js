@@ -17,10 +17,10 @@ const TECHF=s=>/^tech-/.test(s.slug)||/\b(AI|robot|tech)\b/i.test(s.title||'');
 /* tabs that share a page type (Music/Calendar, News/Tech) get their own history step, labeled with the tab */
 const TABV={'Crime Watch':'crime',Now:'front',News:'stories',Tech:'stories',Music:'cal',Calendar:'cal',Explore:'visit'};
 const ITEMS=[
- /* owner, Dec 25, 2026: Calendar and Crime Watch are the first tabs */
+ /* owner, Dec 30, 2026: Front Page is the first tab, then Calendar and Crime Watch */
+ ['Now',()=>nav('front')],
  ['Calendar',()=>nav('cal',null,14)],
  ['Crime Watch',()=>nav('crime')],
- ['Now',()=>nav('front')],
  ['News',()=>nav('stories')],
  ['Music',()=>nav('cal','music',30)],
  ['Tech',()=>{SF=TECHF;nav('stories')}],

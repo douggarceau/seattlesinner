@@ -7,6 +7,12 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - The magazine is off: no page turning, no ransom-note name, no large cover pictures on the front page, no print edition, no 1,500-word minimum. The long stories written on December 30 stay as ordinary stories. `/magazine/` forwards to the front page. The whole magazine version is saved in the branch `backup/magazine-2026-12-30`; do not bring it back unless the owner asks.
 - "We don't need huge pictures of Mike McCready or Soundgarden" on the front page. Stories there are headlines in the normal boxes.
 
+## Masthead line, phone tabs, Donate and Advertise off (owner, Dec 30, 2026)
+- "I want some silver around the mast": the masthead has a thin silver (#C4C4C4) line all the way around it. Keep it.
+- "The tabs look jumbled on my iPhone": on phones the six tabs sit in an even grid, three across and two down, with the search box in a full row under them. No More button on phones. Check a 390-wide and a 320-wide screen after any menu change.
+- "Remove donate and advertise for now": the Donate and Advertise buttons, the footer Advertising link and the advertise cards are hidden. Do not show them again until the owner asks. support.html stays in place, unlinked.
+- All three live in the `<style id="s1230c">` block at the end of the head of index.html; deleting its display:none rule brings Donate and Advertise back.
+
 ## Front page mix: new bands and older bands (owner, Dec 30, 2026)
 - "It's supposed to be a mix, anyways, of new bands and old"; "for every three stories, have two new bands and maybe one old one, or three new bands and one old one." The front page runs three new-band stories, then one older-band story, repeating, newest first within each group. `frontMix()` in index.html does it.
 - Every new story in STORIES needs `"era": "new"` or `"era": "older"`. New means the act's first record or first shows came in 2006 or later; everything else is older. A story with no mark counts as older, so mark each one. The mark is never shown to readers, and neither are the words "new band".
@@ -15,7 +21,7 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 
 ## Front page is the Dec 10, 2026 layout (owner, Dec 25, 2026: "return the home page to the way it was before, about dec 10th. keep the updated crime watch but return the rest back to normal. the calendar and crime watch seem to be the big draws so keep those the first tabs")
 - This replaces every page-one, tab-name and tab-order rule below dated Dec 11 to Dec 22, 2026 (including "Page one, top to bottom", "Top row order", the Bands tab, the Ten Song Player on page one, the Music Directory tab, and the removal of Explore, Donate and Advertise).
-- Tab order: Calendar, Crime Watch, Front Page, News, Music, Explore. Calendar and Crime Watch always stay first, on phones too. The order lives in ITEMS in theme27.js.
+- Tab order (owner, Dec 30, 2026: "Front page is supposed to be the first tab"): Front Page, Calendar, Crime Watch, News, Music, Explore, on phones too. The order lives in ITEMS in theme27.js.
 - Crime Watch stays the current version (vCrime in index.html, crimemap.*, crimesearch.js, crimemore.js, crimephotos.js, cmt27.js, vid27.js). Its rules below still apply.
 - The Calendar tab lists every event in data/cal.json. The front page lists and the Music tab show music only.
 - Story, photo, source and no-favorites writing rules are unchanged.
