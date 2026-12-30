@@ -13,6 +13,13 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - "Remove donate and advertise for now": the Donate and Advertise buttons, the footer Advertising link and the advertise cards are hidden. Do not show them again until the owner asks. support.html stays in place, unlinked.
 - All three live in the `<style id="s1230c">` block at the end of the head of index.html; deleting its display:none rule brings Donate and Advertise back.
 
+## Music stories: 1,000 words or more, deeply researched (owner, Dec 30, 2026)
+- Owner: "CHANGE THE STORIES TO 1000 words min. deep deep research i need". Every new music story runs at least 1,000 words of body text, not counting headline, dek, subheads, captions and sources. Crime Watch keeps its own length.
+- Research past the announcement: band interviews, label and press pages, album credits, live reviews, radio sessions, local coverage, the history of the band and its members. Read at least ten pages, list the sources used (eight or more), and check every quote word for word at its source. Never pad and never invent. If the public record can't support 1,000 words, pick another band.
+- Open on a concrete scene or detail, not the announcement. Three to five `## ` subheads. A show date, record or tour still has to be in the story by about the fourth paragraph.
+- These stories carry `"storyKind": "Music"`. Only the long features written the morning of December 30 carry `"storyKind": "Feature"`, which fills the Feature Stories lists. Do not use "Brief" for a music story again.
+- Keep the slug when a story is rewritten, set `"revised"`, and add a dated correction when the earlier version had a fact wrong. Never show a word count or a reading time.
+
 ## Front page mix: new bands and older bands (owner, Dec 30, 2026)
 - "It's supposed to be a mix, anyways, of new bands and old"; "for every three stories, have two new bands and maybe one old one, or three new bands and one old one." The front page runs three new-band stories, then one older-band story, repeating, newest first within each group. `frontMix()` in index.html does it.
 - Every new story in STORIES needs `"era": "new"` or `"era": "older"`. New means the act's first record or first shows came in 2006 or later; everything else is older. A story with no mark counts as older, so mark each one. The mark is never shown to readers, and neither are the words "new band".
