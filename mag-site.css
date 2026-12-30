@@ -242,3 +242,30 @@
 }
 /* A wide story photo keeps the head, not the middle, when it has to be cut to fit. */
 @layer mag{@media screen{.sec27 article.reader figure.sph img{object-position:50% 14%!important;max-height:min(680px,82vh)!important}}}
+
+@layer mag{
+ @media screen{
+  .sec27 #view article.reader.longread{max-width:870px!important;text-align:left!important}
+  .sec27 #view article.longread h1{text-transform:none!important;letter-spacing:-.032em!important;text-wrap:balance!important}
+  .sec27 #view article.longread .body{max-width:670px!important;margin:32px auto 42px!important}
+  .sec27 #view article.longread .body>p{margin:0 0 1.04em!important;text-align:left!important;hyphens:manual!important;white-space:normal!important;text-wrap:pretty!important}
+  .sec27 #view article.longread .body h3{font:900 clamp(27px,3.2vw,37px)/1.12 var(--issue-head)!important;font-stretch:76%!important;text-transform:none!important;color:#f9f9f7!important;letter-spacing:-.015em!important;margin:1.4em 0 .55em!important;border-top:2px solid #ccc!important;padding-top:16px!important;break-after:avoid;text-wrap:balance!important}
+  .sec27 #view article.longread .body>p:last-child:after{content:"";display:inline-block;background:#ddd;width:.46em;height:.46em;margin-left:.35em}
+  .sec27 #view article.longread .issueNav{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;padding:0 0 12px;border-bottom:1px solid #888;margin:0 0 20px}
+  .sec27 #view article.longread .issueNav a,.sec27 #view article.longread .readOn small,.sec27 #view article.longread .credits27 summary{font:700 15px/1.45 var(--issue-label)!important;text-transform:none!important;letter-spacing:0!important;color:#f4f4f3!important;padding:9px 0!important;cursor:pointer}
+  .sec27 #view article.longread .readOn{max-width:670px;width:100%;margin:0 auto 22px!important}
+  .sec27 #view article.longread .readOn strong{display:block;font:900 clamp(25px,3.2vw,33px)/1.1 var(--issue-head)!important;font-stretch:77%!important;margin-top:6px!important}
+  .sec27 #view article.longread .readOn a:hover,.sec27 #view article.longread .issueNav a:hover{text-decoration:underline!important}
+  .sec27 #view article.longread .credits27{border-block:1px solid #666;padding:7px 0;margin:12px 0}
+  .sec27 #view article.longread .credits27 .srcs a{display:block;font:500 15px/1.45 var(--issue-label)!important;margin:12px 0;text-decoration:underline!important;text-underline-offset:3px}
+  .sec27 #view article.longread .byl,.sec27 #view article.longread .kick{display:flex!important;flex-wrap:wrap!important;gap:5px 10px!important;align-items:center!important}
+  .sec27 #view article.longread .sph img{display:block;max-width:100%;height:auto!important;object-fit:contain!important;object-position:center!important;background:#111}
+  .sec27 #view article.longread .sph figcaption{text-align:left!important;letter-spacing:0!important}
+ }
+ @media screen and (max-width:560px){
+  .sec27 #view article.longread .issueNav a{font-size:13px!important}
+  .sec27 #view article.longread .issueNav{gap:3px 9px}
+  .sec27 #view article.longread .body>p{font-size:20px!important;line-height:1.52!important}
+  .sec27 #view article.longread .body h3{font-size:29px!important}
+ }
+}

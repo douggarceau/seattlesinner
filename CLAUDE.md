@@ -2,6 +2,13 @@
 
 These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad coverage and photo directives supersede all earlier music-only and fixed-priority selection rules. Every daily update, routine or helper working in this repo follows them.
 
+## Magazine story length and reporting (owner, December 30, 2026)
+
+- January 2027, including both Heart stories, and every new magazine story require at least 1,500 words of original article text each. Exclude the headline, deck, byline, section heads, captions, sidebars and source list. This applies to each artist, including the local club bands. The daily news archive, listings and Crime Watch keep their own rules.
+- Research each subject individually. Begin with primary sources and named interviews, verify changes against the latest first-party records, and add independent reporting on the Seattle history, music and people. Credit interviews to whoever conducted them. Separate announced plans from confirmed events. Never invent scenes, quotes, eyewitness accounts or extra copy to reach a number.
+- Keep one complete article in STORIES under its existing slug with issue, issuePage, artist, words, minutes and sources. A magazine opener can carry a short excerpt only if it links directly to the full story. Update matching pg, words and min in the magazine data. Keep both addresses on the same release.
+- Run python3 tools/check_features.py before a release. The share-page builder checks every magazine entry against the complete text and its sources, including entries that have moved into the archive.
+
 ## Permanent magazine art direction — Seattle rock-and-roll lifestyle (owner, Dec 30, 2026)
 
 - The January 2027 turning-page magazine and subsequent issues should look and feel like an authentic Seattle underground rock-and-roll lifestyle magazine, not a soft-rock concert calendar. The people and the visual culture are central: leather jackets, tattoos, piercings, alternative fashion, punk, grunge, metal, vintage clothes, club and backstage life, and Seattle street portraits.
@@ -15,8 +22,8 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - The front page opens as a rock magazine with turning pages: `magazine/index.html`, laid over the front page by `mag27.js` (one script line right after `<body>` in index.html). It shows on the front page only. Every other address, tab and story page works as before. This replaces the Dec 16 "no cover" rule.
 - To put the regular front page back: remove that one `mag27.js` line from index.html. The regular front page is still there under it, and shows by itself if the magazine does not load. `/?classic=1` opens it.
 - Daily story and calendar work does not change. Pages 10 and 11, Latest Stories, are drawn from STORIES in index.html (topic "music", newest first), and pages 17 to 19 from data/cal.json, in the reader's browser. Never write daily stories into magazine/index.html.
-- The cover and feature pages are the January 2027 issue: Mike McCready on the cover, half big Seattle names and half club bands, only with strong professional photos. Their text sits in the data block of magazine/index.html. Correct a fact there when the story itself is corrected.
-- Look, set by the owner: ransom-note name, charcoal pages, white bars, no red, no blue, no green, no gold. Heart is left out of the magazine; its stories stay in News. No taglines, no picks, no "free".
+- The cover and feature pages are the January 2027 issue: Mike McCready on the cover, half big Seattle names and half club bands, only with strong professional photos. Full articles live in STORIES. The data block in magazine/index.html supplies the issue openings. Keep those openings in sync with the article.
+- Look, set by the owner: ransom-note name, charcoal pages, white bars, no red, no blue, no green, no gold. The January issue includes both Heart stories. No taglines, no picks, no "free".
 
 ## Front page is the Dec 10, 2026 layout (owner, Dec 25, 2026: "return the home page to the way it was before, about dec 10th. keep the updated crime watch but return the rest back to normal. the calendar and crime watch seem to be the big draws so keep those the first tabs")
 - This replaces every page-one, tab-name and tab-order rule below dated Dec 11 to Dec 22, 2026 (including "Page one, top to bottom", "Top row order", the Bands tab, the Ten Song Player on page one, the Music Directory tab, and the removal of Explore, Donate and Advertise).

@@ -338,6 +338,8 @@ def main():
     global LINKS
     music_only.run()
     L = stories()
+    from check_features import check
+    check(L)
     known = known_slugs() | {x['slug'] for x in L}
     LINKS = seo_links.Links(ROOT, SITE, NAME)
     older = LINKS.older(known)

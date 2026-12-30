@@ -8,7 +8,7 @@ const other=[...P.keys()].some(k=>!/^(utm_.*|fbclid|gclid|ref|source|v|nostats|s
 const R=document.documentElement;let f=null,ok=false,dead=false,left=other,t=0;
 const st=document.createElement('style');st.textContent='#mag27{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;z-index:2147483000;background:#060606;display:none}html.mag27{overflow:hidden!important;background:#060606!important}html.mag27 body{opacity:1!important}html.mag27 #mag27{display:block}html.mag27 body>*:not(#mag27){display:none!important}';document.head.append(st);
 const view=()=>{try{return STATE.view}catch(_){return'front'}};
-const make=()=>{f=document.createElement('iframe');f.id='mag27';f.title='The Guitar Doug Report magazine';f.src='/magazine/?v=jan27b'+(/^#p\d+$/.test(H)?H:'');document.body.prepend(f);t=setTimeout(()=>{if(!ok){dead=true;sync()}},12000)};
+const make=()=>{f=document.createElement('iframe');f.id='mag27';f.title='The Guitar Doug Report magazine';f.src='/magazine/?v=jan27f'+(/^#p\d+$/.test(H)?H:'');document.body.prepend(f);t=setTimeout(()=>{if(!ok){dead=true;sync()}},12000)};
 const sync=()=>{const front=view()==='front';if(!front)left=false;const on=!dead&&front&&!left;if(on&&!f)make();if(R.classList.contains('mag27')!==on){R.classList.toggle('mag27',on);if(!on)setTimeout(()=>dispatchEvent(new Event("resize")),30);if(on&&ok)try{f.contentWindow.focus()}catch(_){}}};
 window.MAG27={
 page(p){
@@ -21,7 +21,7 @@ stories:()=>new Promise(r=>{const a=Date.now(),g=()=>{let L=null;try{L=STORIES}c
 sync();
 addEventListener('hashchange',()=>{
  if(!f||!ok||!R.classList.contains('mag27')||!/^($|#p\d+$)/.test(location.hash))return;
- try{f.contentWindow.location.replace('/magazine/?v=jan27b'+(location.hash||'#p1'))}catch(_){}
+ try{f.contentWindow.location.replace('/magazine/?v=jan27f'+(location.hash||'#p1'))}catch(_){}
 });
 /* arrow keys turn the pages even before the reader clicks in the magazine */
 addEventListener('keydown',e=>{if(ok&&R.classList.contains('mag27')&&/^(Arrow(Left|Right)|Page(Up|Down)|Home|End)$/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();try{f.contentDocument.body.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown',{key:e.key,bubbles:true}));f.contentWindow.focus()}catch(_){}}});
