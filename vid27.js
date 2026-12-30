@@ -25,11 +25,11 @@ function check(im,bad){if(!im||!im.dataset||!im.dataset.vid27)return;if(!bad&&im
   if(im.dataset.g&&im.getAttribute('src')!==im.dataset.g){var s=im.parentNode.querySelector('small');if(s)s.textContent='Graphic: '+im.dataset.gc;im.src=im.dataset.g;im.removeAttribute('data-vid27')}}
 document.addEventListener('load',function(e){check(e.target,false)},true);
 document.addEventListener('error',function(e){check(e.target,true)},true);
-var css='.vid27-b{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#080808;cursor:pointer;border:1px solid rgba(255,255,255,.12);box-sizing:border-box}'+
+var css='.vid27-b{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#020202;cursor:pointer;border:1px solid rgba(255,255,255,.12);box-sizing:border-box}'+
  'figure.vid27 .vid27-b img,figure.vid27 .vid27-b iframe{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;border:0!important;margin:0!important;display:block}'+
- '.vid27-p{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(16,16,16,.78);border:2px solid #fff;box-sizing:border-box;pointer-events:none}'+
- '.vid27-p::after{content:"";position:absolute;left:24px;top:18px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}'+
- '.vid27-b:hover .vid27-p,.vid27-b:focus-visible .vid27-p{background:rgba(16,16,16,.95)}.vid27-b:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+ '.vid27-p{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(6,6,6,.78);border:2px solid #FFFFFF;box-sizing:border-box;pointer-events:none}'+
+ '.vid27-p::after{content:"";position:absolute;left:24px;top:18px;border-left:20px solid #FFFFFF;border-top:12px solid transparent;border-bottom:12px solid transparent}'+
+ '.vid27-b:hover .vid27-p,.vid27-b:focus-visible .vid27-p{background:rgba(6,6,6,.95)}.vid27-b:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}';
 var st=document.createElement('style');st.id='vid27css';st.textContent=css;(document.head||document.documentElement).appendChild(st);
 window.VID27={ok:ok,fig:fig,card:card};
 })();

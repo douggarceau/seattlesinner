@@ -47,7 +47,7 @@ function sLink(slug){try{if(typeof STORIES!=='undefined'&&typeof storyLink==='fu
 
 /* ---- Share picks ---- */
 var POP=null;
-function bg(el){while(el&&el!==document.documentElement){var c=getComputedStyle(el).backgroundColor;if(c&&c!=='transparent'&&!/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c))return c;el=el.parentElement}return getComputedStyle(document.body).backgroundColor||'#111'}
+function bg(el){while(el&&el!==document.documentElement){var c=getComputedStyle(el).backgroundColor;if(c&&c!=='transparent'&&!/rgba\(\s*0,\s*0,\s*0,\s*0\s*\)/.test(c))return c;el=el.parentElement}return getComputedStyle(document.body).backgroundColor||'#060606'}
 function close(){if(POP){POP.remove();POP=null}}
 function pop(btn,url,title){if(POP&&POP.__b===btn){close();return}close();
   var d=document.createElement('div');d.className='sh27p';d.setAttribute('role','menu');d.__b=btn;

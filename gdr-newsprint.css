@@ -4,25 +4,25 @@
  #music-links:not([data-open]), #thisWknd:not([data-music-view]), #thisWknd[hidden]{display:none!important}
  html:not(.vw-front) #music-links,html:not(.vw-front) .gdr-side .gl-block:not(:first-child),html:not(.vw-front) .gdr-side .gl-grid>a:nth-child(n+8){display:none!important}
  #music-links,.gdr-side,.gl-block,.gl-grid,.gl-grid a,.gl-search,.gl-filters,.gl-bar{box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
- #music-links[data-open]{display:block!important;scroll-margin-top:85px!important;margin:0 0 22px!important;width:100%!important;grid-column:1/-1!important;color:#f3e9d2!important;text-align:left!important}
+ #music-links[data-open]{display:block!important;scroll-margin-top:85px!important;margin:0 0 22px!important;width:100%!important;grid-column:1/-1!important;color:#C4C4C4!important;text-align:left!important}
  #music-links [hidden],#music-links.gl-split:not(.gl-focused) .gl-block[data-side]{display:none!important}
  .gl-bar{border-top:3px double #ADADAD!important;padding:14px 0 11px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 22px!important;justify-content:space-between!important}
- .gl-bar h2{margin:0!important;font:900 clamp(27px,2.5vw,36px)/1.1 "Playfair Display",Georgia,serif!important;text-transform:none!important;letter-spacing:-.4px!important;color:#f3e9d2!important}
+ .gl-bar h2{margin:0!important;font:900 clamp(27px,2.5vw,36px)/1.1 "Playfair Display",Georgia,serif!important;text-transform:none!important;letter-spacing:-.4px!important;color:#C4C4C4!important}
  .gl-search{flex:1 1 280px!important;display:flex!important;gap:12px!important;align-items:center!important}
- #gl-query{width:100%!important;min-width:0!important;flex:1!important;min-height:42px!important;padding:8px 10px!important;color:#fff!important;border:1px solid #9C9C9C!important;background:#222222!important;font:400 16px/1.25 "Libre Franklin",sans-serif!important;appearance:auto!important}
+ #gl-query{width:100%!important;min-width:0!important;flex:1!important;min-height:42px!important;padding:8px 10px!important;color:#FFFFFF!important;border:1px solid #9C9C9C!important;background:#0C0C0C!important;font:400 16px/1.25 "Libre Franklin",sans-serif!important;appearance:auto!important}
  #gl-query::placeholder{color:#E6E6E6!important}
- #gl-count,.gl-filters button,.gl-filters a,.gl-up{font:700 15px/1.2 "Libre Franklin",system-ui,sans-serif!important;color:#f3e9d2!important;white-space:nowrap!important;letter-spacing:0!important;text-transform:none!important}
+ #gl-count,.gl-filters button,.gl-filters a,.gl-up{font:700 15px/1.2 "Libre Franklin",system-ui,sans-serif!important;color:#C4C4C4!important;white-space:nowrap!important;letter-spacing:0!important;text-transform:none!important}
  .gl-filters{display:flex!important;gap:5px!important;flex-wrap:wrap!important;margin:0 0 16px!important}
- .gl-filters button,.gl-filters a,.gl-up{display:inline-flex!important;justify-content:center!important;align-items:center!important;padding:8px 11px!important;min-height:37px!important;border:1px solid #757575!important;border-radius:2px!important;cursor:pointer!important;background:#272727!important;text-decoration:none!important}
- .gl-filters button[aria-pressed=true],.gl-filters :is(button,a):hover,.gl-up:hover{background:#f3e9d2!important;color:#131313!important}
+ .gl-filters button,.gl-filters a,.gl-up{display:inline-flex!important;justify-content:center!important;align-items:center!important;padding:8px 11px!important;min-height:37px!important;border:1px solid #757575!important;border-radius:2px!important;cursor:pointer!important;background:#0D0D0D!important;text-decoration:none!important}
+ .gl-filters button[aria-pressed=true],.gl-filters :is(button,a):hover,.gl-up:hover{background:#C4C4C4!important;color:#070707!important}
  .gl-up{margin-top:12px!important}
  .gdr-side{display:block!important;width:100%!important}
- .gl-block{display:block!important;margin:0 0 16px!important;width:100%!important;border:1px solid #6E6E6E!important;background:#1D1D1D!important;padding:0!important}
- .gl-block h3{margin:0!important;padding:9px 12px 10px!important;text-align:left!important;color:#f9edd2!important;background:#353535!important;font:900 22px/1.16 "Playfair Display",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;overflow-wrap:anywhere!important}
- .gl-grid{display:flex!important;flex-wrap:wrap!important;gap:1px!important;padding-top:1px!important;background:#535353!important}
- .gl-grid a{display:flex!important;flex:1 1 min(158px,100%)!important;width:auto!important;height:auto!important;min-height:40px!important;padding:7px 10px!important;align-items:center!important;background:#212121!important;color:#f9f3e4!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;text-transform:none!important;text-decoration:none!important;font:700 18px/1.2 "PT Serif",Georgia,serif!important;letter-spacing:0!important}
- .gl-grid a:hover,.gl-grid a:focus-visible{color:#fff5cf!important;background:#444444!important;text-decoration:underline!important;text-underline-offset:3px!important}
- :is(#music-links,.gdr-side) :is(a,button,input):focus-visible{outline:3px solid #F3E9D2!important;outline-offset:-3px!important}
+ .gl-block{display:block!important;margin:0 0 16px!important;width:100%!important;border:1px solid #6E6E6E!important;background:#0A0A0A!important;padding:0!important}
+ .gl-block h3{margin:0!important;padding:9px 12px 10px!important;text-align:left!important;color:#D6D6D6!important;background:#121212!important;font:900 22px/1.16 "Playfair Display",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;overflow-wrap:anywhere!important}
+ .gl-grid{display:flex!important;flex-wrap:wrap!important;gap:1px!important;padding-top:1px!important;background:#333333!important}
+ .gl-grid a{display:flex!important;flex:1 1 min(158px,100%)!important;width:auto!important;height:auto!important;min-height:40px!important;padding:7px 10px!important;align-items:center!important;background:#0B0B0B!important;color:#D6D6D6!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;text-transform:none!important;text-decoration:none!important;font:700 18px/1.2 "PT Serif",Georgia,serif!important;letter-spacing:0!important}
+ .gl-grid a:hover,.gl-grid a:focus-visible{color:#D6D6D6!important;background:#171717!important;text-decoration:underline!important;text-underline-offset:3px!important}
+ :is(#music-links,.gdr-side) :is(a,button,input):focus-visible{outline:3px solid #C4C4C4!important;outline-offset:-3px!important}
  .gdr-side .gl-grid{display:grid!important;grid-template-columns:1fr!important}
  .gdr-side .gl-block h3{font-size:21px!important}
  .gdr-side .gl-grid a{font-size:19px!important;padding:7px 11px!important}

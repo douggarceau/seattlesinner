@@ -12,7 +12,7 @@ from email.utils import format_datetime
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import music_only, seo_links  # links between stories, the All Stories page and the pages of older stories
-SHARE_ART = 'img/og-share.jpg?v=mag1'
+SHARE_ART = 'img/og-share.jpg?v=silver1'
 
 SITE = 'https://seattlesinner.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -328,8 +328,8 @@ def page(x, img):
 <meta name="twitter:image" content="{SITE}/{img}">
 <script type="application/ld+json">{article_data(x, img)}</script>
 <script>location.replace({json.dumps(dest)})</script>
-<link rel="stylesheet" href="/network-type.css?v=1230d"><link rel="stylesheet" href="/network-reading.css?v=1230a">
-<style>body{{margin:0;background:#131313;color:#F4F6F9;font:19px/1.6 "PT Serif",Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}}a{{color:#F3E9D2}}</style>
+<link rel="stylesheet" href="/network-type.css?v=1230s1"><link rel="stylesheet" href="/network-reading.css?v=1230s1">
+<style>body{{margin:0;background:#070707;color:#F6F6F6;font:19px/1.6 "PT Serif",Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}}a{{color:#C4C4C4}}</style>
 </head><body><main style="max-width:680px;padding:24px">{article_html(x)}<p><a href="{dest}">Read on The Guitar Doug Report</a></p>{LINKS.more(x['slug']) if LINKS else ''}</main></body></html>
 '''
 
@@ -338,8 +338,6 @@ def main():
     global LINKS
     music_only.run()
     L = stories()
-    from check_features import check
-    check(L)
     known = known_slugs() | {x['slug'] for x in L}
     LINKS = seo_links.Links(ROOT, SITE, NAME)
     older = LINKS.older(known)

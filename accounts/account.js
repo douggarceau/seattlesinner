@@ -17,7 +17,7 @@
   var css = '.acct-link{font:inherit;font-size:12px;background:none;border:0;padding:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}' +
     '.acct-box{border:1px solid var(--acct-fg);background:var(--acct-bg);color:var(--acct-fg);padding:22px;max-width:320px;width:90%;font-family:inherit;font-size:15px}.acct-box::backdrop{background:rgba(0,0,0,.6)}' +
     '.acct-box h2{font-size:18px;margin:0 0 12px}.acct-box label{display:block;font-size:13px;margin:10px 0 4px}' +
-    '.acct-box input:not(.acct-hp){width:100%;box-sizing:border-box;padding:8px;background:#fff;color:#111;border:1px solid #888;font-size:16px}' +
+    '.acct-box input:not(.acct-hp){width:100%;box-sizing:border-box;padding:8px;background:#FFFFFF;color:#060606;border:1px solid #888888;font-size:16px}' +
     '.acct-box button{font:inherit;font-size:14px;cursor:pointer}.acct-go{margin-top:14px;width:100%;padding:9px;background:var(--acct-fg);color:var(--acct-bg);border:1px solid var(--acct-fg);font-weight:700}' +
     '.acct-alt,.acct-x{background:none;border:0;color:var(--acct-fg);text-decoration:underline;padding:0;margin-top:12px}.acct-x{float:right;margin:0;text-decoration:none;font-size:18px}' +
     '.acct-note{font-size:13px;margin:0 0 6px}.acct-err{color:var(--acct-fg);font-weight:700;font-size:13px;min-height:1em;margin-top:8px}.acct-hp{position:absolute;left:-9999px}' +
@@ -29,8 +29,8 @@
     // take the page's own colors so the box matches each site
     var cs = getComputedStyle(document.body), bg = cs.backgroundColor, fg = cs.color;
     if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) bg = getComputedStyle(document.documentElement).backgroundColor;
-    if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { bg = '#181818'; fg = '#f3ead7'; }
-    document.documentElement.style.setProperty('--acct-bg', bg); document.documentElement.style.setProperty('--acct-fg', fg || '#f3ead7');
+    if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { bg = '#080808'; fg = '#C4C4C4'; }
+    document.documentElement.style.setProperty('--acct-bg', bg); document.documentElement.style.setProperty('--acct-fg', fg || '#C4C4C4');
     dlg = document.createElement('dialog'); dlg.className = 'acct-box';
     dlg.innerHTML = '<button type="button" class="acct-x" aria-label="Close">&times;</button><h2></h2><p class="acct-note"></p><form>' +
       '<label for="acct-email">Email</label><input id="acct-email" type="email" autocomplete="email">' +

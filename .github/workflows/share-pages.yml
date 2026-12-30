@@ -4,7 +4,7 @@ name: Story share pages
 on:
   push:
     branches: [main]
-    paths: [index.html, magazine/index.html, tools/check_features.py, crimephotos.js, "data/**", tools/share_pages.py, tools/banned_words.py, tools/banned_extra.json]
+    paths: [index.html, crimephotos.js, "data/**", tools/share_pages.py, tools/banned_words.py, tools/banned_extra.json]
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,7 +21,7 @@ jobs:
         run: python3 tools/banned_words.py .
       - run: python3 tools/share_pages.py
       - name: Support line and Contact the Publisher on generated share pages
-        run: python3 tools/imx_inject.py . "/imx.js?v=1230a" s
+        run: python3 tools/imx_inject.py . "/imx.js?v=1230s1" s
       - name: Commit if anything changed
         run: |
           git add -A s img/share sitemap.xml news-sitemap.xml feed.xml index.html data

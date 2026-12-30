@@ -2,28 +2,16 @@
 
 These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad coverage and photo directives supersede all earlier music-only and fixed-priority selection rules. Every daily update, routine or helper working in this repo follows them.
 
-## Magazine story length and reporting (owner, December 30, 2026)
+## Old layout in black, white and silver (owner, Dec 30, 2026; replaces the magazine look)
+- Owner: "I want it to go back to the way it was", "black, white, and silver would give it that rock and roll look, but the exact same layout as we had", "the old masthead too". The layout, masthead, menu and boxes are the ones from before the magazine. Backgrounds are black, text is white, lines and accents are silver (#C4C4C4). No blue, yellow, orange, red, green, gold or cream in the design, images included. The small Crime Watch police light is the one exception. Story photos keep their own colors.
+- The magazine is off: no page turning, no ransom-note name, no large cover pictures on the front page, no print edition, no 1,500-word minimum. The long stories written on December 30 stay as ordinary stories. `/magazine/` forwards to the front page. The whole magazine version is saved in the branch `backup/magazine-2026-12-30`; do not bring it back unless the owner asks.
+- "We don't need huge pictures of Mike McCready or Soundgarden" on the front page. Stories there are headlines in the normal boxes.
 
-- January 2027, including both Heart stories, and every new magazine story require at least 1,500 words of original article text each. Exclude the headline, deck, byline, section heads, captions, sidebars and source list. This applies to each artist, including the local club bands. The daily news archive, listings and Crime Watch keep their own rules.
-- Research each subject individually. Begin with primary sources and named interviews, verify changes against the latest first-party records, and add independent reporting on the Seattle history, music and people. Credit interviews to whoever conducted them. Separate announced plans from confirmed events. Never invent scenes, quotes, eyewitness accounts or extra copy to reach a number.
-- Keep one complete article in STORIES under its existing slug with issue, issuePage, artist, words, minutes and sources. A magazine opener can carry a short excerpt only if it links directly to the full story. Update matching pg, words and min in the magazine data. Keep both addresses on the same release.
-- Run python3 tools/check_features.py before a release. The share-page builder checks every magazine entry against the complete text and its sources, including entries that have moved into the archive.
-
-## Permanent magazine art direction — Seattle rock-and-roll lifestyle (owner, Dec 30, 2026)
-
-- The January 2027 turning-page magazine and subsequent issues should look and feel like an authentic Seattle underground rock-and-roll lifestyle magazine, not a soft-rock concert calendar. The people and the visual culture are central: leather jackets, tattoos, piercings, alternative fashion, punk, grunge, metal, vintage clothes, club and backstage life, and Seattle street portraits.
-- Use real Seattle musicians and scene members, including tattoo artists, alternative-fashion creatives and other adults who live the culture. Include all genders, adult ages and body types; seek individuality and character rather than a narrow fashion-model look. Do not stereotype or demean subjects.
-- Lead with a striking, authentic, professional editorial photograph of the actual subject; compose the headline, crop and caption together. A good photograph should communicate the person's style and character, not merely show someone playing an instrument. Prefer expressive portraits, band fashion, backstage details and energetic performances. Use multiple distinct photographs when licensing and page space permit.
-- For each cover/feature/story proposal, provide its headline, a specific matching photo (not a generic or unrelated image), factual caption, named photographer, direct source, and license or explicit media-use permission, plus useful alt text. No AI-generated portraits, generic stock, misleading composites, invented people or fabricated tattoos. Respect existing photo and attribution rules.
-- Preserve the existing charcoal/white ransom-note magazine design, page-turning interface, and news/calendar/Crime Watch workflows. The lifestyle direction applies to the magazine's visual identity and editorial features; do not silently broaden daily news categories or alter unrelated sections. The owner's not-ranking rule still holds. Use the current photo bank and official press kits, and source newer original photographs wherever possible.
-- Whenever changing the magazine, inspect its cover and representative spreads on desktop and mobile. Check that the actual photograph loads, the attribution can be read, and important visual details are not cropped out. Never report an unverified publication as live.
-
-## The front page is a magazine (owner, Dec 30, 2026: "ok post it and change the sight")
-- The front page opens as a rock magazine with turning pages: `magazine/index.html`, laid over the front page by `mag27.js` (one script line right after `<body>` in index.html). It shows on the front page only. Every other address, tab and story page works as before. This replaces the Dec 16 "no cover" rule.
-- To put the regular front page back: remove that one `mag27.js` line from index.html. The regular front page is still there under it, and shows by itself if the magazine does not load. `/?classic=1` opens it.
-- Daily story and calendar work does not change. Pages 10 and 11, Latest Stories, are drawn from STORIES in index.html (topic "music", newest first), and pages 17 to 19 from data/cal.json, in the reader's browser. Never write daily stories into magazine/index.html.
-- The cover and feature pages are the January 2027 issue: Mike McCready on the cover, half big Seattle names and half club bands, only with strong professional photos. Full articles live in STORIES. The data block in magazine/index.html supplies the issue openings. Keep those openings in sync with the article.
-- Look, set by the owner: ransom-note name, charcoal pages, white bars, no red, no blue, no green, no gold. The January issue includes both Heart stories. No taglines, no picks, no "free".
+## Front page mix: new bands and older bands (owner, Dec 30, 2026)
+- "It's supposed to be a mix, anyways, of new bands and old"; "for every three stories, have two new bands and maybe one old one, or three new bands and one old one." The front page runs three new-band stories, then one older-band story, repeating, newest first within each group. `frontMix()` in index.html does it.
+- Every new story in STORIES needs `"era": "new"` or `"era": "older"`. New means the act's first record or first shows came in 2006 or later; everything else is older. A story with no mark counts as older, so mark each one. The mark is never shown to readers, and neither are the words "new band".
+- News and All Stories stay plain newest first. Never change a story's date to move it.
+- Look for new local bands first when choosing the daily stories.
 
 ## Front page is the Dec 10, 2026 layout (owner, Dec 25, 2026: "return the home page to the way it was before, about dec 10th. keep the updated crime watch but return the rest back to normal. the calendar and crime watch seem to be the big draws so keep those the first tabs")
 - This replaces every page-one, tab-name and tab-order rule below dated Dec 11 to Dec 22, 2026 (including "Page one, top to bottom", "Top row order", the Bands tab, the Ten Song Player on page one, the Music Directory tab, and the removal of Explore, Donate and Advertise).
@@ -441,13 +429,6 @@ Every Seattle editorial update must read the authorized private source-archive d
 - Build Your Own List (owner, Dec 22, 2026): a button beside Today's Ten and Random Mix. The reader's own ten songs stay in that reader's browser until they clear them; nobody else sees them. Add beside any song goes to that list. Each new day the player opens on the day's ten.
 - Clicking a band with a play mark starts its first song at once (bands27.js), and so does the name in Today's Featured Band.
 - Build a Random List (owner, Dec 22, 2026: "give them a build instant random daily list option too"; it was Random Mix): one click gives the reader ten random songs of their own, and a fresh random ten each new day until they press Today's Ten or Build Your Own List. Two short how-to lines sit under the buttons (owner: "maybe a quick explanation how").
-
-## No blue, and a photo with every listing (owner, Dec 30, 2026)
-- Owner: "its still showing blue when i click on pages" and "i need pics too". Every page is charcoal, black, white and cream. No blue, red, green or gold anywhere; the small Crime Watch police light is the one exception. New CSS uses neutral grays and #F3E9D2 only.
-- `mag-site.css` holds the look of every view in index.html. Its layer (`@layer mag`) is declared first, so its `!important` rules win over all the older files: change the look there. `inside27.css` holds the same look for the separate pages (support, standards, /s/, 404, burlesque, bands).
-- The name at the top is the magazine's cut-paper lettering (`img/gdr-name.webp`, two lines on phones: `img/gdr-name-2.webp`). It links to the magazine.
-- Photos in the Calendar, Music, Explore and search lists come from `mag-photos.js` and `data/list-photos.json`: licensed photos of that exact artist, venue or place, with credit and license, shown in black and white. Add a photo as a line in `tools/list_photos.py`, then run `python3 tools/list_photos.py` from the repository root. Never use a stand-in person, a generated picture or a photo with no license. A listing with no photo gets the plain panel with the venue's name.
-- Ways back: branches `backup/before-no-blue-2026-12-30` and `backup/before-photos-2026-12-30`.
 
 ## No reading times (owner, Dec 30, 2026)
 - Owner: "get rid of the number og monutes it takes to read things". No "min read", reading time or word count shown to readers anywhere: lists, search, story pages, the magazine, All Stories, print. Dates stay. Never add one back.

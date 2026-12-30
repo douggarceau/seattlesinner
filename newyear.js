@@ -12,19 +12,19 @@ var STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 var box,str,msg,side,mast,sig='',last=0,iv,small=false;
 var st=document.createElement('style');
 st.textContent='#ny27{position:absolute;pointer-events:none;z-index:3;left:0;top:0}#ny27 svg{position:absolute;left:0;top:0;display:block;overflow:visible}'+
-'#ny27 .nym{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font:900 21px/1 "Playfair Display",Georgia,serif;letter-spacing:.06em;color:#F3E9D2;text-shadow:0 0 12px rgba(243,233,210,.35)}'+
+'#ny27 .nym{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font:900 21px/1 "Playfair Display",Georgia,serif;letter-spacing:.06em;color:#C4C4C4;text-shadow:0 0 12px rgba(196,196,196,.35)}'+
 '#ny27 .nyt{animation:nyt 2.8s ease-in-out var(--d,0s) infinite}@keyframes nyt{50%{opacity:.45}}'+
 '#nySide{position:absolute;left:0;top:0;pointer-events:none;z-index:0}#nyMast{opacity:.85;position:absolute;left:0;top:0;pointer-events:none;z-index:0}header.mast>*:not(#nyMast){position:relative;z-index:1}'+
-'@media(max-width:759px){#ny27 .nym{font-size:18px}#nySide~* #nav,#nySide~#nav{background-color:rgba(19,19,19,.3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}@media(prefers-reduced-motion:reduce){#ny27 .nyt{animation:none}}@media print{#ny27,#nySide,#nyMast{display:none}}';
+'@media(max-width:759px){#ny27 .nym{font-size:18px}#nySide~* #nav,#nySide~#nav{background-color:rgba(7,7,7,.3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}@media(prefers-reduced-motion:reduce){#ny27 .nyt{animation:none}}@media print{#ny27,#nySide,#nyMast{display:none}}';
 document.head.appendChild(st);
 
 /* ---- the string of stars ---- */
 function star(x,y,r){var p='';for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;p+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}return p+'Z'}
 function strand(w){var n=Math.max(3,Math.round(w/150)),s=w/n,d='M0 0',o='',phone=w<500,k=0;
  for(var i=0;i<n;i++){d+='Q'+((i+.5)*s).toFixed(1)+' 12 '+((i+1)*s).toFixed(1)+' 0';
-  [.2,.5,.8].forEach(function(t){var x=(i+t)*s,y=2*t*(1-t)*12,l=[4,8,4][k%3],c=k%2?'#EBEBEB':'#F3E9D2',r=phone?4.5:6.5;
-   o+='<g class="nyt" style="--d:'+(-(k*.7)%2.8).toFixed(1)+'s"><path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'v'+l+'" stroke="#F3E9D2" stroke-width="1"/><path d="'+star(x,y+l+r,r)+'" fill="'+c+'"/></g>';k++})}
- return '<svg width="'+w+'" height="50"><path d="'+d+'" fill="none" stroke="#F3E9D2" stroke-width="1.4"/>'+o+'</svg>'}
+  [.2,.5,.8].forEach(function(t){var x=(i+t)*s,y=2*t*(1-t)*12,l=[4,8,4][k%3],c=k%2?'#EBEBEB':'#C4C4C4',r=phone?4.5:6.5;
+   o+='<g class="nyt" style="--d:'+(-(k*.7)%2.8).toFixed(1)+'s"><path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'v'+l+'" stroke="#C4C4C4" stroke-width="1"/><path d="'+star(x,y+l+r,r)+'" fill="'+c+'"/></g>';k++})}
+ return '<svg width="'+w+'" height="50"><path d="'+d+'" fill="none" stroke="#C4C4C4" stroke-width="1.4"/>'+o+'</svg>'}
 
 /* ---- fireworks ---- */
 /* hue sets that look good together; none are red */

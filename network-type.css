@@ -3,8 +3,8 @@
 @layer publication {
 @media screen {
  html:root{
-  --publication-page:#131313;--publication-surface:#1D1D1D;--publication-panel:#272727;
-  --publication-ink:#F6F6F6;--publication-soft:#D6D6D6;--publication-cream:#F3E9D2;--publication-edge:#848484;
+  --publication-page:#070707;--publication-surface:#0A0A0A;--publication-panel:#0D0D0D;
+  --publication-ink:#F6F6F6;--publication-soft:#D6D6D6;--publication-cream:#C4C4C4;--publication-edge:#848484;
   --publication-title:"Playfair Display",Georgia,serif;--publication-text:"PT Serif",Georgia,serif;--publication-ui:"Libre Franklin",system-ui,sans-serif;
   color-scheme:dark;
  }
