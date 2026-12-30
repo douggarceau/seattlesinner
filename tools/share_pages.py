@@ -328,8 +328,8 @@ def page(x, img):
 <meta name="twitter:image" content="{SITE}/{img}">
 <script type="application/ld+json">{article_data(x, img)}</script>
 <script>location.replace({json.dumps(dest)})</script>
-<link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
-<style>body{{margin:0;background:#0A1428;color:#F4F6F9;font:19px/1.6 "PT Serif",Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}}a{{color:#F3E9D2}}</style>
+<link rel="stylesheet" href="/network-type.css?v=1230a"><link rel="stylesheet" href="/network-reading.css?v=1230a">
+<style>body{{margin:0;background:#131313;color:#F4F6F9;font:19px/1.6 "PT Serif",Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}}a{{color:#F3E9D2}}</style>
 </head><body><main style="max-width:680px;padding:24px">{article_html(x)}<p><a href="{dest}">Read on The Guitar Doug Report</a></p>{LINKS.more(x['slug']) if LINKS else ''}</main></body></html>
 '''
 

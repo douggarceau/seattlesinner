@@ -2,7 +2,7 @@
 Safe to run again: pages that already have it are left alone."""
 import os, sys
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
-src = sys.argv[2] if len(sys.argv) > 2 else '/imx.js?v=1'
+src = sys.argv[2] if len(sys.argv) > 2 else '/imx.js?v=1230a'
 only = sys.argv[3] if len(sys.argv) > 3 else ''
 SKIP = {'.git', 'node_modules', 'tools', 'preview', 'preview-light', 'independent-media'}
 tag = '<script src="%s" defer></script>' % src

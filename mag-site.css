@@ -1,0 +1,10 @@
+/* The Guitar Doug Report: one magazine look on every page (owner, Dec 30, 2026: no blue anywhere on this site).
+   Colors: charcoal, black, white and cream. No blue, no red, no green, no gold. This layer is declared first in index.html,
+   so its !important rules win over every older style. */
+@layer mag{
+@media screen{
+ html,body{background-color:#0d0d0e!important;color-scheme:dark}
+ body{background-image:none!important}
+ img:not([src*="crime-watch-police-lights"]):not(.maplibregl-canvas){filter:grayscale(1) contrast(1.04)!important}
+}
+}

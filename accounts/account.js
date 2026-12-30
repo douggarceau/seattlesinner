@@ -29,7 +29,7 @@
     // take the page's own colors so the box matches each site
     var cs = getComputedStyle(document.body), bg = cs.backgroundColor, fg = cs.color;
     if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) bg = getComputedStyle(document.documentElement).backgroundColor;
-    if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { bg = '#0b1a2e'; fg = '#f3ead7'; }
+    if (!bg || /rgba\(0, 0, 0, 0\)|transparent/.test(bg)) { bg = '#181818'; fg = '#f3ead7'; }
     document.documentElement.style.setProperty('--acct-bg', bg); document.documentElement.style.setProperty('--acct-fg', fg || '#f3ead7');
     dlg = document.createElement('dialog'); dlg.className = 'acct-box';
     dlg.innerHTML = '<button type="button" class="acct-x" aria-label="Close">&times;</button><h2></h2><p class="acct-note"></p><form>' +

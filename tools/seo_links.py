@@ -42,7 +42,7 @@ WORDMARK = {
 SEATTLE = 'The Guitar Doug Report'
 NETWORK_CONTACT = '<a class="nx" href="https://islandnewsmedia.com/">Island News Media</a><a class="nx nxc" href="mailto:publisher@islandnewsmedia.com">Contact the Publisher</a>'
 LOCAL_CONTACT = '<a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Contact Guitar Doug</a>'
-LOCAL_SCRIPT = '<script src="/imx.js?v=275d4ae670a5" defer></script>'
+LOCAL_SCRIPT = '<script src="/imx.js?v=1230a" defer></script>'
 
 
 # Google Analytics for the Seattle edition only (same ID as index.html). Other editions have their own.
@@ -88,9 +88,9 @@ def archive_page(name, src='', unavailable=False):
 <html lang="en" data-t27 data-skin27="nautical" data-ktop27><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {head}
-<link{marker} rel="stylesheet" href="/archive-reader.css?v=20261216">
-<link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
-<link rel="stylesheet" href="/theme27.css?v=8c98fb01e704">
+<link{marker} rel="stylesheet" href="/archive-reader.css?v=1230a">
+<link rel="stylesheet" href="/network-type.css?v=1230a"><link rel="stylesheet" href="/network-reading.css?v=1230a">
+<link rel="stylesheet" href="/theme27.css?v=1230a">
 </head><body>
 <a class="skip27" href="#main27">Skip to content</a>
 <div class="clsbar top"><span class="nav27x"><a class="nx" href="/">← Home</a>{LOCAL_CONTACT if name == SEATTLE else NETWORK_CONTACT}</span></div>
@@ -98,7 +98,7 @@ def archive_page(name, src='', unavailable=False):
 <header class="mast"><div><a class="wm27" href="/" aria-label="{E(name)}"><span class="k">{E(top)}</span><span class="n">{E(bottom)}</span><span class="r" aria-hidden="true"></span></a></div></header>
 <nav id="nav" class="open27" aria-label="Sections">{menu}</nav>
 <main id="main27"><article class="reader styled">{body}</article></main></div>
-{LOCAL_SCRIPT if name == SEATTLE else '<script src="/imx.js?v=275d4ae670a5" defer></script>'}</body></html>
+{LOCAL_SCRIPT if name == SEATTLE else '<script src="/imx.js?v=1230a" defer></script>'}</body></html>
 '''
 
 
@@ -223,9 +223,9 @@ class Links:
 <meta property="og:image" content="{E(share_img)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>
-{head}<link rel="stylesheet" href="/network-type.css?v=20261214a"><link rel="stylesheet" href="/network-reading.css?v=20261214a">
+{head}<link rel="stylesheet" href="/network-type.css?v=1230a"><link rel="stylesheet" href="/network-reading.css?v=1230a">
 <style>body{{margin:0;padding:24px 16px;box-sizing:border-box}}main{{margin:0 auto;max-width:820px}}main li{{margin:0 0 10px}}</style>
-<link rel="stylesheet" href="/inside27.css?v=ea65507f3d46"></head><body class="inside27"><header class="mast inside27-head"><a class="wm27" href="/" aria-label="The Guitar Doug Report home"><span class="k">Guitar Doug Report</span><span class="n">SEATTLE</span><span class="r" aria-hidden="true"></span></a></header><nav class="inside27-nav" aria-label="Sections"><a href="/">Front Page</a><a href="/s/" aria-current="page">Music News</a><a href="/?section=calendar">Other Events</a><a href="/?go=crime">Crime Watch</a></nav><main><h1>All Stories</h1>
+<link rel="stylesheet" href="/inside27.css?v=1230a"></head><body class="inside27"><header class="mast inside27-head"><a class="wm27" href="/" aria-label="The Guitar Doug Report home"><span class="k">Guitar Doug Report</span><span class="n">SEATTLE</span><span class="r" aria-hidden="true"></span></a></header><nav class="inside27-nav" aria-label="Sections"><a href="/">Front Page</a><a href="/s/" aria-current="page">Music News</a><a href="/?section=calendar">Other Events</a><a href="/?go=crime">Crime Watch</a></nav><main><h1>All Stories</h1>
 <p><label for="sq">Search all stories</label><br><input type="search" id="sq" placeholder="Search stories" autocomplete="off" style="width:100%;max-width:420px;padding:8px 10px;font:inherit"></p>
 {chr(10).join(out)}
 <script>(function(){{var q=document.getElementById("sq");if(!q)return;q.addEventListener("input",function(){{var t=q.value.trim().toLowerCase();document.querySelectorAll("main li").forEach(function(li){{li.style.display=(!t||li.textContent.toLowerCase().indexOf(t)>-1)?"":"none"}})}})}})();</script>

@@ -2,7 +2,7 @@
    intricate and vary in size"). Rockets climb and burst into fifteen kinds of shell, tiny to very large, with 3D spread, drag,
    gravity, spark trails and color changes. Two skies: the empty space on both sides of the page on wide screens, and inside the
    masthead behind the letters. Also a string of gold and silver stars and a Happy New Year line. Decorative: no clicks; nothing
-   covers the name, the menu or a story. Not on Crime Watch (no masthead there). No red: pinks, oranges and golds instead.
+   covers the name, the menu or a story. Not on Crime Watch (no masthead there). Silver and cream sparks only (owner, Dec 30, 2026: no blue, no red on this site).
    Turns itself off at the end date (data-end on the script tag). Readers who ask for less motion get a still picture. */
 (function(){
 'use strict';
@@ -12,19 +12,19 @@ var STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 var box,str,msg,side,mast,sig='',last=0,iv,small=false;
 var st=document.createElement('style');
 st.textContent='#ny27{position:absolute;pointer-events:none;z-index:3;left:0;top:0}#ny27 svg{position:absolute;left:0;top:0;display:block;overflow:visible}'+
-'#ny27 .nym{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font:900 21px/1 "Playfair Display",Georgia,serif;letter-spacing:.06em;color:#FFD66B;text-shadow:0 0 12px rgba(255,214,107,.35)}'+
+'#ny27 .nym{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font:900 21px/1 "Playfair Display",Georgia,serif;letter-spacing:.06em;color:#F3E9D2;text-shadow:0 0 12px rgba(243,233,210,.35)}'+
 '#ny27 .nyt{animation:nyt 2.8s ease-in-out var(--d,0s) infinite}@keyframes nyt{50%{opacity:.45}}'+
 '#nySide{position:absolute;left:0;top:0;pointer-events:none;z-index:0}#nyMast{opacity:.85;position:absolute;left:0;top:0;pointer-events:none;z-index:0}header.mast>*:not(#nyMast){position:relative;z-index:1}'+
-'@media(max-width:759px){#ny27 .nym{font-size:18px}#nySide~* #nav,#nySide~#nav{background-color:rgba(10,20,40,.3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}@media(prefers-reduced-motion:reduce){#ny27 .nyt{animation:none}}@media print{#ny27,#nySide,#nyMast{display:none}}';
+'@media(max-width:759px){#ny27 .nym{font-size:18px}#nySide~* #nav,#nySide~#nav{background-color:rgba(19,19,19,.3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}@media(prefers-reduced-motion:reduce){#ny27 .nyt{animation:none}}@media print{#ny27,#nySide,#nyMast{display:none}}';
 document.head.appendChild(st);
 
 /* ---- the string of stars ---- */
 function star(x,y,r){var p='';for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;p+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}return p+'Z'}
 function strand(w){var n=Math.max(3,Math.round(w/150)),s=w/n,d='M0 0',o='',phone=w<500,k=0;
  for(var i=0;i<n;i++){d+='Q'+((i+.5)*s).toFixed(1)+' 12 '+((i+1)*s).toFixed(1)+' 0';
-  [.2,.5,.8].forEach(function(t){var x=(i+t)*s,y=2*t*(1-t)*12,l=[4,8,4][k%3],c=k%2?'#E6ECF5':'#FFD66B',r=phone?4.5:6.5;
-   o+='<g class="nyt" style="--d:'+(-(k*.7)%2.8).toFixed(1)+'s"><path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'v'+l+'" stroke="#C9B277" stroke-width="1"/><path d="'+star(x,y+l+r,r)+'" fill="'+c+'"/></g>';k++})}
- return '<svg width="'+w+'" height="50"><path d="'+d+'" fill="none" stroke="#C9B277" stroke-width="1.4"/>'+o+'</svg>'}
+  [.2,.5,.8].forEach(function(t){var x=(i+t)*s,y=2*t*(1-t)*12,l=[4,8,4][k%3],c=k%2?'#EBEBEB':'#F3E9D2',r=phone?4.5:6.5;
+   o+='<g class="nyt" style="--d:'+(-(k*.7)%2.8).toFixed(1)+'s"><path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'v'+l+'" stroke="#F3E9D2" stroke-width="1"/><path d="'+star(x,y+l+r,r)+'" fill="'+c+'"/></g>';k++})}
+ return '<svg width="'+w+'" height="50"><path d="'+d+'" fill="none" stroke="#F3E9D2" stroke-width="1.4"/>'+o+'</svg>'}
 
 /* ---- fireworks ---- */
 /* hue sets that look good together; none are red */
@@ -73,18 +73,18 @@ Sky.prototype.step=function(dt){var cx=this.cx,i,p,self=this;
  if(!this.P.length&&!this.Q.length){if(this.dirty){cx.clearRect(0,0,this.w,this.h);this.dirty=false}return}
  this.dirty=true;this.fd=(this.fd||0)+dt;if(this.fd>.05){/* small steps round off and leave smudges */cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,'+(1-Math.exp(-this.fd*8)).toFixed(3)+')';cx.fillRect(0,0,this.w,this.h);this.fd=0}cx.globalCompositeOperation='lighter';cx.lineCap='round';
  this.Q=this.Q.filter(function(q){q.t+=dt;var u=Math.min(1,q.t/q.T),e=1-Math.pow(1-u,2.1),X=q.x0+(q.x-q.x0)*e+Math.sin(q.wob+q.t*13)*q.amp*(1-u),Y=self.h+(q.y-self.h)*e;
-  if(q.py){cx.strokeStyle='hsla(40,100%,78%,'+(.8-.45*u)+')';cx.lineWidth=q.r>70?1.8:1.2;cx.beginPath();cx.moveTo(q.px,q.py);cx.lineTo(X,Y);cx.stroke();if(R()<dt*34)self.add(X,Y,(R()-.5)*14,16+R()*18,38,.25+R()*.35,.8,{k:1,g:30,em:0,s:95})}
+  if(q.py){cx.strokeStyle='hsla(42,30%,78%,'+(.8-.45*u)+')';cx.lineWidth=q.r>70?1.8:1.2;cx.beginPath();cx.moveTo(q.px,q.py);cx.lineTo(X,Y);cx.stroke();if(R()<dt*34)self.add(X,Y,(R()-.5)*14,16+R()*18,38,.25+R()*.35,.8,{k:1,g:30,em:0,s:95})}
   q.px=X;q.py=Y;if(u>=1){self.burst(X,Y,q.r);return false}return true});
  var L=this.P;this.P=[];for(i=0;i<L.length;i++){p=L[i];p.t+=dt;var u=p.t/p.L;
-  if(p.flash){if(u<1){var f=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);f.addColorStop(0,'hsla('+p.h+',100%,92%,'+(.3*(1-u)).toFixed(3)+')');f.addColorStop(1,'hsla('+p.h+',100%,60%,0)');cx.fillStyle=f;cx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);this.P.push(p)}continue}
+  if(p.flash){if(u<1){var f=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);f.addColorStop(0,'hsla(42,12%,92%,'+(.3*(1-u)).toFixed(3)+')');f.addColorStop(1,'hsla(42,12%,60%,0)');cx.fillStyle=f;cx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);this.P.push(p)}continue}
   if(u>=1){if(p.split){var g0=Math.atan2(p.vy,p.vx)+Math.PI/4;for(var c=0;c<4;c++){var g=g0+c*TAU/4;this.add(p.x,p.y,Math.cos(g)*p.split*.85+p.vx*.35,Math.sin(g)*p.split*.85+p.vy*.35,p.h3,.75+R()*.12,1.3,{k:2.3,em:10,eh:46})}}
-   if(p.pop&&R()<.7){cx.fillStyle='hsla(48,100%,88%,.95)';for(var d=0;d<4;d++){cx.beginPath();cx.arc(p.x+(R()-.5)*9,p.y+(R()-.5)*9,.5+R()*.8,0,7);cx.fill()}}continue}
+   if(p.pop&&R()<.7){cx.fillStyle='hsla(42,30%,88%,.95)';for(var d=0;d<4;d++){cx.beginPath();cx.arc(p.x+(R()-.5)*9,p.y+(R()-.5)*9,.5+R()*.8,0,7);cx.fill()}}continue}
   if(p.sway)p.vx+=Math.sin(p.t*5+p.w*40+p.L*60)*46*dt;var ox=p.x,oy=p.y,dr=Math.exp(-p.k*dt);p.vx*=dr;p.vy=p.vy*dr+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;this.P.push(p);
   if(p.em&&u<.8&&R()<p.em*dt)this.add(p.x,p.y,p.vx*.12+(R()-.5)*7,p.vy*.12+(R()-.5)*7,p.eh,.3+R()*.55+(p.el||0)*(.5+R()*.5),p.el?.9:.7,{k:1.5,g:26,s:95,tw:.7});
   /* white-hot, then full color, then the second color, then a fading ember */
   var hue=p.h2!=null&&u>.5?p.h2:p.h,li=u<.12?90-u*190:u>.8?66-(u-.8)*110:66,al=(u<.6?1:1-(u-.6)/.4)*p.z;if(p.tw&&R()<p.tw*(u>.35?1:.3))al*=.18;if(p.blink&&u>.25&&Math.sin(p.t*(38+p.L*9)+p.L*900)<.35)al=0;if(al<.02)continue;
-  if(p.w>.95&&!small){cx.strokeStyle='hsla('+hue+','+p.s+'%,55%,'+(al*.2).toFixed(3)+')';cx.lineWidth=p.w*3.6;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p.x,p.y);cx.stroke()}
-  cx.strokeStyle='hsla('+hue+','+p.s+'%,'+li.toFixed(0)+'%,'+al.toFixed(3)+')';cx.lineWidth=p.w;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p.x+.01,p.y);cx.stroke()}
+  if(p.w>.95&&!small){cx.strokeStyle='hsla(42,'+(p.s*(hue>20&&hue<60?.32:.05)).toFixed(0)+'%,55%,'+(al*.2).toFixed(3)+')';cx.lineWidth=p.w*3.6;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p.x,p.y);cx.stroke()}
+  cx.strokeStyle='hsla(42,'+(p.s*(hue>20&&hue<60?.32:.05)).toFixed(0)+'%,'+li.toFixed(0)+'%,'+al.toFixed(3)+')';cx.lineWidth=p.w;cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(p.x+.01,p.y);cx.stroke()}
  cx.globalCompositeOperation='source-over'};
 /* single shells, with a volley now and then */
 Sky.prototype.show=function(now,every){var Z=this.zones.length,f=now%26000<4200;if(now<this.next||!Z)return;var n=f?2:R()<.3?3:R()<.5?2:1;if(this.P.length>(small?700:2800))n=1;for(var i=0;i<n;i++)this.launch(n===1?null:(i+Math.floor(R()*2))%Z);this.next=now+every*(f?.55:n>1?1.3:.9)*(.6+R()*.8)};

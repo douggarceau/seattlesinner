@@ -15,9 +15,9 @@ body{margin:0;min-height:100vh}
 .archive-page main ul{padding-left:1.25em}
 .archive-page main img,.archive-page main video{max-width:100%;height:auto}
 .archive-page main table{display:block;overflow-x:auto;border-collapse:collapse}
-.archive-page main td,.archive-page main th{padding:6px 10px;text-align:left;border-bottom:1px solid #6688ae}
+.archive-page main td,.archive-page main th{padding:6px 10px;text-align:left;border-bottom:1px solid #848484}
 .archive-page main a{text-underline-offset:3px}
-.archive-page main nav{margin-top:22px;padding:16px;border-top:1px solid #6688ae}
+.archive-page main nav{margin-top:22px;padding:16px;border-top:1px solid #848484}
 .archive-page main nav h2{margin:0 0 12px}
 .archive-page main nav li{margin-bottom:10px}
 .archive-page main nav p:last-child{margin-bottom:0}
@@ -35,8 +35,8 @@ body{margin:0;min-height:100vh}
   .archive-page main nav a{font-size:16px!important}
   .archive-page main .byline{background:transparent!important}
   .archive-page main .reader{background:transparent!important}
-  .archive-page main{border:1px solid #6688ae;border-radius:8px}
-  a.skip27{background-color:#0a1428!important}
+  .archive-page main{border:1px solid #848484;border-radius:8px}
+  a.skip27{background-color:#131313!important}
  }
  @media screen and (max-width:760px){
   .archive-page .wm27 .n{font-size:clamp(32px,10.2vw,64px)!important}

@@ -79,7 +79,7 @@ setInterval(tab,300);document.addEventListener('DOMContentLoaded',tab);
 function front(){var v='';try{v=STATE.view}catch(e){}if(v!=='front')return;var cs=document.getElementById('coverSlot')||document;
   var hs=[].slice.call(cs.querySelectorAll('.sea-h'));var h=hs.filter(function(x){var b=x.querySelector('b');return b&&/news/i.test(b.textContent)&&!x.classList.contains('ent27h')})[0];if(!h)return;
   var g=h.nextElementSibling;if(!g||!g.classList.contains('sea-g'))return;var nx=g.nextElementSibling;if(nx&&nx.classList.contains('ent27h'))return;
-  var L=list().slice(0,C.front||6);if(!L.length)return;var col=(window.T27&&T27.sec&&T27.sec.music)||'#FF8A00';
+  var L=list().slice(0,C.front||6);if(!L.length)return;var col=(window.T27&&T27.sec&&T27.sec.music)||'#F3E9D2';
   var d=document.createElement('div');d.innerHTML='<div class="sea-h ent27h"><b role="heading" aria-level="2">Entertainment News</b><button type="button" class="ent27-all">All entertainment news →</button></div>'+
     '<div class="sea-g ent27fg">'+L.map(function(s){return '<button type="button" data-story="'+E(s.slug)+'" style="--sc:'+col+'"><small>'+E(grp(s))+'</small><b>'+E(s.title)+'</b></button>'}).join('')+'</div>';
   var a=d.firstElementChild,b=d.lastElementChild;g.insertAdjacentElement('afterend',a);a.insertAdjacentElement('afterend',b)}
