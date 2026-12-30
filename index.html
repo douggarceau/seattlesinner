@@ -2794,7 +2794,7 @@ const STORIES=[
    {
     "title": "Thayil on changing arrangements and the 2027 target",
     "outlet": "Ultimate Classic Rock",
-    "url": "https://ultimateclassicrock.com/soundgarden-final-album//",
+    "url": "https://ultimateclassicrock.com/soundgarden-final-album/",
     "date": "Jul 14, 2026"
    },
    {
@@ -7509,7 +7509,7 @@ function vReader(slug){
   </article>`;
 }
 /* owner rule, Dec 2: band photos only from press/EPK photos released for media use or Creative Commons / public domain, always with the photographer credited. photo: {src, alt, credit, license, license_url, page} */
-function photoFig(P){if(!P||!P.credit||!/^(img\/[\w\/.-]+|https:\/\/[^\s"'<>]+)$/.test(P.src||''))return '';const lic=P.license?(/^https:\/\//.test(P.license_url||'')?' · <a href="'+esc(P.license_url)+'" target="_blank" rel="noopener">'+esc(P.license)+'</a>':' · '+esc(P.license)):'';const pg=/^https:\/\//.test(P.page||'')?' · <a href="'+esc(P.page)+'" target="_blank" rel="noopener">source</a>':'';return '<figure class="sph"><img src="'+esc(P.src)+'" alt="'+esc(P.alt||'')+'" loading="lazy"><figcaption>Photo: '+esc(P.credit)+lic+pg+'</figcaption></figure>'}
+function photoFig(P){if(!P||!P.credit||!/^(img\/[\w\/.-]+|https:\/\/[^\s"'<>]+)$/.test(P.src||''))return '';const lic=P.license?(/^https:\/\//.test(P.license_url||'')?' · <a href="'+esc(P.license_url)+'" target="_blank" rel="noopener">'+esc(P.license)+'</a>':' · '+esc(P.license)):'';const pg=/^https:\/\//.test(P.page||'')?' · <a href="'+esc(P.page)+'" target="_blank" rel="noopener">source</a>':'';return '<figure class="sph"><img referrerpolicy="no-referrer" src="'+esc(P.src)+'" alt="'+esc(P.alt||'')+'" loading="lazy"><figcaption>Photo: '+esc(P.credit)+lic+pg+'</figcaption></figure>'}
 /* owner rule, Dec 2: a band with a confirmed official website gets its name linked to that site, first mention in each story. Story field: links {"Band Name":"https://..."} */
 function bandLinks(h,s,seen){const L=(s&&s.links)||{};const ks=Object.keys(L).sort((a,b)=>b.length-a.length);for(const k of ks){if(seen.has(k))continue;const u=String(L[k]||'');if(!/^https:\/\/[^\s"'<>]+$/.test(u))continue;const ek=esc(k);let done=false;h=h.split(/(<[^>]*>)/).map((t,i,arr)=>{if(done||t.startsWith('<'))return t;const open=arr.slice(0,i).filter(x=>/^<a\b/.test(x)).length>arr.slice(0,i).filter(x=>/^<\/a>/.test(x)).length;if(open)return t;const j=t.indexOf(ek);if(j<0)return t;done=true;return t.slice(0,j)+'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+ek+'</a>'+t.slice(j+ek.length)}).join('');if(done)seen.add(k)}return h}
 function vCal(){
@@ -7687,7 +7687,7 @@ function render(){if(typeof STATE!=='undefined'&&['tech','bands','venues','scene
   const v=STATE.view;
   {const cs=document.getElementById('coverSlot');if(cs)cs.innerHTML=v==='front'?vCover(CUR):''}
   {const sb=document.getElementById('seaBanner');if(sb){const CV=new Set(((typeof CUR!=='undefined'&&CUR&&CUR.lines)||[]).map(l=>l[0]));const L=STORIES.find(x=>!CV.has(x.slug)&&!(typeof FEATURES!=='undefined'&&FEATURES.has(x.slug)));sb.innerHTML=false&&L?`<button type="button" class="spr sea-spr${L.breaking?' brk':''}" data-story="${L.slug}"><span class="spr-tag">${L.breaking?'BREAKING NEWS · SEATTLE':'SEATTLE · TOP STORY'}</span><span><b>${esc(L.title)}</b><small>${esc(L.dek)}</small></span><span class="spr-go">Read it →</span></button>`:''}}
-  $('#view').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${v==='front'?vFront():v==='stories'?vStories():v==='bars'?vBars():v==='venues'?vVenues():v==='bands'?vBands():v==='advertise'?vAdvertise():v==='visit'?vVisit():v==='tech'?vTech():v==='crime'?vCrime():v==='cal'?vCal():v==='scene'?vScene():v==='privacy'?vPrivacy():v==='submit'?vSubmit():v==='inbox'?vInbox():v==='read'?vReader(STATE.story):v==='search'?vSearch(STATE.q):vFront()}</div>`;
+  $('#view').innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px">${v==='front'?vFront():v==='stories'?vStories():v==='bars'?vBars():v==='venues'?vVenues():v==='bands'?vBands():v==='advertise'?vAdvertise():v==='visit'?vVisit():v==='tech'?vTech():v==='crime'?vCrime():v==='cal'?vCal():v==='scene'?vScene():v==='privacy'?(window.vPrivacy?window.vPrivacy():''):v==='submit'?vSubmit():v==='inbox'?vInbox():v==='read'?vReader(STATE.story):v==='search'?vSearch(STATE.q):vFront()}</div>`;
   document.querySelectorAll('#nav .nb').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===(v==='read'?STATE.prev:v))||b.setAttribute('aria-current','page'));
   document.querySelectorAll('#nav .nb').forEach(b=>{if(b.dataset.go===(v==='read'?STATE.prev:v))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='submit') wireSubmit();
@@ -8298,6 +8298,8 @@ function vPrivacy(){
 }
 (()=>{const mail=s=>{const u='webmaster'+String.fromCharCode(64)+['seattlesinner','com'].join('.');location.href='mai'+'lto:'+u+'?subject='+encodeURIComponent(s)};
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-pv]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();mail(a.getAttribute('data-pv'))},true)})();
+
+try{if(STATE.view==='privacy')render()}catch(_){}
 </script>
 <style id="shareBtnCss">.xrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.xrow .shfb svg{width:16px;height:16px;fill:currentColor}</style>
 <style id="shareAllCss">html body .reader.emma .xrow{display:flex!important;justify-content:center;margin:14px 0!important}</style>
