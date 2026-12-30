@@ -11014,7 +11014,7 @@ new MutationObserver(fill).observe(document.documentElement,{childList:true,subt
 <style id="gdr-celestial-masthead">
 /* Real-time celestial wordmark; does not alter the site layout or nav. */
 header.mast.gdr-celestial{isolation:isolate;overflow:hidden}
-#gdr-space27{position:absolute!important;inset:0;width:100%;height:100%;z-index:-1!important;pointer-events:none;display:block!important}
+#gdr-space27{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;display:block!important}
 .gdr-metal27{position:relative;display:block;transform-style:preserve-3d;transform-origin:center center;will-change:transform}
 .gdr-metal27 .gdr-side27,.gdr-metal27 .gdr-face27{display:block;font:inherit;letter-spacing:inherit;white-space:nowrap;line-height:inherit}
 .gdr-metal27 .gdr-side27{position:absolute;inset:0;pointer-events:none;user-select:none;color:var(--steel);-webkit-text-fill-color:var(--steel);-webkit-text-stroke:.6px #53677c;transform:translateZ(var(--depth));text-shadow:none}
@@ -11042,12 +11042,12 @@ header.mast.gdr-celestial{isolation:isolate;overflow:hidden}
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 function init(){
  const mast=document.querySelector('header.mast'),title=mast&&mast.querySelector('.wm27 .n');
- if(!title||mast.querySelector('#gdr-space27'))return false;
+ if(!title||document.getElementById('gdr-space27'))return false;
  const text=title.textContent.trim();if(!text)return false;
  mast.classList.add('gdr-celestial');
  mast.style.setProperty('position','relative','important');
- mast.style.setProperty('background','radial-gradient(ellipse at 76% 20%,#203a60 0,transparent 45%),radial-gradient(ellipse at 23% 85%,#152944 0,transparent 54%),#050910','important');
- const canvas=document.createElement('canvas');canvas.id='gdr-space27';canvas.setAttribute('aria-hidden','true');mast.prepend(canvas);
+ mast.style.setProperty('background','transparent','important');
+ const canvas=document.createElement('canvas');canvas.id='gdr-space27';canvas.setAttribute('aria-hidden','true');document.body.prepend(canvas);
  title.classList.add('gdr-metal27');title.style.setProperty('text-shadow','none','important');title.style.setProperty('background','none','important');title.style.setProperty('white-space','nowrap','important');
  const face=document.createElement('span');face.className='gdr-face27';face.textContent=text;
  const frag=document.createDocumentFragment();
@@ -11122,16 +11122,16 @@ function init(){
   buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   ['resolution','pointer','t'].forEach(k=>loc[k]=gl.getUniformLocation(program,k));}
  }catch(e){gl=null;program=null}
- if(!gl){canvas.style.display='none';}
+ if(!gl){canvas.style.setProperty('display','none','important');}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;canvas.style.setProperty('visibility','hidden')});
- function resize(){const r=mast.getBoundingClientRect();if(!r.width||!r.height)return;const scale=Math.min(1,960/r.width);canvas.width=Math.max(1,Math.round(r.width*scale));canvas.height=Math.max(1,Math.round(r.height*scale));if(gl){gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(loc.resolution,canvas.width,canvas.height)}draw()}
+ function resize(){const w=window.innerWidth,h=window.innerHeight;if(!w||!h)return;const scale=Math.min(1,1100/w,Math.sqrt(620000/(w*h)));canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));if(gl){gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(loc.resolution,canvas.width,canvas.height)}draw()}
  function draw(){
-  const yaw=paused?0:Math.sin(time*.46)*11+mx*7,pitch=paused?0:Math.cos(time*.39)*2.7-my*3;
+  const yaw=paused?0:Math.sin(time*.55)*21+mx*5,pitch=paused?0:Math.cos(time*.43)*4.6-my*3;
   title.style.setProperty('transform','perspective(900px) rotateY('+yaw.toFixed(2)+'deg) rotateX('+pitch.toFixed(2)+'deg)','important');
-  title.style.setProperty('--shine',(54+Math.sin(time*.5)*42+mx*12)+'%');
+  const phase=(Math.sin(time*.55)+1)/2;const shine=50+Math.sin(time*.55)*66+mx*8;title.style.setProperty('--shine',shine+'%');mast.style.setProperty('--gdr-shine',shine+'%');mast.style.setProperty('--gdr-hue',(222+phase*31).toFixed(1));mast.style.setProperty('--gdr-lift',(26+phase*13).toFixed(1)+'%');
   if(gl&&program&&canvas.width&&canvas.height){gl.uniform2f(loc.pointer,mx,my);gl.uniform1f(loc.t,time);gl.drawArrays(gl.TRIANGLES,0,3)}
  }
- function active(){return !paused&&visible&&!document.hidden&&mast.getBoundingClientRect().height>0}
+ function active(){return !paused&&!document.hidden}
  function tick(now){frame=0;if(!active()){previous=0;return}if(!previous)previous=now;const delta=now-previous;if(delta>=30){time+=Math.min(delta,70)/1000;previous=now;mx+=(px-mx)*.10;my+=(py-my)*.10;draw()}frame=requestAnimationFrame(tick)}
  function schedule(){if(!frame&&active()){previous=0;frame=requestAnimationFrame(tick)}}
  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;previous=0}
@@ -11140,8 +11140,7 @@ function init(){
  mast.addEventListener('pointerleave',()=>{px=py=0});
  const reduced=e=>{paused=e.matches;label();if(paused){stop();mx=my=0;draw()}else schedule()};
  if(media.addEventListener)media.addEventListener('change',reduced);else media.addListener(reduced);
- if('ResizeObserver'in window)new ResizeObserver(()=>{resize();schedule()}).observe(mast);else addEventListener('resize',resize);
- if('IntersectionObserver'in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)schedule();else stop()}).observe(mast);
+ addEventListener('resize',()=>{resize();schedule()},{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else schedule()});
  label();resize();schedule();return true;
 }
@@ -11149,5 +11148,27 @@ function start(){if(init())return;const observer=new MutationObserver(()=>{if(in
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+
+<style id="gdr-full-space-chase">
+/* Full-viewport sky and coordinated reflective masthead. */
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) body{isolation:isolate;background:radial-gradient(circle at 22% 28%,#abb7dc 0 1px,transparent 1.5px) 0 0/173px 191px,radial-gradient(circle at 70% 56%,#5c70b0 0 1px,transparent 1.4px) 0 0/119px 137px,radial-gradient(ellipse at 66% 20%,#131e48 0,transparent 65%),#040714!important}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) header.mast{background:transparent!important}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) .gdr-metal27 .gdr-face27{background-image:linear-gradient(118deg,transparent 12%,#1d315da0 34%,#c8c9d9 44%,#fff 48%,#7981a3 52%,transparent 65%),linear-gradient(180deg,hsl(var(--gdr-hue,228) 81% 44%) 0%,#111d3e 17%,hsl(var(--gdr-hue,228) 85% var(--gdr-lift,35%)) 36%,#191d37 48%,#9b9eaf 54%,hsl(var(--gdr-hue,228) 78% 37%) 65%,#131b3c 85%,#b8bcc9 100%)!important;background-size:250% 100%,100% 100%!important;background-position:var(--shine,50%) 0,center!important;background-blend-mode:screen!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 5px 7px #000b)!important}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) .wm27 .k{background:linear-gradient(110deg,hsl(var(--gdr-hue,228) 75% 42%) 0%,#343f86 32%,#f0eff4 48%,#797fa9 55%,hsl(var(--gdr-hue,228) 79% 42%) 76%,#252a60 100%)!important;background-size:240% 100%!important;background-position:var(--gdr-shine,50%) 0!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 1px 2px #000)!important}
+@property --gdr-nav-light{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes gdrNavChase{0%,15.8%,100%{--gdr-nav-light:0%}3%,10%{--gdr-nav-light:100%}}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k]{--gdr-tab:#3746aa;--gdr-nav-light:0%;--gdr-active:transparent;background:color-mix(in srgb,#0b1120,color-mix(in srgb,var(--gdr-tab) 26%,#0b1120) 100%)!important;background:color-mix(in srgb,color-mix(in srgb,var(--gdr-tab) 19%,#0b1120),var(--gdr-tab) var(--gdr-nav-light))!important;border-color:color-mix(in srgb,#3c4765,var(--gdr-tab) 70%)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important;box-shadow:inset 0 -2px 0 var(--gdr-active),0 0 14px color-mix(in srgb,transparent,var(--gdr-tab) var(--gdr-nav-light))!important;animation:gdrNavChase 9s linear infinite!important;animation-delay:var(--gdr-delay,0s)!important}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k][aria-current]{--gdr-active:#d5d7e0;text-decoration-color:#d5d7e0!important}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k]:hover,:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k]:focus-visible{outline:2px solid #d5d7e0!important;outline-offset:2px}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k][data-k="now"]{--gdr-tab:#2646ac;--gdr-delay:0s}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k][data-k="calendar"]{--gdr-tab:#7c294a;--gdr-delay:1.5s}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k][data-k="crime watch"]{--gdr-tab:#86301c;--gdr-delay:3s}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k][data-k="news"]{--gdr-tab:#4d319e;--gdr-delay:4.5s}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k][data-k="music"]{--gdr-tab:#155c53;--gdr-delay:6s}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k][data-k="explore"]{--gdr-tab:#895621;--gdr-delay:7.5s}
+:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18):has(#gdr-motion27[aria-pressed="true"]) #nav button.nb27[data-k]{animation:none!important}
+@media(prefers-reduced-motion:reduce){:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) #nav button.nb27[data-k]{animation:none!important}}
+@media print{:root[data-t27]:not(.np):not(#gdrFull0):not(#gdrFull1):not(#gdrFull2):not(#gdrFull3):not(#gdrFull4):not(#gdrFull5):not(#gdrFull6):not(#gdrFull7):not(#gdrFull8):not(#gdrFull9):not(#gdrFull10):not(#gdrFull11):not(#gdrFull12):not(#gdrFull13):not(#gdrFull14):not(#gdrFull15):not(#gdrFull16):not(#gdrFull17):not(#gdrFull18) body{background:#fff!important}#gdr-space27{display:none!important}}
+</style>
 </body>
 </html>
