@@ -9,7 +9,7 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 
 ## 3D masthead (owner, Dec 30, 2026: "can you make my guitar doug report masthead 3d")
 - SEATTLE in the masthead is solid steel lettering drawn live by `/mast3d.js` (plain WebGL, no library) from `/mast3d.bin`. Black, white and silver only, reflections included. Keep the turn small so the name is always easy to read; no added words. It is loaded by index.html and by every inside page with the masthead (tools/seo_links.py writes the tag).
-- The flat silver name loads first and is the fallback. Readers who ask for reduced motion get one still 3D picture. Drawing stops off screen and in a hidden tab.
+- The flat silver name loads first and is the fallback; a browser that cannot draw 3D shows `img/mast3d-still.webp`, a picture of the same letters (make it again after any change to the look). Readers who ask for reduced motion get one still 3D picture. Drawing stops off screen and in a hidden tab.
 - The letters are built by `python3 tools/mast3d/build.py <Playfair Display 900 woff2> SEATTLE`; a new word needs a new build. After a change, bump `mast3d.js?v=`.
 - The flat masthead is in branch `backup/flat-masthead-2026-12-30`; taking the mast3d.js script tags out brings it back.
 

@@ -1,7 +1,8 @@
 /* 3D masthead (owner, Dec 30, 2026: "can you make my guitar doug report masthead 3d").
    SEATTLE as solid steel letters, drawn live on the reader's graphics chip with plain WebGL, no library.
    The letters come from mast3d.bin (built by tools/mast3d/build.py from Playfair Display Black, SIL Open Font License).
-   The flat silver name loads first and stays wherever WebGL, the font or the file is missing. Black, white and silver only. */
+   The flat silver name loads first and stays wherever the font or the file is missing. A browser without WebGL shows
+   img/mast3d-still.webp, a picture of the same letters. Black, white and silver only. */
 (()=>{'use strict';
 if(window.__mast3d)return;window.__mast3d=1;
 const me=document.currentScript,BIN=new URL('mast3d.bin'+((me&&me.src.match(/\?.*/))||[''])[0],me?me.src:location.href).href;
@@ -52,13 +53,27 @@ void main(){
  c=c*1.12;c=(c*(1.+c*.10))/(1.+c*.62);
  o=vec4(vec3(pow(clamp(c,0.,1.),1./2.2)),1.);}`;
 let geo;const load=()=>geo||(geo=fetch(BIN).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));return{h,v:new Int16Array(b,4+n,h.nv*6),i:new Uint16Array(b,4+n+h.nv*12,h.ni)}}));
+/* where the browser set each flat letter: the 3D name sits exactly on it */
+function place(el,G,cv){
+ const word=el.textContent.trim().toUpperCase(),tn=[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim());if(!tn)return null;
+ const fs=parseFloat(getComputedStyle(el).fontSize),box=el.getBoundingClientRect(),s=tn.data.length-tn.data.trimStart().length,r=document.createRange(),X=[];let y=0,hh=0;
+ for(let i=0;i<word.length;i++){r.setStart(tn,s+i);r.setEnd(tn,s+i+1);const q=r.getBoundingClientRect();if(!q.width)return null;X.push(q.left);y=q.top;hh=q.height}
+ const h=G.h,base=y+hh*h.asc/(h.asc+h.desc),end=X[X.length-1]+h.g[word[word.length-1]].adv*fs,cx=(X[0]+end)/2,cy=base-h.cap*fs/2,w=(end-X[0])/fs+2*PADX,ht=h.cap+2*PADY;
+ cv.style.setProperty('width',w*fs+'px','important');cv.style.setProperty('height',ht*fs+'px','important');
+ cv.style.left=(cx-box.left-el.clientLeft-w*fs/2)+'px';cv.style.top=(cy-box.top-el.clientTop-ht*fs/2)+'px';
+ return{fs,X:X.map(x=>(x-cx)/fs),w,ht,cap:h.cap}}
+const LOOK='position:absolute!important;left:0;top:0;pointer-events:none!important;display:block!important;max-width:none!important;opacity:0;transition:opacity .5s ease;z-index:1;filter:none!important;background:none!important';
+function show(el,cv){el.classList.add('m3d-host');if(getComputedStyle(el).position==='static')el.style.setProperty('position','relative','important');el.appendChild(cv)}
+function picture(el,G){if(el.textContent.trim().toUpperCase()!=='SEATTLE')return;const im=new Image();im.className='m3d';im.alt='';im.setAttribute('aria-hidden','true');im.style.cssText=LOOK;
+ im.onload=()=>{if(!place(el,G,im))return;show(el,im);const again=()=>place(el,G,im);again();new ResizeObserver(again).observe(el);addEventListener('resize',again,{passive:true});requestAnimationFrame(()=>{im.style.setProperty('opacity','1');el.classList.add('m3d-on')})};
+ im.src=new URL('img/mast3d-still.webp',BIN).href}
 function make(el,G){
  let cv,gl,frozen=false;
  for(const slow of[false,true]){/* a computer with no real graphics chip gets one still 3D picture, never the moving one */
   cv=document.createElement('canvas');gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:!slow&&!window.__m3dSoft});if(gl){frozen=slow;break}}
- if(!gl)return null;
+ if(!gl)return picture(el,G);
  cv.className='m3d';cv.setAttribute('aria-hidden','true');
- cv.style.cssText='position:absolute!important;left:0;top:0;pointer-events:none!important;display:block!important;max-width:none!important;opacity:0;transition:opacity .5s ease;z-index:1;filter:none!important;background:none!important';
+ cv.style.cssText=LOOK;
  const quiet=()=>frozen||still.matches;
  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw new Error('link');gl.useProgram(P);
@@ -67,19 +82,11 @@ function make(el,G){
  gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
  let L=null,raf=0,slowT=0,slowN=0,on=false,seen=true,mx=0,my=0,tx=0,ty=0,hov=0,t0=performance.now(),last=0,dead=false;
  const word=el.textContent.trim().toUpperCase();
- function layout(){/* read where the browser set each flat letter, so the 3D name sits exactly on it */
-  const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim());if(!tn)return false;
-  const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),box=el.getBoundingClientRect(),s=tn.data.length-tn.data.trimStart().length,r=document.createRange(),X=[];let y=0,hh=0;
-  for(let i=0;i<word.length;i++){r.setStart(tn,s+i);r.setEnd(tn,s+i+1);const q=r.getBoundingClientRect();if(!q.width)return false;X.push(q.left);y=q.top;hh=q.height}
-  const h=G.h,base=y+hh*h.asc/(h.asc+h.desc),end=X[X.length-1]+h.g[word[word.length-1]].adv*fs,cx=(X[0]+end)/2,cy=base-h.cap*fs/2;
-  const w=(end-X[0])/fs+2*PADX,ht=h.cap+2*PADY;
-  L={fs,X:X.map(x=>(x-cx)/fs),w,ht,cap:h.cap};
-  cv.style.setProperty('width',w*fs+'px','important');cv.style.setProperty('height',ht*fs+'px','important');
-  cv.style.left=(cx-box.left-el.clientLeft-w*fs/2)+'px';cv.style.top=(cy-box.top-el.clientTop-ht*fs/2)+'px';
-  const d=Math.min(3,Math.max(2,devicePixelRatio||1)),W=Math.round(w*fs*d),H=Math.round(ht*fs*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  L.px=1/(fs*Math.min(d,devicePixelRatio||1));return true}
+ function layout(){const q=place(el,G,cv);if(!q)return false;L=q;
+  const d=Math.min(3,Math.max(2,devicePixelRatio||1)),W=Math.round(q.w*q.fs*d),H=Math.round(q.ht*q.fs*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  L.px=1/(q.fs*Math.min(d,devicePixelRatio||1));return true}
  function draw(s){if(!L)return;
-  const a=quiet(),dr=a?-.13:Math.sin(s*.42)*.125,yaw=dr*(1-hov)+mx*.17*hov,pit=(a?.05:.035+Math.sin(s*.31+1)*.03)*(1-hov)+(.03+my*.09)*hov;
+  const a=quiet(),dr=a?-.06:Math.sin(s*.42)*.125,yaw=dr*(1-hov)+mx*.17*hov,pit=(a?.05:.035+Math.sin(s*.31+1)*.03)*(1-hov)+(.03+my*.09)*hov;
   const c1=Math.cos(yaw),s1=Math.sin(yaw),c2=Math.cos(pit),s2=Math.sin(pit);
   gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniformMatrix3fv(u.R,false,[c1,s2*s1,-c2*s1, 0,c2,s2, s1,-s2*c1,c2*c1]);
@@ -98,8 +105,7 @@ function make(el,G){
  const flat=()=>{dead=true;cancelAnimationFrame(raf);cv.remove();el.classList.remove('m3d-on')};
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();flat()});
  if(!layout())return{wait:relay,cv};
- el.classList.add('m3d-host');el.appendChild(cv);
- if(getComputedStyle(el).position==='static')el.style.setProperty('position','relative','important');
+ show(el,cv);
  layout();draw(0);
  requestAnimationFrame(()=>{if(dead)return;cv.style.opacity='1';el.classList.add('m3d-on')});
  new IntersectionObserver(E=>{on=E[E.length-1].isIntersecting;if(on)relay();else if(raf){cancelAnimationFrame(raf);raf=0}},{rootMargin:'40px'}).observe(cv);
@@ -112,7 +118,7 @@ let tries=0;function start(){const el=document.querySelector(SEL);
  if(el.querySelector('.m3d'))return;
  const f='900 40px "Playfair Display"';
  Promise.all([load(),document.fonts.load(f,'SEATTLE')]).then(([G,F])=>{if(!F.length&&!document.fonts.check(f)||!F.length)return;/* another typeface is showing: leave the flat name */
-  if([...el.textContent.trim().toUpperCase()].some(c=>!G.h.g[c]))return;make(el,G)}).catch(e=>{window.__m3dErr=String(e&&e.message||e)})}
+  if([...el.textContent.trim().toUpperCase()].some(c=>!G.h.g[c]))return;try{make(el,G)}catch(e){window.__m3dErr=String(e&&e.message||e);el.querySelectorAll('.m3d').forEach(x=>x.remove());picture(el,G)}}).catch(e=>{window.__m3dErr=String(e&&e.message||e)})}
 const idle=window.requestIdleCallback||(f=>setTimeout(f,200));
 if(document.readyState==='complete')idle(start);else addEventListener('load',()=>idle(start),{once:true});
 })();
