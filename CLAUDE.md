@@ -7,6 +7,12 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - The magazine is off: no page turning, no ransom-note name, no large cover pictures on the front page, no print edition, no 1,500-word minimum. The long stories written on December 30 stay as ordinary stories. `/magazine/` forwards to the front page. The whole magazine version is saved in the branch `backup/magazine-2026-12-30`; do not bring it back unless the owner asks.
 - "We don't need huge pictures of Mike McCready or Soundgarden" on the front page. Stories there are headlines in the normal boxes.
 
+## 3D masthead (owner, Dec 30, 2026: "can you make my guitar doug report masthead 3d")
+- SEATTLE in the masthead is solid steel lettering drawn live by `/mast3d.js` (plain WebGL, no library) from `/mast3d.bin`. Black, white and silver only, reflections included. Keep the turn small so the name is always easy to read; no added words. It is loaded by index.html and by every inside page with the masthead (tools/seo_links.py writes the tag).
+- The flat silver name loads first and is the fallback. Readers who ask for reduced motion get one still 3D picture. Drawing stops off screen and in a hidden tab.
+- The letters are built by `python3 tools/mast3d/build.py <Playfair Display 900 woff2> SEATTLE`; a new word needs a new build. After a change, bump `mast3d.js?v=`.
+- The flat masthead is in branch `backup/flat-masthead-2026-12-30`; taking the mast3d.js script tags out brings it back.
+
 ## Masthead line, phone tabs, Donate and Advertise off (owner, Dec 30, 2026)
 - "I want some silver around the mast": the masthead has a thin silver (#C4C4C4) line all the way around it. Keep it.
 - "The tabs look jumbled on my iPhone": on phones the six tabs sit in an even grid, three across and two down, with the search box in a full row under them. No More button on phones. Check a 390-wide and a 320-wide screen after any menu change.
