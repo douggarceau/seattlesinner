@@ -32,7 +32,17 @@ function explore(){const g=document.querySelector('.vgrid:not([data-mp])');if(!g
  const on=document.querySelector('.pads .pad.on span'),sec=on?on.textContent:'Seattle';let lead=false;const C=[...g.querySelectorAll('.vcard')];
  for(const c of C){const p=place(c.querySelector('h4').textContent),big=!!p&&!lead;c.prepend(box(p,!!p,sec));if(big){lead=true;c.classList.add('mpbig');g.prepend(c)}}}
 /* search results, story cards and the show rows on every other page */
-function found(){let lead=!!document.querySelector('#view .sc.mpbig');
+function found(){
+ for(const a of document.querySelectorAll('#findHits27 a[data-find-kind]:not([data-mp])')){
+   a.dataset.mp='1';
+   const h=a.querySelector('b')?.textContent||'',meta=a.querySelector('span')?.textContent||'';
+   let photo;
+   if(a.dataset.findKind==='0')photo=story(new URL(a.href).searchParams.get('story'));
+   else if(a.dataset.findKind==='1')photo=artist(h)||meta.split(' · ').map(venue).find(Boolean);
+   else if(a.dataset.findKind==='2')photo=place(h)||venue(h);
+   if(photo)a.prepend(box(photo,false,h,true))
+ }
+ let lead=!!document.querySelector('#view .sc.mpbig');
  for(const c of document.querySelectorAll('#view .sc[data-story]:not([data-mp])')){c.dataset.mp='1';const p=story(c.dataset.story),big=!!p&&!lead;
   c.prepend(box(p,!!p,/^crime-/.test(c.dataset.story)?'Crime Watch':'Story',true));if(big){lead=true;c.classList.add('mpbig')}}
  for(const r of document.querySelectorAll('#view .sh:not([data-mp])')){r.dataset.mp='1';const t=(r.querySelector('.who b')||{}).textContent||'',v=((r.querySelector('.who span')||{}).textContent||'').split(' · ')[0],p=artist(t)||venue(v);

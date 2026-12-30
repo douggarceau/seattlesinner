@@ -64,3 +64,19 @@
  html:root body.inside27.inside27 :is(article,main,.w) img{filter:grayscale(1) contrast(1.04)}
  @media(max-width:760px){html:root body.inside27.inside27 header.inside27-head .wm27{width:min(100%,330px);aspect-ratio:900/320;background-image:url(/img/gdr-name-2.webp)}}
 }
+
+@layer publication{
+ @media screen{
+ html:root body.inside27.inside27 header.inside27-head .wm27{width:min(100%,730px)}
+ html:root body.inside27.inside27 nav.inside27-nav{gap:0 clamp(12px,1.8vw,26px);padding:0 6px;border-top:2px solid #fff}
+ html:root body.inside27.inside27 nav.inside27-nav a:any-link{padding:0 3px;font-size:15px!important;letter-spacing:0;text-transform:none}
+ .inside27 :is(.w,main){overflow-wrap:anywhere}
+ #advertise{scroll-margin-top:20px}
+ }
+ @media screen and (max-width:760px){
+ html:root body.inside27.inside27 header.inside27-head .wm27{width:min(92%,270px)}
+ html:root body.inside27.inside27 header.inside27-head{padding-top:28px}
+ html:root body.inside27.inside27 nav.inside27-nav{display:grid;grid-template-columns:1fr 1.22fr 1.1fr;gap:0 3px}
+ html:root body.inside27.inside27 nav.inside27-nav a:any-link{min-height:38px;font-size:clamp(12px,3.4vw,15px)!important}
+ }
+}
