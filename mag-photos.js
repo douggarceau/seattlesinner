@@ -41,7 +41,9 @@ function found(){let lead=!!document.querySelector('#view .sc.mpbig');
 window.MAGPH={artist:t=>D&&artist(t),venue:t=>D&&venue(t)};
 let q=0;function run(){q=0;if(!D)return;try{shows()}catch(_){}try{explore()}catch(_){}try{found()}catch(_){}}
 const later=()=>{if(!q)q=requestAnimationFrame(run)};
-/* a photo that will not load becomes the plain panel */
-document.addEventListener('error',e=>{const m=e.target&&e.target.closest&&e.target.closest('.mp');if(m&&e.target.tagName==='IMG'){m.classList.add('none');m.innerHTML=panel(m.dataset.t)}},true);
+/* a photo that will not load is tried twice more (the photo library limits many pictures at once), then becomes the plain panel */
+document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;const m=i.closest('.mp'),n=+i.dataset.n||0;if(!m&&!/wikimedia\.org/.test(i.src))return;
+ if(n<2){i.dataset.n=n+1;const u=i.src;setTimeout(()=>{if(i.isConnected){i.removeAttribute('src');i.src=u}},2500*(n+1)+Math.random()*1500);return}
+ if(m){m.classList.add('none');m.innerHTML=panel(m.dataset.t)}},true);
 fetch('/data/list-photos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;D=d;const go=()=>{new MutationObserver(later).observe(document.body,{childList:true,subtree:true});run()};document.body?go():addEventListener('DOMContentLoaded',go)}).catch(()=>{});
 })();

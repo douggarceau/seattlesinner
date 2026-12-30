@@ -12,7 +12,7 @@ from email.utils import format_datetime
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import music_only, seo_links  # links between stories, the All Stories page and the pages of older stories
-SHARE_ART = 'img/og-share.jpg?v=mast1'
+SHARE_ART = 'img/og-share.jpg?v=mag1'
 
 SITE = 'https://seattlesinner.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
 /* The front-page wordmark at article scale. */
 @layer publication {
  html:root body.inside27{margin:0;padding:0;box-sizing:border-box;background:#131313!important;color:#f4f6f9!important}
@@ -48,4 +49,18 @@
 @media print{
  .inside27 .inside27-nav,.inside27 .inside27-head .r{display:none!important}
  .inside27 .inside27-head .wm27 :is(.k,.n){color:black!important;-webkit-text-fill-color:black!important;text-shadow:none}
+}
+@layer publication {
+ /* the magazine's cut-paper name and slim menu (Dec 30, 2026) */
+ html:has(body.inside27){background:#0d0d0e!important}
+ html:root body.inside27.inside27,html:root body.inside27.inside27>:is(main,.w){background:#0d0d0e!important}
+ html:root body.inside27.inside27 header.inside27-head{background:none!important;border:0!important;padding:18px 14px 6px;box-shadow:none!important}
+ html:root body.inside27.inside27 header.inside27-head .wm27{display:block;width:min(100%,900px);aspect-ratio:1400/132;background:url(/img/gdr-name.webp) center/contain no-repeat;filter:grayscale(1)}
+ html:root body.inside27.inside27 header.inside27-head .wm27>*{display:none!important}
+ html:root body.inside27.inside27 nav.inside27-nav{background:#050506!important;border:0;border-top:3px solid #fff;border-bottom:1px solid #4a4a4e;max-width:1000px}
+ html:root body.inside27.inside27 nav.inside27-nav a:any-link{font:700 13px/1 "Libre Franklin",Arial,sans-serif!important;text-transform:uppercase;letter-spacing:.02em;color:#fff!important;border-radius:0}
+ html:root body.inside27.inside27 :is(h1,h2){font-family:"Anton",Impact,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.005em;line-height:1.08!important}
+ html:root body.inside27.inside27 h1{font-size:clamp(38px,6vw,72px)!important}
+ html:root body.inside27.inside27 :is(article,main,.w) img{filter:grayscale(1) contrast(1.04)}
+ @media(max-width:760px){html:root body.inside27.inside27 header.inside27-head .wm27{width:min(100%,330px);aspect-ratio:900/320;background-image:url(/img/gdr-name-2.webp)}}
 }
