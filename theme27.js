@@ -70,7 +70,7 @@ addEventListener('resize',()=>{clearTimeout(ban27.t);ban27.t=setTimeout(ban27,12
 /* Section accents (opt-in: window.T27.sec = {now,news,music,tech,calendar,explore}). The accent follows the
    page actually shown, so it stays right after Back, Forward and refresh. The masthead keeps the site's own color. */
 addEventListener('popstate',ev=>{const t=ev.state&&ev.state.t27tab;if(!t||t===cur||!TABV[t])return;cur=t;SF=t==='Tech'?TECHF:null;MODE=t==='Music'?'music':null;mark()});
-let lastSec='';R.style.setProperty('--brand',C.a||'#FFFFFF');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0B0D12');
+let lastSec='';R.style.setProperty('--brand',C.a||'#FFFFFF');if(C.sec)R.style.setProperty('--a-ink',C.secInk||'#0E0E0E');
 function sec27(){let v='';try{v=STATE.view}catch(_){return}
  const want=v==='front'?'Now':v==='stories'?(cur==='Tech'?'Tech':'News'):v==='cal'?(/^(Music|Calendar)$/.test(cur)?cur:'Calendar'):v==='visit'?'Explore':v==='crime'?'Crime Watch':null;
  if(want&&want!==cur){cur=want;mark()}
@@ -78,7 +78,7 @@ function sec27(){let v='';try{v=STATE.view}catch(_){return}
  if(!C.sec)return;const k=v==='read'?lastSec:(want?want.toLowerCase():'');if(v!=='read')lastSec=k;
  if(R.getAttribute('data-sec27')!==k){R.setAttribute('data-sec27',k);const c=(k&&C.sec[k])||C.a||'#FFFFFF';R.style.setProperty('--a',c);
   /* filled buttons: a deeper shade with white text where the site gives one (red, blue, purple, green); otherwise the bright color with dark text */
-  R.style.setProperty('--a-fill',(k&&C.secFill&&C.secFill[k])||c);R.style.setProperty('--a-ink',(k&&C.secFill&&C.secFill[k])?'#FFFFFF':(C.secInk||'#0B0D12'))}}
+  R.style.setProperty('--a-fill',(k&&C.secFill&&C.secFill[k])||c);R.style.setProperty('--a-ink',(k&&C.secFill&&C.secFill[k])?'#FFFFFF':(C.secInk||'#0E0E0E'))}}
 /* any old serif or display face left over from earlier styling switches to the new faces */
 const OLD=/Georgia|Playfair|PT Serif|Libre Caslon|Bodoni|Abril|DM Serif|Old Standard|Cinzel|Marcellus|Satisfy|Special Elite|Cormorant|Alfa Slab|Oswald|Anton|Bebas|Times|serif$/i;
 function fonts(){if(C.skin)return;/* a skin sets its own type and colors; keep art and fonts as they are */document.addEventListener('keydown',e=>{if(e.key==='Escape')R.classList.remove('dir27')});
