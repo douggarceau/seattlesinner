@@ -99,7 +99,7 @@ const picture=u=>new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false)
 async function camera(c,d){const L=(await camList()).map(k=>({k,f:feet(k,c)})).filter(x=>x.f<2000).sort((a,b)=>a.f-b.f).slice(0,5);for(const x of L){const u=x.k.u+'?'+Date.now();if(await picture(u)){d.cam={u:x.k.u,src:u,at:x.k.at,f:x.f};if(S.open===c.id)paint();return}}}
 /* a new picture every minute while the call is open */
 setInterval(()=>{const d=S.open&&DET[S.open];if(!d||!d.cam||document.hidden||!root||!root.isConnected)return;const u=d.cam.u+'?'+Date.now();picture(u).then(ok=>{if(!ok)return;d.cam.src=u;const i=root.querySelector('.lc-cam img');if(i)i.src=u})},6e4);
-const SITE='https://theguitardougreport.com/',link=c=>SITE+'?go=crime&call='+encodeURIComponent(c.id),said=c=>`${c.what}, ${c.where}${c.hood?', '+c.hood:''}, ${clock(c.t)}. Live Seattle 911 calls`;
+const SITE='https://seattlesinner.com/',link=c=>SITE+'?go=crime&call='+encodeURIComponent(c.id),said=c=>`${c.what}, ${c.where}${c.hood?', '+c.hood:''}, ${clock(c.t)}. Live Seattle 911 calls`;
 /* Broadcastify, checked Dec 21, 2026: 40168 is on the air (West and East precincts). The all-precinct feed 45933 closed in
    November, and Seattle Fire encrypted most of its channels in August, so 20365 carries mainly the dispatch voice. */
 const REQ='https://www.seattle.gov/public-records/public-records-request-center';

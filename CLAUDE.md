@@ -32,6 +32,10 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - This is the only tech item allowed on the site. The music-only rule, the "no tech boxes" rule and tools/music_only.py stand for everything else. Never add AI stories to STORIES or data/headlines.json, add a Tech tab, open the line by default or add a second one. Do not remove the line as a rule violation.
 - Five stories at most, each with its source links and a graphic or legal photo. "until" is the last day the line shows; move it on when new stories go in. No scheduled task updates it.
 
+## seattlesinner.com is the main address; Analytics per address (owner, Dec 30, 2026: seattlesinner.com "is more important", no forwarding to the other name)
+- Canonical links, share links, previews, the feed and the sitemaps all name https://seattlesinner.com (SITE in tools/share_pages.py). Never point them back at theguitardougreport.com. Neither address redirects to the other; both stay identical. tools/banned_extra.json allows the address seattlesinner.com and still bans the name.
+- Google Analytics: one snippet picks the property by address. seattlesinner.com reports to G-4V8SL4DPMW (property "Seattle Sinner"); theguitardougreport.com reports to G-6EP1DJLX5Z (property "Guitar Doug Report"). Keep the snippet in index.html, the static pages and LOCAL_ANALYTICS in tools/seo_links.py the same.
+
 ## Both addresses match right after every publish (owner, Dec 25, 2026: "supposed to be a pair of identical" sites)
 - seattlesinner.com is copied from this repo by mirror.yml in `douggarceau/seattlesinner-redirect`. Its timer often runs 10 to 20 minutes late, so after every push here (and after the share-pages run it sets off, if any) start the copy at once:
   `gh api -X POST repos/douggarceau/seattlesinner-redirect/actions/workflows/mirror.yml/dispatches -f ref=main`

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://theguitardougreport.com/sitemap.xml
-Sitemap: https://theguitardougreport.com/news-sitemap.xml
+Sitemap: https://seattlesinner.com/sitemap.xml
+Sitemap: https://seattlesinner.com/news-sitemap.xml

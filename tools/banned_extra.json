@@ -1,5 +1,5 @@
 {
- "_why": "Owner rules, Nov. 16, 2026: the site is The Guitar Doug Report (the owner is Guitar Doug). The name the owner may not use is Seattle Sinner. Contact goes to the webmaster.",
+ "_why": "Owner rules, Nov. 16, 2026: the site is The Guitar Doug Report (the owner is Guitar Doug). The name the owner may not use is Seattle Sinner. Contact goes to the webmaster. Dec. 30, 2026: the web address seattlesinner.com is allowed (it is the site's main address); the name is still not.",
  "renames": [
   [
    "(?:The )?Seattle Sinner",
@@ -19,6 +19,6 @@
   ]
  ],
  "ban": [
-  "\\bseattle ?sinner\\b"
+  "\\bseattle ?sinner\\b(?!\\.com)"
  ]
 }

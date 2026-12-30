@@ -45,15 +45,14 @@ LOCAL_CONTACT = '<a class="nx nxc" href="mailto:webmaster@seattlesinner.com">Con
 LOCAL_SCRIPT = '<script src="/imx.js?v=1230a" defer></script>'
 
 
-# Google Analytics for the Seattle edition only (same ID as index.html). Other editions have their own.
-LOCAL_ANALYTICS = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-6EP1DJLX5Z"></script>'
-                   "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-                   "gtag('js',new Date());gtag('config','G-6EP1DJLX5Z');</script>")
+# Google Analytics for the Seattle edition only (same snippet as index.html): seattlesinner.com reports to
+# G-4V8SL4DPMW (Seattle Sinner property), theguitardougreport.com to G-6EP1DJLX5Z. Other editions have their own.
+LOCAL_ANALYTICS = "<script>/* Google Analytics: each address reports to its own property */(function(){var id=/(^|\\.)seattlesinner\\.com$/i.test(location.hostname)?'G-4V8SL4DPMW':'G-6EP1DJLX5Z',s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id)})();</script>"
 
 
 def add_analytics(page):
     """Tag pages readers stay on. Pages that forward to the front page are counted there."""
-    if 'googletagmanager.com/gtag/js' in page or 'location.replace(' in page or 'http-equiv="refresh"' in page:
+    if 'googletagmanager.com/gtag/js' in page or "gtag('config'" in page or 'location.replace(' in page or 'http-equiv="refresh"' in page:
         return page
     return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + LOCAL_ANALYTICS, 1)
 

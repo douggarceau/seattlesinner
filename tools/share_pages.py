@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import music_only, seo_links  # links between stories, the All Stories page and the pages of older stories
 SHARE_ART = 'img/og-share.jpg?v=mast1'
 
-SITE = 'https://theguitardougreport.com'
+SITE = 'https://seattlesinner.com'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABEL = {'crime': 'Crime Watch', 'streets': 'Seattle News', 'politics': 'City Hall', 'housing': 'Homes',
          'tech': 'Tech', 'culture': 'Arts & Culture', 'music': 'Music', 'food': 'Food & Drink', 'people': 'People',
