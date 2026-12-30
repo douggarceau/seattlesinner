@@ -65,7 +65,7 @@ function place(el,G,cv){
 const LOOK='position:absolute!important;left:0;top:0;pointer-events:none!important;display:block!important;max-width:none!important;opacity:0;transition:opacity .5s ease;z-index:1;filter:none!important;background:none!important';
 function show(el,cv){el.classList.add('m3d-host');if(getComputedStyle(el).position==='static')el.style.setProperty('position','relative','important');el.appendChild(cv)}
 function picture(el,G){if(el.textContent.trim().toUpperCase()!=='SEATTLE')return;const im=new Image();im.className='m3d';im.alt='';im.setAttribute('aria-hidden','true');im.style.cssText=LOOK;
- im.onload=()=>{if(!place(el,G,im))return;show(el,im);const again=()=>place(el,G,im);again();new ResizeObserver(again).observe(el);addEventListener('resize',again,{passive:true});requestAnimationFrame(()=>{im.style.setProperty('opacity','1');el.classList.add('m3d-on')})};
+ im.onload=()=>{if(!place(el,G,im))return;show(el,im);const again=()=>place(el,G,im);again();new ResizeObserver(again).observe(el);addEventListener('resize',again,{passive:true});setTimeout(()=>{im.style.setProperty('opacity','1');el.classList.add('m3d-on')},30)};
  im.src=new URL('img/mast3d-still.webp',BIN).href}
 function make(el,G){
  let cv,gl,frozen=false;
@@ -107,7 +107,7 @@ function make(el,G){
  if(!layout())return{wait:relay,cv};
  show(el,cv);
  layout();draw(0);
- requestAnimationFrame(()=>{if(dead)return;cv.style.opacity='1';el.classList.add('m3d-on')});
+ setTimeout(()=>{if(dead)return;cv.style.opacity='1';el.classList.add('m3d-on')},30);
  new IntersectionObserver(E=>{on=E[E.length-1].isIntersecting;if(on)relay();else if(raf){cancelAnimationFrame(raf);raf=0}},{rootMargin:'40px'}).observe(cv);
  new ResizeObserver(relay).observe(el);addEventListener('resize',relay,{passive:true});
  return{cv,flat}}
@@ -119,6 +119,8 @@ let tries=0;function start(){const el=document.querySelector(SEL);
  const f='900 40px "Playfair Display"';
  Promise.all([load(),document.fonts.load(f,'SEATTLE')]).then(([G,F])=>{if(!F.length&&!document.fonts.check(f)||!F.length)return;/* another typeface is showing: leave the flat name */
   if([...el.textContent.trim().toUpperCase()].some(c=>!G.h.g[c]))return;try{make(el,G)}catch(e){window.__m3dErr=String(e&&e.message||e);el.querySelectorAll('.m3d').forEach(x=>x.remove());picture(el,G)}}).catch(e=>{window.__m3dErr=String(e&&e.message||e)})}
-const idle=window.requestIdleCallback||(f=>setTimeout(f,200));
-if(document.readyState==='complete')idle(start);else addEventListener('load',()=>idle(start),{once:true});
+/* soon after the page itself is up; never wait on slow pictures or on a browser that is short of idle time */
+let begun=0;const begin=()=>{if(!begun){begun=1;start()}};
+const soon=()=>{if(window.requestIdleCallback)requestIdleCallback(begin,{timeout:900});setTimeout(begin,1000)};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',soon,{once:true});else soon();
 })();
