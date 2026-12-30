@@ -34,7 +34,8 @@ These are the owner's standing rules, updated Dec 16, 2026. The Dec 16 broad cov
 - The Calendar tab lists every event in data/cal.json. The front page lists and the Music tab show music only.
 - Story, photo, source and no-favorites writing rules are unchanged.
 - No "Local Music Network" button in the menu (owner removed it, Dec 25, 2026).
-- New Year's decorations (owner, Dec 25, 2026): newyear.js. They turn off on their own Jan 3, 2027, 12:00 a.m. Pacific; do not remove them before then. The fireworks run in full color (owner, Dec 30, 2026: "make the fireworks in color"), never gray and with no red; the page around them stays black, white and silver.
+- New Year's decorations (newyear.js, fireworks and hanging stars) were taken off at the owner's request on Dec 30, 2026, 5:02 PM Eastern. Do not put them back this season unless he asks. If he does, they run in color with no red, orange, amber or gold.
+- No orange (owner, Dec 30, 2026, 5:42 PM Eastern: "remove the orange from guitar doug report"): no orange, burnt orange, amber or gold anywhere in the design, the masthead name, its two lines, the menu and its hover and current-page colors included. Those are white and silver (#C4C4C4). Photos keep their own color.
 
 ## AI line: the one exception to music only (owner, Dec 26, 2026: "Add the AI line", "one headline with dropdown below open ai and anthropic take priority", "dont clutter the main page")
 - One closed line at the foot of the front page, under This week: a single AI headline, with the stories in the dropdown. OpenAI and Anthropic first. It is drawn by ai27.js from data/ai-line.json and shows on the front page only.
