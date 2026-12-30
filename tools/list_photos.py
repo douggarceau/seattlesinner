@@ -89,7 +89,7 @@ R=[
 ('Seattle - Chinatown gate 04.jpg',2592,JM,S3,'The gate to the Chinatown-International District.',[],['Chinatown-International District']),
 ('University District Seattle, May 2024.jpg',1920,'Spicypepper999','CC0','The University District.',[],['University District']),
 ('Seattle Georgetown 01.jpg',2592,JM,S3,'Georgetown.',[],['Georgetown and SoDo']),
-('Rainier Valley Cultural Center.jpg',2592,JM,S3,'The Rainier Arts Center in Columbia City.',[],['Columbia City and Rainier Valley']),
+('Rainier Valley Cultural Center.jpg',2592,JM,S3,'The Rainier hall in Columbia City.',[],['Columbia City and Rainier Valley']),
 ('CAMP Firehouse 07.jpg',2592,JM,S3,'The old firehouse in the Central District.',[],['Central District']),
 ('QueenAnneHillFromFerry2.jpg',3000,'OrcasEatSharks',S4,'Queen Anne Hill from a ferry.',[],['Queen Anne']),
 ('Link Light Rail Line 1 Siemens S700 Mount Baker Station (52232826261).jpg',3750,'Han Zheng','CC BY-SA 2.0','Link light rail at Mount Baker Station.',[],['Link Light Rail','SEA Airport Transit']),
