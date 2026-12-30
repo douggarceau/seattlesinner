@@ -1,10 +1,83 @@
-/* The Guitar Doug Report: one magazine look on every page (owner, Dec 30, 2026: no blue anywhere on this site).
-   Colors: charcoal, black, white and cream. No blue, no red, no green, no gold. This layer is declared first in index.html,
-   so its !important rules win over every older style. */
+/* The Guitar Doug Report: one magazine look on every page (owner, Dec 30, 2026: no blue anywhere on this site, and photos with the listings).
+   Colors: charcoal, black, white and cream. No blue, no red, no green, no gold. This layer is declared first in every page's head
+   (@layer mag,gdrPrint;), so its !important rules win over every older style. Make look changes here, not in the older files. */
 @layer mag{
 @media screen{
+ :root{--mgh:"Anton","League Gothic",Impact,sans-serif}
  html,body{background-color:#0d0d0e!important;color-scheme:dark}
  body{background-image:none!important}
  img:not([src*="crime-watch-police-lights"]):not(.maplibregl-canvas){filter:grayscale(1) contrast(1.04)!important}
+
+ /* the name, cut from paper, in place of the old masthead: it leads back to the magazine */
+ .mast{background:none!important;border:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;padding:14px 0 0!important;margin:0 auto!important;width:100%!important;justify-self:stretch!important}
+ .mast::before,.mast::after,.mast>div::before,.mast>div::after{content:none!important;display:none!important}
+ .mast>div{width:100%!important;display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:auto!important}
+ .mast .wm27{display:block!important;width:min(100%,900px)!important;height:auto!important;min-height:0!important;aspect-ratio:1400/132;margin:0 auto!important;padding:0!important;background:url(/img/gdr-name.webp) center/contain no-repeat!important;transform:none!important}
+ .mast .wm27>*{font-size:0!important;line-height:0!important;color:transparent!important;text-shadow:none!important;border:0!important;background:none!important;height:0!important;overflow:hidden!important}
+ .mast .wm27>*::before,.mast .wm27>*::after,.mast .wm27::before,.mast .wm27::after{content:none!important;display:none!important}
+
+ /* one slim menu line */
+ #nav.navbar{background:#050506!important;border:0!important;border-top:3px solid #fff!important;border-bottom:1px solid #4a4a4e!important;border-radius:0!important;box-shadow:none!important;min-height:44px!important;padding:3px 10px!important;margin-top:12px!important;gap:2px 0!important;align-items:center!important}
+ #nav.navbar .nb27{font:700 13px/1 "Libre Franklin",Arial,sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#fff!important;text-shadow:none!important}
+ #nav.navbar .don27,#nav.navbar .adv27{background:none!important;border:0!important;box-shadow:none!important;color:#c9c8c5!important;-webkit-text-fill-color:#c9c8c5!important;animation:none!important;font-weight:600!important;font-size:11.5px!important;padding:0 8px!important;margin:0!important;width:auto!important;min-width:0!important}
+
+ /* magazine headlines */
+ #view h2.room,#news27 h1,#music27 h1,#news27 h2,#music27 h2,#news27 h3,.reader h1,.vcard h4,.pk27 .t,.sh27 .ar b,.t27ev .t,.day27,#thisWknd h2{font-family:var(--mgh)!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:.005em!important;text-shadow:none!important}
+ #news27 h1,#music27 h1,#view h2.room{font-size:clamp(46px,6vw,82px)!important;line-height:1!important;border:0!important;padding:0 0 6px!important}
+ #view h2.room::after{display:none!important}
+ #news27 .lead27 h2{font-size:clamp(32px,4.2vw,58px)!important;line-height:1.06!important}
+ #news27 .row27 h3,#music27 .cov27 .row27 h3{font-size:24px!important;line-height:1.14!important}
+ #news27 h2.lh,#music27 h2.lh,#news27 .grp27,.day27{font-size:21px!important;line-height:1!important;color:#0a0a0b!important;-webkit-text-fill-color:#0a0a0b!important;background:#f3f2ef!important;padding:8px 12px 7px!important;margin:26px 0 0!important;border:0!important}
+ .day27 span{-webkit-text-fill-color:#3a3a3d!important;font:600 12px/1 "Libre Franklin",Arial,sans-serif!important;color:#3a3a3d!important;text-transform:none!important;letter-spacing:0!important;margin-left:8px}
+ #news27 .lead27{border-radius:0!important;border:0!important;background:none!important;box-shadow:none!important;padding:0 0 22px!important}
+ #news27 .lead27 .go,.pk27 .go{border-radius:0!important;background:#f3e9d2!important;color:#0a0a0b!important;-webkit-text-fill-color:#0a0a0b!important;opacity:1!important}
+ #news27 .row27:has(.gdr-photo){grid-template-rows:auto auto 1fr!important;row-gap:6px!important;align-items:start!important}#news27 .row27>*{margin-top:0!important;margin-bottom:0!important}
+ .reader h1{font-size:clamp(38px,5.4vw,74px)!important;line-height:1.05!important}
+ .reader figure img{width:100%!important}
+
+ /* photos in the lists */
+ .mp{display:block!important;position:relative;min-width:0;margin:0!important}
+ .mp img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover!important;object-position:50% 32%!important;border-radius:0!important;background:#1a1a1c}
+ .mp.big img{aspect-ratio:16/9}.ul27 .mp.big img{aspect-ratio:21/9}
+ .t27ev{border-radius:0!important;background:#121214!important;border:0!important;border-top:3px solid #fff!important;box-shadow:none!important}
+ .ctl27,.netb{border-radius:0!important;background:#121214!important;border:1px solid #3b3b3f!important;box-shadow:none!important}
+ .mpc{display:block!important;font:500 10px/13px "Libre Franklin",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#a9a8a5!important;padding-top:4px!important;text-align:left!important;white-space:normal!important}
+ .mpc a{display:inline!important;color:inherit!important;font:inherit!important;border:0!important;background:none!important;padding:0!important;min-height:0!important;text-decoration:underline!important;text-underline-offset:2px}
+ .mpp{display:flex!important;align-items:flex-end;aspect-ratio:3/2;overflow:hidden;box-sizing:border-box;padding:8px 9px;font:400 19px/1.06 var(--mgh)!important;font-style:normal!important;text-transform:uppercase;color:#f3e9d2;border:1px solid #3b3b3f;background:radial-gradient(circle,#2b2b2f 1px,transparent 1.3px) 0 0/6px 6px,#151517}
+ .sh27{grid-template-columns:150px 84px minmax(0,1fr) auto!important;column-gap:18px!important;align-items:center!important;padding:14px 0!important}
+ .sh27 .ar b{font-size:23px!important;line-height:1.14!important}
+ .sh27.mpbig{grid-template-columns:84px minmax(0,1fr) auto!important;padding-top:18px!important}
+ .sh27.mpbig .mp{grid-column:1/-1;margin-bottom:12px!important}
+ .sh27.mpbig .ar b{font-size:clamp(28px,3.4vw,42px)!important;line-height:1.08!important}
+ .pk27{border-radius:0!important}.pk27.mpbig{padding-top:0!important;padding-left:0!important;padding-right:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ .pk27 .mp{margin-bottom:14px!important}.pk27 .t{font-size:clamp(32px,4.4vw,56px)!important;line-height:1.06!important}
+ #music27 .cov27 .row27{display:grid!important;grid-template-columns:150px minmax(0,1fr)!important;column-gap:18px!important;align-items:start!important}
+ #music27 .cov27 .row27>.mp{grid-row:1/4}#music27 .cov27 .row27>:not(.mp){grid-column:2}
+ .vgrid .vcard{border-radius:0!important;background:#121214!important;border:0!important;border-top:3px solid #fff!important;box-shadow:none!important;padding:0 0 14px!important}
+ .vgrid .vcard>:not(.mp){margin-left:14px!important;margin-right:14px!important}
+ .vgrid .vcard h4{font-size:25px!important;line-height:1.1!important;margin-top:12px!important}
+ .vgrid .vcard .mpc{padding:4px 14px 0!important}
+ .vgrid .vcard.mpbig{grid-column:1/-1}.vgrid .vcard.mpbig h4{font-size:clamp(32px,4.4vw,54px)!important}
+ .vgrid .mpp{aspect-ratio:16/9;font-size:34px!important;border:0}
+ #view .sh.mpr{grid-template-columns:150px 58px minmax(0,1fr) auto!important;gap:18px!important;padding:14px!important;border-radius:0!important}
+ #view .sh .who>b{font:400 22px/1.14 var(--mgh)!important;text-transform:uppercase!important;letter-spacing:.005em!important}
+ #view .box:has(.sh){border-radius:0!important;background:#121214!important;border:0!important;border-top:3px solid #fff!important;box-shadow:none!important}
+ #view .sgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;gap:22px 18px!important}
+ #view .sc,#view .ev{border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;animation:none!important;text-align:left!important}
+ #view .sc h4,#view .ev h4{font:400 24px/1.12 var(--mgh)!important;text-transform:uppercase!important;letter-spacing:.005em!important;color:#fff!important}
+ #view .sc.mpbig{grid-column:1/-1!important}#view .sc.mpbig h4{font-size:clamp(32px,4.4vw,56px)!important;line-height:1.06!important}
+ .gdr-photo,.gdr-photo img{border-radius:0!important}
+}
+@media screen and (max-width:760px){
+ .mast .wm27{background-image:url(/img/gdr-name-2.webp)!important;width:min(100%,330px)!important;aspect-ratio:900/320}
+ .sh27{grid-template-columns:104px minmax(0,1fr)!important;column-gap:12px!important;row-gap:3px!important;align-items:start!important}
+ .sh27>.mp{grid-row:1/4}.sh27>:not(.mp){grid-column:2!important;grid-row:auto!important}
+ .sh27.mpbig{grid-template-columns:minmax(0,1fr)!important}.sh27.mpbig>*{grid-column:1!important;grid-row:auto!important}
+ .sh27.mpbig .mp{margin-bottom:6px!important}
+ #view .sh.mpr{grid-template-columns:104px minmax(0,1fr)!important;gap:4px 12px!important;align-items:start!important}#view .sh.mpr>.mp{grid-row:1/4}#view .sh.mpr>:not(.mp){grid-column:2!important;justify-self:start}
+ #view .sh.mpr .dt{display:flex!important;gap:5px;align-items:baseline;width:auto!important;height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}#view .sh .who>b{font-size:19px!important}#view .sh.mpr .calb,#view .sh.mpr .gtag{display:none!important}
+ .sh27 .ar b{font-size:19px!important}.mpp{font-size:15px!important}
+ #music27 .cov27 .row27{grid-template-columns:104px minmax(0,1fr)!important;column-gap:12px!important}
+ #news27 .row27 h3,#music27 .cov27 .row27 h3{font-size:20px!important}
 }
 }
