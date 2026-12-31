@@ -1,7 +1,57 @@
 {
- "asof": "2026-12-27",
+ "asof": "2026-12-31",
  "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
  "stories": [
+  {
+   "id": "cw-2026-12-29-barista-stand-robberies",
+   "date": "2026-12-29",
+   "published": "2026-12-31",
+   "hood": "Citywide and region",
+   "kind": "Armed robbery",
+   "headline": "Armed robbers target three bikini barista stands in Kent, SeaTac and White Center in three days; no arrests",
+   "body": [
+    "Kent police and the King County Sheriff’s Office are investigating three attempted armed robberies at bikini barista stands in South King County in the days before Christmas, KOMO News reported on Tuesday, Dec. 29. The first was at Classic Cuties Coffee Company in Kent, near 84th Avenue South and South 212th Street, at about 6:30 a.m. on Tuesday, Dec. 22. Two more followed on the morning of Thursday, Dec. 24, at Cherry Bomb Espresso in SeaTac and at Caffeine Crush on 16th Avenue Southwest in White Center.",
+    "No money was taken in the Kent and White Center attempts, according to the report. No arrests have been made and no description of a suspect has been released. The Sheriff’s Office described the SeaTac and White Center cases as active and open investigations, the station reported. Police have not said whether the three attempts are connected."
+   ],
+   "sources": [
+    [
+     "KOMO News, Dec. 29, 2026",
+     "https://komonews.com/news/local/three-south-king-county-barista-robbery-attempts-surveillance-video-cherry-bomb-espresso-caffeine-crush-white-center-investigators-crime-rock-n-robbins-classic-cuties"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
+  {
+   "id": "cw-2026-12-28-southcenter-trafficking-charge",
+   "date": "2026-12-28",
+   "published": "2026-12-31",
+   "hood": "Citywide and region",
+   "kind": "Major arrest",
+   "headline": "Renton man charged with attempted human trafficking after police say he tried to recruit two teenage girls at Southcenter Mall",
+   "body": [
+    "A 29-year-old Renton man is charged with attempted human trafficking after two teenage girls told detectives at Southcenter Mall in Tukwila that he had followed them and tried to recruit them into prostitution, FOX 13 Seattle reported on Monday, Dec. 28, citing the Tukwila Police Department. The girls approached detectives who were patrolling the mall on Dec. 17. When the man walked to the parking lot and saw officers, he ran, according to police. A Tukwila officer caught him and recovered a stolen handgun from his waistband, the station reported.",
+    "Mark JuJuan Paul was booked into the King County Jail, where he is held on $750,000 bail. He is charged with attempted human trafficking, promoting commercial sexual abuse of a minor, unlawful possession of a firearm and possession of a stolen firearm, according to the report. No court date has been reported. Paul is presumed innocent."
+   ],
+   "sources": [
+    [
+     "FOX 13 Seattle, Dec. 28, 2026",
+     "https://www.fox13seattle.com/news/man-arrested-southcenter-mall-harassing-teens"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
   {
    "id": "cw-2026-12-23-seatac-jewelry-robbery",
    "date": "2026-12-23",
@@ -918,6 +968,25 @@
    "next": "Charging decision, King County Prosecuting Attorney's Office",
    "sources": [
     "https://www.fox13seattle.com/news/mall-of-africa-armed-robbery"
+   ]
+  },
+  {
+   "id": "sea-southcenter-trafficking",
+   "title": "Attempted human trafficking arrest at Southcenter Mall, Tukwila (Dec. 17)",
+   "area": "Citywide and region",
+   "opened": "2026-12-31",
+   "storyIds": [
+    "cw-2026-12-28-southcenter-trafficking-charge"
+   ],
+   "status": "open: charged; held on $750,000 bail",
+   "watch": [
+    "arraignment",
+    "plea",
+    "trial date"
+   ],
+   "next": "Arraignment, King County Superior Court (date not reported)",
+   "sources": [
+    "https://www.fox13seattle.com/news/man-arrested-southcenter-mall-harassing-teens"
    ]
   }
  ]
