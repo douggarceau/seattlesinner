@@ -1,7 +1,36 @@
 {
- "asof": "2026-12-31",
+ "asof": "2027-01-01",
  "note": "Crime Watch stories and Seattle Police statements. Two of the most serious Seattle crimes per day as stories, newest first. Quotes exactly as published, linked. Photos only when police released them or a license allows, credited. Never identify private victims.",
  "stories": [
+  {
+   "id": "cw-2026-12-31-sodo-tent-shooting",
+   "date": "2026-12-31",
+   "published": "2027-01-01",
+   "hood": "SoDo",
+   "kind": "Shooting",
+   "headline": "Man shot in the leg near a tent in SoDo on New Year’s Eve afternoon; police arrest a man witnesses pointed out at the scene",
+   "body": [
+    "A man was shot in the leg near a tent structure in the 1700 block of Sixth Avenue South in SoDo on the afternoon of Thursday, Dec. 31, the Seattle Police Department said. Officers responded to reports of a shooting at about 2:07 p.m. and found an adult man with gunshot wounds to his leg near his ankle. Officers gave him aid until Seattle Fire Department medics arrived, and he was taken to Harborview Medical Center in serious but stable condition, according to the department.",
+    "While officers were at the scene, a man approached them, and witnesses identified him as the alleged shooter, police said. Officers took him into custody. The department has not released his name or said what charges he may face. Detectives from the Gun Violence Reduction Unit are investigating what led up to the shooting. The case number is 26-385550, and police ask anyone with information to call the Violent Crimes Tip Line at (206) 233-5000."
+   ],
+   "sources": [
+    [
+     "SPD Blotter, Dec. 31, 2026",
+     "https://spdblotter.seattle.gov/2026/12/31/detectives-investigating-sodo-shooting-2/"
+    ],
+    [
+     "KIRO 7, Jan. 1, 2027",
+     "https://www.kiro7.com/news/local/spd-arrest-suspect-after-sodo-shooting-leaves-1-serious-condition/XFLV4YDO35BXNMLFZVEELARQDI/"
+    ]
+   ],
+   "photo": {
+    "src": "img/graphics/crime-watch-police-lights.svg",
+    "alt": "Crime Watch graphic: a red and a blue police light above the letters SPD",
+    "credit": "The Guitar Doug Report",
+    "graphic": true
+   },
+   "photo_status": "Owner-approved crime graphic (no specific legal photo)."
+  },
   {
    "id": "cw-2026-12-29-barista-stand-robberies",
    "date": "2026-12-29",
@@ -603,6 +632,15 @@
  ],
  "statements": [
   {
+   "date": "2026-12-31",
+   "hood": "SoDo",
+   "who": "Seattle Police Department",
+   "headline": "Detectives investigating SoDo shooting",
+   "summary": "Officers found an adult man with gunshot wounds to his leg near a tent structure in the 1700 block of Sixth Avenue South; a man witnesses identified as the shooter was taken into custody at the scene. Gun Violence Reduction Unit detectives are investigating.",
+   "url": "https://spdblotter.seattle.gov/2026/12/31/detectives-investigating-sodo-shooting-2/",
+   "source": "SPD Blotter"
+  },
+  {
    "date": "2026-12-25",
    "hood": "Lake City",
    "who": "Seattle Police Department",
@@ -987,6 +1025,26 @@
    "next": "Arraignment, King County Superior Court (date not reported)",
    "sources": [
     "https://www.fox13seattle.com/news/man-arrested-southcenter-mall-harassing-teens"
+   ]
+  },
+  {
+   "id": "sea-sodo-tent-shooting",
+   "title": "Shooting near a tent on Sixth Avenue South, SoDo (Dec. 31)",
+   "area": "SoDo",
+   "opened": "2027-01-01",
+   "storyIds": [
+    "cw-2026-12-31-sodo-tent-shooting"
+   ],
+   "status": "open: one man arrested at the scene; not named, no charges announced",
+   "watch": [
+    "booking and charges",
+    "King County Prosecuting Attorney filing",
+    "SPD statements"
+   ],
+   "next": "Charging decision, King County Prosecuting Attorney's Office",
+   "sources": [
+    "https://spdblotter.seattle.gov/2026/12/31/detectives-investigating-sodo-shooting-2/",
+    "https://www.kiro7.com/news/local/spd-arrest-suspect-after-sodo-shooting-leaves-1-serious-condition/XFLV4YDO35BXNMLFZVEELARQDI/"
    ]
   }
  ]
